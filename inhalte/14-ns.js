@@ -4,6 +4,7 @@
 HM.epoche({
   id:"ns", name:"NS-Diktatur & Zweiter Weltkrieg", kurz:"NS-Zeit", zeit:"1933 bis 1945",
   farbe:"#3d3d3d", bild:"gedenken", welt:"gedenken", bp:"3.2.8",
+  gedenken:true,
   beginn:{ ereignis:"Hitler wird Reichskanzler (30. Januar 1933)", grund:"Die Nationalsozialisten zerstören in wenigen Monaten die Demokratie und errichten eine Diktatur." },
   ende:{ ereignis:"Bedingungslose Kapitulation (8. Mai 1945)", grund:"Die Alliierten besiegen das nationalsozialistische Deutschland. Der 8. Mai ist der Tag der Befreiung vom Nationalsozialismus." },
   zeitstrahl:[[1933, "1933", "Ermächtigungsgesetz"], [1935, "1935", "Nürnberger Gesetze"], [1938, "1938", "Novemberpogrom"], [1939, "1939", "Überfall auf Polen"], [1944, "1944", "Attentat vom 20. Juli"], [1945, "8.5.1945", "Kriegsende in Europa"]],

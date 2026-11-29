@@ -84,7 +84,7 @@ HM.epoche({
           "Uniformen genossen enormes Ansehen: 1906 verkleidete sich ein Schuster als Hauptmann und besetzte mit gehorsamen Soldaten das Rathaus von Köpenick. Antisemitische Verbände verbreiteten Hass; jüdische Deutsche wurden zum Beispiel im Militär kaum befördert."],
         begriffe:[["Antisemitismus", "Feindschaft gegen Jüdinnen und Juden"], ["Obrigkeitsstaat", "Staat, der Gehorsam verlangt"]],
         f:{ q:"Wer durfte im Kaiserreich den Reichstag wählen?", a:["Männer ab 25 Jahren", "Alle ab 16", "Nur der Adel"], e:"Frauen durften erst ab 1918/19 wählen." } },
-      { t:"Imperialismus",
+      { t:"Imperialismus", ernst:true,
         z:"ca. 1880–1914",
         bp:"3.2.6",
         figur:"forscherin",

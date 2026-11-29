@@ -290,7 +290,7 @@ function aufgaben(i) {
     st.stationen.forEach(s => { const k = e.stationen.indexOf(s); L.push({ txt:`Station ${k + 1}: ${s.rolle || "Person"} – „${s.t}“`, ok:!!S.done[stKey(i, k)], npc:npcVon(i, k), station:k, stunde:st }); });
   });
   const bereit = karten(i) === e.stationen.length && S.chronik[e.id];
-  L.push({ txt:`Lege bei ${i === 0 ? "Professorin Chrona" : "der Chronistin"} die Level-Prüfung ab${bereit ? "" : " (erst mit allen Wissenskarten)"}`, ok:!!S.stamps[e.id], npc:chronistVon(i), gesperrt:!bereit });
+  L.push({ txt:e.gedenken ? `Beantworte bei der Chronistin die Frage zum Nachdenken und die Abschlussfragen${bereit ? "" : " (erst nach allen Stationen)"}` : `Lege bei ${i === 0 ? "Professorin Chrona" : "der Chronistin"} die Level-Prüfung ab${bereit ? "" : " (erst mit allen Wissenskarten)"}`, ok:!!S.stamps[e.id], npc:chronistVon(i), gesperrt:!bereit });
   if (i < E.length - 1) { const key = e.id + ">" + E[i + 1].id; L.push({ txt:`Geh durch das Zeittor zu Level ${i + 1}: ${E[i + 1].kurz}`, ok:!!S.gesehen[key], tor:TORE[i], gesperrt:!levelOffen(i + 1) }); }
   else L.push({ txt:"Großes Finale: Hast du alle Level geschafft, wartet bei der Chronistin die Abschlussprüfung!", ok:!!S.finale, npc:chronistVon(i), gesperrt:!alleStempel() });
   return L;
@@ -361,7 +361,8 @@ function schritt(t) {
   const zn = zoneAn(px, py);
   if (zn >= 0 && zn !== zoneJetzt) {
     const alt = zoneJetzt; zoneJetzt = zn; zeigeBanner(zn); leisteMarkieren(); questAnzeigen();
-    if (alt >= 0 && zn === alt + 1) { const key = E[alt].id + ">" + E[zn].id; if (!S.gesehen[key]) { S.gesehen[key] = 1; S.xp += 5; aktualisiere(); setTimeout(() => tor(alt), 300); } }
+    if (alt >= 0 && zn === alt + 1) { const key = E[alt].id + ">" + E[zn].id; if (!S.gesehen[key]) { S.gesehen[key] = 1; if (!E[zn].gedenken) S.xp += 5; aktualisiere(); setTimeout(() => E[zn].gedenken && !S.gedenkInfo[E[zn].id] ? gedenkEinfuehrung(zn, () => tor(alt)) : tor(alt), 300); } else if (E[zn].gedenken && !S.gedenkInfo[E[zn].id]) setTimeout(() => gedenkEinfuehrung(zn), 300); }
+    else if (E[zn].gedenken && !S.gedenkInfo[E[zn].id]) setTimeout(() => gedenkEinfuehrung(zn), 300);
   }
   let best = null, bd = 34;
   NPC.forEach(n => { const d = Math.hypot(n.x - px, n.y - py); if (d < bd) { bd = d; best = n; } });
@@ -464,7 +465,7 @@ let bannerT, toastT;
 function zeigeBanner(i) {
   const b = $("#banner"); b.style.setProperty("--epo", E[i].farbe);
   b.querySelector("b").textContent = "Level " + i + " · " + E[i].name; b.querySelector("span").textContent = E[i].zeit;
-  b.classList.add("zeig"); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove("zeig"), 2600); melodie([523, 659]);
+  b.classList.add("zeig"); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove("zeig"), 2600); if (!E[i].gedenken) melodie([523, 659]);
 }
 function toast(html, ms = 2600) { const t = $("#toast"); t.innerHTML = html; t.classList.add("zeig"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("zeig"), ms); }
 const mini = $("#mini");
@@ -491,6 +492,7 @@ $("#leiste-unten").addEventListener("click", ev => { const b = ev.target.closest
 function reise(i) {
   if (!levelOffen(i)) { toast(`Level ${i} ist noch verschlossen.`); return; }
   px = (Z[i].tx + 20) * T + 8; py = (Z[i].ty + 15) * T + 12; pfad = null; ziel = null; zoneJetzt = i; zeigeBanner(i); leisteMarkieren(); questAnzeigen(); karte(false);
+  if (E[i].gedenken && !S.gedenkInfo[E[i].id]) setTimeout(() => gedenkEinfuehrung(i), 300);
 }
 
 /* ---------- Weltkarte ---------- */
@@ -591,23 +593,49 @@ function zeigePanel(titel, unter, farbe, html) {
 function schliesse() { panel.classList.remove("offen"); questAnzeigen(); }
 $("#schliessen").addEventListener("click", schliesse);
 const wissen = s => s.merke || s.txt[0];
+/* Gedenk-Modus: NS-Zeit und Völkermorde – keine Punkte, keine Jubeltöne, ruhige Sprache */
+const gedenkt = (ei, s) => !!(E[ei] && (E[ei].gedenken || (s && s.ernst)));
+const GEDENKORTE = [
+  ["Gedenkstätte Grafeneck (Gomadingen, Landkreis Reutlingen)", "1940 wurden hier über 10.600 Menschen mit Behinderungen und psychischen Erkrankungen ermordet („Euthanasie“-Verbrechen)."],
+  ["Stauffenberg-Gedenkstätte Lautlingen (Albstadt)", "Erinnert an die Brüder Stauffenberg und den Widerstand vom 20. Juli 1944."],
+  ["Gedenkstätte „Zeichen der Erinnerung“ (Stuttgart, Nordbahnhof)", "Von hier wurden zwischen 1941 und 1945 über 2.600 Jüdinnen und Juden aus Württemberg und Hohenzollern deportiert."],
+  ["Gedenkstätte Synagoge Haigerloch / Hechingen", "Erinnern an das jüdische Leben in Hohenzollern und seine Zerstörung."]];
+function gedenkEinfuehrung(i, danach) {
+  const e = E[i];
+  zeigePanel(e.name, "Bevor du weitergehst", e.farbe, `<div class="kasten gedenk"><h3>Ein Ort des Erinnerns</h3>
+    <p>In diesem Level geht es um Verbrechen, bei denen Millionen Menschen verfolgt, gequält und ermordet wurden. Hinter jeder Zahl steht ein Mensch mit Namen, Familie und Träumen.</p>
+    <p>Deshalb ist hier vieles anders: <b>Es gibt keine Punkte und keine Jubelmusik.</b> Statt einer Prüfung gibt es <b>Abschlussfragen</b> und eine <b>Frage zum Nachdenken</b>, die du in eigenen Worten beantwortest.</p>
+    <p>Lies in Ruhe. Wenn dich etwas belastet, sprich mit deiner Lehrkraft oder mit jemandem, dem du vertraust.</p></div>
+    <div class="reihe"><button class="knopf voll" id="zu2">Ich habe verstanden</button></div>`);
+  $("#zu2").onclick = () => { S.gedenkInfo[e.id] = 1; speichern(); schliesse(); danach && danach(); };
+}
+function reflexion(ei, danach) {
+  const e = E[ei], key = "reflexion-" + e.id, alt = S.notizen[key] || "";
+  zeigePanel("Zum Nachdenken", e.name, e.farbe, `<div class="kasten gedenk"><h3>Bevor die Abschlussfragen beginnen</h3>
+    <p><b>Warum ist es wichtig, sich heute an die Opfer des Nationalsozialismus zu erinnern – und was kann jede und jeder Einzelne heute gegen Ausgrenzung tun?</b></p>
+    <p style="font-size:14px">Schreibe mindestens zwei Sätze in eigenen Worten. Deine Antwort erscheint in deinem Lernnachweis. Es gibt dafür keine Punkte und kein „richtig“ oder „falsch“.</p></div>
+    <label for="refl" class="sr">Deine Antwort</label><textarea id="refl" rows="6" style="width:100%;font:inherit;font-size:17px;padding:10px;border:0;box-shadow:0 0 0 3px var(--lo-blau)">${esc(alt)}</textarea>
+    <p id="reflr" class="rueck" aria-live="polite"></p><div class="reihe"><button class="knopf voll" id="reflok">Speichern und weiter</button><button class="knopf" id="zu2">Später</button></div>`);
+  $("#zu2").onclick = schliesse;
+  $("#reflok").onclick = () => { const v = $("#refl").value.trim(); if (v.length < 60 || v.split(/[.!?]/).filter(x => x.trim().length > 5).length < 2) { $("#reflr").className = "rueck falsch"; $("#reflr").textContent = "Bitte schreibe mindestens zwei ganze Sätze."; return; } S.notizen[key] = v; speichern(); danach(); };
+}
 
 function frageHTML(f, idd) {
   const ant = mische(f.a.map((t, k) => ({ t, k })));
   return `<div class="frage" id="${idd}"><h3>Quizfrage: ${esc(f.q)}</h3>${ant.map(a => `<button class="antw" data-k="${a.k}">${esc(a.t)}</button>`).join("")}<div class="rueck" aria-live="polite"></div></div>`;
 }
-function frageBinden(idd, f, beiRichtig) {
+function frageBinden(idd, f, beiRichtig, still) {
   const box = document.getElementById(idd);
   box.addEventListener("click", ev => {
     const b = ev.target.closest(".antw"); if (!b || b.disabled) return;
     const r = box.querySelector(".rueck");
-    if (b.dataset.k === "0") { b.classList.add("ok"); box.querySelectorAll(".antw").forEach(x => x.disabled = true); r.className = "rueck ok"; r.textContent = "Richtig! " + (f.e || ""); melodie([660, 880, 1320]); beiRichtig && beiRichtig(); }
-    else { b.classList.add("falsch"); b.disabled = true; r.className = "rueck falsch"; r.textContent = "Noch nicht richtig – lies noch einmal oben nach und versuch es erneut."; ton(160, .15, "sawtooth"); }
+    if (b.dataset.k === "0") { b.classList.add("ok"); box.querySelectorAll(".antw").forEach(x => x.disabled = true); r.className = "rueck ok"; r.textContent = (still ? "Richtig. " : "Richtig! ") + (f.e || ""); if (!still) melodie([660, 880, 1320]); beiRichtig && beiRichtig(); }
+    else { b.classList.add("falsch"); b.disabled = true; r.className = "rueck falsch"; r.textContent = "Noch nicht richtig – lies noch einmal oben nach und versuch es erneut."; if (!still) ton(160, .15, "sawtooth"); }
   });
 }
 function station(ei, si) {
-  const e = E[ei], s = e.stationen[si], k = stKey(ei, si);
-  let h = `<div class="sprecher"><canvas data-fig="${esc(s.figur || "default")}" width="20" height="26"></canvas><div><b>${esc(s.rolle || "")}</b>${esc(s.hallo || "")}</div></div>`;
+  const e = E[ei], s = e.stationen[si], k = stKey(ei, si), still = gedenkt(ei, s);
+  let h = (still && !e.gedenken ? `<div class="kasten gedenk" style="padding:8px 12px"><b>Diese Station handelt von einem Völkermord.</b> Hier gibt es keine Punkte – lies in Ruhe.</div>` : "") + `<div class="sprecher"><canvas data-fig="${esc(s.figur || "default")}" width="20" height="26"></canvas><div><b>${esc(s.rolle || "")}</b>${esc(s.hallo || "")}</div></div>`;
   if (s.stunde) h += `<div class="kasten" style="border-left:8px solid var(--epo);padding:8px 12px"><b>Stunde ${s.stunde.nr}: ${esc(s.stunde.titel)}</b>${s.stunde.ziel ? `<br><small>Lernziel: ${esc(s.stunde.ziel)}</small>` : ""}</div>`;
   h += `<span class="tag">Level ${ei} · Station ${si + 1} von ${e.stationen.length}</span>${s.z ? `<span class="tag">${esc(s.z)}</span>` : ""}${s.bp ? `<span class="tag">Bildungsplan ${esc(s.bp)}</span>` : ""}`;
   h += s.txt.map(p => `<p>${esc(p)}</p>`).join("");
@@ -624,28 +652,30 @@ function station(ei, si) {
     $("#wz").onclick = () => { schliesse(); wegZeigen(); }; $("#zu2").onclick = schliesse;
   };
   if (s.f) frageBinden("fr", s.f, () => {
-    if (!S.done[k]) { S.done[k] = 1; S.xp += 10; aktualisiere();
-      $("#belohnung").innerHTML = `<div class="kasten ergebnis neu-karte"><h3>Neue Wissenskarte! (+10 XP)</h3><div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div><p style="margin:8px 0 0;font-size:14px">Alle Karten findest du im Wissensbuch. Noch ${e.stationen.length - karten(ei)} in diesem Level.</p></div>`;
+    if (!S.done[k]) { S.done[k] = 1; if (!still) S.xp += 10; aktualisiere();
+      $("#belohnung").innerHTML = `<div class="kasten ${still ? "gedenk" : "ergebnis neu-karte"}"><h3>${still ? "Wissenskarte gespeichert" : "Neue Wissenskarte! (+10 XP)"}</h3><div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div><p style="margin:8px 0 0;font-size:14px">Alle Karten findest du im Wissensbuch. Noch ${e.stationen.length - karten(ei)} in diesem Level.</p></div>`;
       const st = s.stunde, skey = e.id + "-" + (st && st.nr);
-      if (st && stundeFertig(ei, st) && !S.stundeOk[skey]) { S.stundeOk[skey] = 1; S.xp += 20; aktualisiere(); melodie([523, 659, 784, 1047]);
-        $("#belohnung").insertAdjacentHTML("beforeend", `<div class="kasten merke neu-karte"><h3>Stunde ${st.nr} geschafft! (+20 XP)</h3>${st.ziel ? `<b>Dein Lernziel:</b> ${esc(st.ziel)}` : ""}<div class="reihe"><button class="knopf voll" id="stz">Zusammenfassung der Stunde</button></div></div>`);
+      if (st && stundeFertig(ei, st) && !S.stundeOk[skey]) { S.stundeOk[skey] = 1; if (!e.gedenken) { S.xp += 20; melodie([523, 659, 784, 1047]); } aktualisiere();
+        $("#belohnung").insertAdjacentHTML("beforeend", `<div class="kasten merke ${e.gedenken ? "" : "neu-karte"}"><h3>${e.gedenken ? `Stunde ${st.nr} abgeschlossen` : `Stunde ${st.nr} geschafft! (+20 XP)`}</h3>${st.ziel ? `<b>Dein Lernziel:</b> ${esc(st.ziel)}` : ""}<div class="reihe"><button class="knopf voll" id="stz">Zusammenfassung der Stunde</button></div></div>`);
         $("#stz").onclick = () => stundeGeschafft(ei, st);
-        if (S.fokus && S.fokus.id === e.id && S.fokus.nr === st.nr) toast(`<b>Stunde ${st.nr} geschafft!</b>`, 3000); }
-      else if (karten(ei) === e.stationen.length) toast(`<b>Alle Wissenskarten in Level ${ei}!</b><br>Jetzt zur Prüfung bei der Chronistin.`, 3500); }
+        if (S.fokus && S.fokus.id === e.id && S.fokus.nr === st.nr) toast(`<b>Stunde ${st.nr} ${e.gedenken ? "abgeschlossen" : "geschafft!"}</b>`, 3000); }
+      else if (karten(ei) === e.stationen.length) toast(e.gedenken ? `Alle Stationen gelesen.<br>Die Abschlussfragen findest du bei der Chronistin.` : `<b>Alle Wissenskarten in Level ${ei}!</b><br>Jetzt zur Prüfung bei der Chronistin.`, 3500); }
     weiter(); $("#belohnung").scrollIntoView({ block:"nearest", behavior:"smooth" });
-  });
+  }, still);
   if (!s.f || S.done[k]) weiter();
 }
 function zentrale(i) {
   const e = E[i], ch = chronistVon(i), neu = !S.chronik[e.id];
-  if (neu) { S.chronik[e.id] = 1; S.xp += 5; aktualisiere(); }
+  if (neu) { S.chronik[e.id] = 1; if (!e.gedenken) S.xp += 5; aktualisiere(); }
   let h = `<div class="sprecher"><canvas data-fig="${esc(ch ? ch.fig : "lehrerin")}" width="20" height="26"></canvas><div><b>${i === 0 ? "Professorin Chrona" : "Chronistin"}</b>Jede Epoche hat einen Anfang und ein Ende – und meistens einen Grund dafür.</div></div>
-    ${neu ? `<div class="kasten ergebnis neu-karte"><b>Aufgabe erledigt (+5 XP).</b> Als Nächstes: Sprich mit den Menschen in diesem Level.</div>` : ""}
+    ${e.gedenken ? `<div class="kasten gedenk"><b>Ein Level des Erinnerns.</b> Hier gibt es keine Punkte. Am Ende stehen eine Frage zum Nachdenken und ruhige Abschlussfragen.</div>` : ""}
+    ${neu && !e.gedenken ? `<div class="kasten ergebnis neu-karte"><b>Aufgabe erledigt (+5 XP).</b> Als Nächstes: Sprich mit den Menschen in diesem Level.</div>` : ""}
     <span class="tag">Level ${i}</span><span class="tag">${esc(e.zeit)}</span>${e.bp ? `<span class="tag">Bildungsplan ${esc(e.bp)}</span>` : ""}
     <div class="kasten beginn"><h3>Warum beginnt diese Epoche?</h3><b>${esc(e.beginn.ereignis)}</b><br>${esc(e.beginn.grund)}</div>
     <div class="kasten ende"><h3>Warum endet sie?</h3><b>${esc(e.ende.ereignis)}</b><br>${esc(e.ende.grund)}</div>
     <h3>Stunden und Menschen in diesem Level</h3>${e.stunden.map(st => `<div class="kasten" style="padding:8px 12px"><b>Stunde ${st.nr}: ${esc(st.titel)}</b>${st.entwurf ? ' <span class="tag">Entwurf</span>' : ""}${st.ziel ? `<br><small>Lernziel: ${esc(st.ziel)}</small>` : ""}<ul class="aufgaben">${st.stationen.map(s => { const k = e.stationen.indexOf(s), ok = S.done[stKey(i, k)]; return `<li><span class="haken ${ok ? "ja" : ""}">${ok ? "✓" : ""}</span><div style="flex:1"><b>Station ${k + 1}: ${esc(s.t)}</b><br><small>${esc(s.rolle || "")}</small></div><button class="knopf" data-s="${k}" style="min-height:38px;padding:2px 10px">Hin</button></li>`; }).join("")}</ul></div>`).join("")}
-    <div class="reihe"><button class="knopf voll" id="wz">Los: zur nächsten Aufgabe</button>${karten(i) === e.stationen.length ? `<button class="knopf" id="pruef">${S.stamps[e.id] ? "Prüfung wiederholen" : "Prüfung starten"}</button>` : ""}</div>`;
+    ${e.gedenken ? `<div class="kasten gedenk"><h3>Orte des Erinnerns in Baden-Württemberg</h3><ul style="margin:0;padding-left:20px">${GEDENKORTE.map(g => `<li style="margin-bottom:6px"><b>${esc(g[0])}</b><br><small>${esc(g[1])}</small></li>`).join("")}</ul><p style="font-size:14px;margin:8px 0 0">Viele Gedenkstätten bieten Führungen für Schulklassen an. Auch in vielen Orten erinnern „Stolpersteine“ im Gehweg an Verfolgte – vielleicht auch bei dir.</p></div>` : ""}
+    <div class="reihe"><button class="knopf voll" id="wz">Los: zur nächsten Aufgabe</button>${karten(i) === e.stationen.length ? `<button class="knopf" id="pruef">${e.gedenken ? (S.stamps[e.id] ? "Abschlussfragen wiederholen" : "Zu den Abschlussfragen") : S.stamps[e.id] ? "Prüfung wiederholen" : "Prüfung starten"}</button>` : ""}</div>`;
   zeigePanel(e.name, `Steckbrief · Level ${i}`, e.farbe, h);
   inhalt.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const n = npcVon(i, +b.dataset.s); schliesse(); if (n) laufeZu(n.x, n.y, n); });
   $("#wz").onclick = () => { schliesse(); wegZeigen(); };
@@ -661,16 +691,18 @@ function tor(i) {
     <div class="kasten ende"><h3>Warum endet „${esc(a.kurz)}“?</h3><b>${esc(a.ende.ereignis)}</b><br>${esc(a.ende.grund)}</div>
     <div class="kasten beginn"><h3>Warum beginnt „${esc(b.kurz)}“?</h3><b>${esc(b.beginn.ereignis)}</b><br>${esc(b.beginn.grund)}</div>
     ${frageHTML(f, "tf")}<div class="reihe"><button class="knopf voll" id="zu2">Level ${i + 1} erkunden</button></div>`);
-  frageBinden("tf", f, () => { if (!S.tore[key]) { S.tore[key] = 1; S.xp += 5; aktualisiere(); } });
+  frageBinden("tf", f, () => { if (!S.tore[key]) { S.tore[key] = 1; if (!b.gedenken) S.xp += 5; aktualisiere(); } }, b.gedenken);
   $("#zu2").onclick = schliesse;
 }
 function pruefung(ei) {
   const e = E[ei];
-  if (karten(ei) < e.stationen.length || !S.chronik[e.id]) { zeigePanel("Prüfung: " + e.kurz, "noch nicht bereit", e.farbe, `<p>Für die Prüfung brauchst du alle Wissenskarten dieses Levels und den Steckbrief der Chronistin.</p><div class="reihe"><button class="knopf voll" id="zu2">Weiter sammeln</button></div>`); $("#zu2").onclick = () => { schliesse(); wegZeigen(); }; return; }
+  const pt = e.gedenken ? "Abschlussfragen: " : "Prüfung: ";
+  if (e.gedenken && karten(ei) >= e.stationen.length && S.chronik[e.id] && !S.notizen["reflexion-" + e.id]) return reflexion(ei, () => pruefung(ei));
+  if (karten(ei) < e.stationen.length || !S.chronik[e.id]) { zeigePanel(pt + e.kurz, "noch nicht bereit", e.farbe, `<p>Dafür brauchst du alle Wissenskarten dieses Levels und den Steckbrief der Chronistin.</p><div class="reihe"><button class="knopf voll" id="zu2">Weiter sammeln</button></div>`); $("#zu2").onclick = () => { schliesse(); wegZeigen(); }; return; }
   const ev = mische(e.zeitstrahl || []), sortiert = (e.zeitstrahl || []).slice().sort((x, y) => x[0] - y[0]);
-  zeitstrahlSpiel(ev, sortiert, z => z[2], z => z[1], "Prüfung: " + e.kurz, "Teil 1 von 2: Zeitstrahl", e.farbe, f => quiz(ei, f));
+  zeitstrahlSpiel(ev, sortiert, z => z[2], z => z[1], pt + e.kurz, "Teil 1 von 2: Zeitstrahl", e.farbe, f => quiz(ei, f), e.gedenken);
 }
-function zeitstrahlSpiel(ev, sortiert, nameF, jahrF, titel, unter, farbe, danach) {
+function zeitstrahlSpiel(ev, sortiert, nameF, jahrF, titel, unter, farbe, danach, still) {
   let gesetzt = 0, fehler = 0;
   const male = () => {
     let h = `<p><b>Zeitstrahl:</b> Tippe die Ereignisse in der richtigen Reihenfolge an – das früheste zuerst.</p>
@@ -680,21 +712,21 @@ function zeitstrahlSpiel(ev, sortiert, nameF, jahrF, titel, unter, farbe, danach
     zeigePanel(titel, unter, farbe, h);
     inhalt.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
       const z = ev[+b.dataset.i];
-      if (z === sortiert[gesetzt]) { gesetzt++; ton(700 + gesetzt * 40, .08); male(); }
-      else { fehler++; ton(160, .15, "sawtooth"); b.classList.add("falsch", "wackel"); const r = $("#zsr"); r.className = "rueck falsch"; r.textContent = "Noch nicht – es gibt ein früheres Ereignis."; setTimeout(() => b.classList.remove("wackel", "falsch"), 500); }
+      if (z === sortiert[gesetzt]) { gesetzt++; if (!still) ton(700 + gesetzt * 40, .08); male(); }
+      else { fehler++; if (!still) ton(160, .15, "sawtooth"); b.classList.add("falsch", "wackel"); const r = $("#zsr"); r.className = "rueck falsch"; r.textContent = "Noch nicht – es gibt ein früheres Ereignis."; setTimeout(() => b.classList.remove("wackel", "falsch"), 500); }
     });
     const q = $("#zumquiz"); if (q) q.onclick = () => danach(fehler);
   };
   if (sortiert.length) male(); else danach(0);
 }
-function fragenRunde(fr, titel, farbe, grenze, fertig) {
+function fragenRunde(fr, titel, farbe, grenze, fertig, still) {
   let n = 0, richtig = 0;
   const zeige = () => {
     if (n >= fr.length) return fertig(richtig, Math.round(richtig / fr.length * 100) >= grenze);
     const f = fr[n]; let erster = true;
     zeigePanel(titel, `Frage ${n + 1} von ${fr.length}`, farbe, `<div class="balken" style="margin-bottom:12px"><i style="width:${n / fr.length * 100}%"></i></div>` + frageHTML(f, "qz") + `<div class="reihe"><button class="knopf voll" id="naechste" hidden>Nächste Frage</button></div>`);
     $("#qz").addEventListener("click", evt => { const b = evt.target.closest(".antw"); if (b && b.dataset.k !== "0") erster = false; }, true);
-    frageBinden("qz", f, () => { if (erster) richtig++; $("#naechste").hidden = false; $("#naechste").focus(); });
+    frageBinden("qz", f, () => { if (erster) richtig++; $("#naechste").hidden = false; $("#naechste").focus(); }, still);
     $("#naechste").onclick = () => { n++; zeige(); };
   };
   zeige();
@@ -703,26 +735,27 @@ function quiz(ei, zsFehler) {
   const e = E[ei], fr = mische(e.stationen.filter(s => s.f).map(s => s.f)).slice(0, 5);
   if (e.id !== "start") fr.push({ q:`Womit beginnt die Epoche „${e.kurz}“?`, a:[e.beginn.ereignis, ...andere(ei, "beginn", 2)], e:e.beginn.grund });
   if (e.id !== "start" && !e.ende.ereignis.startsWith("offen")) fr.push({ q:`Womit endet die Epoche „${e.kurz}“?`, a:[e.ende.ereignis, ...andere(ei, "ende", 2)], e:e.ende.grund });
-  fragenRunde(fr, "Prüfung: " + e.kurz, e.farbe, 80, (richtig, ok) => {
+  const G = !!e.gedenken;
+  fragenRunde(fr, (G ? "Abschlussfragen: " : "Prüfung: ") + e.kurz, e.farbe, 80, (richtig, ok) => {
     const neu = ok && !S.stamps[e.id];
     const proz0 = Math.round(richtig / fr.length * 100); if (!S.ergebnis[e.id] || S.ergebnis[e.id].proz < proz0) S.ergebnis[e.id] = { proz:proz0, datum:new Date().toLocaleDateString("de-DE") };
-    if (neu) { S.stamps[e.id] = 1; S.xp += 50; } aktualisiere();
-    if (ok) melodie([523, 659, 784, 1047]);
+    if (neu) { S.stamps[e.id] = 1; if (!G) S.xp += 50; } aktualisiere();
+    if (ok && !G) melodie([523, 659, 784, 1047]);
     const proz = Math.round(richtig / fr.length * 100);
     let h = `<div class="kasten ergebnis" aria-live="polite"><h3>${richtig} von ${fr.length} Fragen beim ersten Versuch richtig = ${proz} %</h3>Zeitstrahl: ${zsFehler} Fehlversuch${zsFehler === 1 ? "" : "e"}.</div>`;
     if (ok) {
-      h += `<p class="rueck ok">${neu ? `Level ${ei} geschafft! Der Stempel ist in deinem Zeitpass (+50 XP).` : "Bestanden!"}</p>`;
+      h += G ? `<div class="kasten gedenk"><p style="margin:0">Du hast dich mit einem der dunkelsten Kapitel der Geschichte auseinandergesetzt. Erinnern heißt: nicht wegsehen, wenn heute Menschen ausgegrenzt werden.</p>${S.notizen["reflexion-" + e.id] ? `<p style="margin:8px 0 0"><b>Deine Gedanken:</b> ${esc(S.notizen["reflexion-" + e.id])}</p>` : ""}</div>` : `<p class="rueck ok">${neu ? `Level ${ei} geschafft! Der Stempel ist in deinem Zeitpass (+50 XP).` : "Bestanden!"}</p>`;
       if (ei < E.length - 1) h += `<div class="kasten merke"><h3>Das Zeittor zu Level ${ei + 1} ist offen!</h3>Weiter geht es mit „${esc(E[ei + 1].name)}“ (${esc(E[ei + 1].zeit)}).</div>`;
       h += `<h3>Das hast du in Level ${ei} gelernt</h3><div class="wkarten">${e.stationen.map(s => `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div>`).join("")}</div>`;
     } else h += `<p class="rueck falsch">Du brauchst 80 %. Lies deine Wissenskarten im Wissensbuch noch einmal und versuch es erneut.</p>`;
     h += `<div class="reihe">${ok && ei < E.length - 1 ? `<button class="knopf voll" id="wz">Zum Zeittor laufen</button>` : ""}${ok ? "" : `<button class="knopf voll" id="buch">Wissensbuch öffnen</button><button class="knopf" id="nochmal">Noch einmal</button>`}<button class="knopf" id="zu2">Zurück ins Spiel</button></div>`;
-    zeigePanel(ok ? "Level geschafft!" : "Fast geschafft", "Ergebnis · " + e.kurz, e.farbe, h);
+    zeigePanel(G ? (ok ? "Abschluss" : "Noch einmal lesen") : ok ? "Level geschafft!" : "Fast geschafft", "Ergebnis · " + e.kurz, e.farbe, h);
     const wz = $("#wz"); if (wz) wz.onclick = () => { schliesse(); wegZeigen(); };
     const b = $("#buch"); if (b) b.onclick = () => wissensbuch(ei);
     const nm = $("#nochmal"); if (nm) nm.onclick = () => pruefung(ei);
     $("#zu2").onclick = schliesse;
-    if (neu && ei < E.length - 1) toast(`<b>Zeittor zu Level ${ei + 1} geöffnet!</b>`, 3000);
-  });
+    if (neu && ei < E.length - 1) toast(G ? `Das Zeittor zu Level ${ei + 1} ist offen.` : `<b>Zeittor zu Level ${ei + 1} geöffnet!</b>`, 3000);
+  }, G);
 }
 function finale() {
   const ep = E.slice(1), sortiert = ep.slice(), ev = mische(ep);
@@ -1039,6 +1072,7 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
+  HM.dev = { zentrale, pruefung, station, reise, S };
   if (S.name && S.intro) $("#start").style.display = "none"; else startDialog();
   if (LADEFEHLER.length) toast("Einige Inhalte konnten nicht geladen werden:<br><b>" + LADEFEHLER.map(esc).join(", ") + "</b>", 6000);
   requestAnimationFrame(schritt);
