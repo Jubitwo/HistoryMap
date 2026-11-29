@@ -272,6 +272,38 @@ textarea{resize:vertical}
 .touch #spielerkarte{display:none}
 @media(max-width:900px){#spielerkarte .chips span:nth-child(3){display:none}#spielerkarte .xpbalken{width:130px}}
 @media(prefers-reduced-motion:reduce){#banner .inner,#banner::before,#banner::after{transition:none}#quest .balken i,.xpbalken i{animation:none}}
+
+/* ===== Titelbild ===== */
+#titel{position:fixed;inset:0;z-index:30;background:#0b1018;overflow:hidden;display:none}
+#titel.zeig{display:block}
+#titel-cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.titel-inhalt{position:absolute;left:0;right:0;top:7vh;text-align:center;padding:0 16px;color:#fff}
+.titel-vor{margin:0;color:var(--lo-gelb);font-weight:800;letter-spacing:.35em;text-transform:uppercase;font-size:clamp(11px,1.6vw,15px);text-shadow:2px 2px 0 #0b1018}
+.logo{margin:6px 0 0;font-size:clamp(46px,11vw,128px);line-height:.95;font-weight:800;letter-spacing:-.02em;animation:logo 3.5s ease-in-out infinite}
+.logo span:first-child{color:#fff;text-shadow:4px 4px 0 #1d5bd8,8px 8px 0 #0b1018}
+.logo span:last-child{color:var(--lo-gelb);text-shadow:4px 4px 0 #e06d06,8px 8px 0 #0b1018}
+@keyframes logo{50%{transform:translateY(-6px)}}
+.titel-unter{margin:10px 0 22px;font-size:clamp(17px,2.4vw,24px);font-weight:700;text-shadow:2px 2px 0 #0b1018}
+.titel-knoepfe{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.titel-knoepfe .knopf{min-height:58px;font-size:20px;padding:8px 26px}
+.titel-knoepfe .knopf.voll{animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{box-shadow:0 0 0 3px #7ea6ff,4px 4px 0 3px #0b1018,0 0 28px 6px rgba(126,166,255,.7)}}
+.titel-knoepfe .knopf:not(.voll){background:#1f2a40;color:#fff}
+.titel-tipp{margin-top:16px;color:#cdd6e6;font-size:14px;text-shadow:1px 1px 0 #0b1018}
+@media(max-height:560px){.titel-inhalt{top:3vh}.logo{font-size:clamp(40px,8vw,80px)}.titel-unter{margin:4px 0 10px}}
+@media(prefers-reduced-motion:reduce){.logo,.titel-knoepfe .knopf.voll{animation:none}}
+/* Figurenerstellung im Spielstil */
+#start{background:radial-gradient(rgba(20,28,43,.75),rgba(11,16,24,.95))}
+#start .karte{background:linear-gradient(#1f2a40,#141c2b);color:#fff;box-shadow:var(--hudrand);border-top:5px solid var(--lo-gelb)}
+#start h2{color:var(--lo-gelb);text-shadow:3px 3px 0 #0b1018}
+#start .karte>p{color:#cdd6e6}
+#start input{background:#0b1018;color:#fff;box-shadow:0 0 0 3px var(--lo-blau)}
+#start input::placeholder{color:#7d8aa3}
+#name-fehler{color:#ff8a80}
+.wahl button{background:#2a3a52;box-shadow:0 0 0 2px #3c4c6c}
+.wahl button[aria-pressed=true]{background:#3a4c70;box-shadow:0 0 0 4px var(--lo-gelb)}
+#vorschau{width:112px;height:146px;background:radial-gradient(#4a5f8a,#1f2a40);box-shadow:0 0 0 3px #3c4c6c,0 0 0 6px #0b1018}
+#start .niveau{box-shadow:0 0 0 2px #7ea6ff}#start .niveau button{background:#1f2a40;color:#fff}#start .niveau button[aria-pressed=true]{background:var(--lo-blau)}
 </style>
 </head>
 <body>
@@ -328,6 +360,16 @@ textarea{resize:vertical}
 
 <div id="karte"><p><b>Weltkarte</b> – tippe auf ein freigeschaltetes Level, um dorthin zu reisen.<br>(M oder Esc schließt)</p><canvas id="karte-c"></canvas><button class="knopf" id="karte-zu">Schließen</button></div>
 
+<div id="titel" role="dialog" aria-label="HistoryMap – Titelbild">
+  <canvas id="titel-cv" aria-hidden="true"></canvas>
+  <div class="titel-inhalt">
+    <p class="titel-vor">Eine Zeitreise in 17 Leveln</p>
+    <h1 class="logo"><span>History</span><span>Map</span></h1>
+    <p class="titel-unter">Vom Urknall bis heute</p>
+    <div class="titel-knoepfe" id="titel-knoepfe"></div>
+    <p class="titel-tipp" id="titel-tipp"></p>
+  </div>
+</div>
 <div id="start">
   <div class="karte">
     <canvas id="vorschau" width="20" height="26"></canvas>

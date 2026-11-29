@@ -380,8 +380,9 @@ function laufeZu(wx, wy, npc) {
 
 /* ---------- Eingaben ---------- */
 const tasten = new Set();
-const ueberlagert = () => panelOffen() || dialogOffen() || $("#karte").classList.contains("offen") || $("#menue").classList.contains("offen") || $("#start").style.display !== "none";
+const ueberlagert = () => panelOffen() || dialogOffen() || $("#karte").classList.contains("offen") || $("#menue").classList.contains("offen") || $("#start").style.display !== "none" || $("#titel").classList.contains("zeig");
 addEventListener("keydown", ev => {
+  if ($("#titel").classList.contains("zeig")) return;
   if (ev.target.tagName === "INPUT" && $("#start").style.display !== "none") return;
   const k = ev.key.toLowerCase();
   if (k === "escape") { if ($("#menue").classList.contains("offen")) menue(false); else if ($("#karte").classList.contains("offen")) karte(false); else if (panelOffen()) schliesse(); else if (dialogOffen()) dialogZu(); return; }
@@ -1468,6 +1469,52 @@ function baukasten(B) {
 const tonKnopf = () => { const t = S.ton ? "Ton an" : "Ton aus"; $("#b-ton").textContent = t; $("#m-ton").textContent = t; $("#b-ton").setAttribute("aria-pressed", S.ton); };
 $("#b-ton").onclick = () => { S.ton = !S.ton; tonKnopf(); speichern(); ton(660); };
 
+/* ---------- Titelbild: Panorama durch alle Epochen ---------- */
+function titelbild(danach) {
+  const box = $("#titel"), tc = $("#titel-cv"), c = tc.getContext("2d"); box.classList.add("zeig");
+  // Panorama einmal vorzeichnen: Wahrzeichen aller Epochen nebeneinander
+  const BW = 200, PH = 150, pan = document.createElement("canvas"); pan.width = BW * E.length; pan.height = PH;
+  const pc = pan.getContext("2d"), lm = document.createElement("canvas"); lm.width = pan.width; lm.height = PH; const lc = lm.getContext("2d");
+  E.forEach((e, i) => {
+    const w = G.WELT[e.welt] || G.WELT.labor, b = w.boden, x0 = i * BW;
+    for (let y = 112; y < PH; y += 2) for (let x = 0; x < BW; x += 2) { const n = G.rauschen(x0 + x, y, 30); R(pc, x0 + x, y, 2, 2, n < .4 ? b[1] : n > .65 ? b[2] : b[0]); }
+    for (let x = 0; x < BW; x += 2) { const n = G.rauschen(x0 + x, 7, 9); R(pc, x0 + x, 131, 2, 1, "rgba(60,40,20,.35)"); R(pc, x0 + x, 132, 2, 11, n < .45 ? "#c2a878" : "#d4bc8c"); R(pc, x0 + x, 143, 2, 1, "rgba(60,40,20,.35)"); if (G.rauschen(x0 + x, 50, 4) > .78) R(pc, x0 + x, 134 + (x * 7 % 7), 2, 1, "#9a8460"); }
+    try { (G.LM[e.bild] || G.LM.start)(lc, x0 + 20, 6, e.farbe); } catch (err) {}
+  });
+  try { G.schattiere(lm); G.kontur(lm); } catch (err) {}
+  pc.drawImage(lm, 0, 0);
+  const himmel = E.map(e => ({ all:["#0b0f2e", "#2a1f5e"], gedenken:["#3a3f4a", "#6a6e78"], industrie:["#4a3a30", "#9a7a5a"], eiszeit:["#7aa0d8", "#dce8f8"], wueste:["#e8a050", "#f8e0a0"], teilung:["#6a7a90", "#b8c4d4"], weimar:["#2a2050", "#e07a50"] }[e.welt] || ["#3a78c8", "#a8d4f8"]));
+  const sterne = Array.from({ length:90 }, (_, k) => [Math.random(), Math.random() * .55, Math.random()]);
+  let sc = 2, vw = 0, vh = 0, t0 = performance.now(), lauft = true;
+  const groesseT = () => { const d = window.devicePixelRatio || 1; sc = Math.max(2, Math.round(d * Math.max(2, innerHeight / 260))); tc.width = Math.ceil(innerWidth * d / sc); tc.height = Math.ceil(innerHeight * d / sc); vw = tc.width; vh = tc.height; c.imageSmoothingEnabled = false; };
+  groesseT(); addEventListener("resize", groesseT);
+  const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const farbe = (a, b, f) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(",")})`; };
+  const male = now => {
+    if (!lauft) return;
+    const t = (now - t0) / 1000, off = (t * 22) % pan.width, boden = vh - 40, oben = boden - 112;
+    const mitte = ((off + vw / 2) / BW) % E.length, i = Math.floor(mitte), f = Math.min(1, Math.max(0, (mitte - i - .7) / .3)), j = (i + 1) % E.length;
+    const g = c.createLinearGradient(0, 0, 0, vh); g.addColorStop(0, farbe(himmel[i][0], himmel[j][0], f)); g.addColorStop(1, farbe(himmel[i][1], himmel[j][1], f)); c.fillStyle = g; c.fillRect(0, 0, vw, vh);
+    const nacht = (E[i].welt === "all" ? 1 - f : 0) + (E[j].welt === "all" ? f : 0);
+    if (nacht > .05) sterne.forEach(s => { c.globalAlpha = nacht * (.5 + .5 * Math.sin(t * 2 + s[2] * 9)); R(c, s[0] * vw, s[1] * vh, 1, 1, "#ffffff"); }); c.globalAlpha = 1;
+    for (let k = 0; k < 4; k++) { const cx = ((k * 190 - t * (4 + k)) % (vw + 200) + vw + 200) % (vw + 200) - 100; G.ell(c, Math.round(cx), Math.round(oben - 20 + k * 14), 34, 8, "rgba(255,255,255,.18)"); }
+    for (let k = -1; k < Math.ceil(vw / pan.width) + 1; k++) c.drawImage(pan, Math.round(k * pan.width - off), oben);
+    R(c, 0, boden + 38, vw, vh, "#0b1018");
+    const sp = G.sprite(spielerLook(), "r", Math.floor(t * 6) % 2); G.ell(c, Math.round(vw / 2), boden + 27, 7, 2, "rgba(0,0,0,.3)"); c.drawImage(sp, Math.round(vw / 2 - 10), boden + 2 - (Math.floor(t * 6) % 2));
+    const v = c.createRadialGradient(vw / 2, vh / 2, vh * .3, vw / 2, vh / 2, vw * .8); v.addColorStop(0, "rgba(11,16,24,0)"); v.addColorStop(1, "rgba(11,16,24,.6)"); c.fillStyle = v; c.fillRect(0, 0, vw, vh);
+    requestAnimationFrame(male);
+  };
+  requestAnimationFrame(male);
+  const kn = $("#titel-knoepfe");
+  kn.innerHTML = S.name && S.intro ? `<button class="knopf voll" id="t-weiter">▶ Weiterspielen als ${esc(S.name)}</button><button class="knopf" id="t-figur">Figur ändern</button>` : `<button class="knopf voll" id="t-los">▶ Zeitreise starten</button>`;
+  $("#titel-tipp").textContent = istTouch ? "Tipp: Mit dem Handy quer siehst du mehr von der Welt." : "Drücke Enter zum Starten";
+  const ende = (figur) => { lauft = false; removeEventListener("resize", groesseT); removeEventListener("keydown", taste); box.classList.remove("zeig"); try { sessionStorage.setItem("hm-titel", "1"); } catch (e) {} ton(523); setTimeout(() => ton(784), 90); if (figur) startDialog(); else danach(); };
+  const taste = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ende(false); } };
+  addEventListener("keydown", taste);
+  const w = $("#t-weiter"), l = $("#t-los"), fg = $("#t-figur");
+  if (w) { w.onclick = () => ende(false); w.focus(); } if (l) { l.onclick = () => ende(false); l.focus(); } if (fg) fg.onclick = () => ende(true);
+}
+
 /* ---------- Figur erstellen & Einführung ---------- */
 function startDialog() {
   const st = $("#start"); st.style.display = "grid";
@@ -1524,8 +1571,11 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
-  HM.dev = { feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
-  if (S.name && S.intro) $("#start").style.display = "none"; else startDialog();
+  HM.dev = { titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
+  $("#start").style.display = "none";
+  let titelGesehen = false; try { titelGesehen = sessionStorage.getItem("hm-titel") === "1"; } catch (e) {}
+  const weiterNachTitel = () => { if (S.name && S.intro) { questAnzeigen(); if (zoneJetzt >= 0) zeigeBanner(zoneJetzt); } else startDialog(); };
+  if (titelGesehen) weiterNachTitel(); else titelbild(weiterNachTitel);
   if (LADEFEHLER.length) toast("Einige Inhalte konnten nicht geladen werden:<br><b>" + LADEFEHLER.map(esc).join(", ") + "</b>", 6000);
   requestAnimationFrame(schritt);
 }
