@@ -59,6 +59,7 @@ HM.epoche({
           "Mächtige Vasallen wie Herzöge wurden so selbst zu Herren über große Gebiete. Wer den Treueid brach, konnte sein Lehen verlieren."],
         merke:"Lehen gegen Treue: Der Lehnsherr gibt Land und Schutz, der Vasall leistet Dienst.",
         begriffe:[["Stand", "gesellschaftliche Gruppe, in die man hineingeboren wird"], ["Vasall", "Lehnsmann"]],
+        aufgabe:{typ:"zuordnen",auftrag:"Wer hat welche Aufgabe in der mittelalterlichen Ordnung?",paare:[["König","vergibt Land als Lehen an Fürsten"],["Vasall","schwört Treue und leistet Kriegsdienst"],["Geistliche","beten für das Seelenheil aller"],["Bauern","arbeiten und geben Abgaben"]]},
         f:{ q:"Was bekam ein Vasall von seinem Lehnsherrn?", a:["Land (ein Lehen)", "Einen Lohn in Euro", "Einen Sitz im Parlament"], e:"Lehen = verliehenes Land." } },
       { t:"Bauern und Grundherrschaft",
         bp:"3.2.1",
@@ -119,6 +120,7 @@ HM.epoche({
           "Viele Städte im Südwesten wurden im 12. und 13. Jahrhundert gegründet, z. B. Freiburg (1120). Manche wurden Reichsstädte und unterstanden direkt dem König – etwa Ulm, Reutlingen oder Esslingen.",
           "Ein Handwerker lernte als Lehrling, zog als Geselle auf Wanderschaft und konnte mit einem Meisterstück Meister werden. Nicht alle Einwohner waren Bürger: Mägde, Knechte und Arme hatten kaum Rechte."],
         begriffe:[["Zunft", "Zusammenschluss der Handwerker eines Berufs"], ["Bürger", "freier Einwohner einer Stadt mit Rechten"]],
+        aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Wer als unfreier Bauer ein Jahr und einen [Tag] in der Stadt lebte, wurde frei. Man sagte deshalb: Stadtluft macht [frei]. Handwerker schlossen sich in [Zünften] zusammen, Kaufleute in [Gilden].",extra:["Monat","reich","Klöstern"]},
         f:{ q:"Was bedeutet „Stadtluft macht frei“?", a:["Unfreie wurden nach einem Jahr und einem Tag in der Stadt frei", "In der Stadt war die Luft sauber", "Bürger mussten keine Steuern zahlen"], e:"Die Stadt bot Freiheit vom Grundherrn." } },
       { t:"Kaiser gegen Papst",
         z:"1077",
@@ -162,6 +164,7 @@ HM.epoche({
           "Die Pest kam 1347 mit Schiffen aus dem Schwarzmeerraum nach Italien. Ihre Ursache ist ein Bakterium (Yersinia pestis), das erst 1894 entdeckt wurde. Kranke bekamen hohes Fieber und dunkle Beulen. Später führten Hafenstädte eine Quarantäne ein – 40 Tage Isolation für Schiffe (italienisch quaranta = vierzig).",
           "Nach der Pest fehlten Arbeitskräfte – Überlebende konnten teils höhere Löhne verlangen. Die bekannten Schnabelmasken der Pestärzte kamen übrigens erst im 17. Jahrhundert auf."],
         merke:"Bei Katastrophen suchten Menschen oft Sündenböcke – mit schrecklichen Folgen für Minderheiten.",
+        aufgabe:{typ:"nachdenken",auftrag:"Während der Pest wurden Jüdinnen und Juden zu Unrecht beschuldigt, die Brunnen vergiftet zu haben. Viele wurden ermordet.",frage:"Warum suchen Menschen in Krisen nach Sündenböcken? Wie kann man heute verhindern, dass Gruppen zu Unrecht beschuldigt werden?"},
         f:{ q:"Wie viele Menschen in Europa starben etwa an der Pest?", a:["Etwa ein Drittel", "Fast niemand", "Alle"], e:"Rund 25 Millionen Menschen starben." } }
     ] }
   ]

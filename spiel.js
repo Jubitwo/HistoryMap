@@ -656,8 +656,71 @@ function frageBinden(idd, f, beiRichtig, still) {
     const b = ev.target.closest(".antw"); if (!b || b.disabled) return;
     const r = box.querySelector(".rueck");
     if (b.dataset.k === "0") { b.classList.add("ok"); box.querySelectorAll(".antw").forEach(x => x.disabled = true); r.className = "rueck ok"; r.textContent = (still ? "Richtig. " : "Richtig! ") + (f.e || ""); if (!still) melodie([660, 880, 1320]); beiRichtig && beiRichtig(); }
-    else { b.classList.add("falsch"); b.disabled = true; r.className = "rueck falsch"; r.textContent = "Noch nicht richtig – lies noch einmal oben nach und versuch es erneut."; if (!still) ton(160, .15, "sawtooth"); }
+    else { b.classList.add("falsch"); b.disabled = true; r.className = "rueck falsch"; if (!still) ton(160, .15, "sawtooth");
+      const frei = [...box.querySelectorAll(".antw:not(.falsch)")]; frei.forEach(x => x.disabled = true); box.classList.add("gesperrt");
+      let n = 4; const tick = () => { if (n <= 0) { frei.forEach(x => x.disabled = false); box.classList.remove("gesperrt"); r.textContent = "Noch nicht richtig – lies oben nach und versuch es erneut."; return; } r.textContent = `Noch nicht richtig. Lies oben noch einmal nach … (${n})`; n--; setTimeout(tick, 1000); }; tick(); }
   });
+}
+
+/* ---------- Aufgabenformate ---------- */
+const AUFG_NAME = { zuordnen:"Zuordnen", ursache:"Ursache und Folge", reihenfolge:"Reihenfolge", luecke:"Lückentext", quelle:"Quellenarbeit", perspektive:"Perspektiven und Urteil", nachdenken:"Nachdenken" };
+function aufgabeHTML(a, key) {
+  let h = `<div class="aufgabe" id="aufg"><h3>Aufgabe: ${esc(AUFG_NAME[a.typ] || "Aufgabe")}</h3>${a.auftrag ? `<p>${esc(a.auftrag)}</p>` : ""}`;
+  if (a.typ === "zuordnen" || a.typ === "ursache") {
+    const r = mische(a.paare.map((p, i) => ({ t:p[1], i })));
+    h += `<p class="hilfe-klein">Tippe links auf ein Kärtchen und dann rechts auf das passende.</p><div class="zuord"><div><b>${esc(a.links || "")}</b>${a.paare.map((p, i) => `<button class="antw zl" data-i="${i}">${esc(p[0])}</button>`).join("")}</div><div><b>${esc(a.rechts || "")}</b>${r.map(x => `<button class="antw zr" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div></div>`;
+  } else if (a.typ === "reihenfolge") {
+    const m = mische(a.items.map((t, i) => ({ t, i })));
+    h += `<div class="zs-ziel" id="rf-ziel"><div>noch leer</div></div><div id="rf-pool">${m.map(x => `<button class="antw" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div>`;
+  } else if (a.typ === "luecke") {
+    const woerter = []; let n = 0;
+    const satz = esc(a.text).replace(/\[([^\]]+)\]/g, (_, w) => { woerter.push(w); return `<button class="luecke" data-n="${n++}" aria-label="Lücke ${n}">&nbsp;</button>`; });
+    h += `<p class="lueckentext">${satz}</p><div class="wortbank">${mische(woerter.concat(a.extra || [])).map(w => `<button class="wort">${esc(w)}</button>`).join("")}</div><div class="reihe"><button class="knopf voll" id="lk-pruef">Prüfen</button></div>`;
+  } else if (a.typ === "quelle") {
+    h += `<blockquote class="quelle">„${esc(a.quelle)}“<footer>${esc(a.herkunft || "")}</footer></blockquote><div id="qf"></div>`;
+  } else if (a.typ === "perspektive" || a.typ === "nachdenken") {
+    if (a.sichten) h += `<div class="sichten">${a.sichten.map(x => `<div class="sicht"><b>${esc(x[0])}</b>„${esc(x[1])}“</div>`).join("")}</div>`;
+    h += `<p><b>${esc(a.frage)}</b></p><textarea id="urteil" rows="5" style="width:100%;font:inherit;font-size:17px;padding:10px;border:0;box-shadow:0 0 0 3px var(--lo-blau)">${esc(S.urteile[key] || "")}</textarea><p class="hilfe-klein">Schreibe in ganzen Sätzen und begründe (mindestens zwei Sätze). Deine Antwort steht später im Lernnachweis.</p><div class="reihe"><button class="knopf voll" id="urt-ok">Antwort speichern</button></div>`;
+  }
+  return h + `<p class="rueck" id="aufg-r" aria-live="polite"></p></div>`;
+}
+function aufgabeBinden(a, key, fertig, still) {
+  const box = $("#aufg"), r = $("#aufg-r");
+  const gut = txt => { r.className = "rueck ok"; r.textContent = txt; box.classList.add("erledigt"); if (!still) melodie([660, 880]); fertig(); };
+  const schlecht = txt => { r.className = "rueck falsch"; r.textContent = txt; if (!still) ton(160, .15, "sawtooth"); };
+  if (a.typ === "zuordnen" || a.typ === "ursache") {
+    let wahl = null, rest = a.paare.length;
+    box.querySelectorAll(".zl").forEach(b => b.onclick = () => { if (b.classList.contains("ok")) return; box.querySelectorAll(".zl").forEach(x => x.classList.remove("gewaehlt")); b.classList.add("gewaehlt"); wahl = b; });
+    box.querySelectorAll(".zr").forEach(b => b.onclick = () => {
+      if (b.classList.contains("ok")) return; if (!wahl) { schlecht("Tippe zuerst links auf ein Kärtchen."); return; }
+      if (b.dataset.i === wahl.dataset.i) { [b, wahl].forEach(x => { x.classList.add("ok"); x.classList.remove("gewaehlt"); x.disabled = true; }); wahl = null; if (!still) ton(760, .06); r.textContent = ""; if (--rest === 0) gut("Alles richtig zugeordnet!"); }
+      else { b.classList.add("falsch", "wackel"); setTimeout(() => b.classList.remove("falsch", "wackel"), 600); schlecht("Das passt nicht zusammen. Überlege noch einmal."); }
+    });
+  } else if (a.typ === "reihenfolge") {
+    let n = 0; const ziel = $("#rf-ziel");
+    box.querySelectorAll("#rf-pool .antw").forEach(b => b.onclick = () => {
+      if (+b.dataset.i === n) { if (!n) ziel.innerHTML = ""; ziel.insertAdjacentHTML("beforeend", `<div><b>${n + 1}.</b>${esc(a.items[n])}</div>`); b.remove(); n++; if (!still) ton(700 + n * 40, .06); r.textContent = ""; if (n === a.items.length) gut("Richtige Reihenfolge!"); }
+      else { b.classList.add("falsch", "wackel"); setTimeout(() => b.classList.remove("falsch", "wackel"), 600); schlecht(n ? "Das kommt noch nicht dran." : "Das ist noch nicht das erste."); }
+    });
+  } else if (a.typ === "luecke") {
+    const richtig = []; a.text.replace(/\[([^\]]+)\]/g, (_, w) => richtig.push(w));
+    const luecken = [...box.querySelectorAll(".luecke")];
+    box.querySelectorAll(".wort").forEach(w => w.onclick = () => { const l = luecken.find(x => !x.dataset.w); if (!l) return; l.dataset.w = w.textContent; l.textContent = w.textContent; l.classList.remove("falsch"); w.hidden = true; l._wort = w; });
+    luecken.forEach(l => l.onclick = () => { if (!l.dataset.w || l.classList.contains("ok")) return; l._wort.hidden = false; delete l.dataset.w; l.innerHTML = "&nbsp;"; l.classList.remove("falsch"); });
+    $("#lk-pruef").onclick = () => {
+      if (luecken.some(l => !l.dataset.w)) { schlecht("Fülle zuerst alle Lücken."); return; }
+      let f = 0; luecken.forEach((l, i) => { const ok = l.dataset.w === richtig[i]; l.classList.toggle("ok", ok); l.classList.toggle("falsch", !ok); if (ok) l.disabled = true; else f++; });
+      if (!f) { $("#lk-pruef").hidden = true; box.querySelectorAll(".wort").forEach(w => w.disabled = true); gut("Alle Lücken richtig!"); } else schlecht(`${f} Lücke${f > 1 ? "n sind" : " ist"} noch falsch. Tippe sie an, um das Wort zurückzulegen.`);
+    };
+  } else if (a.typ === "quelle") {
+    let n = 0; const qf = $("#qf");
+    const naechste = () => { if (n >= a.fragen.length) return gut("Quelle erfolgreich untersucht!"); qf.insertAdjacentHTML("beforeend", frageHTML(a.fragen[n], "qf" + n).replace("Quizfrage:", `Frage ${n + 1} zur Quelle:`)); frageBinden("qf" + n, a.fragen[n], () => { n++; naechste(); }, still); };
+    naechste();
+  } else {
+    $("#urt-ok").onclick = () => { const v = $("#urteil").value.trim(), saetze = v.split(/[.!?]+/).filter(x => x.trim().length > 4).length;
+      if (v.length < 60 || saetze < 2) { schlecht("Schreibe bitte mindestens zwei ganze Sätze mit Begründung (z. B. „…, weil …“)."); return; }
+      S.urteile[key] = v.slice(0, 1500); speichern(); $("#urt-ok").textContent = "Gespeichert ✓"; gut(a.typ === "perspektive" ? "Dein Urteil ist gespeichert. Vergleicht eure Urteile in der Klasse!" : "Deine Gedanken sind gespeichert."); };
+  }
 }
 function station(ei, si) {
   const e = E[ei], s = e.stationen[si], k = stKey(ei, si), still = gedenkt(ei, s);
@@ -674,7 +737,9 @@ function station(ei, si) {
   else if (mehrH) h += nv === "E" ? `<div class="kasten genauer"><h3>Genauer hingeschaut</h3>${mehrH}</div>` : `<details class="kasten genauer"><summary><b>Genauer hingeschaut</b> (für Profis)</summary>${mehrH}</details>`;
   if (s.wusst) h += `<div class="kasten wusst"><h3>Wusstest du?</h3>${esc(s.wusst)}</div>`;
   if (s.begriffe && s.begriffe.length) h += `<div class="kasten"><h3>Fachbegriffe</h3><dl>${s.begriffe.map(b => `<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join("")}</dl></div>`;
-  if (s.f) h += frageHTML(s.f, "fr");
+  const aufgOffen = s.aufgabe && !S.aufg[k] && !S.done[k];
+  if (s.aufgabe) h += aufgabeHTML(s.aufgabe, k);
+  if (s.f) h += `<div id="quizbox" ${aufgOffen ? "hidden" : ""}>${frageHTML(s.f, "fr")}</div>`;
   h += `<div id="belohnung">${S.done[k] ? `<p class="rueck ok" style="margin-top:12px">Diese Wissenskarte hast du schon.</p>` : ""}</div><div class="reihe" id="nach"></div>`;
   if (s.stunde) h += notizFeld(e.id + "-" + s.stunde.nr, `Meine Notizen zu Stunde ${s.stunde.nr}`);
   zeigePanel(s.t, `Level ${ei} · ${e.name}`, e.farbe, h);
@@ -685,9 +750,11 @@ function station(ei, si) {
     $("#nach").innerHTML = `<button class="knopf voll" id="wz">${a.npc && a.npc.typ === "station" ? "Weiter zu Station " + (a.npc.si + 1) : a.tor ? "Zum Zeittor" : "Zur Chronistin"}</button><button class="knopf" id="zu2">Zurück ins Spiel</button>`;
     $("#wz").onclick = () => { schliesse(); wegZeigen(); }; $("#zu2").onclick = schliesse;
   };
-  if (s.f) frageBinden("fr", s.f, () => {
-    if (!S.done[k]) { S.done[k] = 1; if (!still) S.xp += 10; aktualisiere();
-      $("#belohnung").innerHTML = `<div class="kasten ${still ? "gedenk" : "ergebnis neu-karte"}"><h3>${still ? "Wissenskarte gespeichert" : "Neue Wissenskarte! (+10 XP)"}</h3><div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div><p style="margin:8px 0 0;font-size:14px">Alle Karten findest du im Wissensbuch. Noch ${e.stationen.length - karten(ei)} in diesem Level.</p></div>`;
+  let ersterVersuch = true;
+  if (s.f) $("#fr").addEventListener("click", ev => { const b = ev.target.closest(".antw"); if (b && !b.disabled && b.dataset.k !== "0") ersterVersuch = false; }, true);
+  const karteGeben = () => {
+    if (!S.done[k]) { const plus = still ? 0 : ersterVersuch ? 10 : 4; S.done[k] = 1; S.xp += plus; aktualisiere();
+      $("#belohnung").innerHTML = `<div class="kasten ${still ? "gedenk" : "ergebnis neu-karte"}"><h3>${still ? "Wissenskarte gespeichert" : `Neue Wissenskarte! (+${plus} XP${ersterVersuch ? ", beim ersten Versuch" : ""})`}</h3><div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div><p style="margin:8px 0 0;font-size:14px">Alle Karten findest du im Wissensbuch. Noch ${e.stationen.length - karten(ei)} in diesem Level.</p></div>`;
       const st = s.stunde, skey = e.id + "-" + (st && st.nr);
       if (st && stundeFertig(ei, st) && !S.stundeOk[skey]) { S.stundeOk[skey] = 1; if (!e.gedenken) { S.xp += 20; melodie([523, 659, 784, 1047]); } aktualisiere();
         $("#belohnung").insertAdjacentHTML("beforeend", `<div class="kasten merke ${e.gedenken ? "" : "neu-karte"}"><h3>${e.gedenken ? `Stunde ${st.nr} abgeschlossen` : `Stunde ${st.nr} geschafft! (+20 XP)`}</h3>${st.ziel ? `<b>Dein Lernziel:</b> ${esc(st.ziel)}` : ""}<div class="reihe"><button class="knopf voll" id="stz">Zusammenfassung der Stunde</button></div></div>`);
@@ -695,8 +762,14 @@ function station(ei, si) {
         if (S.fokus && S.fokus.id === e.id && S.fokus.nr === st.nr) toast(`<b>Stunde ${st.nr} ${e.gedenken ? "abgeschlossen" : "geschafft!"}</b>`, 3000); }
       else if (karten(ei) === e.stationen.length) toast(e.gedenken ? `Alle Stationen gelesen.<br>Die Abschlussfragen findest du bei der Chronistin.` : `<b>Alle Wissenskarten in Level ${ei}!</b><br>Jetzt zur Prüfung bei der Chronistin.`, 3500); }
     weiter(); $("#belohnung").scrollIntoView({ block:"nearest", behavior:"smooth" });
+  };
+  if (s.aufgabe) aufgabeBinden(s.aufgabe, k, () => {
+    if (!S.aufg[k]) { S.aufg[k] = 1; if (!still) S.xp += 5; aktualisiere(); }
+    const q = $("#quizbox"); if (q && q.hidden) { q.hidden = false; toast(still ? "Jetzt die Frage zur Station." : "Aufgabe geschafft (+5 XP)! Jetzt noch die Quizfrage.", 2200); setTimeout(() => q.scrollIntoView({ block:"center", behavior:"smooth" }), 300); }
+    if (!s.f) karteGeben();
   }, still);
-  if (!s.f || S.done[k]) weiter();
+  if (s.f) frageBinden("fr", s.f, karteGeben, still);
+  if ((!s.f && !s.aufgabe) || S.done[k]) weiter();
 }
 function zentrale(i) {
   const e = E[i], ch = chronistVon(i), neu = !S.chronik[e.id];
@@ -766,7 +839,12 @@ function fragenRunde(fr, titel, farbe, grenze, fertig, still) {
   zeige();
 }
 function quiz(ei, zsFehler) {
-  const e = E[ei], fr = mische(e.stationen.filter(s => s.f).map(s => s.f)).slice(0, 5);
+  const e = E[ei], fr = mische(e.stationen.filter(s => s.f).map(s => s.f)).slice(0, 3);
+  const mitMerke = e.stationen.filter(s => s.merke);
+  if (mitMerke.length >= 3) mische(mitMerke).slice(0, 2).forEach(s => fr.push({ q:`Welcher Merksatz gehört zur Station „${s.t}“?`, a:[s.merke, ...mische(mitMerke.filter(x => x !== s)).slice(0, 2).map(x => x.merke)], e:"" }));
+  const alleBegr = []; E.forEach(x => x.stationen.forEach(s => (s.begriffe || []).forEach(b => alleBegr.push(b))));
+  const eigene = []; e.stationen.forEach(s => (s.begriffe || []).forEach(b => eigene.push(b)));
+  mische(eigene).slice(0, 2).forEach(b => { const falsch = mische(alleBegr.filter(x => x[0] !== b[0] && x[1] !== b[1])).slice(0, 2).map(x => x[1]); if (falsch.length === 2) fr.push({ q:`Was bedeutet „${b[0]}“?`, a:[b[1], ...falsch], e:"" }); });
   if (e.id !== "start") fr.push({ q:`Womit beginnt die Epoche „${e.kurz}“?`, a:[e.beginn.ereignis, ...andere(ei, "beginn", 2)], e:e.beginn.grund });
   if (e.id !== "start" && !e.ende.ereignis.startsWith("offen")) fr.push({ q:`Womit endet die Epoche „${e.kurz}“?`, a:[e.ende.ereignis, ...andere(ei, "ende", 2)], e:e.ende.grund });
   const G = !!e.gedenken;
@@ -998,7 +1076,46 @@ function lernnachweis(st, fremd) {
 /* ---------- Stunden-Baukasten ---------- */
 const ENTW = "hm-entwuerfe";
 const leseEntwuerfe = () => { try { return JSON.parse(localStorage.getItem(ENTW) || "[]"); } catch (e) { return []; } };
-const leereStation = () => ({ t:"", z:"", figur:"forscherin", rolle:"", hallo:"", txt:[""], mehr:[], merke:"", wusst:"", f:{ q:"", a:["", "", ""], e:"" } });
+const leereStation = () => ({ t:"", z:"", figur:"forscherin", rolle:"", hallo:"", einfach:"", txt:[""], mehr:[], merke:"", wusst:"", aufgabe:null, f:{ q:"", a:["", "", ""], e:"" } });
+const AUFG_HILFE = {
+  zuordnen:"Pro Zeile ein Paar: links = rechts (z. B. „Faustkeil = Sachquelle“).",
+  ursache:"Pro Zeile: Ursache = Folge.",
+  reihenfolge:"Pro Zeile ein Eintrag – in der RICHTIGEN Reihenfolge. Das Spiel mischt sie.",
+  luecke:"Text mit Lücken in eckigen Klammern, z. B. „Bronze ist aus [Kupfer] und [Zinn].“ Optional letzte Zeile: „Zusatz: Eisen, Gold“ (falsche Wörter).",
+  quelle:"1. Zeile: Quellentext. 2. Zeile: „Herkunft: …“. Dann je Frage: „Frage: …“, „Richtig: …“, „Falsch: …“, „Falsch: …“.",
+  perspektive:"Pro Zeile eine Sicht: „Wer: Aussage“. Letzte Zeile: „Frage: …“ (Urteilsfrage, Freitext).",
+  nachdenken:"Eine Zeile: die Frage zum Nachdenken (Freitext)." };
+function aufgabeZuText(a) {
+  if (!a) return "";
+  if (a.typ === "zuordnen" || a.typ === "ursache") return a.paare.map(p => p[0] + " = " + p[1]).join("\n");
+  if (a.typ === "reihenfolge") return a.items.join("\n");
+  if (a.typ === "luecke") return a.text + (a.extra && a.extra.length ? "\nZusatz: " + a.extra.join(", ") : "");
+  if (a.typ === "quelle") return [a.quelle, "Herkunft: " + (a.herkunft || "")].concat(...a.fragen.map(f => ["Frage: " + f.q, "Richtig: " + f.a[0], ...f.a.slice(1).map(x => "Falsch: " + x)])).join("\n");
+  if (a.typ === "perspektive") return (a.sichten || []).map(x => x[0] + ": " + x[1]).concat("Frage: " + a.frage).join("\n");
+  return a.frage || "";
+}
+function textZuAufgabe(typ, auftrag, txt) {
+  const z = txt.split("\n").map(x => x.trim()).filter(Boolean); if (!typ || !z.length) return null;
+  const a = { typ, auftrag };
+  if (typ === "zuordnen" || typ === "ursache") { a.paare = z.filter(x => x.includes("=")).map(x => { const i = x.indexOf("="); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }); if (typ === "ursache") { a.links = "Ursache"; a.rechts = "Folge"; } }
+  else if (typ === "reihenfolge") a.items = z;
+  else if (typ === "luecke") { const ex = z.find(x => /^Zusatz:/i.test(x)); a.text = z.filter(x => x !== ex).join(" "); a.extra = ex ? ex.replace(/^Zusatz:/i, "").split(",").map(x => x.trim()).filter(Boolean) : []; }
+  else if (typ === "quelle") { a.quelle = z[0]; const h = z.find(x => /^Herkunft:/i.test(x)); a.herkunft = h ? h.replace(/^Herkunft:/i, "").trim() : ""; a.fragen = [];
+    z.forEach(x => { if (/^Frage:/i.test(x)) a.fragen.push({ q:x.replace(/^Frage:/i, "").trim(), a:[], e:"" }); else if (/^Richtig:/i.test(x) && a.fragen.length) a.fragen[a.fragen.length - 1].a.unshift(x.replace(/^Richtig:/i, "").trim()); else if (/^Falsch:/i.test(x) && a.fragen.length) a.fragen[a.fragen.length - 1].a.push(x.replace(/^Falsch:/i, "").trim()); }); }
+  else if (typ === "perspektive") { const f = z.find(x => /^Frage:/i.test(x)); a.frage = f ? f.replace(/^Frage:/i, "").trim() : ""; a.sichten = z.filter(x => x !== f && x.includes(":")).map(x => { const i = x.indexOf(":"); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }); }
+  else a.frage = z.join(" ");
+  return a;
+}
+function aufgabeFehler(a) {
+  if (!a) return "";
+  if ((a.typ === "zuordnen" || a.typ === "ursache") && a.paare.length < 2) return "mindestens zwei Paare „links = rechts“";
+  if (a.typ === "reihenfolge" && a.items.length < 3) return "mindestens drei Einträge";
+  if (a.typ === "luecke" && !/\[[^\]]+\]/.test(a.text)) return "Lücken in [eckigen Klammern]";
+  if (a.typ === "quelle" && (!a.quelle || !a.fragen.length || a.fragen.some(f => f.a.length < 2))) return "Quellentext und mindestens eine Frage mit „Richtig:“ und „Falsch:“";
+  if (a.typ === "perspektive" && (!a.frage || a.sichten.length < 2)) return "mindestens zwei Sichten „Wer: Aussage“ und eine Zeile „Frage: …“";
+  if (a.typ === "nachdenken" && !a.frage) return "eine Frage";
+  return "";
+}
 function baukasten(B) {
   const figs = Object.keys(G.FIG).filter(k => k !== "spieler");
   if (!B) { const e = E[Math.max(1, zoneJetzt)] || E[0]; B = { epoche:e.id, nr:Math.max(0, ...e.stunden.map(s => s.nr)) + 1, titel:"", ziel:"", stationen:[leereStation()] }; }
@@ -1016,9 +1133,13 @@ function baukasten(B) {
       ${feld("Wer ist die Figur?", "rolle", s.rolle, "input", "(z. B. Mönch im Skriptorium)")}
       ${feld("Begrüßung der Figur", "hallo", s.hallo)}
       ${feld("Grundwissen", "txt", s.txt.join("\n\n"), "area", "(Absätze mit Leerzeile trennen)")}
+      ${feld("Einfache Sprache", "einfach", s.einfach || "", "area", "(Lesestufe „Einfach“: 2–4 kurze Sätze, freiwillig)")}
       ${feld("Genauer hingeschaut", "mehr", (s.mehr || []).join("\n\n"), "area", "(freiwillig)")}
       ${feld("Merksatz = Wissenskarte", "merke", s.merke)}
       ${feld("Wusstest du?", "wusst", s.wusst, "input", "(freiwillig)")}
+      <label style="display:block;margin:8px 0 2px"><b>Aufgabe vor der Quizfrage</b> <small>(freiwillig)</small></label><select data-n="atyp" style="width:100%;font:inherit;font-size:16px;min-height:44px;border:0;box-shadow:0 0 0 2px var(--lo-blau)"><option value="">keine Aufgabe</option>${Object.entries(AUFG_NAME).map(([k2, n]) => `<option value="${k2}" ${s.aufgabe && s.aufgabe.typ === k2 ? "selected" : ""}>${n}</option>`).join("")}</select>
+      <p class="hilfe-klein" data-ahilfe>${s.aufgabe ? esc(AUFG_HILFE[s.aufgabe.typ]) : "Formate: Zuordnen, Ursache-Folge, Reihenfolge, Lückentext, Quellenarbeit, Perspektiven mit Urteil, Nachdenken."}</p>
+      ${feld("Arbeitsauftrag", "aauftrag", s.aufgabe ? s.aufgabe.auftrag || "" : "")}${feld("Inhalt der Aufgabe", "ainhalt", aufgabeZuText(s.aufgabe), "area")}
       ${feld("Quizfrage", "q", s.f.q)}${feld("Richtige Antwort", "a0", s.f.a[0])}${feld("Falsche Antwort 1", "a1", s.f.a[1])}${feld("Falsche Antwort 2", "a2", s.f.a[2] || "", "input", "(freiwillig)")}${feld("Erklärung nach der richtigen Antwort", "e", s.f.e)}
       ${B.stationen.length > 1 ? `<div class="reihe"><button class="knopf" data-weg="${k}">Station entfernen</button></div>` : ""}</div>`).join("")}
     <div class="reihe"><button class="knopf" id="plus">+ Station hinzufügen</button></div>
@@ -1030,15 +1151,16 @@ function baukasten(B) {
     const g = n => inhalt.querySelector(`[data-n="${n}"]`).value.trim();
     const R2 = { epoche:g("epoche"), nr:parseInt(g("nr"), 10) || 1, titel:g("titel"), ziel:g("ziel"), stationen:[] };
     inhalt.querySelectorAll("[data-st]").forEach(d => { const v = n => d.querySelector(`[data-n="${n}"]`).value.trim(), abs = t => t.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
-      const st = { t:v("t"), z:v("z"), figur:v("figur"), rolle:v("rolle"), hallo:v("hallo"), txt:abs(v("txt")), mehr:abs(v("mehr")), merke:v("merke"), wusst:v("wusst"), f:{ q:v("q"), a:[v("a0"), v("a1"), v("a2")].filter(Boolean), e:v("e") } };
+      const st = { t:v("t"), z:v("z"), figur:v("figur"), rolle:v("rolle"), hallo:v("hallo"), einfach:v("einfach"), txt:abs(v("txt")), mehr:abs(v("mehr")), merke:v("merke"), wusst:v("wusst"), aufgabe:textZuAufgabe(v("atyp"), v("aauftrag"), d.querySelector('[data-n="ainhalt"]').value), f:{ q:v("q"), a:[v("a0"), v("a1"), v("a2")].filter(Boolean), e:v("e") } };
       R2.stationen.push(st); });
     return R2;
   };
-  const pruefe = b => { const f = []; if (!b.titel) f.push("Titel der Stunde fehlt."); b.stationen.forEach((s, k) => { if (!s.t) f.push(`Station ${k + 1}: Titel fehlt.`); if (!s.txt.length) f.push(`Station ${k + 1}: Grundwissen fehlt.`); if (!s.f.q || s.f.a.length < 2) f.push(`Station ${k + 1}: Quizfrage mit richtiger und mindestens einer falschen Antwort fehlt.`); });
+  const pruefe = b => { const f = []; if (!b.titel) f.push("Titel der Stunde fehlt."); b.stationen.forEach((s, k) => { if (!s.t) f.push(`Station ${k + 1}: Titel fehlt.`); if (!s.txt.length) f.push(`Station ${k + 1}: Grundwissen fehlt.`); if (!s.f.q || s.f.a.length < 2) f.push(`Station ${k + 1}: Quizfrage mit richtiger und mindestens einer falschen Antwort fehlt.`); const af = aufgabeFehler(s.aufgabe); if (af) f.push(`Station ${k + 1}: Die Aufgabe braucht ${af}.`); });
     const e = E.find(x => x.id === b.epoche), andere = e.stationen.filter(s => !(s.stunde && s.stunde.nr === b.nr)).length; if (andere + b.stationen.length > 34) f.push("In diesem Level ist nur Platz für 34 Stationen.");
     $("#bk-fehler").innerHTML = f.map(esc).join("<br>"); return !f.length; };
-  const sauber = b => ({ nr:b.nr, titel:b.titel, ziel:b.ziel, stationen:b.stationen.map(s => { const o = { t:s.t }; if (s.z) o.z = s.z; Object.assign(o, { figur:s.figur, rolle:s.rolle, hallo:s.hallo, txt:s.txt }); if (s.mehr.length) o.mehr = s.mehr; if (s.merke) o.merke = s.merke; if (s.wusst) o.wusst = s.wusst; o.f = { q:s.f.q, a:s.f.a, e:s.f.e }; return o; }) });
+  const sauber = b => ({ nr:b.nr, titel:b.titel, ziel:b.ziel, stationen:b.stationen.map(s => { const o = { t:s.t }; if (s.z) o.z = s.z; Object.assign(o, { figur:s.figur, rolle:s.rolle, hallo:s.hallo }); if (s.einfach) o.einfach = s.einfach; o.txt = s.txt; if (s.mehr.length) o.mehr = s.mehr; if (s.merke) o.merke = s.merke; if (s.wusst) o.wusst = s.wusst; if (s.aufgabe) o.aufgabe = s.aufgabe; o.f = { q:s.f.q, a:s.f.a, e:s.f.e }; return o; }) });
   inhalt.querySelectorAll('[data-st] select[data-n="figur"]').forEach(sel => sel.onchange = () => portrait(sel.parentNode.querySelector("canvas"), sel.value));
+  inhalt.querySelectorAll('[data-st] select[data-n="atyp"]').forEach(sel => sel.onchange = () => { sel.closest("[data-st]").querySelector("[data-ahilfe]").textContent = AUFG_HILFE[sel.value] || "Keine Aufgabe – nach dem Text folgt direkt die Quizfrage."; });
   $("#plus").onclick = () => { const b = lies(); b.stationen.push(leereStation()); baukasten(b); setTimeout(() => inhalt.scrollTop = inhalt.scrollHeight, 50); };
   inhalt.querySelectorAll("[data-weg]").forEach(btn => btn.onclick = () => { const b = lies(); b.stationen.splice(+btn.dataset.weg, 1); baukasten(b); });
   $("#test").onclick = () => { const b = lies(); if (!pruefe(b)) return; const l = leseEntwuerfe().filter(x => !(x.epoche === b.epoche && x.stunde.nr === b.nr)); l.push({ epoche:b.epoche, stunde:sauber(b) });
@@ -1048,7 +1170,7 @@ function baukasten(B) {
     $("#bk-code").innerHTML = `<div class="kasten ergebnis"><h3>So übernehmen Sie die Stunde</h3>1. Im Repository die Datei <b>inhalte/stunden/${esc(datei)}</b> anlegen und den Code einfügen.<br>2. In <b>inhalte/liste.js</b> die Zeile <code>"stunden/${esc(datei)}",</code> ergänzen.<br>3. Fertig – nach dem Hochladen sehen alle die neue Stunde.</div><pre id="bk-pre">${esc(code)}</pre><div class="reihe"><button class="knopf voll" id="kopier">Code kopieren</button></div>`;
     $("#kopier").onclick = async () => { try { await navigator.clipboard.writeText(code); toast("Code kopiert."); } catch (e) { toast("Bitte den Code markieren und kopieren."); } };
     $("#bk-code").scrollIntoView({ block:"start", behavior:"smooth" }); };
-  inhalt.querySelectorAll("[data-bearb]").forEach(btn => btn.onclick = () => { const x = leseEntwuerfe()[+btn.dataset.bearb]; baukasten({ epoche:x.epoche, nr:x.stunde.nr, titel:x.stunde.titel, ziel:x.stunde.ziel || "", stationen:x.stunde.stationen.map(s => Object.assign(leereStation(), s, { mehr:s.mehr || [], merke:s.merke || "", wusst:s.wusst || "", z:s.z || "", f:{ q:s.f.q, a:[s.f.a[0] || "", s.f.a[1] || "", s.f.a[2] || ""], e:s.f.e || "" } })) }); });
+  inhalt.querySelectorAll("[data-bearb]").forEach(btn => btn.onclick = () => { const x = leseEntwuerfe()[+btn.dataset.bearb]; baukasten({ epoche:x.epoche, nr:x.stunde.nr, titel:x.stunde.titel, ziel:x.stunde.ziel || "", stationen:x.stunde.stationen.map(s => Object.assign(leereStation(), s, { mehr:s.mehr || [], merke:s.merke || "", wusst:s.wusst || "", z:s.z || "", einfach:s.einfach || "", aufgabe:s.aufgabe || null, f:{ q:s.f.q, a:[s.f.a[0] || "", s.f.a[1] || "", s.f.a[2] || ""], e:s.f.e || "" } })) }); });
   inhalt.querySelectorAll("[data-loesch]").forEach(btn => btn.onclick = () => { const l = leseEntwuerfe(); l.splice(+btn.dataset.loesch, 1); try { localStorage.setItem(ENTW, JSON.stringify(l)); } catch (e) {} toast("Entwurf gelöscht – wird nach dem Neuladen entfernt."); baukasten(); });
 }
 

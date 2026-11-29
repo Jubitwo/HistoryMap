@@ -26,6 +26,7 @@ HM.epoche({
           "Die Himmelsscheibe von Nebra (um 1600 v. Chr.) zeigt Sonne, Mond und Sterne aus Gold auf Bronze – vermutlich half sie, die Zeit im Jahr zu bestimmen. Reiche Gräber unter Grabhügeln zeigen: Die Gesellschaft teilte sich stärker in Arm und Reich."],
         merke:"Bronze = Kupfer + Zinn. Metall brachte Handel und Unterschiede zwischen Arm und Reich.",
         begriffe:[["Legierung", "Mischung aus Metallen"]],
+        aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Bronze ist eine Mischung aus [Kupfer] und [Zinn]. Weil man diese Rohstoffe nicht überall fand, entstand weiträumiger [Handel]. Manche Menschen wurden reich – die Unterschiede zwischen Arm und [Reich] wuchsen.",extra:["Eisen","Gold","Krieg"]},
         f:{ q:"Woraus besteht Bronze?", a:["Kupfer und Zinn", "Eisen und Gold", "Stein und Ton"], e:"Bronze ist eine Legierung aus Kupfer und Zinn." } },
       { t:"Eisen",
         z:"ab ca. 800 v. Chr.",

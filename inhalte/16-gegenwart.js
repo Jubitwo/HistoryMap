@@ -26,6 +26,7 @@ HM.epoche({
           "Wichtige Organe der EU sind das Parlament, die Kommission und der Rat. Mit dem Schengener Abkommen fielen an vielen Grenzen die Kontrollen weg. 2012 erhielt die EU den Friedensnobelpreis."],
         merke:"Die EU ist ein Friedensprojekt: Reisen ohne Grenzkontrollen, gemeinsamer Markt, gemeinsame Regeln.",
         wusst:"Dank EU kannst du in vielen Ländern ohne Pass-Kontrolle reisen und mit dem Euro bezahlen.",
+        aufgabe:{typ:"ursache",auftrag:"Ordne die Jahreszahlen den Schritten der europäischen Einigung zu.",links:"Jahr",rechts:"Ereignis",paare:[["1957","Römische Verträge: Gründung der EWG"],["1993","Vertrag von Maastricht: die EU entsteht"],["1995","Schengen: Reisen ohne Grenzkontrollen"],["2002","Euro-Münzen und -Scheine im Geldbeutel"]]},
         f:{ q:"Was war der Grundgedanke der europäischen Einigung?", a:["Frieden durch Zusammenarbeit", "Ein gemeinsamer Kaiser", "Krieg gegen Amerika"], e:"Nach zwei Weltkriegen sollte Krieg in Europa unmöglich werden." } },
       { t:"Die digitale Revolution",
         z:"ab 1991",
@@ -40,6 +41,7 @@ HM.epoche({
         mehr:[
           "Das World Wide Web entstand am Forschungszentrum CERN bei Genf; 1991 ging die erste Website online. Suchmaschinen, Online-Handel und soziale Netzwerke veränderten Wirtschaft, Politik und Alltag.",
           "Digitale Medien liefern blitzschnell Informationen, verbreiten aber auch Falschmeldungen. Darum ist Quellenkritik heute wichtiger denn je – mit denselben Fragen wie in der Geschichte: Wer hat das gemacht? Wann? Mit welchem Ziel?"],
+        aufgabe:{typ:"nachdenken",auftrag:"Im Internet verbreiten sich Nachrichten in Sekunden – auch falsche.",frage:"Woran erkennst du, ob eine Nachricht im Internet vertrauenswürdig ist? Nenne mindestens zwei Prüfschritte, die du auch bei historischen Quellen anwenden würdest."},
         f:{ q:"Welche frühere Erfindung veränderte die Verbreitung von Wissen ähnlich stark wie das Internet?", a:["Der Buchdruck", "Das Rad", "Die Bronze"], e:"Beides sind Medienrevolutionen." } }
     ] },
   { nr:2, titel:"Herausforderungen unserer Zeit",

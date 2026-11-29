@@ -54,6 +54,7 @@ HM.epoche({
           "Der aufrechte Gang hatte auch Nachteile: Er belastet Rücken und Knie – Rückenschmerzen sind gewissermaßen ein Erbe dieser Entwicklung. Forschende vermuten, dass aufrechtes Gehen auf langen Strecken Energie spart und der Körper weniger Sonne abbekommt.",
           "Wichtig ist die Reihenfolge: Zuerst kam der aufrechte Gang, viel später erst das große Gehirn."],
         merke:"Freie Hände waren der Schlüssel für Werkzeuge.",
+        aufgabe:{typ:"ursache",auftrag:"Was folgt woraus? Ordne zu.",links:"Ursache",rechts:"Folge",paare:[["Aufrechter Gang auf zwei Beinen","Die Hände werden frei"],["Freie Hände","Werkzeuge herstellen und Dinge tragen"],["Es gibt keine Schrift","Wissen kommt nur aus Funden wie Knochen und Werkzeugen"]]},
         f:{ q:"Welcher Vorteil des aufrechten Gangs war am wichtigsten?", a:["Die Hände wurden frei", "Man konnte schneller schwimmen", "Man brauchte weniger Schlaf"], e:"Freie Hände ermöglichten Tragen und Werkzeuge." } },
       { t:"Wie wissen wir das?",
         bp:"3.1.1",

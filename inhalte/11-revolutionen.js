@@ -24,6 +24,7 @@ HM.epoche({
         mehr:[
           "Frankreich hatte rund 28 Millionen Einwohner. Der Staat war hoch verschuldet, auch weil er den amerikanischen Unabhängigkeitskrieg unterstützt hatte. Nach einer Missernte 1788 stieg der Brotpreis so stark, dass arme Familien den Großteil ihres Lohns für Brot ausgaben.",
           "1789 schrieben die Menschen ihre Klagen in Beschwerdehefte (Cahiers de doléances) – eine wichtige Quelle für Historiker."],
+        aufgabe:{typ:"ursache",auftrag:"Warum kam es 1789 zur Revolution? Ordne zu.",links:"Ursache",rechts:"Folge",paare:[["Der Staat ist hoch verschuldet","Der König beruft die Generalstände ein"],["Missernte, das Brot wird sehr teuer","Hunger und Wut in Paris"],["Ideen der Aufklärung","Forderung nach Freiheit und Gleichheit"],["Adel und Klerus zahlen kaum Steuern","Der dritte Stand fühlt sich ungerecht behandelt"]]},
         f:{ q:"Wer zahlte im Ancien Régime fast alle Steuern?", a:["Der Dritte Stand", "Der Adel", "Der Klerus"], e:"Adel und Klerus waren weitgehend befreit." } },
       { t:"1789 – die Revolution beginnt",
         z:"1789",
@@ -39,6 +40,7 @@ HM.epoche({
           "Am 14. Juli 1789 saßen in der Bastille nur sieben Gefangene. Wichtig war ihr Symbol: Sie stand für die Willkür des Königs, der Menschen ohne Urteil einsperren lassen konnte.",
           "Am 5. Oktober 1789 zogen Tausende Frauen nach Versailles, forderten Brot und brachten die Königsfamilie nach Paris. Olympe de Gouges wurde 1793 hingerichtet – auch, weil sie die Revolutionsführer kritisierte."],
         merke:"Freiheit, Gleichheit, Brüderlichkeit – die Menschenrechte von 1789 gelten als Grundlage moderner Verfassungen.",
+        aufgabe:{typ:"quelle",auftrag:"Lies den ersten Artikel der Erklärung der Menschen- und Bürgerrechte.",quelle:"Die Menschen werden frei und gleich an Rechten geboren und bleiben es. Soziale Unterschiede dürfen nur auf dem gemeinsamen Nutzen beruhen.",herkunft:"Erklärung der Menschen- und Bürgerrechte, Artikel 1, Paris, 26. August 1789 (übersetzt)",fragen:[{q:"Gegen welche Ordnung richtet sich dieser Artikel?",a:["Gegen die Ständegesellschaft mit Vorrechten für Adel und Klerus","Gegen die Demokratie","Gegen die Menschenrechte"],e:"Bisher bestimmte die Geburt über die Rechte eines Menschen."},{q:"Wer war 1789 mit „den Menschen“ vor allem gemeint?",a:["Männer – Olympe de Gouges forderte 1791 dieselben Rechte für Frauen","Alle Menschen weltweit, auch Sklaven in den Kolonien","Nur Adlige"],e:"Gleiche Rechte für Frauen und das Ende der Sklaverei mussten erst noch erkämpft werden."}]},
         f:{ q:"Welches Ereignis gilt als Beginn der Revolution?", a:["Sturm auf die Bastille am 14. Juli 1789", "Krönung Napoleons", "Die Kaiserkrönung Karls des Großen"], e:"Der 14. Juli ist heute Frankreichs Nationalfeiertag." } },
       { t:"Republik und Terror",
         z:"1791–1794",
@@ -106,6 +108,7 @@ HM.epoche({
           "Schon im Februar 1848 forderten die Badener in Mannheim Pressefreiheit, Schwurgerichte und ein deutsches Parlament. Der Heckerzug im April 1848 scheiterte schnell. 1849 lehnten die Fürsten die Reichsverfassung der Paulskirche ab.",
           "In Baden floh daraufhin der Großherzog, Revolutionäre übernahmen die Regierung. Preußische Truppen schlugen den Aufstand nieder; nach dem Fall von Rastatt im Juli 1849 wurden Revolutionäre hingerichtet. Zehntausende wanderten aus, viele nach Amerika."],
         merke:"1848: Die Revolution scheiterte – aber die Grundrechte der Paulskirche wurden Vorbild für das Grundgesetz.",
+        aufgabe:{typ:"reihenfolge",auftrag:"Ordne den Weg zur Revolution – das früheste zuerst.",items:["Wiener Kongress (1815)","Hambacher Fest (1832)","Märzrevolution (1848)","Verfassung der Paulskirche (1849)","Die Revolution endet in Rastatt (Juli 1849)"]},
         f:{ q:"Wo tagte 1848 das erste deutsche Parlament?", a:["In der Paulskirche in Frankfurt", "Im Schloss Versailles", "In Rastatt"], e:"Frankfurter Nationalversammlung in der Paulskirche." } },
       { t:"Reichsgründung 1871",
         z:"1864–1871",

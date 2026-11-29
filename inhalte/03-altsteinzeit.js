@@ -41,6 +41,7 @@ HM.epoche({
           "Lange hieß es: Männer jagen, Frauen sammeln. Neuere Forschungen zeigen, dass die Arbeitsteilung vielfältiger war – auch Frauen konnten jagen."],
         merke:"Altsteinzeit = Jäger und Sammler, die als Nomaden umherziehen.",
         begriffe:[["Nomade", "Mensch ohne festen Wohnort"]],
+        aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken. Tippe zuerst auf ein Wort unten.",text:"In der Altsteinzeit lebten die Menschen als [Jäger] und [Sammler]. Sie zogen den Tieren hinterher und hatten keinen festen Wohnort – sie waren [Nomaden]. Ihre Werkzeuge stellten sie aus [Stein], Knochen und Holz her.",extra:["Bauern","Metall","sesshaft"]},
         f:{ q:"Warum zogen die Menschen umher?", a:["Sie folgten den Tierherden und der Nahrung", "Sie wollten neue Länder entdecken", "Ihre Häuser waren zu klein"], e:"Die Nahrung bestimmte den Lagerplatz." } },
       { t:"Leben in der Eiszeit",
         z:"bis ca. 10.000 v. Chr.",
@@ -90,6 +91,7 @@ HM.epoche({
           "Die Flöten aus dem Geißenklösterle und dem Hohle Fels sind aus Vogelknochen und Mammut-Elfenbein geschnitzt. Viele Originale zeigt das Urgeschichtliche Museum in Blaubeuren."],
         merke:"Die ältesten Musikinstrumente der Welt stammen von der Schwäbischen Alb!",
         wusst:"Der Löwenmensch ist etwa 31 cm groß und halb Mensch, halb Löwe – vielleicht ein Wesen aus dem Glauben der Menschen.",
+        aufgabe:{typ:"quelle",auftrag:"Untersuche die Sachquelle.",quelle:"Eine etwa 31 cm hohe Figur aus Mammut-Elfenbein: Der Körper ist der eines Menschen, der Kopf der eines Höhlenlöwen. Gefunden 1939 in der Höhle Hohlenstein-Stadel im Lonetal, etwa 40.000 Jahre alt.",herkunft:"Beschreibung des „Löwenmenschen“, heute im Museum Ulm",fragen:[{q:"Welche Art von Quelle ist der Löwenmensch?",a:["Eine Sachquelle","Eine Schriftquelle","Eine mündliche Quelle"],e:"Er ist ein Gegenstand aus der Zeit selbst."},{q:"Was kann man aus der Figur über die Menschen damals schließen?",a:["Sie hatten Fantasie und vermutlich religiöse Vorstellungen","Sie konnten schon schreiben","Sie lebten als Bauern in Dörfern"],e:"Ein Mischwesen gibt es nicht in der Natur – es entstand im Kopf der Menschen."}]},
         f:{ q:"Was wurde auf der Schwäbischen Alb gefunden?", a:["Der Löwenmensch und Flöten aus Knochen", "Die Pyramiden von Gizeh", "Die ersten Fahrräder"], e:"Die Alb-Höhlen sind UNESCO-Welterbe." } }
     ] }
   ]

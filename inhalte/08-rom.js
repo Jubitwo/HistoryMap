@@ -25,6 +25,7 @@ HM.epoche({
           "Rom lag günstig am Tiber, an einer Furt und an Handelswegen. Nach dem Sieg über Karthago in den Punischen Kriegen (264–146 v. Chr.) beherrschte Rom das Mittelmeer – die Römer nannten es „mare nostrum“, „unser Meer“.",
           "Eroberte Gebiete wurden Provinzen mit einem Statthalter. 212 n. Chr. erhielten fast alle freien Einwohner des Reiches das römische Bürgerrecht."],
         merke:"Königszeit → Republik (ab 509 v. Chr.) → Kaiserzeit (ab 27 v. Chr.)",
+        aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse der römischen Geschichte – das früheste zuerst.",items:["Gründung Roms (der Sage nach 753 v. Chr.)","Beginn der Republik (509 v. Chr.)","Caesar wird ermordet (44 v. Chr.)","Augustus wird erster Kaiser (27 v. Chr.)","Ende Westroms (476 n. Chr.)"]},
         f:{ q:"In welcher Reihenfolge wurde Rom regiert?", a:["Könige – Republik – Kaiser", "Kaiser – Könige – Republik", "Republik – Kaiser – Könige"], e:"509 v. Chr. Republik, 27 v. Chr. erster Kaiser." } },
       { t:"Die Republik",
         z:"509–27 v. Chr.",
@@ -88,6 +89,7 @@ HM.epoche({
           "Der Limes war keine undurchdringliche Mauer, sondern eine kontrollierte Grenze: An Übergängen wurde gehandelt und Zoll kassiert. Um 260 n. Chr. gaben die Römer das Gebiet auf; die Alamannen ließen sich nieder."],
         merke:"Romanisierung: Menschen in den Provinzen übernehmen römische Sprache und Lebensweise.",
         wusst:"„Mauer“ kommt von murus, „Fenster“ von fenestra, „Keller“ von cellarium – alles Latein!",
+        aufgabe:{typ:"ursache",auftrag:"Viele deutsche Wörter stammen aus dem Lateinischen. Ordne zu.",links:"Latein",rechts:"Deutsch",paare:[["murus","Mauer"],["fenestra","Fenster"],["vinum","Wein"],["tegula","Ziegel"],["caseus","Käse"]]},
         f:{ q:"Was war der Limes?", a:["Die befestigte Grenze des Römischen Reiches", "Ein römischer Kaiser", "Ein Fluss in Italien"], e:"Der Limes trennte das Reich von Germanien." } },
       { t:"Zur selben Zeit: China",
         z:"206 v. Chr.–220 n. Chr.",
@@ -135,6 +137,7 @@ HM.epoche({
           "Viele Germanen lebten schon als Bauern oder Soldaten im Reich, bevor es unterging. 410 plünderten die Westgoten die Stadt Rom, 455 die Vandalen. Der Untergang war ein langer Prozess: Steuern brachen weg, Kaiser wechselten oft, Provinzen gingen verloren.",
           "Odoaker schickte die Herrscherzeichen nach Konstantinopel. Vieles blieb erhalten: die lateinische Sprache, das römische Recht und die Kirche."],
         merke:"476 n. Chr. – Ende Westroms = Beginn des Mittelalters.",
+        aufgabe:{typ:"ursache",auftrag:"Ordne Ursachen und Folgen zu.",links:"Ursache",rechts:"Folge",paare:[["Die Hunnen drängen nach Westen","Germanische Völker ziehen ins Römische Reich"],["Hohe Kosten für Heer und Grenzschutz","Steuern steigen, die Wirtschaft leidet"],["Odoaker setzt 476 den letzten Kaiser ab","Ende des Weströmischen Reiches"]]},
         f:{ q:"Was löste die Völkerwanderung aus?", a:["Der Vorstoß der Hunnen um 375", "Die Erfindung des Buchdrucks", "Eine Hungersnot in Ägypten"], e:"Die Hunnen trieben germanische Völker vor sich her." } }
     ] }
   ]

@@ -40,6 +40,7 @@ HM.epoche({
           "Gutenberg goss die Lettern aus einer Mischung von Blei, Zinn und Antimon. Dazu entwickelte er eine ölhaltige Druckfarbe und eine Presse, ähnlich einer Weinpresse. Von der Gutenberg-Bibel wurden etwa 180 Exemplare gedruckt, rund 49 existieren noch.",
           "Um 1500 gab es schon in über 250 Städten Europas Druckereien. Ohne den Buchdruck hätte sich die Reformation nicht so schnell verbreitet."],
         merke:"Buchdruck = Medienrevolution: Wissen ist nicht mehr nur für Mönche und Reiche.",
+        aufgabe:{typ:"ursache",auftrag:"Was folgt woraus?",links:"Ursache",rechts:"Folge",paare:[["Buchdruck mit beweglichen Lettern","Bücher werden schneller und billiger hergestellt"],["Billigere Bücher und Flugschriften","Mehr Menschen lernen lesen"],["Luthers Schriften werden gedruckt","Seine Ideen verbreiten sich in wenigen Wochen"]]},
         f:{ q:"Was war das Neue an Gutenbergs Erfindung?", a:["Bewegliche, wiederverwendbare Lettern", "Papier", "Tinte"], e:"Papier kannte man schon aus China." } },
       { t:"Das Osmanische Reich",
         z:"ab 1453",
@@ -70,6 +71,7 @@ HM.epoche({
           "Benannt wurde der Kontinent nach Amerigo Vespucci – erstmals 1507 auf einer Weltkarte von Martin Waldseemüller, der aus der Nähe von Freiburg stammte. Die Zahl der Ureinwohner Amerikas sank im 16. Jahrhundert dramatisch, vor allem durch eingeschleppte Krankheiten wie Pocken."],
         merke:"„Entdeckung“ aus europäischer Sicht – Eroberung und Gewalt aus Sicht der Menschen in Amerika.",
         wusst:"Kartoffeln, Tomaten, Mais und Kakao kamen aus Amerika nach Europa.",
+        aufgabe:{typ:"perspektive",auftrag:"Zwei Stimmen aus der Zeit um 1500 (sinngemäß wiedergegeben).",sichten:[["Christoph Kolumbus, Bordbuch 1492","Die Menschen hier sind freundlich und haben keine Waffen. Sie würden gute Diener abgeben und leicht Christen werden."],["Bartolomé de Las Casas, spanischer Mönch, 1552","Die Spanier haben die Menschen in diesen Ländern gequält, versklavt und getötet, nur um an Gold zu kommen."]],frage:"Entdeckung oder Eroberung? Beurteile, wie man die Ankunft der Europäer in Amerika bezeichnen sollte. Begründe."},
         f:{ q:"Was wollte Kolumbus eigentlich erreichen?", a:["Indien auf dem Seeweg nach Westen", "Den Nordpol", "Afrika umrunden"], e:"Er hielt die Bewohner deshalb für „Indianer“." } }
     ] },
   { nr:2, titel:"Glaubensspaltung und Krieg",
@@ -103,6 +105,7 @@ HM.epoche({
         mehr:[
           "Die Zwölf Artikel wurden im März 1525 in Memmingen verfasst und tausendfach gedruckt. Sie gelten als eine der ersten schriftlichen Forderungen nach Freiheitsrechten in Europa.",
           "Luther stellte sich gegen die Aufständischen. Das Heer des Schwäbischen Bundes unter Georg Truchsess von Waldburg schlug die Bauernhaufen, etwa bei Böblingen im Mai 1525."],
+        aufgabe:{typ:"quelle",auftrag:"Lies den Auszug aus den Forderungen der Bauern.",quelle:"Bisher war es Brauch, dass man uns als Leibeigene gehalten hat. Das ist zum Erbarmen, weil Christus uns alle mit seinem Blut erlöst hat. Darum ergibt sich aus der Heiligen Schrift, dass wir frei sind und frei sein wollen.",herkunft:"Zwölf Artikel, dritter Artikel, Memmingen 1525 (sinngemäß in heutigem Deutsch)",fragen:[{q:"Was fordern die Bauern in diesem Artikel?",a:["Das Ende der Leibeigenschaft","Die Abschaffung der Kirche","Einen neuen Kaiser"],e:"Leibeigene waren an ihren Herrn gebunden und unfrei."},{q:"Womit begründen die Bauern ihre Forderung?",a:["Mit der Bibel","Mit einem Gesetz des Kaisers","Mit ihrem Reichtum"],e:"Die Bauern beriefen sich – wie Luther – auf die Heilige Schrift."}]},
         f:{ q:"Wie endete der Bauernkrieg?", a:["Die Fürsten schlugen die Bauern blutig nieder", "Die Bauern bekamen alle Rechte", "Die Bauern wurden Könige"], e:"Rund 70.000 Bauern kamen ums Leben." } },
       { t:"Dreißigjähriger Krieg",
         z:"1618–1648",
@@ -151,6 +154,7 @@ HM.epoche({
           "Die Aufklärer meinten: Alle Menschen haben von Natur aus Rechte, die ihnen kein Herrscher nehmen darf. John Locke nannte Leben, Freiheit und Eigentum. Die 13 Kolonien in Amerika wehrten sich gegen Steuern, die das britische Parlament ohne ihre Mitsprache beschloss.",
           "Nach dem Unabhängigkeitskrieg gaben sich die USA 1787 eine Verfassung mit Gewaltenteilung, die bis heute gilt. Doch die Freiheit galt nicht für alle: Die Sklaverei blieb in vielen Staaten erlaubt."],
         merke:"Gewaltenteilung: Gesetze machen (Legislative), ausführen (Exekutive), richten (Judikative) – getrennt!",
+        aufgabe:{typ:"quelle",auftrag:"Lies den berühmten Satz des Philosophen Immanuel Kant.",quelle:"Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines anderen zu bedienen. Habe Mut, dich deines eigenen Verstandes zu bedienen!",herkunft:"Immanuel Kant: Beantwortung der Frage: Was ist Aufklärung? 1784 (leicht gekürzt)",fragen:[{q:"Was bedeutet „Unmündigkeit“ bei Kant?",a:["Sich nicht trauen, ohne Anleitung anderer selbst zu denken","Noch nicht volljährig sein","Nicht sprechen können"],e:"Gemeint ist: Man übernimmt einfach, was Autoritäten sagen."},{q:"Wozu fordert Kant die Menschen auf?",a:["Selbst zu denken und zu urteilen","Dem König zu gehorchen","Nur der Kirche zu glauben"],e:"„Sapere aude!“ – Wage, selbst zu denken."}]},
         f:{ q:"Was forderte Montesquieu?", a:["Gewaltenteilung", "Absolutismus", "Ablasshandel"], e:"Getrennte Gewalten kontrollieren sich gegenseitig." } }
     ] }
   ]

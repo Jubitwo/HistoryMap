@@ -115,6 +115,23 @@ dl{margin:0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:
 .antw:hover:not(:disabled){background:#eaf1fd}
 .antw.ok{box-shadow:0 0 0 3px var(--lo-gruen);background:#e5f4ec}.antw.falsch{box-shadow:0 0 0 3px var(--lo-rot);background:#fbe9e8}
 .antw:disabled{cursor:default}
+.frage.gesperrt .antw:not(.falsch){opacity:.5}
+.aufgabe{background:#fff;border-top:6px solid var(--lo-orange);padding:14px;margin-top:16px;box-shadow:0 0 0 2px var(--lo-tinte)}
+.aufgabe h3{margin:0 0 8px;font-size:17px}.aufgabe.erledigt{border-top-color:var(--lo-gruen)}
+.hilfe-klein{font-size:14px;color:#4a5565;margin:4px 0}
+.zuord{display:grid;grid-template-columns:1fr 1fr;gap:12px}.zuord>div>b{display:block;font-size:14px;color:#4a5565;min-height:1px}
+.zuord .antw{font-size:15px;min-height:52px}
+.antw.gewaehlt{background:var(--lo-blau);color:#fff}
+.lueckentext{font-size:18px;line-height:2.2}
+.luecke{font:inherit;font-weight:700;min-width:90px;min-height:38px;padding:0 10px;margin:0 2px;border:0;border-bottom:3px solid var(--lo-blau);background:#eaf1fd;color:var(--lo-tinte);vertical-align:middle}
+.luecke.ok{background:#e5f4ec;border-color:var(--lo-gruen)}.luecke.falsch{background:#fbe9e8;border-color:var(--lo-rot)}
+.wortbank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wort{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border:0;background:#fff;color:var(--lo-blau);box-shadow:0 0 0 3px var(--lo-blau);cursor:pointer}
+blockquote.quelle{margin:10px 0;padding:14px 16px;background:#f6f1e4;border-left:8px solid #8a6d3b;font-family:Georgia,serif;font-size:18px;line-height:1.55}
+blockquote.quelle footer{font-family:inherit;font-size:13px;margin-top:8px;color:#5b4a2a}
+.sichten{display:grid;gap:10px;margin:10px 0}
+.sicht{background:#f1f4f8;padding:10px 12px;border-left:6px solid var(--lo-blau)}.sicht b{display:block;font-size:14px;margin-bottom:4px}
+@media(max-width:520px){.zuord{grid-template-columns:1fr 1fr;gap:6px}.zuord .antw{font-size:13px;padding:8px}}
 .rueck{margin-top:8px;font-weight:600}.rueck.ok{color:var(--lo-gruen)}.rueck.falsch{color:var(--lo-rot)}
 .reihe{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .aufgaben{list-style:none;padding:0;margin:8px 0}

@@ -39,6 +39,7 @@ HM.epoche({
           "Hochkulturen entstanden ungefähr zur gleichen Zeit an großen Flüssen: am Nil, an Euphrat und Tigris, am Indus und am Gelben Fluss in China. Die Flüsse lieferten Wasser und fruchtbaren Boden, verlangten aber gemeinsame Planung.",
           "Überschüsse an Getreide machten es möglich, dass nicht mehr alle Bauern sein mussten: Es entstanden Handwerker, Händler, Priester und Beamte. Die Geschichte Ägyptens teilt man in Altes Reich (Pyramidenzeit), Mittleres Reich und Neues Reich (z. B. Tutanchamun, Ramses II.)."],
         merke:"Hochkultur = Herrscher & Verwaltung, Schrift, Städte, Arbeitsteilung, Religion, Wissenschaft.",
+        aufgabe:{typ:"zuordnen",auftrag:"Ordne jedem Merkmal einer Hochkultur ein Beispiel aus Ägypten zu.",paare:[["Schrift","Hieroglyphen"],["Herrscher","Pharao"],["Verwaltung","Schreiber zählen Ernte und Steuern"],["Religion","Götter und Totenkult"],["Wissenschaft","Kalender nach der Nilflut"]]},
         f:{ q:"Welches ist KEIN Merkmal einer Hochkultur?", a:["Leben als Nomaden ohne festen Wohnort", "Schrift", "Verwaltung"], e:"Hochkulturen sind sesshaft und organisiert." } },
       { t:"Zur selben Zeit: Mesopotamien",
         z:"ab ca. 3300 v. Chr.",
@@ -53,6 +54,7 @@ HM.epoche({
         mehr:[
           "In Uruk (heute Irak) entstanden um 3300 v. Chr. erste Schriftzeichen – zuerst, um Vorräte und Abgaben zu notieren. Die Sumerer rechneten im 60er-System: Darum hat eine Stunde 60 Minuten und ein Kreis 360 Grad.",
           "Der Codex Hammurabi enthält rund 280 Gesetze, etwa nach dem Grundsatz „Auge um Auge, Zahn um Zahn“. Die Strafen hingen aber davon ab, ob jemand frei, abhängig oder Sklave war."],
+        aufgabe:{typ:"quelle",auftrag:"Lies den Gesetzestext und beantworte die Fragen.",quelle:"Wenn ein Mann das Auge eines freien Mannes zerstört, so soll man sein Auge zerstören.",herkunft:"Codex Hammurabi, § 196, Babylon, um 1750 v. Chr. (übersetzt)",fragen:[{q:"Welcher Grundsatz steckt in diesem Gesetz?",a:["Gleiches wird mit Gleichem vergolten","Jede Tat wird nur mit Geld bestraft","Der König entscheidet jedes Mal neu"],e:"Man nennt das „Auge um Auge“ (Talionsprinzip)."},{q:"Warum wurden die Gesetze auf einer großen Steinsäule veröffentlicht?",a:["Damit sie dauerhaft galten und bekannt waren","Weil es kein anderes Material gab","Damit nur der König sie lesen konnte"],e:"Feste, aufgeschriebene Gesetze sind ein Merkmal von Hochkulturen."}]},
         f:{ q:"Welche Schrift entstand in Mesopotamien?", a:["Die Keilschrift", "Die Hieroglyphen", "Das lateinische Alphabet"], e:"Keilschrift auf Tontafeln." } }
     ] },
   { nr:2, titel:"Pharao, Gesellschaft und Pyramiden",
@@ -71,6 +73,7 @@ HM.epoche({
           "Die Maat stand für Ordnung, Wahrheit und Gerechtigkeit. Der Pharao galt als Vermittler zwischen Göttern und Menschen. Auch Frauen konnten Pharao werden: Hatschepsut regierte etwa 1479–1458 v. Chr.",
           "Frauen in Ägypten durften Besitz haben, Verträge schließen und vor Gericht gehen – mehr Rechte als in vielen anderen antiken Kulturen. Die meisten Bauern blieben jedoch arm und mussten große Teile ihrer Ernte abgeben."],
         begriffe:[["Hierarchie", "Rangordnung von oben nach unten"], ["Wesir", "höchster Beamter"]],
+        aufgabe:{typ:"reihenfolge",auftrag:"Baue die Gesellschaftspyramide Ägyptens – von oben nach unten.",items:["Pharao","Priester und hohe Beamte","Schreiber","Handwerker und Händler","Bauern","Sklaven"]},
         f:{ q:"Welche Gruppe war am größten?", a:["Die Bauern", "Die Priester", "Die Beamten"], e:"Unten in der Gesellschaftspyramide stehen die meisten Menschen." } },
       { t:"Pyramiden",
         z:"um 2580 v. Chr. (Cheops)",

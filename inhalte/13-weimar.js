@@ -25,6 +25,7 @@ HM.epoche({
           "37 Frauen zogen 1919 in die Nationalversammlung ein. Marie Juchacz hielt als erste Frau eine Rede in einem deutschen Parlament. Die Weimarer Verfassung garantierte Grundrechte wie Meinungs- und Religionsfreiheit.",
           "Schwächen waren: Der direkt gewählte Reichspräsident hatte mit Artikel 48 und dem Recht, den Reichstag aufzulösen, sehr viel Macht. Weil es keine Fünf-Prozent-Hürde gab, saßen viele kleine Parteien im Parlament – Regierungen zerbrachen oft."],
         merke:"1919: Frauenwahlrecht und erste demokratische Verfassung Deutschlands.",
+        aufgabe:{typ:"quelle",auftrag:"Lies den Artikel aus der Weimarer Verfassung.",quelle:"Alle Deutschen sind vor dem Gesetze gleich. Männer und Frauen haben grundsätzlich dieselben staatsbürgerlichen Rechte und Pflichten.",herkunft:"Verfassung des Deutschen Reiches, Artikel 109, 11. August 1919",fragen:[{q:"Was war 1919 neu?",a:["Frauen hatten dieselben staatsbürgerlichen Rechte, z. B. das Wahlrecht","Der Kaiser bekam mehr Macht","Nur Adlige durften wählen"],e:"Seit 1918/19 durften Frauen in Deutschland wählen und gewählt werden."},{q:"Worauf weist das Wort „grundsätzlich“ hin?",a:["Es gab noch Ausnahmen – etwa im Familienrecht","Frauen hatten sogar mehr Rechte als Männer","Das Gesetz galt nicht"],e:"Volle Gleichberechtigung kam erst mit dem Grundgesetz 1949 und späteren Gesetzen."}]},
         f:{ q:"Was gab es 1919 zum ersten Mal in Deutschland?", a:["Wahlrecht für Frauen", "Einen Kaiser", "Eine Mauer"], e:"Am 19. Januar 1919 wählten Frauen zum ersten Mal." } },
       { t:"Der Versailler Vertrag",
         z:"1919",
@@ -87,6 +88,7 @@ HM.epoche({
           "Am 24. Oktober 1929 begannen die Kurse an der New Yorker Börse abzustürzen. Banken brachen zusammen, Firmen gingen pleite. Reichskanzler Brüning regierte ab 1930 mit Notverordnungen und sparte – die Not wurde noch größer.",
           "Die NSDAP stieg von 2,6 Prozent (1928) auf 37,3 Prozent (Juli 1932). Hitler kam nicht durch eine absolute Mehrheit an die Macht, sondern weil konservative Politiker um Hindenburg glaubten, ihn lenken zu können."],
         merke:"Die Republik scheiterte an Krisen, an ihren Feinden – und weil zu wenige sie verteidigten.",
+        aufgabe:{typ:"ursache",auftrag:"Warum scheiterte die Republik? Ordne zu.",links:"Ursache",rechts:"Folge",paare:[["Börsencrash in New York 1929","Firmen gehen pleite, Millionen werden arbeitslos"],["Not und Arbeitslosigkeit","Viele wählen Parteien gegen die Demokratie"],["Regieren mit Notverordnungen des Reichspräsidenten","Der Reichstag verliert an Macht"]]},
         f:{ q:"Wie viele Arbeitslose gab es 1932 etwa?", a:["Rund 6 Millionen", "Rund 6000", "Keine"], e:"Massenarbeitslosigkeit trieb Wähler zu radikalen Parteien." } }
     ] }
   ]

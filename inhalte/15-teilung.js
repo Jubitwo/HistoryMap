@@ -87,6 +87,7 @@ HM.epoche({
           "Die Stasi hatte zuletzt über 90.000 hauptamtliche und rund 190.000 inoffizielle Mitarbeiter, die Freunde, Kollegen und sogar Familienmitglieder bespitzelten. Am 17. Juni 1953 protestierten rund eine Million Menschen gegen höhere Arbeitsnormen und für freie Wahlen.",
           "Die Mauer um West-Berlin war 155 Kilometer lang; mindestens 140 Menschen starben an ihr. Wer einen Ausreiseantrag stellte, musste mit Nachteilen in Schule und Beruf rechnen."],
         merke:"Mauerbau 13. August 1961 – die DDR sperrte ihre eigenen Bürger ein.",
+        aufgabe:{typ:"perspektive",auftrag:"Zwei Menschen aus der DDR in den 1980er-Jahren.",sichten:[["Erzieherin","Ich hatte immer eine Arbeit, die Miete war billig und mein Kind hatte einen Krippenplatz."],["Pfarrer in einer Oppositionsgruppe","Die Stasi hört unsere Gespräche ab. Wir dürfen nicht frei reisen, nicht frei wählen und nicht frei sagen, was wir denken."]],frage:"Warum war die DDR trotz sicherer Arbeitsplätze eine Diktatur? Begründe dein Urteil."},
         f:{ q:"Warum baute die DDR 1961 die Mauer?", a:["Um die Flucht der eigenen Bürger in den Westen zu stoppen", "Zum Schutz vor Hochwasser", "Weil der Westen es verlangte"], e:"Bis 1961 flohen rund 3 Millionen Menschen." } },
       { t:"Friedliche Revolution und Einheit",
         z:"1989/90",
@@ -102,6 +103,7 @@ HM.epoche({
           "Im Sommer 1989 flohen Tausende DDR-Bürger über Ungarn, das seinen Grenzzaun geöffnet hatte, oder in die westdeutsche Botschaft in Prag. Die Montagsdemonstrationen begannen mit Friedensgebeten in der Leipziger Nikolaikirche.",
           "Am 9. November 1989 verkündete SED-Politiker Günter Schabowski in einer Pressekonferenz versehentlich, die neue Reiseregelung gelte „ab sofort“. Noch in der Nacht öffneten Grenzer am Übergang Bornholmer Straße die Schranken. Am 18. März 1990 fanden die ersten freien Wahlen zur Volkskammer statt."],
         merke:"9. November 1989: Mauerfall. 3. Oktober 1990: Tag der Deutschen Einheit.",
+        aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse – das früheste zuerst.",items:["Bau der Berliner Mauer (1961)","Montagsdemonstrationen in Leipzig (Herbst 1989)","Fall der Mauer (9. November 1989)","Erste freie Volkskammerwahl (März 1990)","Tag der Deutschen Einheit (3. Oktober 1990)"]},
         f:{ q:"Was riefen die Demonstranten in Leipzig?", a:["„Wir sind das Volk!“", "„Brot und Spiele!“", "„Der Staat bin ich!“"], e:"Sie forderten Demokratie und Freiheit." } }
     ] },
   { nr:3, titel:"Dekolonisierung",

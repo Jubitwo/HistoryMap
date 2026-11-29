@@ -68,6 +68,7 @@ HM.epoche({
           "Die ersten Einzeller erscheinen gegen 4 Uhr morgens. Erst gegen 21 Uhr füllt sich das Meer mit vielen Tierarten. Die Dinosaurier leben von etwa 22:47 bis 23:39 Uhr.",
           "Der Homo sapiens taucht knapp 6 Sekunden vor Mitternacht auf. Und die gesamte geschriebene Geschichte – von den ersten Schriftzeichen vor gut 5000 Jahren bis heute – dauert auf dieser Uhr nur eine Zehntelsekunde."],
         merke:"Die ganze Menschheitsgeschichte ist im Vergleich zur Erdgeschichte nur ein Augenblick.",
+        aufgabe:{typ:"reihenfolge",auftrag:"Bringe die Ereignisse in die richtige Reihenfolge – das früheste zuerst.",items:["Urknall","Die Erde entsteht","Erstes Leben im Meer","Dinosaurier leben auf der Erde","Die ersten Menschen"]},
         f:{ q:"Wann erscheint der Mensch auf der 24-Stunden-Uhr?", a:["Wenige Sekunden vor Mitternacht", "Um 12 Uhr mittags", "Früh am Morgen"], e:"Den Homo sapiens gibt es erst seit ca. 300.000 Jahren." } }
     ] }
   ]

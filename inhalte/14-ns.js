@@ -40,6 +40,7 @@ HM.epoche({
           "Nach dem Reichstagsbrand am 27. Februar 1933 setzte eine Notverordnung Grundrechte wie Meinungs- und Versammlungsfreiheit außer Kraft. Kommunisten und Sozialdemokraten wurden verhaftet. Beim Ermächtigungsgesetz am 23. März 1933 stimmte nur die SPD dagegen; die KPD-Abgeordneten waren bereits verhaftet oder geflohen.",
           "Eines der ersten Konzentrationslager in Württemberg entstand im März 1933 auf dem Heuberg bei Stetten am kalten Markt – ganz in der Nähe der Zollernalb."],
         begriffe:[["Gleichschaltung", "alles wird unter NS-Kontrolle gebracht"], ["KZ", "Konzentrationslager"]],
+        aufgabe:{typ:"quelle",auftrag:"Lies den ersten Artikel des „Ermächtigungsgesetzes“.",quelle:"Reichsgesetze können außer in dem in der Reichsverfassung vorgesehenen Verfahren auch durch die Reichsregierung beschlossen werden.",herkunft:"Gesetz zur Behebung der Not von Volk und Reich, Artikel 1, 24. März 1933",fragen:[{q:"Was bedeutet dieser Artikel?",a:["Die Regierung kann Gesetze ohne den Reichstag beschließen","Der Reichstag bekommt mehr Rechte","Nur das Volk darf Gesetze beschließen"],e:"Hitlers Regierung konnte nun allein Gesetze erlassen."},{q:"Warum bedeutete das Gesetz das Ende der Gewaltenteilung?",a:["Gesetze machen und ausführen lag nun in einer Hand","Weil die Gerichte abgeschafft wurden","Weil es keine Regierung mehr gab"],e:"Legislative und Exekutive waren nicht mehr getrennt – die Demokratie war beseitigt."}]},
         f:{ q:"Was ermöglichte das Ermächtigungsgesetz?", a:["Gesetze ohne das Parlament zu erlassen", "Freie Wahlen", "Die Gründung von Parteien"], e:"Damit schaltete sich der Reichstag selbst aus." } },
       { t:"Jugend und Propaganda",
         bp:"3.2.8",
@@ -115,6 +116,7 @@ HM.epoche({
         mehr:[
           "Georg Elser arbeitete monatelang an seiner Bombe im Münchner Bürgerbräukeller. Hitler verließ den Saal 13 Minuten vor der Explosion. Elser wurde 1945 im KZ Dachau ermordet. Hans und Sophie Scholl wurden am 18. Februar 1943 beim Verteilen von Flugblättern in der Münchner Universität entdeckt und vier Tage später hingerichtet.",
           "Stauffenberg wurde nach dem gescheiterten Attentat noch in derselben Nacht in Berlin erschossen. Auch einfache Menschen leisteten Widerstand, indem sie Juden versteckten oder mit Lebensmitteln versorgten – man nennt sie „Stille Helden“."],
+        aufgabe:{typ:"nachdenken",auftrag:"Sophie Scholl war 21 Jahre alt, als sie 1943 für Flugblätter gegen das NS-Regime hingerichtet wurde.",frage:"Was bedeutet Zivilcourage für dich heute – in der Schule, im Internet oder auf der Straße? Nenne ein Beispiel."},
         f:{ q:"Wer verübte am 20. Juli 1944 ein Attentat auf Hitler?", a:["Claus von Stauffenberg", "Georg Elser", "Otto von Bismarck"], e:"Elsers Attentat war 1939." } }
     ] }
   ]
