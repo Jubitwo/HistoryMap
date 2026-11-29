@@ -21,7 +21,7 @@ HM.stunde("industrie", {
       merke: "Anlass: Attentat von Sarajevo (28.6.1914). Ursachen: Wettrüsten, Bündnisse, Nationalismus, Kampf um Kolonien.",
       begriffe: [["Anlass", "Ereignis, das etwas unmittelbar auslöst"], ["Ursache", "tieferer Grund"], ["Entente", "Bündnis aus Frankreich, Russland und Großbritannien"]],
       aufgabe: { typ: "zuordnen", auftrag: "Ursache oder Anlass? Ordne zu.", links: "Ereignis", rechts: "Einordnung", paare: [["Attentat in Sarajevo", "Anlass – der Funke"], ["Wettrüsten der Großmächte", "Ursache – Militarismus"], ["Streit um Kolonien", "Ursache – Imperialismus"], ["Feste Bündnisse", "Ursache – Bündnissysteme"]] },
-      f: { q: "Was war der Anlass für den Ersten Weltkrieg?", a: ["Das Attentat von Sarajevo", "Die Erfindung des Autos", "Der Bau der Berliner Mauer"], e: "Die Ursachen lagen tiefer: Wettrüsten, Bündnisse, Nationalismus, Imperialismus." } },
+      f: {q:"Was war der Anlass für den Ersten Weltkrieg?",a:["Das Attentat von Sarajevo","Die Erfindung des Autos","Der Bau der Berliner Mauer"],e:"Die Ursachen lagen tiefer: Wettrüsten, Bündnisse, Nationalismus, Imperialismus.",w:["Das Auto wurde 1886 erfunden und war kein Kriegsanlass.","Die Mauer wurde erst 1961 gebaut."]} },
     { t: "Grabenkrieg und Verdun",
       z: "1914 bis 1918",
       bp: "3.2.6",
@@ -38,7 +38,8 @@ HM.stunde("industrie", {
       ],
       merke: "Grabenkrieg, Materialschlachten wie Verdun (1916) und neue Waffen machten den Ersten Weltkrieg zu einem industriellen Massenkrieg.",
       begriffe: [["Schützengraben", "in die Erde gegrabene Stellung"], ["Materialschlacht", "Schlacht mit riesigem Einsatz von Waffen und Munition"], ["Niemandsland", "Gelände zwischen den Fronten"]],
-      f: { q: "Was kennzeichnete die Westfront im Ersten Weltkrieg?", a: ["Ein Stellungskrieg in Schützengräben", "Schnelle Reiterangriffe", "Kämpfe mit Schwertern"], e: "Die Front bewegte sich jahrelang kaum." } },
+      aufgabe:{typ:"ursache",auftrag:"Warum war der Krieg so verlustreich?",links:"Ursache",rechts:"Folge",paare:[["Maschinengewehre verteidigen die Gräben","Angriffe über das Niemandsland scheitern"],["Beide Seiten graben sich ein","Die Front bewegt sich jahrelang kaum"],["Giftgas und schwere Artillerie","Massenhafte Tote und Verwundete"]]},
+      f: {q:"Was kennzeichnete die Westfront im Ersten Weltkrieg?",a:["Ein Stellungskrieg in Schützengräben","Schnelle Reiterangriffe","Kämpfe mit Schwertern"],e:"Die Front bewegte sich jahrelang kaum.",w:["Reiterangriffe scheiterten an Maschinengewehren.","Schwerter spielten keine Rolle mehr."]} },
     { t: "Feldpost und Heimatfront",
       z: "1914 bis 1918",
       bp: "3.2.6",
@@ -56,7 +57,7 @@ HM.stunde("industrie", {
       merke: "Feldpostbriefe sind wichtige, aber kritisch zu lesende Quellen. In der Heimat herrschten Mangel, Hunger und Frauenarbeit in der Rüstung.",
       begriffe: [["Feldpost", "Briefe zwischen Front und Heimat"], ["Heimatfront", "Einsatz der Bevölkerung zu Hause für den Krieg"], ["Zensur", "staatliche Kontrolle von Briefen und Zeitungen"]],
       aufgabe: { typ: "quelle", auftrag: "Lies den Ausschnitt aus einem Feldpostbrief (typischer Inhalt, sinngemäß zusammengestellt).", quelle: "Liebe Mutter, mir geht es gut, mach dir keine Sorgen. Wir haben ein paar ruhige Tage. Das Essen ist knapp, aber wir halten durch. Grüß die Geschwister. Wann ist dieser Krieg nur vorbei?", herkunft: "Feldpostbrief eines Soldaten von der Westfront, 1916 (sinngemäß, nachgestellt)", fragen: [{ q: "Warum schreibt der Soldat „mir geht es gut“?", a: ["Er will die Mutter nicht beunruhigen, und die Post wird kontrolliert", "Weil es an der Front immer gemütlich war", "Weil er nicht schreiben konnte"], e: "Feldpost verschweigt oft die Wirklichkeit." }, { q: "Welcher Satz verrät, wie es ihm wirklich geht?", a: ["„Wann ist dieser Krieg nur vorbei?“", "„Grüß die Geschwister.“", "„Liebe Mutter“"], e: "Zwischen den Zeilen steht oft die eigentliche Botschaft." }] },
-      f: { q: "Warum muss man Feldpostbriefe kritisch lesen?", a: ["Weil Soldaten vieles verschwiegen und die Post kontrolliert wurde", "Weil sie alle gefälscht sind", "Weil sie erst 2000 geschrieben wurden"], e: "Wer schreibt an wen – und was darf er sagen?" } },
+      f: {q:"Warum muss man Feldpostbriefe kritisch lesen?",a:["Weil Soldaten vieles verschwiegen und die Post kontrolliert wurde","Weil sie alle gefälscht sind","Weil sie erst 2000 geschrieben wurden"],e:"Wer schreibt an wen – und was darf er sagen?",w:["Nicht gefälscht – aber oft geschönt.","Sie entstanden 1914–1918."]} },
     { t: "1917 – das Epochenjahr",
       z: "1917 bis 1918",
       bp: "3.2.6",
@@ -73,6 +74,7 @@ HM.stunde("industrie", {
       ],
       merke: "1917: Kriegseintritt der USA und Russische Revolution – Demokratie und Kommunismus prägen das 20. Jahrhundert. 11.11.1918: Waffenstillstand.",
       begriffe: [["Bolschewiki", "russische Kommunisten unter Lenin"], ["Waffenstillstand", "Einstellen der Kämpfe"], ["Vierzehn Punkte", "Friedensplan von US-Präsident Wilson"]],
-      f: { q: "Welche zwei Ereignisse machen 1917 zum Epochenjahr?", a: ["Kriegseintritt der USA und Russische Revolution", "Erfindung des Buchdrucks und Reformation", "Mauerfall und Deutsche Einheit"], e: "Demokratie und Kommunismus standen sich ab da gegenüber." } }
+      aufgabe:{typ:"zuordnen",auftrag:"Was geschah 1917 wo?",links:"Land",rechts:"Ereignis",paare:[["USA","Kriegseintritt gegen Deutschland"],["Russland (Februar)","Sturz des Zaren"],["Russland (Oktober)","Kommunisten unter Lenin übernehmen die Macht"],["Deutschland","Hunger nach dem Steckrübenwinter"]]},
+      f: {q:"Welche zwei Ereignisse machen 1917 zum Epochenjahr?",a:["Kriegseintritt der USA und Russische Revolution","Erfindung des Buchdrucks und Reformation","Mauerfall und Deutsche Einheit"],e:"Demokratie und Kommunismus standen sich ab da gegenüber.",w:["Buchdruck und Reformation liegen um 1500.","Mauerfall und Einheit waren 1989/90."]} }
   ]
 });

@@ -29,7 +29,8 @@ HM.epoche({
           "Mit Nilometern – Treppen mit Messmarken am Ufer – maßen Beamte die Höhe der Flut. Daraus berechneten sie, wie gut die Ernte werden würde und wie viel Steuer die Bauern zahlen mussten."],
         merke:"Die Nilschwemme machte Ägypten fruchtbar und zwang zur Zusammenarbeit.",
         begriffe:[["Nilschwemme", "jährliche Überschwemmung des Nils"]],
-        f:{ q:"Warum war die Nilschwemme wichtig?", a:["Sie brachte fruchtbaren Schlamm für die Felder", "Sie vertrieb die Feinde", "Sie lieferte Gold"], e:"Der Schlamm düngte die Felder." } },
+        aufgabe:{typ:"ursache",auftrag:"Warum entstand am Nil eine Hochkultur?",links:"Ursache",rechts:"Folge",paare:[["Der Nil tritt jedes Jahr über die Ufer","Fruchtbarer Schlamm für reiche Ernten"],["Wasser muss verteilt werden","Kanäle und Deiche werden gemeinsam gebaut"],["Gemeinsame Arbeit muss geplant werden","Beamte, Schrift und Kalender entstehen"]]},
+        f:{q:"Warum war die Nilschwemme wichtig?",a:["Sie brachte fruchtbaren Schlamm für die Felder","Sie vertrieb die Feinde","Sie lieferte Gold"],e:"Der Schlamm düngte die Felder.",w:["Gegen Feinde schützte die Wüste, nicht die Flut.","Gold kam aus Bergwerken, nicht aus der Nilflut."]} },
       { t:"Merkmale einer Hochkultur",
         z:"ab ca. 3000 v. Chr.",
         bp:"3.1.2",
@@ -45,7 +46,7 @@ HM.epoche({
           "Überschüsse an Getreide machten es möglich, dass nicht mehr alle Bauern sein mussten: Es entstanden Handwerker, Händler, Priester und Beamte. Die Geschichte Ägyptens teilt man in Altes Reich (Pyramidenzeit), Mittleres Reich und Neues Reich (z. B. Tutanchamun, Ramses II.)."],
         merke:"Hochkultur = Herrscher & Verwaltung, Schrift, Städte, Arbeitsteilung, Religion, Wissenschaft.",
         aufgabe:{typ:"zuordnen",auftrag:"Ordne jedem Merkmal einer Hochkultur ein Beispiel aus Ägypten zu.",paare:[["Schrift","Hieroglyphen"],["Herrscher","Pharao"],["Verwaltung","Schreiber zählen Ernte und Steuern"],["Religion","Götter und Totenkult"],["Wissenschaft","Kalender nach der Nilflut"]]},
-        f:{ q:"Welches ist KEIN Merkmal einer Hochkultur?", a:["Leben als Nomaden ohne festen Wohnort", "Schrift", "Verwaltung"], e:"Hochkulturen sind sesshaft und organisiert." } },
+        f:{q:"Welches ist KEIN Merkmal einer Hochkultur?",a:["Leben als Nomaden ohne festen Wohnort","Schrift","Verwaltung"],e:"Hochkulturen sind sesshaft und organisiert.",w:["Schrift ist ein typisches Merkmal einer Hochkultur.","Verwaltung ist ein typisches Merkmal einer Hochkultur."]} },
       { t:"Zur selben Zeit: Mesopotamien",
         z:"ab ca. 3300 v. Chr.",
         bp:"3.1.2",
@@ -60,7 +61,7 @@ HM.epoche({
           "In Uruk (heute Irak) entstanden um 3300 v. Chr. erste Schriftzeichen – zuerst, um Vorräte und Abgaben zu notieren. Die Sumerer rechneten im 60er-System: Darum hat eine Stunde 60 Minuten und ein Kreis 360 Grad.",
           "Der Codex Hammurabi enthält rund 280 Gesetze, etwa nach dem Grundsatz „Auge um Auge, Zahn um Zahn“. Die Strafen hingen aber davon ab, ob jemand frei, abhängig oder Sklave war."],
         aufgabe:{typ:"quelle",auftrag:"Lies den Gesetzestext und beantworte die Fragen.",quelle:"Wenn ein Mann das Auge eines freien Mannes zerstört, so soll man sein Auge zerstören.",herkunft:"Codex Hammurabi, § 196, Babylon, um 1750 v. Chr. (übersetzt)",fragen:[{q:"Welcher Grundsatz steckt in diesem Gesetz?",a:["Gleiches wird mit Gleichem vergolten","Jede Tat wird nur mit Geld bestraft","Der König entscheidet jedes Mal neu"],e:"Man nennt das „Auge um Auge“ (Talionsprinzip)."},{q:"Warum wurden die Gesetze auf einer großen Steinsäule veröffentlicht?",a:["Damit sie dauerhaft galten und bekannt waren","Weil es kein anderes Material gab","Damit nur der König sie lesen konnte"],e:"Feste, aufgeschriebene Gesetze sind ein Merkmal von Hochkulturen."}]},
-        f:{ q:"Welche Schrift entstand in Mesopotamien?", a:["Die Keilschrift", "Die Hieroglyphen", "Das lateinische Alphabet"], e:"Keilschrift auf Tontafeln." } }
+        f:{q:"Welche Schrift entstand in Mesopotamien?",a:["Die Keilschrift","Die Hieroglyphen","Das lateinische Alphabet"],e:"Keilschrift auf Tontafeln.",w:["Hieroglyphen sind die Schrift der Ägypter.","Das lateinische Alphabet stammt von den Römern."]} }
     ] },
   { nr:2, titel:"Pharao, Gesellschaft und Pyramiden",
     ziel:"Ich kann den Aufbau der ägyptischen Gesellschaft beschreiben und erklären, wie und wofür Pyramiden gebaut wurden.",
@@ -80,7 +81,7 @@ HM.epoche({
           "Frauen in Ägypten durften Besitz haben, Verträge schließen und vor Gericht gehen – mehr Rechte als in vielen anderen antiken Kulturen. Die meisten Bauern blieben jedoch arm und mussten große Teile ihrer Ernte abgeben."],
         begriffe:[["Hierarchie", "Rangordnung von oben nach unten"], ["Wesir", "höchster Beamter"]],
         aufgabe:{typ:"reihenfolge",auftrag:"Baue die Gesellschaftspyramide Ägyptens – von oben nach unten.",items:["Pharao","Priester und hohe Beamte","Schreiber","Handwerker und Händler","Bauern","Sklaven"]},
-        f:{ q:"Welche Gruppe war am größten?", a:["Die Bauern", "Die Priester", "Die Beamten"], e:"Unten in der Gesellschaftspyramide stehen die meisten Menschen." } },
+        f:{q:"Welche Gruppe war am größten?",a:["Die Bauern","Die Priester","Die Beamten"],e:"Unten in der Gesellschaftspyramide stehen die meisten Menschen.",w:["Priester waren mächtig, aber nur wenige.","Beamte waren wichtig, aber nur ein kleiner Teil des Volkes."]} },
       { t:"Pyramiden",
         z:"um 2580 v. Chr. (Cheops)",
         bp:"3.1.2",
@@ -95,7 +96,8 @@ HM.epoche({
           "Bei den Pyramiden von Gizeh fanden Archäologen eine Arbeitersiedlung mit Bäckereien und Brauereien sowie Gräber von Arbeitern. Die meisten Steinblöcke wogen 2 bis 3 Tonnen. Wie genau sie nach oben kamen, ist nicht völlig geklärt – wahrscheinlich über Rampen, auf Schlitten gezogen.",
           "Ein Papyrus, das Tagebuch des Beamten Merer, berichtet, wie Kalksteinblöcke per Boot über den Nil und Kanäle zur Baustelle gebracht wurden. Es ist der älteste bekannte beschriftete Papyrus."],
         wusst:"Die Cheops-Pyramide war fast 4000 Jahre lang das höchste Bauwerk der Welt.",
-        f:{ q:"Wofür wurden Pyramiden gebaut?", a:["Als Gräber für Pharaonen", "Als Wohnhäuser", "Als Kornspeicher"], e:"Pyramiden sind Grabmäler." } }
+        aufgabe:{typ:"zuordnen",auftrag:"Mythos oder Forschungsstand?",links:"Aussage",rechts:"Bewertung",paare:[["Sklaven bauten die Pyramiden.","Mythos – lange geglaubt"],["Bezahlte Arbeiter und Bauern bauten mit.","Forschung: Arbeiterdörfer gefunden"],["Pyramiden waren Gräber der Pharaonen.","Forschung: Grabkammern belegt"]]},
+        f:{q:"Wofür wurden Pyramiden gebaut?",a:["Als Gräber für Pharaonen","Als Wohnhäuser","Als Kornspeicher"],e:"Pyramiden sind Grabmäler.",w:["In Pyramiden wohnte niemand – sie waren Gräber.","Getreide lagerte in Speichern, nicht in Pyramiden."]} }
     ] },
   { nr:3, titel:"Schrift und Totenkult",
     ziel:"Ich kann erklären, wozu Schrift und Schreiber gebraucht wurden und was die Ägypter über den Tod glaubten.",
@@ -113,7 +115,8 @@ HM.epoche({
         mehr:[
           "Hieroglyphen sind keine reine Bilderschrift: Manche Zeichen stehen für ganze Wörter, andere für Laute. Vokale wurden nicht geschrieben. Königsnamen standen in einem ovalen Rahmen, der Kartusche. Im Alltag nutzten Schreiber eine schnellere Schreibschrift, das Hieratische.",
           "Der Stein von Rosette (196 v. Chr.) enthält denselben Text in Hieroglyphen, in demotischer Schrift und auf Griechisch. Durch den Vergleich konnte Champollion die Hieroglyphen entschlüsseln."],
-        f:{ q:"Warum waren Schreiber wichtig?", a:["Sie verwalteten Steuern, Ernten und Befehle", "Sie bauten die Pyramiden allein", "Sie waren die Könige"], e:"Ohne Schreiber keine Verwaltung." } },
+        aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Die Ägypter schrieben mit Bildzeichen, den [Hieroglyphen], auf [Papyrus]. [Schreiber] zählten Ernten und berechneten Steuern. Erst 1822 entzifferte [Champollion] die Schrift mit Hilfe des Steins von Rosette.",extra:["Keilschrift","Pergament","Pharaonen"]},
+        f:{q:"Warum waren Schreiber wichtig?",a:["Sie verwalteten Steuern, Ernten und Befehle","Sie bauten die Pyramiden allein","Sie waren die Könige"],e:"Ohne Schreiber keine Verwaltung.",w:["Die Pyramiden bauten Tausende Arbeiter, nicht die Schreiber.","Könige waren die Pharaonen. Schreiber waren Beamte."]} },
       { t:"Totenkult und Götter",
         z:"ca. 3000–30 v. Chr.",
         bp:"3.1.2",
@@ -128,7 +131,8 @@ HM.epoche({
           "Zuerst entfernten die Balsamierer Gehirn und innere Organe. Leber, Lunge, Magen und Darm wurden in Krügen (Kanopen) aufbewahrt, das Herz blieb meist im Körper. Dann trocknete man den Körper etwa 40 Tage mit Natronsalz und wickelte ihn in Leinenbinden.",
           "Ins Grab kamen Speisen, Möbel und kleine Dienerfiguren (Uschebtis), die im Jenseits arbeiten sollten. Das Totenbuch – eine Sammlung von Sprüchen – sollte dem Toten den Weg ins Jenseits erleichtern."],
         begriffe:[["Mumie", "haltbar gemachter Körper"], ["Totenkult", "Bräuche rund um Tod und Jenseits"]],
-        f:{ q:"Warum mumifizierten die Ägypter ihre Toten?", a:["Der Körper sollte für das Leben nach dem Tod erhalten bleiben", "Um Krankheiten zu heilen", "Weil es Gesetz der Römer war"], e:"Glaube an ein Leben nach dem Tod." } }
+        aufgabe:{typ:"reihenfolge",auftrag:"Wie wurde eine Mumie hergestellt? Ordne die Schritte.",items:["Innere Organe entnehmen","Körper mit Natronsalz austrocknen","Mit Ölen und Harz einreiben","In Leinenbinden wickeln","In den Sarg legen und bestatten"]},
+        f:{q:"Warum mumifizierten die Ägypter ihre Toten?",a:["Der Körper sollte für das Leben nach dem Tod erhalten bleiben","Um Krankheiten zu heilen","Weil es Gesetz der Römer war"],e:"Glaube an ein Leben nach dem Tod.",w:["Mumifizieren war keine Heilmethode – die Menschen waren ja schon tot.","Die Römer kamen viel später. Der Totenkult war ägyptischer Glaube."]} }
     ] }
   ]
 });

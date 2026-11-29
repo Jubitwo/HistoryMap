@@ -22,7 +22,7 @@ HM.stunde("start", {
       wusst: "In Archiven lagern alte Urkunden und Akten, in Museen Funde. Beide sind wie das Gedächtnis einer Stadt oder eines Landes.",
       begriffe: [["Rekonstruktion", "begründete Nachbildung, wie etwas früher aussah"], ["Archiv", "Ort, an dem alte Schriftstücke aufbewahrt werden"], ["Museum", "Ort, an dem Funde gesammelt und gezeigt werden"]],
       aufgabe: { typ: "reihenfolge", auftrag: "Bringe die Arbeitsschritte in die richtige Reihenfolge.", items: ["Fundstelle entdecken", "Schicht für Schicht ausgraben", "Funde vermessen und beschriften", "Alter bestimmen", "Rekonstruktion im Museum zeigen"] },
-      f: { q: "Was ist eine Rekonstruktion?", a: ["Eine begründete Nachbildung, wie etwas früher aussah", "Ein Originalfund aus der Steinzeit", "Ein Beweis, der sich nie ändert"], e: "Rekonstruktionen können sich durch neue Funde verändern." } },
+      f: {q:"Was ist eine Rekonstruktion?",a:["Eine begründete Nachbildung, wie etwas früher aussah","Ein Originalfund aus der Steinzeit","Ein Beweis, der sich nie ändert"],e:"Rekonstruktionen können sich durch neue Funde verändern.",w:["Ein Originalfund ist eine Quelle. Eine Rekonstruktion wird erst daraus gemacht.","Rekonstruktionen sind Vermutungen und können sich durch neue Funde ändern."]} },
     { t: "Geschichte vor der Haustür",
       z: "819 bis heute",
       bp: "3.1.1",
@@ -37,6 +37,6 @@ HM.stunde("start", {
       merke: "Spuren der Geschichte gibt es auch vor der Haustür. Jede Quelle muss kritisch geprüft werden.",
       begriffe: [["Urkunde", "amtliches Schriftstück, das ein Recht oder Ereignis bezeugt"], ["Quellenkritik", "Prüfen, ob eine Quelle echt und glaubwürdig ist"]],
       aufgabe: { typ: "nachdenken", auftrag: "Denk an deinen Schulweg oder deinen Wohnort.", frage: "Welche Spuren der Vergangenheit kennst du in deinem Ort (Gebäude, Denkmäler, Straßennamen …)? Beschreibe eine davon und überlege, was sie über früher erzählt." },
-      f: { q: "Warum muss man auch alte Urkunden prüfen?", a: ["Weil auch Urkunden gefälscht oder falsch sein können", "Weil alte Urkunden immer stimmen", "Weil man sie sonst nicht lesen darf"], e: "Ein Beispiel ist die Urkunde zur ersten Erwähnung Saulgaus, die später gefälscht wurde." } }
+      f: {q:"Warum muss man auch alte Urkunden prüfen?",a:["Weil auch Urkunden gefälscht oder falsch sein können","Weil alte Urkunden immer stimmen","Weil man sie sonst nicht lesen darf"],e:"Ein Beispiel ist die Urkunde zur ersten Erwähnung Saulgaus, die später gefälscht wurde.",w:["Auch alte Urkunden können gefälscht sein – Saulgaus Urkunde von 819 ist ein Beispiel.","Lesen darf man sie – aber man muss prüfen, ob sie echt und glaubwürdig sind."]} }
   ]
 });

@@ -27,7 +27,8 @@ HM.epoche({
         mehr:[
           "In vielen Städten war mehr als die Hälfte der Wohnungen zerstört. Lebensmittel gab es nur auf Marken; im Hungerwinter 1946/47 erfroren und verhungerten Menschen. Millionen Flüchtlinge und Vertriebene, etwa aus Schlesien, Ostpreußen und dem Sudetenland, mussten aufgenommen werden – über eine Million kamen in den Südwesten.",
           "Im Nürnberger Prozess (1945/46) wurden führende Nationalsozialisten angeklagt; zwölf wurden zum Tode verurteilt."],
-        f:{ q:"In wie viele Besatzungszonen wurde Deutschland geteilt?", a:["Vier", "Zwei", "Zehn"], e:"USA, Sowjetunion, Großbritannien, Frankreich." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Welche Siegermacht besetzte welche Zone?",links:"Siegermacht",rechts:"Zone",paare:[["USA","Süden, u. a. Nord-Württemberg und Nord-Baden"],["Frankreich","Südwesten, u. a. Südbaden und Württemberg-Hohenzollern"],["Großbritannien","Nordwesten"],["Sowjetunion","Osten"]]},
+        f:{q:"In wie viele Besatzungszonen wurde Deutschland geteilt?",a:["Vier","Zwei","Zehn"],e:"USA, Sowjetunion, Großbritannien, Frankreich.",w:["Es waren vier Siegermächte – also vier Zonen.","Zehn Zonen gab es nicht."]} },
       { t:"Der Kalte Krieg",
         z:"1947–1990",
         bp:"3.2.9",
@@ -42,7 +43,8 @@ HM.epoche({
           "Von Juni 1948 bis Mai 1949 versorgten amerikanische und britische Flugzeuge West-Berlin mit Lebensmitteln, Kohle und Medikamenten – mit über 270.000 Flügen.",
           "In der Kubakrise 1962 stand die Welt kurz vor einem Atomkrieg. Der Kalte Krieg wurde auch in Stellvertreterkriegen ausgetragen, etwa in Korea (1950–1953) und Vietnam, und im Weltall: 1957 startete der sowjetische Satellit Sputnik, 1969 landeten US-Astronauten auf dem Mond."],
         begriffe:[["Planwirtschaft", "der Staat plant die Wirtschaft"], ["Marktwirtschaft", "Angebot und Nachfrage bestimmen"]],
-        f:{ q:"Warum spricht man vom „Kalten“ Krieg?", a:["Die Supermächte kämpften nicht direkt gegeneinander", "Er fand nur im Winter statt", "Er spielte am Nordpol"], e:"Es war ein Konflikt ohne direkten Krieg zwischen USA und UdSSR." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Ost oder West? Ordne zu.",links:"Merkmal",rechts:"Block",paare:[["NATO","Westen (USA)"],["Warschauer Pakt","Osten (Sowjetunion)"],["Marktwirtschaft und freie Wahlen","Westen: System"],["Planwirtschaft und Einparteienherrschaft","Osten: System"]]},
+        f:{q:"Warum spricht man vom „Kalten“ Krieg?",a:["Die Supermächte kämpften nicht direkt gegeneinander","Er fand nur im Winter statt","Er spielte am Nordpol"],e:"Es war ein Konflikt ohne direkten Krieg zwischen USA und UdSSR.",w:["„Kalt“ meint: kein direkter Krieg – mit dem Winter hat es nichts zu tun.","Der Kalte Krieg betraf die ganze Welt, nicht nur den Nordpol."]} },
       { t:"Zwei deutsche Staaten – und Baden-Württemberg",
         z:"1949 / 1952",
         bp:"3.2.9 + Landeskunde",
@@ -57,7 +59,8 @@ HM.epoche({
           "Nach dem Krieg teilten die USA und Frankreich den Südwesten entlang der Autobahn Karlsruhe–Ulm. So entstanden drei Länder: Württemberg-Baden (USA, Hauptstadt Stuttgart), Baden (Frankreich, Hauptstadt Freiburg) und Württemberg-Hohenzollern (Frankreich, Hauptstadt Tübingen).",
           "Insgesamt stimmte eine Mehrheit für den Zusammenschluss. Am 25. April 1952 wurde Baden-Württemberg gegründet; erster Ministerpräsident war Reinhold Maier. Das Grundgesetz war als vorläufige Verfassung gedacht und gilt seit 1990 für ganz Deutschland."],
         wusst:"Deine Region gehörte bis 1952 zu Württemberg-Hohenzollern.",
-        f:{ q:"Wann wurde Baden-Württemberg gegründet?", a:["1952", "1871", "1990"], e:"Am 25. April 1952." } }
+        aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Gründungsdaten.",items:["Ende des Krieges (8. Mai 1945)","Grundgesetz – Gründung der Bundesrepublik (23. Mai 1949)","Gründung der DDR (7. Oktober 1949)","Volksabstimmung im Südwesten (Dezember 1951)","Gründung Baden-Württembergs (25. April 1952)"]},
+        f:{q:"Wann wurde Baden-Württemberg gegründet?",a:["1952","1871","1990"],e:"Am 25. April 1952.",w:["1871 wurde das Deutsche Kaiserreich gegründet.","1990 kam die Deutsche Einheit – Baden-Württemberg gab es schon."]} }
     ] },
   { nr:2, titel:"Leben in Ost und West",
     ziel:"Ich kann das Leben in BRD und DDR vergleichen und die Friedliche Revolution erklären.",
@@ -75,7 +78,8 @@ HM.epoche({
         mehr:[
           "Mit der Währungsreform am 20. Juni 1948 wurde im Westen die D-Mark eingeführt; über Nacht waren die Schaufenster wieder voll. Der Marshallplan der USA half beim Wiederaufbau.",
           "1955 schloss die Bundesrepublik das erste Anwerbeabkommen mit Italien, später unter anderem mit Spanien, Griechenland, der Türkei (1961) und Jugoslawien. Viele „Gastarbeiter“ arbeiteten in der Industrie, etwa bei Autoherstellern in Baden-Württemberg, blieben und holten ihre Familien nach."],
-        f:{ q:"Was nennt man „Wirtschaftswunder“?", a:["Den schnellen wirtschaftlichen Aufschwung nach dem Krieg", "Die Inflation von 1923", "Die Industrialisierung in England"], e:"1950er Jahre in der Bundesrepublik." } },
+        aufgabe:{typ:"ursache",auftrag:"Warum kam es zum Wirtschaftswunder?",links:"Ursache",rechts:"Folge",paare:[["Währungsreform 1948 (D-Mark)","Waren tauchen wieder in den Läden auf"],["Marshallplan","Kredite und Hilfe für den Wiederaufbau"],["Soziale Marktwirtschaft","Wettbewerb und sozialer Ausgleich"],["Arbeitskräftemangel","Gastarbeiter kommen ab 1955 in die Bundesrepublik"]]},
+        f:{q:"Was nennt man „Wirtschaftswunder“?",a:["Den schnellen wirtschaftlichen Aufschwung nach dem Krieg","Die Inflation von 1923","Die Industrialisierung in England"],e:"1950er Jahre in der Bundesrepublik.",w:["1923 verlor das Geld seinen Wert – das Gegenteil eines Wunders.","Die Industrialisierung in England war im 18./19. Jahrhundert."]} },
       { t:"DDR: Leben in der Diktatur",
         z:"1949–1989",
         bp:"3.2.9",
@@ -91,7 +95,7 @@ HM.epoche({
           "Die Mauer um West-Berlin war 155 Kilometer lang; mindestens 140 Menschen starben an ihr. Wer einen Ausreiseantrag stellte, musste mit Nachteilen in Schule und Beruf rechnen."],
         merke:"Mauerbau 13. August 1961 – die DDR sperrte ihre eigenen Bürger ein.",
         aufgabe:{typ:"perspektive",auftrag:"Zwei Menschen aus der DDR in den 1980er-Jahren.",sichten:[["Erzieherin","Ich hatte immer eine Arbeit, die Miete war billig und mein Kind hatte einen Krippenplatz."],["Pfarrer in einer Oppositionsgruppe","Die Stasi hört unsere Gespräche ab. Wir dürfen nicht frei reisen, nicht frei wählen und nicht frei sagen, was wir denken."]],frage:"Warum war die DDR trotz sicherer Arbeitsplätze eine Diktatur? Begründe dein Urteil."},
-        f:{ q:"Warum baute die DDR 1961 die Mauer?", a:["Um die Flucht der eigenen Bürger in den Westen zu stoppen", "Zum Schutz vor Hochwasser", "Weil der Westen es verlangte"], e:"Bis 1961 flohen rund 3 Millionen Menschen." } },
+        f:{q:"Warum baute die DDR 1961 die Mauer?",a:["Um die Flucht der eigenen Bürger in den Westen zu stoppen","Zum Schutz vor Hochwasser","Weil der Westen es verlangte"],e:"Bis 1961 flohen rund 3 Millionen Menschen.",w:["Hochwasserschutz war nicht der Grund.","Der Westen verlangte das Gegenteil – er protestierte gegen die Mauer."]} },
       { t:"Friedliche Revolution und Einheit",
         z:"1989/90",
         bp:"3.2.9",
@@ -107,7 +111,7 @@ HM.epoche({
           "Am 9. November 1989 verkündete SED-Politiker Günter Schabowski in einer Pressekonferenz versehentlich, die neue Reiseregelung gelte „ab sofort“. Noch in der Nacht öffneten Grenzer am Übergang Bornholmer Straße die Schranken. Am 18. März 1990 fanden die ersten freien Wahlen zur Volkskammer statt."],
         merke:"9. November 1989: Mauerfall. 3. Oktober 1990: Tag der Deutschen Einheit.",
         aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse – das früheste zuerst.",items:["Bau der Berliner Mauer (1961)","Montagsdemonstrationen in Leipzig (Herbst 1989)","Fall der Mauer (9. November 1989)","Erste freie Volkskammerwahl (März 1990)","Tag der Deutschen Einheit (3. Oktober 1990)"]},
-        f:{ q:"Was riefen die Demonstranten in Leipzig?", a:["„Wir sind das Volk!“", "„Brot und Spiele!“", "„Der Staat bin ich!“"], e:"Sie forderten Demokratie und Freiheit." } }
+        f:{q:"Was riefen die Demonstranten in Leipzig?",a:["„Wir sind das Volk!“","„Brot und Spiele!“","„Der Staat bin ich!“"],e:"Sie forderten Demokratie und Freiheit.",w:["„Brot und Spiele“ stammt aus dem alten Rom.","„Der Staat bin ich“ wird Ludwig XIV. zugeschrieben."]} }
     ] },
   { nr:3, titel:"Dekolonisierung",
     ziel:"Ich kann erklären, wie Kolonien nach 1945 unabhängig wurden und welche Folgen das bis heute hat.",
@@ -126,7 +130,8 @@ HM.epoche({
           "Viele Kolonien wurden durch Verhandlungen unabhängig, andere erst nach langen, blutigen Kriegen – etwa Algerien gegen Frankreich (1954–1962). Indien wurde 1947 geteilt: in Indien und das muslimisch geprägte Pakistan; bei Flucht und Gewalt starben Hunderttausende.",
           "Im Kalten Krieg versuchten die USA und die Sowjetunion, die neuen Staaten auf ihre Seite zu ziehen. Viele schlossen sich deshalb der Bewegung der Blockfreien Staaten an."],
         begriffe:[["Dekolonisierung", "Kolonien werden unabhängig"]],
-        f:{ q:"Wie erreichte Indien 1947 die Unabhängigkeit?", a:["Vor allem durch gewaltfreien Widerstand unter Gandhi", "Durch einen Atomkrieg", "Durch den Bau einer Mauer"], e:"Gandhis gewaltfreier Widerstand." } }
+        aufgabe:{typ:"quelle",auftrag:"Lies einen Gedanken Mahatma Gandhis (sinngemäß).",quelle:"Gewaltlosigkeit ist die größte Kraft, die die Menschheit besitzt. Sie ist stärker als die stärkste Waffe der Zerstörung.",herkunft:"Mahatma Gandhi, indischer Unabhängigkeitskämpfer (sinngemäß übersetzt)",fragen:[{q:"Wie wollte Gandhi die Unabhängigkeit Indiens erreichen?",a:["Ohne Gewalt, durch Boykott und friedlichen Protest","Durch einen großen Krieg","Durch Verhandlungen über Kolonien in Afrika"],e:"Ein Beispiel ist der Salzmarsch 1930."},{q:"Was folgte 1947?",a:["Indien wurde unabhängig","Indien wurde eine britische Kolonie","Indien trat der EU bei"],e:"Gleichzeitig wurde das Land in Indien und Pakistan geteilt."}]},
+        f:{q:"Wie erreichte Indien 1947 die Unabhängigkeit?",a:["Vor allem durch gewaltfreien Widerstand unter Gandhi","Durch einen Atomkrieg","Durch den Bau einer Mauer"],e:"Gandhis gewaltfreier Widerstand.",w:["Atomwaffen spielten bei Indiens Unabhängigkeit keine Rolle.","Mit einer Mauer hat das nichts zu tun – Gandhi setzte auf Gewaltlosigkeit."]} }
     ] }
   ]
 });

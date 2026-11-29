@@ -27,7 +27,8 @@ HM.epoche({
         mehr:[
           "Die fünf Säulen des Islam sind: Glaubensbekenntnis, tägliches Gebet, Almosen, Fasten im Monat Ramadan und die Pilgerfahrt nach Mekka. Die heilige Schrift heißt Koran. Juden und Christen durften im islamischen Reich ihren Glauben ausüben, mussten aber eine Sondersteuer zahlen.",
           "Der Gelehrte al-Chwarizmi schrieb im 9. Jahrhundert über das Rechnen. Von seinem Namen kommt das Wort „Algorithmus“, von einem seiner Bücher das Wort „Algebra“."],
-        f:{ q:"Mit welchem Jahr beginnt die islamische Zeitrechnung?", a:["622", "476", "800"], e:"622: Auswanderung Mohammeds nach Medina (Hidschra)." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Was kam aus der islamischen Welt nach Europa?",links:"Wort / Sache",rechts:"Herkunft und Bedeutung",paare:[["Algebra","arabisch al-dschabr: Rechnen mit Gleichungen"],["Ziffer 0","über Indien und Arabien nach Europa"],["Zucker","arabisch sukkar"],["Kaffee","arabisch qahwa"]]},
+        f:{q:"Mit welchem Jahr beginnt die islamische Zeitrechnung?",a:["622","476","800"],e:"622: Auswanderung Mohammeds nach Medina (Hidschra).",w:["476 endete Westrom – mit dem Islam hat das nichts zu tun.","800 wurde Karl der Große Kaiser."]} },
       { t:"Frankenreich und Karl der Große",
         z:"768–814",
         bp:"3.1.4",
@@ -43,7 +44,8 @@ HM.epoche({
           "Karl ließ Schulen einrichten und eine gut lesbare Schrift entwickeln, die karolingische Minuskel – aus ihr stammen unsere Kleinbuchstaben. 843 teilten seine Enkel das Reich im Vertrag von Verdun; aus dem Ostteil entstand später Deutschland, aus dem Westteil Frankreich."],
         merke:"800: Kaiserkrönung Karls des Großen – Kaiser und Papst arbeiten zusammen.",
         begriffe:[["Pfalz", "Burg/Palast, in dem der König Halt machte"]],
-        f:{ q:"Wer krönte Karl den Großen zum Kaiser?", a:["Der Papst", "Der Pharao", "Die Volksversammlung"], e:"Papst Leo III. krönte ihn im Jahr 800." } }
+        aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Am Weihnachtstag [800] krönte der [Papst] Karl den Großen in Rom zum Kaiser. Karl hatte keine Hauptstadt, sondern reiste von [Pfalz] zu Pfalz. Er förderte Schulen und [Klöster].",extra:["476","Bischof","Burgen"]},
+        f:{q:"Wer krönte Karl den Großen zum Kaiser?",a:["Der Papst","Der Pharao","Die Volksversammlung"],e:"Papst Leo III. krönte ihn im Jahr 800.",w:["Pharaonen gab es im alten Ägypten, nicht im Mittelalter.","Eine Volksversammlung gab es im alten Athen – Karl krönte der Papst."]} }
     ] },
   { nr:2, titel:"Leben auf dem Land",
     ziel:"Ich kann die Ständegesellschaft, das Lehnswesen und das Leben von Bauern, Rittern und Mönchen beschreiben.",
@@ -64,7 +66,7 @@ HM.epoche({
         merke:"Lehen gegen Treue: Der Lehnsherr gibt Land und Schutz, der Vasall leistet Dienst.",
         begriffe:[["Stand", "gesellschaftliche Gruppe, in die man hineingeboren wird"], ["Vasall", "Lehnsmann"]],
         aufgabe:{typ:"zuordnen",auftrag:"Wer hat welche Aufgabe in der mittelalterlichen Ordnung?",paare:[["König","vergibt Land als Lehen an Fürsten"],["Vasall","schwört Treue und leistet Kriegsdienst"],["Geistliche","beten für das Seelenheil aller"],["Bauern","arbeiten und geben Abgaben"]]},
-        f:{ q:"Was bekam ein Vasall von seinem Lehnsherrn?", a:["Land (ein Lehen)", "Einen Lohn in Euro", "Einen Sitz im Parlament"], e:"Lehen = verliehenes Land." } },
+        f:{q:"Was bekam ein Vasall von seinem Lehnsherrn?",a:["Land (ein Lehen)","Einen Lohn in Euro","Einen Sitz im Parlament"],e:"Lehen = verliehenes Land.",w:["Den Euro gibt es erst seit 2002.","Ein Parlament wie heute gab es im Mittelalter nicht."]} },
       { t:"Bauern und Grundherrschaft",
         z:"ca. 800–1500",
         bp:"3.2.1",
@@ -79,7 +81,8 @@ HM.epoche({
           "Hörige Bauern durften ihren Hof nicht ohne Erlaubnis verlassen und brauchten oft die Zustimmung des Herrn, um zu heiraten. Neben dem Zehnten an die Kirche gaben sie dem Grundherrn Teile der Ernte, Hühner, Eier oder Käse.",
           "Bei der Dreifelderwirtschaft wechselten Wintergetreide, Sommergetreide und Brache auf einem Feld jedes Jahr. Der schwere Räderpflug und das Kummet, mit dem Pferde Pflüge ziehen konnten, steigerten im Hochmittelalter die Ernten."],
         begriffe:[["Frondienst", "Arbeit für den Grundherrn"], ["Zehnt", "Abgabe von einem Zehntel der Ernte"]],
-        f:{ q:"Was ist Frondienst?", a:["Arbeit, die Bauern für den Grundherrn leisten mussten", "Ein Gottesdienst", "Kriegsdienst eines Königs"], e:"Fron = Herrendienst." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Was mussten Bauern dem Grundherrn geben – und was bekamen sie?",links:"Begriff",rechts:"Bedeutung",paare:[["Frondienst","Arbeit auf den Feldern des Herrn"],["Zehnt","Abgabe eines Teils der Ernte"],["Schutz","was der Grundherr dafür versprach"],["Dreifelderwirtschaft","Wintergetreide, Sommergetreide, Brache im Wechsel"]]},
+        f:{q:"Was ist Frondienst?",a:["Arbeit, die Bauern für den Grundherrn leisten mussten","Ein Gottesdienst","Kriegsdienst eines Königs"],e:"Fron = Herrendienst.",w:["Der Gottesdienst ist ein kirchliches Fest, keine Arbeit für den Herrn.","Kriegsdienst leisteten Ritter (Vasallen), nicht die Bauern als Frondienst."]} },
       { t:"Leben auf der Burg",
         z:"ca. 1000–1500",
         bp:"3.2.1",
@@ -93,7 +96,8 @@ HM.epoche({
         mehr:[
           "Die meisten Burgen entstanden zwischen dem 10. und 13. Jahrhundert. Dazu gehörten der Bergfried (Hauptturm und letzte Zuflucht), der Palas (Wohngebäude), Ringmauer, Graben und Kapelle.",
           "Ritter sollten tapfer, treu und höflich sein – in der Wirklichkeit waren viele Ritter arm. Übrigens: Die heutige Burg Hohenzollern wurde im 19. Jahrhundert neu gebaut, an der Stelle einer mittelalterlichen Burg."],
-        f:{ q:"Welche Reihenfolge führte zum Ritter?", a:["Page – Knappe – Ritter", "Knappe – Ritter – Page", "Bauer – Mönch – Ritter"], e:"Page ab ca. 7, Knappe ab ca. 14, Ritter ab ca. 21 Jahren." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Wozu diente welcher Teil der Burg?",links:"Burgteil",rechts:"Zweck",paare:[["Bergfried","höchster Turm, letzte Zuflucht"],["Palas","Wohn- und Festsaal des Burgherrn"],["Burggraben","Hindernis vor der Mauer"],["Zugbrücke","Eingang, der hochgezogen werden kann"]]},
+        f:{q:"Welche Reihenfolge führte zum Ritter?",a:["Page – Knappe – Ritter","Knappe – Ritter – Page","Bauer – Mönch – Ritter"],e:"Page ab ca. 7, Knappe ab ca. 14, Ritter ab ca. 21 Jahren.",w:["Der Page kam zuerst, ein Knappe wurde danach zum Ritter.","Bauern und Mönche wurden keine Ritter – Ritter kamen aus dem Adel."]} },
       { t:"Im Kloster",
         z:"ab 529",
         bp:"3.2.1",
@@ -108,7 +112,8 @@ HM.epoche({
           "Der Tag im Kloster war streng geregelt: Mehrmals am Tag und sogar nachts versammelten sich die Mönche zum Gebet. Klöster hatten Felder, Werkstätten, Kräutergärten und oft eine Schule. Im Kloster Reichenau entstanden im 10. und 11. Jahrhundert prachtvoll bemalte Bücher.",
           "Auch Frauen lebten im Kloster: Hildegard von Bingen (1098–1179) war Äbtissin, schrieb über Heilkunde und Natur und komponierte Musik."],
         merke:"Ora et labora – bete und arbeite.",
-        f:{ q:"Wie wurden im Mittelalter Bücher vervielfältigt (vor dem Buchdruck)?", a:["Mönche schrieben sie von Hand ab", "Mit einem Kopierer", "Mit beweglichen Lettern"], e:"Abschreiben dauerte oft Monate." } }
+        aufgabe:{typ:"zuordnen",auftrag:"Was leisteten Klöster für die Gesellschaft?",links:"Bereich",rechts:"Leistung",paare:[["Bildung","Klosterschulen und Bibliotheken"],["Bücher","Abschreiben im Skriptorium"],["Gesundheit","Krankenpflege und Heilkräuter"],["Landwirtschaft","neue Anbaumethoden und Obstsorten"]]},
+        f:{q:"Wie wurden im Mittelalter Bücher vervielfältigt (vor dem Buchdruck)?",a:["Mönche schrieben sie von Hand ab","Mit einem Kopierer","Mit beweglichen Lettern"],e:"Abschreiben dauerte oft Monate.",w:["Kopierer gibt es erst seit dem 20. Jahrhundert.","Bewegliche Lettern erfand Gutenberg erst um 1450."]} }
     ] },
   { nr:3, titel:"Stadt, Kirche und Konflikte",
     ziel:"Ich kann das Leben in der mittelalterlichen Stadt beschreiben und Konflikte wie Investiturstreit, Kreuzzüge und Judenverfolgungen erklären.",
@@ -128,7 +133,7 @@ HM.epoche({
           "Ein Handwerker lernte als Lehrling, zog als Geselle auf Wanderschaft und konnte mit einem Meisterstück Meister werden. Nicht alle Einwohner waren Bürger: Mägde, Knechte und Arme hatten kaum Rechte."],
         begriffe:[["Zunft", "Zusammenschluss der Handwerker eines Berufs"], ["Bürger", "freier Einwohner einer Stadt mit Rechten"]],
         aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Wer als unfreier Bauer ein Jahr und einen [Tag] in der Stadt lebte, wurde frei. Man sagte deshalb: Stadtluft macht [frei]. Handwerker schlossen sich in [Zünften] zusammen, Kaufleute in [Gilden].",extra:["Monat","reich","Klöstern"]},
-        f:{ q:"Was bedeutet „Stadtluft macht frei“?", a:["Unfreie wurden nach einem Jahr und einem Tag in der Stadt frei", "In der Stadt war die Luft sauber", "Bürger mussten keine Steuern zahlen"], e:"Die Stadt bot Freiheit vom Grundherrn." } },
+        f:{q:"Was bedeutet „Stadtluft macht frei“?",a:["Unfreie wurden nach einem Jahr und einem Tag in der Stadt frei","In der Stadt war die Luft sauber","Bürger mussten keine Steuern zahlen"],e:"Die Stadt bot Freiheit vom Grundherrn.",w:["Mittelalterliche Städte waren oft eng und schmutzig – es geht um Freiheit vom Grundherrn.","Bürger mussten Steuern zahlen – an die Stadt."]} },
       { t:"Kaiser gegen Papst",
         z:"1077",
         bp:"3.1.4 / 3.2.1",
@@ -142,7 +147,8 @@ HM.epoche({
         mehr:[
           "Heinrich IV. hatte den Papst für abgesetzt erklärt; Gregor VII. antwortete mit dem Kirchenbann. Weil die Fürsten drohten, einen neuen König zu wählen, musste Heinrich nachgeben.",
           "Im Wormser Konkordat (1122) einigten sich Kaiser und Papst: Der Papst verlieh das geistliche Amt (Ring und Stab), der Kaiser die weltlichen Rechte. Der Streit zeigt, wie weltliche und geistliche Macht um die Führung rangen."],
-        f:{ q:"Worum ging es im Investiturstreit?", a:["Wer Bischöfe einsetzen darf", "Wem die Burg gehört", "Um den Preis von Brot"], e:"Investitur = Einsetzung in ein Amt." } },
+        aufgabe:{typ:"perspektive",auftrag:"Kaiser und Papst im Investiturstreit (sinngemäß).",sichten:[["Papst Gregor VII.","Nur die Kirche darf Bischöfe einsetzen. Der Papst steht über allen Königen."],["König Heinrich IV.","Die Bischöfe sind auch meine Fürsten und verwalten mein Land. Ich muss sie selbst einsetzen."]],frage:"Warum war die Frage, wer Bischöfe einsetzt, so wichtig? Erkläre, worum es beiden eigentlich ging (Macht, Glaube, Land)."},
+        f:{q:"Worum ging es im Investiturstreit?",a:["Wer Bischöfe einsetzen darf","Wem die Burg gehört","Um den Preis von Brot"],e:"Investitur = Einsetzung in ein Amt.",w:["Um Burgen ging es nicht, sondern um die Einsetzung der Bischöfe.","Brotpreise regelten die Städte – der Streit ging um Macht in der Kirche."]} },
       { t:"Kreuzzüge und Juden im Mittelalter",
         z:"1096–1291",
         bp:"3.2.1",
@@ -156,7 +162,8 @@ HM.epoche({
         mehr:[
           "Die jüdischen Gemeinden von Speyer, Worms und Mainz – „SchUM“ genannt – sind seit 2021 UNESCO-Welterbe. Weil Christen Zinsgeschäfte verboten waren und Juden von den Zünften ausgeschlossen wurden, arbeiteten viele Juden im Handel oder im Geldverleih. Ab 1215 mussten sie besondere Kennzeichen an der Kleidung tragen.",
           "Für Muslime und orientalische Christen waren die Kreuzzüge eine Zeit brutaler Eroberung: 1099 richteten die Kreuzfahrer in Jerusalem ein Blutbad an. 1291 fiel mit Akkon die letzte Kreuzfahrerstadt."],
-        f:{ q:"Was war das Ziel der Kreuzzüge?", a:["Die Eroberung Jerusalems", "Die Entdeckung Amerikas", "Der Bau von Klöstern"], e:"Jerusalem war für Christen, Juden und Muslime heilig." } },
+        aufgabe:{typ:"perspektive",auftrag:"Drei Blicke auf den Ersten Kreuzzug (sinngemäß).",sichten:[["Ein christlicher Ritter","Der Papst hat versprochen, dass uns die Sünden vergeben werden, wenn wir Jerusalem befreien."],["Ein muslimischer Chronist","Die Franken kamen in unser Land, töteten die Bewohner Jerusalems und plünderten die Stadt."],["Ein jüdischer Chronist aus Mainz","Noch bevor sie ins Heilige Land zogen, überfielen Kreuzfahrer unsere Gemeinden am Rhein und töteten viele."]],frage:"Wie unterschiedlich wurden die Kreuzzüge erlebt? Beurteile, ob man die Kreuzzüge als „heiligen Krieg“ bezeichnen kann."},
+        f:{q:"Was war das Ziel der Kreuzzüge?",a:["Die Eroberung Jerusalems","Die Entdeckung Amerikas","Der Bau von Klöstern"],e:"Jerusalem war für Christen, Juden und Muslime heilig.",w:["Amerika wurde erst 1492 erreicht.","Klöster gab es in Europa schon – Ziel war Jerusalem."]} },
       { t:"Die Pest",
         z:"1347–1351",
         bp:"3.2.1",
@@ -172,7 +179,7 @@ HM.epoche({
           "Nach der Pest fehlten Arbeitskräfte – Überlebende konnten teils höhere Löhne verlangen. Die bekannten Schnabelmasken der Pestärzte kamen übrigens erst im 17. Jahrhundert auf."],
         merke:"Bei Katastrophen suchten Menschen oft Sündenböcke – mit schrecklichen Folgen für Minderheiten.",
         aufgabe:{typ:"nachdenken",auftrag:"Während der Pest wurden Jüdinnen und Juden zu Unrecht beschuldigt, die Brunnen vergiftet zu haben. Viele wurden ermordet.",frage:"Warum suchen Menschen in Krisen nach Sündenböcken? Wie kann man heute verhindern, dass Gruppen zu Unrecht beschuldigt werden?"},
-        f:{ q:"Wie viele Menschen in Europa starben etwa an der Pest?", a:["Etwa ein Drittel", "Fast niemand", "Alle"], e:"Rund 25 Millionen Menschen starben." } }
+        f:{q:"Wie viele Menschen in Europa starben etwa an der Pest?",a:["Etwa ein Drittel","Fast niemand","Alle"],e:"Rund 25 Millionen Menschen starben.",w:["Die Pest tötete Millionen – etwa jeden Dritten.","Viele überlebten – es starb etwa ein Drittel."]} }
     ] }
   ]
 });

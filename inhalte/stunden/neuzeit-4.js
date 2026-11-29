@@ -20,7 +20,8 @@ HM.stunde("neuzeit", {
       ],
       merke: "Kopernikus (1543): Nicht die Erde, sondern die Sonne steht im Mittelpunkt – das heliozentrische Weltbild.",
       begriffe: [["geozentrisch", "Erde im Mittelpunkt"], ["heliozentrisch", "Sonne im Mittelpunkt"]],
-      f: { q: "Was besagt das heliozentrische Weltbild?", a: ["Die Erde kreist um die Sonne", "Die Sonne kreist um die Erde", "Die Erde ist eine Scheibe"], e: "Kopernikus veröffentlichte es 1543." } },
+      aufgabe:{typ:"zuordnen",auftrag:"Geozentrisch oder heliozentrisch?",links:"Aussage",rechts:"Weltbild",paare:[["Die Erde steht still im Mittelpunkt.","geozentrisch"],["Die Erde kreist um die Sonne.","heliozentrisch"],["So lehrte es die Kirche im Mittelalter.","geozentrisch (alte Lehre)"],["Kopernikus und Galilei","heliozentrisch (neue Forschung)"]]},
+      f: {q:"Was besagt das heliozentrische Weltbild?",a:["Die Erde kreist um die Sonne","Die Sonne kreist um die Erde","Die Erde ist eine Scheibe"],e:"Kopernikus veröffentlichte es 1543.",w:["Das ist das alte, geozentrische Weltbild.","Dass die Erde eine Kugel ist, wusste man schon seit der Antike."]} },
     { t: "Azteken und Spanier",
       z: "1519 bis 1521",
       bp: "3.2.2",
@@ -38,7 +39,7 @@ HM.stunde("neuzeit", {
       merke: "1519–1521 eroberte Cortés das Aztekenreich – mit Verbündeten, Waffen und vor allem durch eingeschleppte Krankheiten.",
       begriffe: [["Azteken", "Volk mit großem Reich in Mexiko"], ["Konquistador", "spanischer Eroberer in Amerika"]],
       aufgabe: { typ: "ursache", auftrag: "Warum konnten wenige Spanier das Aztekenreich erobern?", links: "Ursache", rechts: "Folge", paare: [["Pocken und andere Krankheiten aus Europa", "Sehr viele Azteken sterben"], ["Unterdrückte Völker hassen die Azteken", "Sie verbünden sich mit Cortés"], ["Pferde, Stahl und Gewehre", "Die Spanier sind im Kampf überlegen"]] },
-      f: { q: "Was trug am meisten zum Tod vieler Menschen in Amerika bei?", a: ["Eingeschleppte Krankheiten wie die Pocken", "Erdbeben", "Kälte"], e: "Gegen europäische Krankheiten hatten die Menschen in Amerika keine Abwehrkräfte." } },
+      f: {q:"Was trug am meisten zum Tod vieler Menschen in Amerika bei?",a:["Eingeschleppte Krankheiten wie die Pocken","Erdbeben","Kälte"],e:"Gegen europäische Krankheiten hatten die Menschen in Amerika keine Abwehrkräfte.",w:["Ein Erdbeben war nicht die Ursache.","Mexiko ist warm – Kälte spielte keine Rolle."]} },
     { t: "Dreieckshandel und Sklaverei",
       z: "ca. 1500 bis 1850",
       bp: "3.2.2",
@@ -56,7 +57,7 @@ HM.stunde("neuzeit", {
       merke: "Dreieckshandel: Waren nach Afrika – versklavte Menschen nach Amerika – Plantagenwaren nach Europa. Rund 12 Millionen Menschen wurden verschleppt.",
       begriffe: [["Plantage", "großer landwirtschaftlicher Betrieb mit einer Pflanzenart"], ["Sklaverei", "Menschen werden wie Eigentum behandelt"], ["Rassismus", "Abwertung von Menschen wegen ihrer Herkunft oder Hautfarbe"]],
       aufgabe: { typ: "zuordnen", auftrag: "Was wurde auf welcher Strecke des Dreieckshandels transportiert?", links: "Strecke", rechts: "Ladung", paare: [["Europa → Afrika", "Waffen, Stoffe, Alkohol"], ["Afrika → Amerika", "verschleppte Menschen"], ["Amerika → Europa", "Zucker, Baumwolle, Tabak"]] },
-      f: { q: "Was wurde auf der Strecke von Afrika nach Amerika verschleppt?", a: ["Versklavte Menschen", "Zucker und Tabak", "Gold aus Europa"], e: "Rund 12 Millionen Menschen wurden verschleppt." } },
+      f: {q:"Was wurde auf der Strecke von Afrika nach Amerika verschleppt?",a:["Versklavte Menschen","Zucker und Tabak","Gold aus Europa"],e:"Rund 12 Millionen Menschen wurden verschleppt.",w:["Zucker und Tabak gingen von Amerika nach Europa.","Gold kam eher aus Amerika nach Europa."]} },
     { t: "Hexenverfolgung",
       z: "ca. 1450 bis 1750",
       bp: "3.2.2",
@@ -73,6 +74,7 @@ HM.stunde("neuzeit", {
       ],
       merke: "Die Hexenverfolgung (Höhepunkt um 1560–1630) war vor allem eine Gewalt der frühen Neuzeit – Folter erzwang falsche Geständnisse.",
       begriffe: [["Sündenbock", "jemand, dem man die Schuld für ein Unglück gibt"], ["Folter", "Quälen, um ein Geständnis zu erzwingen"]],
-      f: { q: "Warum gestanden viele Angeklagte in Hexenprozessen?", a: ["Weil sie gefoltert wurden", "Weil sie wirklich zaubern konnten", "Weil sie Geld bekamen"], e: "Schon Friedrich Spee kritisierte 1631 die Folter." } }
+      aufgabe:{typ:"quelle",auftrag:"Lies die Kritik des Jesuiten Friedrich Spee (sinngemäß, gekürzt).",quelle:"Die Folter ist so grausam, dass die Angeklagten lieber alles gestehen, was man ihnen vorsagt, als weiter gequält zu werden. Würde man mich selbst foltern, so würde auch ich gestehen, eine Hexe zu sein.",herkunft:"Friedrich Spee: Cautio Criminalis, 1631 (sinngemäß in heutigem Deutsch)",fragen:[{q:"Was kritisiert Spee?",a:["Dass Geständnisse unter Folter nichts beweisen","Dass zu wenige Hexen verbrannt werden","Dass es keine Gerichte gibt"],e:"Unter Folter gesteht jeder alles."},{q:"Warum ist Spees Aussage mutig?",a:["Er stellt sich als Geistlicher gegen die verbreitete Verfolgung","Er war selbst ein Richter, der Hexen verurteilte","Er wollte König werden"],e:"Er veröffentlichte die Schrift zunächst ohne Namen."}]},
+      f: {q:"Warum gestanden viele Angeklagte in Hexenprozessen?",a:["Weil sie gefoltert wurden","Weil sie wirklich zaubern konnten","Weil sie Geld bekamen"],e:"Schon Friedrich Spee kritisierte 1631 die Folter.",w:["Hexerei gibt es nicht – die Geständnisse waren erzwungen.","Geld bekamen eher die Ankläger und Henker, nicht die Angeklagten."]} }
   ]
 });

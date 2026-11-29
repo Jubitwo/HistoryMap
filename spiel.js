@@ -881,7 +881,7 @@ function reflexion(ei, danach) {
 }
 
 function frageHTML(f, idd) {
-  const ant = mische(f.a.map((t, k) => ({ t, k })));
+  let ant = f.a.map((t, k) => ({ t, k })); if (S.niveau === "G" && ant.length > 2) ant = ant.slice(0, 2); ant = mische(ant);
   return `<div class="frage" id="${idd}"><h3>Quizfrage: ${esc(f.q)}</h3>${ant.map(a => `<button class="antw" data-k="${a.k}">${esc(a.t)}</button>`).join("")}<div class="rueck" aria-live="polite"></div></div>`;
 }
 function frageBinden(idd, f, beiRichtig, still) {
@@ -891,8 +891,9 @@ function frageBinden(idd, f, beiRichtig, still) {
     const r = box.querySelector(".rueck");
     if (b.dataset.k === "0") { b.classList.add("ok"); box.querySelectorAll(".antw").forEach(x => x.disabled = true); r.className = "rueck ok"; r.textContent = (still ? "Richtig. " : "Richtig! ") + (f.e || ""); if (!still) melodie([660, 880, 1320]); beiRichtig && beiRichtig(); }
     else { b.classList.add("falsch"); b.disabled = true; r.className = "rueck falsch"; if (!still) ton(160, .15, "sawtooth");
+      const warum = f.w && f.w[+b.dataset.k - 1], vorn = warum ? `Nicht ganz: ${warum} ` : "Noch nicht richtig. ";
       const frei = [...box.querySelectorAll(".antw:not(.falsch)")]; frei.forEach(x => x.disabled = true); box.classList.add("gesperrt");
-      let n = 4; const tick = () => { if (n <= 0) { frei.forEach(x => x.disabled = false); box.classList.remove("gesperrt"); r.textContent = "Noch nicht richtig – lies oben nach und versuch es erneut."; return; } r.textContent = `Noch nicht richtig. Lies oben noch einmal nach … (${n})`; n--; setTimeout(tick, 1000); }; tick(); }
+      let n = 4; const tick = () => { if (n <= 0) { frei.forEach(x => x.disabled = false); box.classList.remove("gesperrt"); r.textContent = vorn + "Versuch es noch einmal."; return; } r.textContent = vorn + `(${n})`; n--; setTimeout(tick, 1000); }; tick(); }
   });
 }
 
@@ -979,8 +980,19 @@ function minispiel(ei) {
 
 /* ---------- Aufgabenformate ---------- */
 const AUFG_NAME = { zuordnen:"Zuordnen", ursache:"Ursache und Folge", reihenfolge:"Reihenfolge", luecke:"Lückentext", quelle:"Quellenarbeit", perspektive:"Perspektiven und Urteil", nachdenken:"Nachdenken" };
+function fuerNiveau(a) {
+  const nv = S.niveau || "M", b = JSON.parse(JSON.stringify(a)); b.nv = nv;
+  if (nv === "G") {
+    if (b.paare && b.paare.length > 3) b.paare = b.paare.slice(0, 3);
+    if (b.items && b.items.length > 4) b.items = b.items.slice(0, 4);
+    if (b.typ === "luecke") b.extra = [];
+    if (b.fragen && b.fragen.length > 1) b.fragen = b.fragen.slice(0, 1);
+  }
+  b.minSaetze = nv === "G" ? 1 : nv === "E" ? 3 : 2;
+  return b;
+}
 function aufgabeHTML(a, key) {
-  let h = `<div class="aufgabe" id="aufg"><h3>Aufgabe: ${esc(AUFG_NAME[a.typ] || "Aufgabe")}</h3>${a.auftrag ? `<p>${esc(a.auftrag)}</p>` : ""}`;
+  let h = `<div class="aufgabe" id="aufg"><h3>Aufgabe: ${esc(AUFG_NAME[a.typ] || "Aufgabe")}${a.nv === "G" ? ` <span class="tag">einfach</span>` : a.nv === "E" ? ` <span class="tag">Experte</span>` : ""}</h3>${a.auftrag ? `<p>${esc(a.auftrag)}</p>` : ""}`;
   if (a.typ === "zuordnen" || a.typ === "ursache") {
     const r = mische(a.paare.map((p, i) => ({ t:p[1], i })));
     h += `<p class="hilfe-klein">Tippe links auf ein Kärtchen und dann rechts auf das passende.</p><div class="zuord"><div><b>${esc(a.links || "")}</b>${a.paare.map((p, i) => `<button class="antw zl" data-i="${i}">${esc(p[0])}</button>`).join("")}</div><div><b>${esc(a.rechts || "")}</b>${r.map(x => `<button class="antw zr" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div></div>`;
@@ -995,7 +1007,7 @@ function aufgabeHTML(a, key) {
     h += `<blockquote class="quelle">„${esc(a.quelle)}“<footer>${esc(a.herkunft || "")}</footer></blockquote><div id="qf"></div>`;
   } else if (a.typ === "perspektive" || a.typ === "nachdenken") {
     if (a.sichten) h += `<div class="sichten">${a.sichten.map(x => `<div class="sicht"><b>${esc(x[0])}</b>„${esc(x[1])}“</div>`).join("")}</div>`;
-    h += `<p><b>${esc(a.frage)}</b></p><textarea id="urteil" rows="5" style="width:100%;font:inherit;font-size:17px;padding:10px;border:0;box-shadow:0 0 0 3px var(--lo-blau)">${esc(S.urteile[key] || "")}</textarea><p class="hilfe-klein">Schreibe in ganzen Sätzen und begründe (mindestens zwei Sätze). Deine Antwort steht später im Lernnachweis.</p><div class="reihe"><button class="knopf voll" id="urt-ok">Antwort speichern</button></div>`;
+    h += `<p><b>${esc(a.frage)}</b></p><textarea id="urteil" rows="5" style="width:100%;font:inherit;font-size:17px;padding:10px;border:0;box-shadow:0 0 0 3px var(--lo-blau)">${esc(S.urteile[key] || "")}</textarea><p class="hilfe-klein">${a.nv === "G" ? "Schreibe mindestens einen ganzen Satz. Satzanfang-Hilfe: „Ich finde …, weil …“" : a.nv === "E" ? "Schreibe mindestens drei Sätze. Wäge ab: Was spricht dafür, was dagegen? Ziehe ein Fazit." : "Schreibe in ganzen Sätzen und begründe (mindestens zwei Sätze)."} Deine Antwort steht später im Lernnachweis.</p><div class="reihe"><button class="knopf voll" id="urt-ok">Antwort speichern</button></div>`;
   }
   return h + `<p class="rueck" id="aufg-r" aria-live="polite"></p></div>`;
 }
@@ -1033,7 +1045,7 @@ function aufgabeBinden(a, key, fertig, still) {
     naechste();
   } else {
     $("#urt-ok").onclick = () => { const v = $("#urteil").value.trim(), saetze = v.split(/[.!?]+/).filter(x => x.trim().length > 4).length;
-      if (v.length < 60 || saetze < 2) { schlecht("Schreibe bitte mindestens zwei ganze Sätze mit Begründung (z. B. „…, weil …“)."); return; }
+      const ms = a.minSaetze || 2; if (v.length < ms * 28 || saetze < ms) { schlecht(`Schreibe bitte mindestens ${ms === 1 ? "einen ganzen Satz" : ms + " ganze Sätze"} mit Begründung (z. B. „…, weil …“).`); return; }
       S.urteile[key] = v.slice(0, 1500); speichern(); $("#urt-ok").textContent = "Gespeichert ✓"; gut(a.typ === "perspektive" ? "Dein Urteil ist gespeichert. Vergleicht eure Urteile in der Klasse!" : "Deine Gedanken sind gespeichert."); };
   }
 }
@@ -1054,7 +1066,8 @@ function station(ei, si) {
   if (s.wusst) h += `<div class="kasten wusst"><h3>Wusstest du?</h3>${esc(s.wusst)}</div>`;
   if (s.begriffe && s.begriffe.length) h += `<div class="kasten"><h3>Fachbegriffe</h3><dl>${s.begriffe.map(b => `<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join("")}</dl></div>`;
   const aufgOffen = s.aufgabe && !S.aufg[k] && !S.done[k];
-  if (s.aufgabe) h += aufgabeHTML(s.aufgabe, k);
+  const auf = s.aufgabe && fuerNiveau(s.aufgabe);
+  if (auf) h += aufgabeHTML(auf, k);
   if (s.f) h += `<div id="quizbox" ${aufgOffen ? "hidden" : ""}>${frageHTML(s.f, "fr")}</div>`;
   h += `<div id="belohnung">${S.done[k] ? `<p class="rueck ok" style="margin-top:12px">Diese Wissenskarte hast du schon.</p>` : ""}</div><div class="reihe" id="nach"></div>`;
   if (s.stunde) h += notizFeld(e.id + "-" + s.stunde.nr, `Meine Notizen zu Stunde ${s.stunde.nr}`);
@@ -1080,7 +1093,7 @@ function station(ei, si) {
     weiter(); $("#belohnung").scrollIntoView({ block:"nearest", behavior:"smooth" });
     if (jahrVon(s.z) !== null && !S.zs.includes(k)) { const zb = document.createElement("div"); $("#belohnung").prepend(zb); zsEinordnen(k, zb); }
   };
-  if (s.aufgabe) aufgabeBinden(s.aufgabe, k, () => {
+  if (auf) aufgabeBinden(auf, k, () => {
     if (!S.aufg[k]) { S.aufg[k] = 1; if (!still) S.xp += 5; aktualisiere(); }
     const q = $("#quizbox"); if (q && q.hidden) { q.hidden = false; toast(still ? "Jetzt die Frage zur Station." : "Aufgabe geschafft (+5 XP)! Jetzt noch die Quizfrage.", 2200); setTimeout(() => q.scrollIntoView({ block:"center", behavior:"smooth" }), 300); }
     if (!s.f) karteGeben();
@@ -1611,7 +1624,7 @@ function baukasten(B) {
       <label style="display:block;margin:8px 0 2px"><b>Aufgabe vor der Quizfrage</b> <small>(freiwillig)</small></label><select data-n="atyp" style="width:100%;font:inherit;font-size:16px;min-height:44px;border:0;box-shadow:0 0 0 2px var(--lo-blau)"><option value="">keine Aufgabe</option>${Object.entries(AUFG_NAME).map(([k2, n]) => `<option value="${k2}" ${s.aufgabe && s.aufgabe.typ === k2 ? "selected" : ""}>${n}</option>`).join("")}</select>
       <p class="hilfe-klein" data-ahilfe>${s.aufgabe ? esc(AUFG_HILFE[s.aufgabe.typ]) : "Formate: Zuordnen, Ursache-Folge, Reihenfolge, Lückentext, Quellenarbeit, Perspektiven mit Urteil, Nachdenken."}</p>
       ${feld("Arbeitsauftrag", "aauftrag", s.aufgabe ? s.aufgabe.auftrag || "" : "")}${feld("Inhalt der Aufgabe", "ainhalt", aufgabeZuText(s.aufgabe), "area")}
-      ${feld("Quizfrage", "q", s.f.q)}${feld("Richtige Antwort", "a0", s.f.a[0])}${feld("Falsche Antwort 1", "a1", s.f.a[1])}${feld("Falsche Antwort 2", "a2", s.f.a[2] || "", "input", "(freiwillig)")}${feld("Erklärung nach der richtigen Antwort", "e", s.f.e)}
+      ${feld("Quizfrage", "q", s.f.q)}${feld("Richtige Antwort", "a0", s.f.a[0])}${feld("Falsche Antwort 1", "a1", s.f.a[1])}${feld("Warum ist Antwort 1 falsch?", "w1", (s.f.w || [])[0] || "", "input", "(Rückmeldung für Schüler)")}${feld("Falsche Antwort 2", "a2", s.f.a[2] || "", "input", "(freiwillig)")}${feld("Warum ist Antwort 2 falsch?", "w2", (s.f.w || [])[1] || "", "input", "(freiwillig)")}${feld("Erklärung nach der richtigen Antwort", "e", s.f.e)}
       ${B.stationen.length > 1 ? `<div class="reihe"><button class="knopf" data-weg="${k}">Station entfernen</button></div>` : ""}</div>`).join("")}
     <div class="reihe"><button class="knopf" id="plus">+ Station hinzufügen</button></div>
     <p id="bk-fehler" class="rueck falsch" aria-live="polite"></p>
@@ -1622,14 +1635,14 @@ function baukasten(B) {
     const g = n => inhalt.querySelector(`[data-n="${n}"]`).value.trim();
     const R2 = { epoche:g("epoche"), nr:parseInt(g("nr"), 10) || 1, titel:g("titel"), ziel:g("ziel"), leitfrage:g("leitfrage"), stationen:[] };
     inhalt.querySelectorAll("[data-st]").forEach(d => { const v = n => d.querySelector(`[data-n="${n}"]`).value.trim(), abs = t => t.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
-      const st = { t:v("t"), z:v("z"), figur:v("figur"), rolle:v("rolle"), hallo:v("hallo"), einfach:v("einfach"), txt:abs(v("txt")), mehr:abs(v("mehr")), merke:v("merke"), wusst:v("wusst"), aufgabe:textZuAufgabe(v("atyp"), v("aauftrag"), d.querySelector('[data-n="ainhalt"]').value), f:{ q:v("q"), a:[v("a0"), v("a1"), v("a2")].filter(Boolean), e:v("e") } };
+      const st = { t:v("t"), z:v("z"), figur:v("figur"), rolle:v("rolle"), hallo:v("hallo"), einfach:v("einfach"), txt:abs(v("txt")), mehr:abs(v("mehr")), merke:v("merke"), wusst:v("wusst"), aufgabe:textZuAufgabe(v("atyp"), v("aauftrag"), d.querySelector('[data-n="ainhalt"]').value), f:{ q:v("q"), a:[v("a0"), v("a1"), v("a2")].filter(Boolean), e:v("e"), w:[v("w1"), v("w2")].slice(0, [v("a1"), v("a2")].filter(Boolean).length) } };
       R2.stationen.push(st); });
     return R2;
   };
   const pruefe = b => { const f = []; if (!b.titel) f.push("Titel der Stunde fehlt."); b.stationen.forEach((s, k) => { if (!s.t) f.push(`Station ${k + 1}: Titel fehlt.`); if (!s.txt.length) f.push(`Station ${k + 1}: Grundwissen fehlt.`); if (!s.f.q || s.f.a.length < 2) f.push(`Station ${k + 1}: Quizfrage mit richtiger und mindestens einer falschen Antwort fehlt.`); const af = aufgabeFehler(s.aufgabe); if (af) f.push(`Station ${k + 1}: Die Aufgabe braucht ${af}.`); });
     const e = E.find(x => x.id === b.epoche), andere = e.stationen.filter(s => !(s.stunde && s.stunde.nr === b.nr)).length; if (andere + b.stationen.length > 34) f.push("In diesem Level ist nur Platz für 34 Stationen.");
     $("#bk-fehler").innerHTML = f.map(esc).join("<br>"); return !f.length; };
-  const sauber = b => ({ nr:b.nr, titel:b.titel, ziel:b.ziel, ...(b.leitfrage ? { leitfrage:b.leitfrage } : {}), stationen:b.stationen.map(s => { const o = { t:s.t }; if (s.z) o.z = s.z; Object.assign(o, { figur:s.figur, rolle:s.rolle, hallo:s.hallo }); if (s.einfach) o.einfach = s.einfach; o.txt = s.txt; if (s.mehr.length) o.mehr = s.mehr; if (s.merke) o.merke = s.merke; if (s.wusst) o.wusst = s.wusst; if (s.aufgabe) o.aufgabe = s.aufgabe; o.f = { q:s.f.q, a:s.f.a, e:s.f.e }; return o; }) });
+  const sauber = b => ({ nr:b.nr, titel:b.titel, ziel:b.ziel, ...(b.leitfrage ? { leitfrage:b.leitfrage } : {}), stationen:b.stationen.map(s => { const o = { t:s.t }; if (s.z) o.z = s.z; Object.assign(o, { figur:s.figur, rolle:s.rolle, hallo:s.hallo }); if (s.einfach) o.einfach = s.einfach; o.txt = s.txt; if (s.mehr.length) o.mehr = s.mehr; if (s.merke) o.merke = s.merke; if (s.wusst) o.wusst = s.wusst; if (s.aufgabe) o.aufgabe = s.aufgabe; o.f = { q:s.f.q, a:s.f.a, e:s.f.e }; if (s.f.w && s.f.w.some(Boolean)) o.f.w = s.f.w; return o; }) });
   inhalt.querySelectorAll('[data-st] select[data-n="figur"]').forEach(sel => sel.onchange = () => portrait(sel.parentNode.querySelector("canvas"), sel.value));
   inhalt.querySelectorAll('[data-st] select[data-n="atyp"]').forEach(sel => sel.onchange = () => { sel.closest("[data-st]").querySelector("[data-ahilfe]").textContent = AUFG_HILFE[sel.value] || "Keine Aufgabe – nach dem Text folgt direkt die Quizfrage."; });
   $("#plus").onclick = () => { const b = lies(); b.stationen.push(leereStation()); baukasten(b); setTimeout(() => inhalt.scrollTop = inhalt.scrollHeight, 50); };
@@ -1641,7 +1654,7 @@ function baukasten(B) {
     $("#bk-code").innerHTML = `<div class="kasten ergebnis"><h3>So übernehmen Sie die Stunde</h3>1. Im Repository die Datei <b>inhalte/stunden/${esc(datei)}</b> anlegen und den Code einfügen.<br>2. In <b>inhalte/liste.js</b> die Zeile <code>"stunden/${esc(datei)}",</code> ergänzen.<br>3. Fertig – nach dem Hochladen sehen alle die neue Stunde.</div><pre id="bk-pre">${esc(code)}</pre><div class="reihe"><button class="knopf voll" id="kopier">Code kopieren</button></div>`;
     $("#kopier").onclick = async () => { try { await navigator.clipboard.writeText(code); toast("Code kopiert."); } catch (e) { toast("Bitte den Code markieren und kopieren."); } };
     $("#bk-code").scrollIntoView({ block:"start", behavior:"smooth" }); };
-  inhalt.querySelectorAll("[data-bearb]").forEach(btn => btn.onclick = () => { const x = leseEntwuerfe()[+btn.dataset.bearb]; baukasten({ epoche:x.epoche, nr:x.stunde.nr, titel:x.stunde.titel, ziel:x.stunde.ziel || "", leitfrage:x.stunde.leitfrage || "", stationen:x.stunde.stationen.map(s => Object.assign(leereStation(), s, { mehr:s.mehr || [], merke:s.merke || "", wusst:s.wusst || "", z:s.z || "", einfach:s.einfach || "", aufgabe:s.aufgabe || null, f:{ q:s.f.q, a:[s.f.a[0] || "", s.f.a[1] || "", s.f.a[2] || ""], e:s.f.e || "" } })) }); });
+  inhalt.querySelectorAll("[data-bearb]").forEach(btn => btn.onclick = () => { const x = leseEntwuerfe()[+btn.dataset.bearb]; baukasten({ epoche:x.epoche, nr:x.stunde.nr, titel:x.stunde.titel, ziel:x.stunde.ziel || "", leitfrage:x.stunde.leitfrage || "", stationen:x.stunde.stationen.map(s => Object.assign(leereStation(), s, { mehr:s.mehr || [], merke:s.merke || "", wusst:s.wusst || "", z:s.z || "", einfach:s.einfach || "", aufgabe:s.aufgabe || null, f:{ q:s.f.q, a:[s.f.a[0] || "", s.f.a[1] || "", s.f.a[2] || ""], e:s.f.e || "", w:s.f.w || [] } })) }); });
   inhalt.querySelectorAll("[data-loesch]").forEach(btn => btn.onclick = () => { const l = leseEntwuerfe(); l.splice(+btn.dataset.loesch, 1); try { localStorage.setItem(ENTW, JSON.stringify(l)); } catch (e) {} toast("Entwurf gelöscht – wird nach dem Neuladen entfernt."); baukasten(); });
 }
 

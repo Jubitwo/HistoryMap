@@ -28,7 +28,8 @@ HM.epoche({
           "Dass sich das Weltall ausdehnt, zeigte Edwin Hubble 1929: Fast alle Galaxien entfernen sich von uns. Rechnet man zurück, kommt man zu einem Anfang. 1964/65 fanden Forscher ein schwaches „Nachglühen“ des Urknalls: die kosmische Hintergrundstrahlung.",
           "In den ersten Minuten entstanden vor allem Wasserstoff und Helium. Schwerere Stoffe wie Kohlenstoff, Sauerstoff oder Eisen wurden erst später im Inneren von Sternen gebildet. Du bestehst also zum Teil aus Sternenstaub!"],
         merke:"Der Urknall war keine Explosion im Raum – der Raum selbst ist entstanden.",
-        f:{ q:"Wie alt ist das Universum ungefähr?", a:["13,8 Milliarden Jahre", "4,6 Milliarden Jahre", "6000 Jahre"], e:"Das Universum ist etwa 13,8 Mrd. Jahre alt, die Erde etwa 4,6 Mrd." } },
+        aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Das Universum entstand vor etwa 13,8 [Milliarden] Jahren beim [Urknall]. Zuerst war alles winzig und sehr [heiß]. Seitdem [dehnt] sich das Universum aus.",extra:["Millionen","kalt","schrumpft"]},
+        f:{q:"Wie alt ist das Universum ungefähr?",a:["13,8 Milliarden Jahre","4,6 Milliarden Jahre","6000 Jahre"],e:"Das Universum ist etwa 13,8 Mrd. Jahre alt, die Erde etwa 4,6 Mrd.",w:["4,6 Milliarden Jahre ist das Alter der Erde, nicht des ganzen Universums.","Die Wissenschaft hat gemessen: Das Universum ist viel älter als 6000 Jahre."]} },
       { t:"Die Erde entsteht",
         z:"vor ca. 4,6 Mrd. Jahren",
         bp:"Ergänzung",
@@ -42,7 +43,8 @@ HM.epoche({
         mehr:[
           "Kurz nach ihrer Entstehung prallte vermutlich ein Himmelskörper, etwa so groß wie der Mars, auf die Erde. Aus den herausgeschleuderten Trümmern bildete sich der Mond.",
           "Vulkane stießen Gase aus, Wasserdampf wurde zu Regen und füllte die Ozeane. Sauerstoff gab es in der Luft zunächst nicht – den haben erst winzige Lebewesen über Milliarden Jahre hergestellt."],
-        f:{ q:"Woraus entstanden Sonne und Erde?", a:["Aus einer Wolke aus Staub und Gas", "Aus einem Stück des Mondes", "Aus Eis"], e:"Sonnensystem = verdichtete Gas- und Staubwolke." } },
+        aufgabe:{typ:"reihenfolge",auftrag:"Wie entstand die Erde? Ordne.",items:["Eine Wolke aus Staub und Gas","Die Sonne entsteht","Die glühende Erde ballt sich zusammen","Die Erde kühlt ab, eine Kruste bildet sich","Es regnet – Ozeane entstehen"]},
+        f:{q:"Woraus entstanden Sonne und Erde?",a:["Aus einer Wolke aus Staub und Gas","Aus einem Stück des Mondes","Aus Eis"],e:"Sonnensystem = verdichtete Gas- und Staubwolke.",w:["Der Mond ist kleiner als die Erde und entstand später – die Erde kann nicht aus ihm stammen.","Am Anfang war die Erde glühend heiß – Eis gab es erst viel später."]} },
       { t:"Das Leben beginnt",
         z:"vor ca. 3,8 Mrd. Jahren",
         bp:"Ergänzung",
@@ -57,7 +59,8 @@ HM.epoche({
           "Cyanobakterien („Blaualgen“) betrieben als Erste Fotosynthese und reicherten Meer und Luft mit Sauerstoff an. In der „Kambrischen Explosion“ vor etwa 540 Millionen Jahren entstanden in kurzer Zeit viele Tiergruppen mit Schalen und Skeletten. Vor rund 370 Millionen Jahren gingen die ersten Wirbeltiere an Land.",
           "Die Dinosaurier beherrschten die Erde rund 170 Millionen Jahre lang. Ihre heutigen Nachfahren sind die Vögel. In Holzmaden am Rand der Schwäbischen Alb fand man berühmte Fischsaurier aus der Jurazeit."],
         wusst:"Auf der Schwäbischen Alb findet man versteinerte Ammoniten – Meerestiere! Hier war früher ein Meer.",
-        f:{ q:"Was beendete die Zeit der Dinosaurier vor 66 Mio. Jahren?", a:["Ein Asteroideneinschlag", "Die ersten Menschen jagten sie", "Eine Eiszeit vor 10.000 Jahren"], e:"Menschen und Dinosaurier lebten nie gleichzeitig." } },
+        aufgabe:{typ:"reihenfolge",auftrag:"Bringe die Entwicklung des Lebens in die richtige Reihenfolge.",items:["Einzeller im Meer","Viele neue Tierarten im Meer","Pflanzen und Tiere erobern das Land","Dinosaurier","Säugetiere breiten sich aus"]},
+        f:{q:"Was beendete die Zeit der Dinosaurier vor 66 Mio. Jahren?",a:["Ein Asteroideneinschlag","Die ersten Menschen jagten sie","Eine Eiszeit vor 10.000 Jahren"],e:"Menschen und Dinosaurier lebten nie gleichzeitig.",w:["Menschen gab es erst über 60 Millionen Jahre nach den Dinosauriern.","Die letzte Eiszeit ist viel jünger. Die Dinosaurier starben vor 66 Millionen Jahren aus."]} },
       { t:"Die Erdgeschichte als ein Tag",
         bp:"Ergänzung",
         figur:"uhrmacherin",
@@ -72,7 +75,7 @@ HM.epoche({
           "Der Homo sapiens taucht knapp 6 Sekunden vor Mitternacht auf. Und die gesamte geschriebene Geschichte – von den ersten Schriftzeichen vor gut 5000 Jahren bis heute – dauert auf dieser Uhr nur eine Zehntelsekunde."],
         merke:"Die ganze Menschheitsgeschichte ist im Vergleich zur Erdgeschichte nur ein Augenblick.",
         aufgabe:{typ:"reihenfolge",auftrag:"Bringe die Ereignisse in die richtige Reihenfolge – das früheste zuerst.",items:["Urknall","Die Erde entsteht","Erstes Leben im Meer","Dinosaurier leben auf der Erde","Die ersten Menschen"]},
-        f:{ q:"Wann erscheint der Mensch auf der 24-Stunden-Uhr?", a:["Wenige Sekunden vor Mitternacht", "Um 12 Uhr mittags", "Früh am Morgen"], e:"Den Homo sapiens gibt es erst seit ca. 300.000 Jahren." } }
+        f:{q:"Wann erscheint der Mensch auf der 24-Stunden-Uhr?",a:["Wenige Sekunden vor Mitternacht","Um 12 Uhr mittags","Früh am Morgen"],e:"Den Homo sapiens gibt es erst seit ca. 300.000 Jahren.",w:["Um 12 Uhr mittags gab es nur Einzeller im Meer.","Früh am Morgen war die Erde noch glühend heiß – ohne Leben."]} }
     ] }
   ]
 });

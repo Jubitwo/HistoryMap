@@ -29,7 +29,8 @@ HM.epoche({
         merke:"Quellen stammen aus der Zeit selbst. Darstellungen (z. B. ein Schulbuch) wurden später über diese Zeit geschrieben.",
         wusst:"Auch dein Handyfoto von heute ist für Menschen in 200 Jahren eine Quelle!",
         begriffe:[["Quelle", "Spur aus der Vergangenheit"], ["Darstellung", "späterer Bericht über die Vergangenheit"]],
-        f:{ q:"Was ist eine Quelle?", a:["Eine Spur aus der Vergangenheit, z. B. ein Brief oder ein Werkzeug", "Ein Buch, das heute über die Römer geschrieben wurde", "Ein Film über Ritter aus dem Jahr 2020"], e:"Quellen stammen aus der Zeit, um die es geht." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Quelle oder Darstellung? Ordne zu.",links:"Material",rechts:"Art",paare:[["ein Brief aus dem Jahr 1916","Quelle: stammt aus der Zeit selbst"],["ein Schulbuch über das Mittelalter","Darstellung: später geschrieben"],["ein Film über die Römer (2019)","Darstellung: heute gemacht"],["eine römische Münze","Quelle: Überrest aus der Zeit"]]},
+        f:{q:"Was ist eine Quelle?",a:["Eine Spur aus der Vergangenheit, z. B. ein Brief oder ein Werkzeug","Ein Buch, das heute über die Römer geschrieben wurde","Ein Film über Ritter aus dem Jahr 2020"],e:"Quellen stammen aus der Zeit, um die es geht.",w:["Ein heutiges Buch über die Römer ist eine Darstellung – jemand hat es später geschrieben.","Ein Film von 2020 ist eine Darstellung, keine Spur aus der Vergangenheit."]} },
       { t:"Quellenarten",
         bp:"3.1.1",
         figur:"archivar",
@@ -45,7 +46,7 @@ HM.epoche({
         merke:"Sach-, Schrift-, Bild- und mündliche Quellen – frage immer: Wer? Wann? Warum?",
         begriffe:[["Zeitzeuge", "Mensch, der etwas selbst erlebt hat"], ["Archäologie", "Wissenschaft, die Funde aus dem Boden untersucht"]],
         aufgabe:{typ:"zuordnen",auftrag:"Ordne jedem Fund die richtige Quellenart zu.",paare:[["Faustkeil aus Stein","Sachquelle"],["Tagebuch eines Soldaten","Schriftquelle"],["Foto vom Mauerfall","Bildquelle"],["Interview mit deiner Oma","mündliche Quelle"]]},
-        f:{ q:"Ein Faustkeil aus der Steinzeit ist eine …", a:["Sachquelle", "Schriftquelle", "mündliche Quelle"], e:"Gegenstände sind Sachquellen." } },
+        f:{q:"Ein Faustkeil aus der Steinzeit ist eine …",a:["Sachquelle","Schriftquelle","mündliche Quelle"],e:"Gegenstände sind Sachquellen.",w:["Eine Schriftquelle ist ein Text. Ein Faustkeil ist ein Gegenstand.","Mündliche Quellen sind Erzählungen. Ein Faustkeil kann nicht erzählen."]} },
       { t:"Zeitrechnung",
         bp:"3.1.1",
         figur:"moench",
@@ -62,7 +63,7 @@ HM.epoche({
         wusst:"Andere Kulturen zählen anders: Der islamische Kalender beginnt 622 n. Chr., der jüdische mit der Erschaffung der Welt nach biblischer Überlieferung.",
         begriffe:[["v. Chr.", "vor Christi Geburt"], ["Jahrhundert", "100 Jahre"]],
         aufgabe:{typ:"zuordnen",auftrag:"Zu welchem Jahrhundert gehört das Jahr?",paare:[["1492","15. Jahrhundert"],["800","9. Jahrhundert"],["1989","20. Jahrhundert"],["44 v. Chr.","1. Jahrhundert v. Chr."]]},
-        f:{ q:"Was war früher?", a:["753 v. Chr.", "500 v. Chr.", "10 n. Chr."], e:"Vor Christus zählt man rückwärts – die größere Zahl ist früher." } },
+        f:{q:"Was war früher?",a:["753 v. Chr.","500 v. Chr.","10 n. Chr."],e:"Vor Christus zählt man rückwärts – die größere Zahl ist früher.",w:["Vor Christus zählt man rückwärts: 500 v. Chr. liegt näher an Christi Geburt als 753 v. Chr.","10 n. Chr. liegt nach Christi Geburt – also später."]} },
       { t:"Epochen – warum teilt man ein?",
         bp:"3.1.0",
         figur:"lehrerin",
@@ -77,7 +78,8 @@ HM.epoche({
           "Epochengrenzen gelten nicht überall gleichzeitig. Als in Ägypten schon Pyramiden standen, lebten die Menschen bei uns noch in der Jungsteinzeit."],
         merke:"Achte an jedem Zeittor darauf: Was beendet die alte Epoche – und was beginnt die neue?",
         begriffe:[["Epoche", "Zeitabschnitt mit typischen Merkmalen"], ["Wendepunkt", "Ereignis, das vieles verändert"]],
-        f:{ q:"Wer hat die Grenzen der Epochen festgelegt?", a:["Historiker später im Rückblick", "Die Menschen, die damals lebten", "Die Könige des Mittelalters"], e:"Epochengrenzen sind eine nachträgliche Einteilung." } }
+        aufgabe:{typ:"zuordnen",auftrag:"Welcher Wendepunkt beendet welche Epoche?",links:"Epoche",rechts:"Wendepunkt am Ende",paare:[["Antike","Untergang Westroms (476)"],["Mittelalter","Buchdruck und Entdeckung Amerikas (um 1500)"],["Weimarer Republik","Hitler wird Reichskanzler (1933)"]]},
+        f:{q:"Wer hat die Grenzen der Epochen festgelegt?",a:["Historiker später im Rückblick","Die Menschen, die damals lebten","Die Könige des Mittelalters"],e:"Epochengrenzen sind eine nachträgliche Einteilung.",w:["Die Menschen im Mittelalter wussten nicht, dass sie „im Mittelalter“ leben – den Namen gab man später.","Könige legten keine Epochen fest. Historiker teilen die Geschichte im Rückblick ein."]} }
     ] }
   ]
 });

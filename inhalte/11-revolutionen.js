@@ -28,7 +28,7 @@ HM.epoche({
           "Frankreich hatte rund 28 Millionen Einwohner. Der Staat war hoch verschuldet, auch weil er den amerikanischen Unabhängigkeitskrieg unterstützt hatte. Nach einer Missernte 1788 stieg der Brotpreis so stark, dass arme Familien den Großteil ihres Lohns für Brot ausgaben.",
           "1789 schrieben die Menschen ihre Klagen in Beschwerdehefte (Cahiers de doléances) – eine wichtige Quelle für Historiker."],
         aufgabe:{typ:"ursache",auftrag:"Warum kam es 1789 zur Revolution? Ordne zu.",links:"Ursache",rechts:"Folge",paare:[["Der Staat ist hoch verschuldet","Der König beruft die Generalstände ein"],["Missernte, das Brot wird sehr teuer","Hunger und Wut in Paris"],["Ideen der Aufklärung","Forderung nach Freiheit und Gleichheit"],["Adel und Klerus zahlen kaum Steuern","Der dritte Stand fühlt sich ungerecht behandelt"]]},
-        f:{ q:"Wer zahlte im Ancien Régime fast alle Steuern?", a:["Der Dritte Stand", "Der Adel", "Der Klerus"], e:"Adel und Klerus waren weitgehend befreit." } },
+        f:{q:"Wer zahlte im Ancien Régime fast alle Steuern?",a:["Der Dritte Stand","Der Adel","Der Klerus"],e:"Adel und Klerus waren weitgehend befreit.",w:["Der Adel war fast steuerfrei.","Der Klerus (die Geistlichen) war fast steuerfrei."]} },
       { t:"1789 – die Revolution beginnt",
         z:"1789",
         bp:"3.2.3",
@@ -44,7 +44,7 @@ HM.epoche({
           "Am 5. Oktober 1789 zogen Tausende Frauen nach Versailles, forderten Brot und brachten die Königsfamilie nach Paris. Olympe de Gouges wurde 1793 hingerichtet – auch, weil sie die Revolutionsführer kritisierte."],
         merke:"Freiheit, Gleichheit, Brüderlichkeit – die Menschenrechte von 1789 gelten als Grundlage moderner Verfassungen.",
         aufgabe:{typ:"quelle",auftrag:"Lies den ersten Artikel der Erklärung der Menschen- und Bürgerrechte.",quelle:"Die Menschen werden frei und gleich an Rechten geboren und bleiben es. Soziale Unterschiede dürfen nur auf dem gemeinsamen Nutzen beruhen.",herkunft:"Erklärung der Menschen- und Bürgerrechte, Artikel 1, Paris, 26. August 1789 (übersetzt)",fragen:[{q:"Gegen welche Ordnung richtet sich dieser Artikel?",a:["Gegen die Ständegesellschaft mit Vorrechten für Adel und Klerus","Gegen die Demokratie","Gegen die Menschenrechte"],e:"Bisher bestimmte die Geburt über die Rechte eines Menschen."},{q:"Wer war 1789 mit „den Menschen“ vor allem gemeint?",a:["Männer – Olympe de Gouges forderte 1791 dieselben Rechte für Frauen","Alle Menschen weltweit, auch Sklaven in den Kolonien","Nur Adlige"],e:"Gleiche Rechte für Frauen und das Ende der Sklaverei mussten erst noch erkämpft werden."}]},
-        f:{ q:"Welches Ereignis gilt als Beginn der Revolution?", a:["Sturm auf die Bastille am 14. Juli 1789", "Krönung Napoleons", "Die Kaiserkrönung Karls des Großen"], e:"Der 14. Juli ist heute Frankreichs Nationalfeiertag." } },
+        f:{q:"Welches Ereignis gilt als Beginn der Revolution?",a:["Sturm auf die Bastille am 14. Juli 1789","Krönung Napoleons","Die Kaiserkrönung Karls des Großen"],e:"Der 14. Juli ist heute Frankreichs Nationalfeiertag.",w:["Napoleon krönte sich erst 1804.","Karl der Große wurde 800 gekrönt – das war im Mittelalter."]} },
       { t:"Republik und Terror",
         z:"1791–1794",
         bp:"3.2.3",
@@ -58,7 +58,8 @@ HM.epoche({
         mehr:[
           "Ab 1792 führte Frankreich Krieg gegen Österreich und Preußen. Der Wohlfahrtsausschuss ließ Verdächtige ohne faire Verfahren verurteilen; 1793/94 wurden rund 17.000 Menschen offiziell zum Tode verurteilt.",
           "Die Revolution brachte aber auch dauerhafte Neuerungen: das metrische System (Meter, Kilogramm), die Zivilehe und 1794 die Abschaffung der Sklaverei in den Kolonien – die Napoleon 1802 wieder einführte."],
-        f:{ q:"Was geschah 1793 mit König Ludwig XVI.?", a:["Er wurde hingerichtet", "Er wurde Kaiser", "Er floh nach Amerika und blieb dort König"], e:"Er wurde mit der Guillotine hingerichtet." } }
+        aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse der Revolution.",items:["Sturm auf die Bastille (1789)","Verfassung mit begrenzter Macht des Königs (1791)","Frankreich wird Republik (1792)","Hinrichtung Ludwigs XVI. (1793)","Sturz Robespierres (1794)","Napoleon übernimmt die Macht (1799)"]},
+        f:{q:"Was geschah 1793 mit König Ludwig XVI.?",a:["Er wurde hingerichtet","Er wurde Kaiser","Er floh nach Amerika und blieb dort König"],e:"Er wurde mit der Guillotine hingerichtet.",w:["Kaiser wurde 1804 Napoleon, nicht Ludwig XVI.","Ludwig XVI. wurde auf der Flucht gefasst und 1793 hingerichtet."]} }
     ] },
   { nr:2, titel:"Napoleon und Restauration",
     ziel:"Ich kann erklären, wie Napoleon Südwestdeutschland veränderte und was nach 1815 geschah.",
@@ -77,7 +78,8 @@ HM.epoche({
           "Napoleon ordnete den Südwesten neu: Kleine Herrschaften, Reichsstädte und Klöster wurden aufgelöst und Baden oder Württemberg zugeschlagen. Baden wurde etwa viermal so groß wie vorher.",
           "Dafür mussten die Länder Soldaten stellen: Von rund 15.000 Württembergern, die 1812 nach Russland zogen, kehrten nur wenige Hundert zurück. Der Code civil galt in Baden als „Badisches Landrecht“ bis 1900."],
         wusst:"Ohne Napoleon gäbe es die Länder Baden und Württemberg in dieser Form nicht.",
-        f:{ q:"Was wurde Württemberg 1806 durch Napoleon?", a:["Ein Königreich", "Eine römische Provinz", "Eine Republik"], e:"Herzog Friedrich wurde König von Württemberg." } },
+        aufgabe:{typ:"ursache",auftrag:"Wie veränderte Napoleon den Südwesten?",links:"Ursache",rechts:"Folge",paare:[["Napoleon belohnt verbündete Fürsten","Württemberg wird Königreich, Baden Großherzogtum"],["Kleine Herrschaften und Klöster werden aufgelöst","Baden und Württemberg werden viel größer"],["Code civil","Gleichheit vor dem Gesetz"],["Rheinbund 1806","Ende des Heiligen Römischen Reiches"]]},
+        f:{q:"Was wurde Württemberg 1806 durch Napoleon?",a:["Ein Königreich","Eine römische Provinz","Eine Republik"],e:"Herzog Friedrich wurde König von Württemberg.",w:["Die Römer herrschten fast 2000 Jahre früher.","Württemberg wurde erst 1918 eine Republik."]} },
       { t:"Wiener Kongress und Vormärz",
         z:"1815–1848",
         bp:"3.2.4",
@@ -92,7 +94,8 @@ HM.epoche({
           "Österreichs Staatskanzler Metternich wollte Revolutionen verhindern. Mit den Karlsbader Beschlüssen (1819) wurden Zeitungen zensiert, Universitäten überwacht und Burschenschaften verboten.",
           "Baden (1818) und Württemberg (1819) bekamen aber schon früh Verfassungen mit gewählten Landtagen. Viele Bürger zogen sich ins Private zurück – diese Zeit nennt man auch Biedermeier."],
         begriffe:[["Restauration", "Wiederherstellung der alten Ordnung"], ["Zensur", "staatliche Kontrolle von Zeitungen und Büchern"]],
-        f:{ q:"Was forderten die Menschen beim Hambacher Fest?", a:["Einheit und Freiheit für Deutschland", "Die Rückkehr Napoleons", "Mehr Macht für die Fürsten"], e:"Schwarz-Rot-Gold als Zeichen für Einheit und Freiheit." } }
+        aufgabe:{typ:"perspektive",auftrag:"Zwei Stimmen nach 1815 (sinngemäß).",sichten:[["Fürst Metternich, österreichischer Staatskanzler","Ruhe und Ordnung sind das Wichtigste. Die alten Herrscher müssen zurück, Zeitungen müssen kontrolliert werden."],["Ein Student beim Hambacher Fest 1832","Wir wollen ein einiges Deutschland, Pressefreiheit und eine Verfassung, in der das Volk mitbestimmt!"]],frage:"Welche Ziele hatten die beiden? Warum kam es 1848 schließlich zur Revolution?"},
+        f:{q:"Was forderten die Menschen beim Hambacher Fest?",a:["Einheit und Freiheit für Deutschland","Die Rückkehr Napoleons","Mehr Macht für die Fürsten"],e:"Schwarz-Rot-Gold als Zeichen für Einheit und Freiheit.",w:["Napoleon war 1815 besiegt – das wollte in Hambach niemand.","Die Fürsten hatten schon viel Macht – das Volk wollte mehr Mitbestimmung."]} }
     ] },
   { nr:3, titel:"1848 und die Reichsgründung",
     ziel:"Ich kann die Revolution von 1848/49 und die Reichsgründung 1871 vergleichen.",
@@ -112,7 +115,7 @@ HM.epoche({
           "In Baden floh daraufhin der Großherzog, Revolutionäre übernahmen die Regierung. Preußische Truppen schlugen den Aufstand nieder; nach dem Fall von Rastatt im Juli 1849 wurden Revolutionäre hingerichtet. Zehntausende wanderten aus, viele nach Amerika."],
         merke:"1848: Die Revolution scheiterte – aber die Grundrechte der Paulskirche wurden Vorbild für das Grundgesetz.",
         aufgabe:{typ:"reihenfolge",auftrag:"Ordne den Weg zur Revolution – das früheste zuerst.",items:["Wiener Kongress (1815)","Hambacher Fest (1832)","Märzrevolution (1848)","Verfassung der Paulskirche (1849)","Die Revolution endet in Rastatt (Juli 1849)"]},
-        f:{ q:"Wo tagte 1848 das erste deutsche Parlament?", a:["In der Paulskirche in Frankfurt", "Im Schloss Versailles", "In Rastatt"], e:"Frankfurter Nationalversammlung in der Paulskirche." } },
+        f:{q:"Wo tagte 1848 das erste deutsche Parlament?",a:["In der Paulskirche in Frankfurt","Im Schloss Versailles","In Rastatt"],e:"Frankfurter Nationalversammlung in der Paulskirche.",w:["Versailles liegt in Frankreich.","In Rastatt endete die Revolution 1849."]} },
       { t:"Reichsgründung 1871",
         z:"1864–1871",
         bp:"3.2.5",
@@ -126,7 +129,8 @@ HM.epoche({
         mehr:[
           "1866 siegte Preußen über Österreich, das danach aus Deutschland ausschied („kleindeutsche Lösung“). 1870 provozierte Bismarck mit der Emser Depesche Frankreich zur Kriegserklärung.",
           "Baden, Württemberg und Bayern kämpften an Preußens Seite. Frankreich musste Elsass-Lothringen abtreten – das belastete das Verhältnis beider Länder über Jahrzehnte."],
-        f:{ q:"Wo wurde das Deutsche Kaiserreich 1871 ausgerufen?", a:["Im Spiegelsaal von Versailles", "In der Paulskirche", "Auf der Wartburg"], e:"Eine Demütigung für Frankreich." } }
+        aufgabe:{typ:"zuordnen",auftrag:"1848 oder 1871? Vergleiche die beiden Wege zur Einheit.",links:"Merkmal",rechts:"Jahr",paare:[["Einheit „von unten“ durch das Volk","1848/49 (Paulskirche)"],["Einheit „von oben“ durch Fürsten und Militär","1871 (Reichsgründung)"],["gescheitert an den Fürsten","1848/49 (Ergebnis)"],["Kaiserproklamation in Versailles","1871 (Ort)"]]},
+        f:{q:"Wo wurde das Deutsche Kaiserreich 1871 ausgerufen?",a:["Im Spiegelsaal von Versailles","In der Paulskirche","Auf der Wartburg"],e:"Eine Demütigung für Frankreich.",w:["In der Paulskirche tagte 1848 das Parlament.","Auf der Wartburg trafen sich 1817 Studenten (Wartburgfest)."]} }
     ] }
   ]
 });

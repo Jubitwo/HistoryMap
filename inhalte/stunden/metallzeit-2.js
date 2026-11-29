@@ -21,6 +21,6 @@ HM.stunde("metallzeit", {
       merke: "Erz wird im Ofen geschmolzen, das Metall in Formen gegossen. Schmiede wurden zu wichtigen Spezialisten.",
       begriffe: [["Erz", "Gestein, das Metall enthält"], ["Verhüttung", "Metall aus Erz durch Hitze gewinnen"], ["Gussform", "Form, in die flüssiges Metall gegossen wird"]],
       aufgabe: { typ: "reihenfolge", auftrag: "Wie wurde aus Gestein ein Bronzebeil? Ordne die Schritte.", items: ["Erz im Bergwerk abbauen", "Erz zerkleinern", "Erz mit Holzkohle im Ofen erhitzen", "Kupfer und Zinn mischen", "Flüssige Bronze in die Gussform gießen", "Beil schleifen und schärfen"] },
-      f: { q: "Wie nennt man Gestein, in dem Metall steckt?", a: ["Erz", "Ton", "Ocker"], e: "Aus Erz wird durch Hitze Metall gewonnen." } }
+      f: {q:"Wie nennt man Gestein, in dem Metall steckt?",a:["Erz","Ton","Ocker"],e:"Aus Erz wird durch Hitze Metall gewonnen.",w:["Ton ist Erde zum Töpfern und enthält kein Metall.","Ocker ist farbige Erde für Malerei."]} }
   ]
 });

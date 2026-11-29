@@ -29,7 +29,7 @@ HM.epoche({
           "Schwächen waren: Der direkt gewählte Reichspräsident hatte mit Artikel 48 und dem Recht, den Reichstag aufzulösen, sehr viel Macht. Weil es keine Fünf-Prozent-Hürde gab, saßen viele kleine Parteien im Parlament – Regierungen zerbrachen oft."],
         merke:"1919: Frauenwahlrecht und erste demokratische Verfassung Deutschlands.",
         aufgabe:{typ:"quelle",auftrag:"Lies den Artikel aus der Weimarer Verfassung.",quelle:"Alle Deutschen sind vor dem Gesetze gleich. Männer und Frauen haben grundsätzlich dieselben staatsbürgerlichen Rechte und Pflichten.",herkunft:"Verfassung des Deutschen Reiches, Artikel 109, 11. August 1919",fragen:[{q:"Was war 1919 neu?",a:["Frauen hatten dieselben staatsbürgerlichen Rechte, z. B. das Wahlrecht","Der Kaiser bekam mehr Macht","Nur Adlige durften wählen"],e:"Seit 1918/19 durften Frauen in Deutschland wählen und gewählt werden."},{q:"Worauf weist das Wort „grundsätzlich“ hin?",a:["Es gab noch Ausnahmen – etwa im Familienrecht","Frauen hatten sogar mehr Rechte als Männer","Das Gesetz galt nicht"],e:"Volle Gleichberechtigung kam erst mit dem Grundgesetz 1949 und späteren Gesetzen."}]},
-        f:{ q:"Was gab es 1919 zum ersten Mal in Deutschland?", a:["Wahlrecht für Frauen", "Einen Kaiser", "Eine Mauer"], e:"Am 19. Januar 1919 wählten Frauen zum ersten Mal." } },
+        f:{q:"Was gab es 1919 zum ersten Mal in Deutschland?",a:["Wahlrecht für Frauen","Einen Kaiser","Eine Mauer"],e:"Am 19. Januar 1919 wählten Frauen zum ersten Mal.",w:["Der Kaiser hatte 1918 abgedankt – 1919 begann die Republik.","Eine Mauer gab es erst ab 1961 in Berlin."]} },
       { t:"Der Versailler Vertrag",
         z:"1919",
         bp:"3.2.7",
@@ -44,7 +44,8 @@ HM.epoche({
           "Deutschland verlor etwa 13 Prozent seines Gebiets, darunter Elsass-Lothringen und Westpreußen, sowie alle Kolonien. Das Heer durfte höchstens 100.000 Soldaten haben. 1921 wurden die Reparationen auf 132 Milliarden Goldmark festgelegt. Deutschland durfte nicht mitverhandeln – viele sprachen deshalb von einem „Diktat“.",
           "Rechtsextreme ermordeten Politiker, die für die Republik standen, etwa 1921 Matthias Erzberger, der aus Buttenhausen auf der Schwäbischen Alb stammte."],
         begriffe:[["Reparationen", "Zahlungen als Wiedergutmachung"]],
-        f:{ q:"Was war die „Dolchstoßlegende“?", a:["Eine Lüge, die Demokraten die Schuld an der Niederlage gab", "Ein Märchen der Brüder Grimm", "Ein Gesetz der Weimarer Verfassung"], e:"Sie schadete der Republik schwer." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Was bestimmte der Versailler Vertrag?",links:"Bereich",rechts:"Bestimmung",paare:[["Schuld","Artikel 231: Deutschland und seine Verbündeten sind schuld am Krieg"],["Gebiete","Elsass-Lothringen an Frankreich, Gebiete an Polen, alle Kolonien verloren"],["Heer","höchstens 100.000 Soldaten, keine Luftwaffe"],["Geld","hohe Reparationen an die Siegermächte"]]},
+        f:{q:"Was legte der Versailler Vertrag fest?",a:["Deutschland muss Gebiete abgeben, abrüsten und Reparationen zahlen","Deutschland bekommt neue Kolonien in Afrika","Deutschland wird wieder ein Kaiserreich"],e:"Artikel 231 gab Deutschland die Schuld am Krieg.",w:["Im Gegenteil: Deutschland verlor alle Kolonien.","Der Kaiser war schon abgesetzt; der Vertrag änderte die Staatsform nicht."]} },
       { t:"Krisenjahr 1923",
         z:"1923",
         bp:"3.2.7",
@@ -58,7 +59,8 @@ HM.epoche({
         mehr:[
           "Im Januar 1923 besetzten französische und belgische Truppen das Ruhrgebiet. Die Regierung rief zum passiven Widerstand auf und bezahlte die streikenden Arbeiter mit immer neu gedrucktem Geld. Im November 1923 war ein US-Dollar 4,2 Billionen Mark wert.",
           "Wer Ersparnisse hatte, verlor alles; wer Schulden hatte oder Häuser und Land besaß, profitierte. Beim Hitlerputsch am 9. November 1923 in München starben 16 Putschisten und 4 Polizisten."],
-        f:{ q:"Was bedeutete die Hyperinflation 1923?", a:["Das Geld verlor fast völlig seinen Wert", "Alle wurden reich", "Es gab kein Brot mehr zu kaufen"], e:"Ersparnisse wurden wertlos." } }
+        aufgabe:{typ:"ursache",auftrag:"Wie kam es zur Krise 1923?",links:"Ursache",rechts:"Folge",paare:[["Deutschland zahlt Reparationen nicht pünktlich","Frankreich besetzt das Ruhrgebiet"],["Die Regierung druckt immer mehr Geld","Hyperinflation: das Geld wird wertlos"],["Ersparnisse sind verloren","Viele verlieren das Vertrauen in die Republik"],["Neue Währung (Rentenmark)","Die Inflation endet im November 1923"]]},
+        f:{q:"Was bedeutete die Hyperinflation 1923?",a:["Das Geld verlor fast völlig seinen Wert","Alle wurden reich","Es gab kein Brot mehr zu kaufen"],e:"Ersparnisse wurden wertlos.",w:["Reich wurden nur wenige, z. B. Besitzer von Sachwerten. Die meisten verloren ihr Erspartes.","Brot gab es – aber es kostete über 200 Milliarden Mark."]} }
     ] },
   { nr:2, titel:"Aufschwung und Scheitern",
     ziel:"Ich kann die Goldenen Zwanziger beschreiben und erklären, warum die Weimarer Republik scheiterte.",
@@ -76,7 +78,8 @@ HM.epoche({
         mehr:[
           "Unter Außenminister Gustav Stresemann verbesserte sich das Verhältnis zu den Nachbarn: Der Dawes-Plan (1924) regelte die Reparationen neu, 1926 trat Deutschland dem Völkerbund bei. Ab 1923 sendete in Deutschland das Radio.",
           "In Stuttgart entstand 1927 die Weißenhofsiedlung mit moderner Architektur; zwei Häuser von Le Corbusier gehören heute zum Welterbe. Der Aufschwung hing aber an kurzfristigen Krediten aus den USA."],
-        f:{ q:"Was kam in den Zwanzigern neu auf?", a:["Radio und Kino", "Das Smartphone", "Der Buchdruck"], e:"Radio und Kino wurden zum Massenvergnügen." } },
+        aufgabe:{typ:"perspektive",auftrag:"Wie golden waren die Zwanziger? Zwei Stimmen um 1927 (sinngemäß).",sichten:[["Eine Angestellte in Berlin","Ich verdiene mein eigenes Geld, gehe ins Kino und zum Tanzen. So frei waren Frauen noch nie!"],["Ein Kleinbauer aus Oberschwaben","Von Jazz und Kino merke ich nichts. Die Preise für Milch sind niedrig, und wir haben Schulden."]],frage:"Waren die Zwanziger für alle „golden“? Begründe dein Urteil mit beiden Sichtweisen."},
+        f:{q:"Was kam in den Zwanzigern neu auf?",a:["Radio und Kino","Das Smartphone","Der Buchdruck"],e:"Radio und Kino wurden zum Massenvergnügen.",w:["Das Smartphone gibt es erst seit 2007.","Der Buchdruck wurde um 1450 erfunden."]} },
       { t:"Weltwirtschaftskrise und Ende",
         z:"1929–1933",
         bp:"3.2.7",
@@ -92,7 +95,7 @@ HM.epoche({
           "Die NSDAP stieg von 2,6 Prozent (1928) auf 37,3 Prozent (Juli 1932). Hitler kam nicht durch eine absolute Mehrheit an die Macht, sondern weil konservative Politiker um Hindenburg glaubten, ihn lenken zu können."],
         merke:"Die Republik scheiterte an Krisen, an ihren Feinden – und weil zu wenige sie verteidigten.",
         aufgabe:{typ:"ursache",auftrag:"Warum scheiterte die Republik? Ordne zu.",links:"Ursache",rechts:"Folge",paare:[["Börsencrash in New York 1929","Firmen gehen pleite, Millionen werden arbeitslos"],["Not und Arbeitslosigkeit","Viele wählen Parteien gegen die Demokratie"],["Regieren mit Notverordnungen des Reichspräsidenten","Der Reichstag verliert an Macht"]]},
-        f:{ q:"Wie viele Arbeitslose gab es 1932 etwa?", a:["Rund 6 Millionen", "Rund 6000", "Keine"], e:"Massenarbeitslosigkeit trieb Wähler zu radikalen Parteien." } }
+        f:{q:"Wie viele Arbeitslose gab es 1932 etwa?",a:["Rund 6 Millionen","Rund 6000","Keine"],e:"Massenarbeitslosigkeit trieb Wähler zu radikalen Parteien.",w:["Es waren Millionen – rund ein Drittel der Arbeitnehmer.","Gerade die Arbeitslosigkeit war das Hauptproblem."]} }
     ] }
   ]
 });

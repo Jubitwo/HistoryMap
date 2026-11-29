@@ -29,7 +29,8 @@ HM.epoche({
           "Sichere Spuren von Feuernutzung sind etwa eine Million Jahre alt. Feuer entzünden konnte man später, indem man Feuerstein auf Schwefelkies (Pyrit) schlug und die Funken mit Zunder auffing."],
         merke:"Feuer veränderte alles: Wärme, Schutz, gekochtes Essen und Gemeinschaft am Lagerfeuer.",
         begriffe:[["Faustkeil", "handlicher, zugeschlagener Stein für viele Arbeiten"]],
-        f:{ q:"Wofür nutzten Menschen das Feuer NICHT?", a:["Zum Schmieden von Eisen", "Zum Wärmen", "Zum Schutz vor Tieren"], e:"Eisen konnten Menschen erst viel später verarbeiten." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Wofür nutzten die Menschen was?",links:"Werkzeug / Hilfsmittel",rechts:"Nutzen",paare:[["Faustkeil","Schneiden, Schaben, Hacken"],["Feuer","Wärme, Licht, Schutz, Garen"],["Knochennadel","Kleidung aus Fell nähen"],["Speer","Jagd auf große Tiere"]]},
+        f:{q:"Wofür nutzten Menschen das Feuer NICHT?",a:["Zum Schmieden von Eisen","Zum Wärmen","Zum Schutz vor Tieren"],e:"Eisen konnten Menschen erst viel später verarbeiten.",w:["Doch: Feuer wärmte die Menschen.","Doch: Feuer hielt wilde Tiere fern."]} },
       { t:"Jäger und Sammler",
         z:"ca. 2,6 Mio. Jahre bis 10.000 v. Chr.",
         bp:"3.1.2",
@@ -46,7 +47,7 @@ HM.epoche({
         merke:"Altsteinzeit = Jäger und Sammler, die als Nomaden umherziehen.",
         begriffe:[["Nomade", "Mensch ohne festen Wohnort"]],
         aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken. Tippe zuerst auf ein Wort unten.",text:"In der Altsteinzeit lebten die Menschen als [Jäger] und [Sammler]. Sie zogen den Tieren hinterher und hatten keinen festen Wohnort – sie waren [Nomaden]. Ihre Werkzeuge stellten sie aus [Stein], Knochen und Holz her.",extra:["Bauern","Metall","sesshaft"]},
-        f:{ q:"Warum zogen die Menschen umher?", a:["Sie folgten den Tierherden und der Nahrung", "Sie wollten neue Länder entdecken", "Ihre Häuser waren zu klein"], e:"Die Nahrung bestimmte den Lagerplatz." } },
+        f:{q:"Warum zogen die Menschen umher?",a:["Sie folgten den Tierherden und der Nahrung","Sie wollten neue Länder entdecken","Ihre Häuser waren zu klein"],e:"Die Nahrung bestimmte den Lagerplatz.",w:["Sie zogen nicht aus Abenteuerlust umher, sondern um Nahrung zu finden.","Sie hatten keine festen Häuser, sondern Zelte und Unterstände."]} },
       { t:"Leben in der Eiszeit",
         z:"bis ca. 10.000 v. Chr.",
         bp:"3.1.2",
@@ -61,7 +62,8 @@ HM.epoche({
           "Auf dem Höhepunkt der letzten Kaltzeit vor rund 20.000 Jahren war es weltweit im Schnitt etwa 5 bis 6 Grad kälter als heute. Der Meeresspiegel lag rund 120 Meter tiefer, weil viel Wasser im Eis gebunden war – man konnte von Frankreich nach England laufen.",
           "Jäger nutzten Speere und Speerschleudern, gegen Ende der Altsteinzeit auch Pfeil und Bogen. In den Höhlen der Alb fand man Knochen von Mammuts, Wildpferden und Rentieren, die die Menschen gejagt hatten."],
         wusst:"Mit Nadeln aus Knochen nähten Menschen schon vor über 30.000 Jahren passgenaue Fellkleidung.",
-        f:{ q:"Welches Tier lebte in der Eiszeit in Europa?", a:["Mammut", "Dinosaurier", "Kamel"], e:"Mammuts lebten in der Eiszeit." } }
+        aufgabe:{typ:"zuordnen",auftrag:"Was machten die Menschen aus dem Rentier?",links:"Teil des Tieres",rechts:"Verwendung",paare:[["Fleisch","Nahrung"],["Fell","Kleidung und Zeltwände"],["Knochen","Nadeln und Werkzeuge"],["Geweih","Speerspitzen"]]},
+        f:{q:"Welches Tier lebte in der Eiszeit in Europa?",a:["Mammut","Dinosaurier","Kamel"],e:"Mammuts lebten in der Eiszeit.",w:["Dinosaurier starben 66 Millionen Jahre vor der Eiszeit aus.","Kamele lebten in der Eiszeit nicht in Europa – es war viel zu kalt."]} }
     ] },
   { nr:2, titel:"Neandertaler, Homo sapiens und Eiszeitkunst",
     ziel:"Ich kann Neandertaler und Homo sapiens vergleichen und die Eiszeitkunst der Schwäbischen Alb einordnen.",
@@ -80,7 +82,8 @@ HM.epoche({
           "Neandertaler waren kräftig gebaut und hatten ein ebenso großes Gehirn wie wir. Sie bestatteten manchmal ihre Toten, stellten Birkenpech als Klebstoff her und pflegten Kranke – das zeigen verheilte Knochenbrüche.",
           "Warum sie vor etwa 40.000 Jahren ausstarben, ist nicht ganz geklärt: Wahrscheinlich wirkten Klimaschwankungen, kleine Gruppen und die Konkurrenz mit dem Homo sapiens zusammen. Für die Entschlüsselung des Neandertaler-Erbguts erhielt Svante Pääbo 2022 den Nobelpreis."],
         merke:"Wir alle sind Homo sapiens.",
-        f:{ q:"Woher kam der Homo sapiens?", a:["Aus Afrika", "Aus dem Neandertal", "Aus Asien"], e:"Homo sapiens entstand in Afrika." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Neandertaler oder Homo sapiens?",links:"Merkmal",rechts:"Menschenart",paare:[["entstand vor ca. 300.000 Jahren in Afrika","Homo sapiens"],["lebte schon lange in Europa, gut an Kälte angepasst","Neandertaler"],["Fundort 1856 bei Düsseldorf gab den Namen","Neandertaler (Namensgeber)"],["Das sind wir heute","Homo sapiens (heute)"]]},
+        f:{q:"Woher kam der Homo sapiens?",a:["Aus Afrika","Aus dem Neandertal","Aus Asien"],e:"Homo sapiens entstand in Afrika.",w:["Im Neandertal fand man Knochen des Neandertalers, nicht des Homo sapiens.","Der Homo sapiens entstand in Afrika und wanderte dann nach Asien und Europa."]} },
       { t:"Eiszeitkunst auf der Schwäbischen Alb",
         z:"vor ca. 40.000 Jahren",
         bp:"3.1.2 + Landeskunde",
@@ -97,7 +100,7 @@ HM.epoche({
         merke:"Die ältesten Musikinstrumente der Welt stammen von der Schwäbischen Alb!",
         wusst:"Der Löwenmensch ist etwa 31 cm groß und halb Mensch, halb Löwe – vielleicht ein Wesen aus dem Glauben der Menschen.",
         aufgabe:{typ:"quelle",auftrag:"Untersuche die Sachquelle.",quelle:"Eine etwa 31 cm hohe Figur aus Mammut-Elfenbein: Der Körper ist der eines Menschen, der Kopf der eines Höhlenlöwen. Gefunden 1939 in der Höhle Hohlenstein-Stadel im Lonetal, etwa 40.000 Jahre alt.",herkunft:"Beschreibung des „Löwenmenschen“, heute im Museum Ulm",fragen:[{q:"Welche Art von Quelle ist der Löwenmensch?",a:["Eine Sachquelle","Eine Schriftquelle","Eine mündliche Quelle"],e:"Er ist ein Gegenstand aus der Zeit selbst."},{q:"Was kann man aus der Figur über die Menschen damals schließen?",a:["Sie hatten Fantasie und vermutlich religiöse Vorstellungen","Sie konnten schon schreiben","Sie lebten als Bauern in Dörfern"],e:"Ein Mischwesen gibt es nicht in der Natur – es entstand im Kopf der Menschen."}]},
-        f:{ q:"Was wurde auf der Schwäbischen Alb gefunden?", a:["Der Löwenmensch und Flöten aus Knochen", "Die Pyramiden von Gizeh", "Die ersten Fahrräder"], e:"Die Alb-Höhlen sind UNESCO-Welterbe." } }
+        f:{q:"Was wurde auf der Schwäbischen Alb gefunden?",a:["Der Löwenmensch und Flöten aus Knochen","Die Pyramiden von Gizeh","Die ersten Fahrräder"],e:"Die Alb-Höhlen sind UNESCO-Welterbe.",w:["Die Pyramiden stehen in Ägypten.","Das Fahrrad wurde erst 1817 erfunden."]} }
     ] }
   ]
 });

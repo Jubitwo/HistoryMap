@@ -20,6 +20,7 @@ HM.stunde("gegenwart", {
       ],
       merke: "Élysée-Vertrag 1963 (Adenauer und de Gaulle): Aus den „Erbfeinden“ Deutschland und Frankreich wurden Partner – Grundlage der europäischen Einigung.",
       begriffe: [["Erbfeindschaft", "lang andauernde Feindschaft zwischen zwei Völkern"], ["Aussöhnung", "Versöhnung nach einem Konflikt"], ["Partnerstadt", "Freundschaft zwischen Städten verschiedener Länder"]],
-      f: { q: "Wer unterzeichnete 1963 den Élysée-Vertrag?", a: ["Konrad Adenauer und Charles de Gaulle", "Bismarck und Napoleon", "Hitler und Stalin"], e: "Seitdem gilt die deutsch-französische Freundschaft als Motor Europas." } }
+      aufgabe:{typ:"reihenfolge",auftrag:"Vom Krieg zur Freundschaft: Ordne.",items:["Deutsch-Französischer Krieg (1870/71)","Erster Weltkrieg (1914–1918)","Zweiter Weltkrieg (1939–1945)","Montanunion: Kohle und Stahl gemeinsam (1951)","Élysée-Vertrag (1963)"]},
+      f: {q:"Wer unterzeichnete 1963 den Élysée-Vertrag?",a:["Konrad Adenauer und Charles de Gaulle","Bismarck und Napoleon","Hitler und Stalin"],e:"Seitdem gilt die deutsch-französische Freundschaft als Motor Europas.",w:["Bismarck und Napoleon III. waren Gegner im Krieg 1870/71.","Hitler und Stalin schlossen 1939 einen Pakt – mit Frankreich hat das nichts zu tun."]} }
   ]
 });

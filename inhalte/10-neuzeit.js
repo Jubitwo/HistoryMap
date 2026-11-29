@@ -28,7 +28,8 @@ HM.epoche({
           "Die Renaissance begann in reichen Handelsstädten Italiens wie Florenz, wo Familien wie die Medici Künstler förderten. Künstler entwickelten die Zentralperspektive, mit der Bilder räumlich wirken. Leonardo malte die Mona Lisa, Michelangelo die Decke der Sixtinischen Kapelle.",
           "Galileo Galilei musste 1633 vor einem Kirchengericht seine Lehre widerrufen. Erst 1992 erklärte die katholische Kirche, dass das Urteil ein Fehler war."],
         begriffe:[["Renaissance", "Wiedergeburt der Antike"], ["Humanismus", "der Mensch im Mittelpunkt"]],
-        f:{ q:"Was behauptete Kopernikus?", a:["Die Sonne steht im Mittelpunkt, nicht die Erde", "Die Erde ist eine Scheibe", "Der Mond ist aus Käse"], e:"Das heliozentrische Weltbild." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Mittelalter oder Renaissance? Ordne die Denkweisen zu.",links:"Denkweise",rechts:"Epoche",paare:[["Was die Kirche lehrt, wird nicht in Frage gestellt.","typisch Mittelalter"],["Man beobachtet und prüft selbst.","typisch Renaissance"],["Vorbild sind die Antike und der Mensch.","Renaissance: Humanismus"],["Bilder zeigen vor allem Heilige auf Goldgrund.","Mittelalter: Kunst"]]},
+        f:{q:"Was behauptete Kopernikus?",a:["Die Sonne steht im Mittelpunkt, nicht die Erde","Die Erde ist eine Scheibe","Der Mond ist aus Käse"],e:"Das heliozentrische Weltbild.",w:["Dass die Erde eine Kugel ist, wussten Gelehrte schon seit der Antike.","Das ist ein Scherz – Kopernikus ging es um die Bahnen der Planeten."]} },
       { t:"Der Buchdruck",
         z:"um 1450",
         bp:"3.2.2",
@@ -44,7 +45,7 @@ HM.epoche({
           "Um 1500 gab es schon in über 250 Städten Europas Druckereien. Ohne den Buchdruck hätte sich die Reformation nicht so schnell verbreitet."],
         merke:"Buchdruck = Medienrevolution: Wissen ist nicht mehr nur für Mönche und Reiche.",
         aufgabe:{typ:"ursache",auftrag:"Was folgt woraus?",links:"Ursache",rechts:"Folge",paare:[["Buchdruck mit beweglichen Lettern","Bücher werden schneller und billiger hergestellt"],["Billigere Bücher und Flugschriften","Mehr Menschen lernen lesen"],["Luthers Schriften werden gedruckt","Seine Ideen verbreiten sich in wenigen Wochen"]]},
-        f:{ q:"Was war das Neue an Gutenbergs Erfindung?", a:["Bewegliche, wiederverwendbare Lettern", "Papier", "Tinte"], e:"Papier kannte man schon aus China." } },
+        f:{q:"Was war das Neue an Gutenbergs Erfindung?",a:["Bewegliche, wiederverwendbare Lettern","Papier","Tinte"],e:"Papier kannte man schon aus China.",w:["Papier gab es schon lange – es kam aus China.","Tinte gab es schon im Altertum."]} },
       { t:"Das Osmanische Reich",
         z:"ab 1453",
         bp:"3.2.2",
@@ -58,7 +59,8 @@ HM.epoche({
         mehr:[
           "Sultan Mehmed II. eroberte Konstantinopel 1453 nach einer Belagerung mit riesigen Kanonen. Die Hagia Sophia wurde zur Moschee. Unter Süleyman dem Prächtigen (1520–1566) erreichte das Reich seine größte Macht.",
           "Im Osmanischen Reich lebten Muslime, Christen und Juden. Nicht-Muslime durften ihre Religion ausüben, hatten aber weniger Rechte. 1683 scheiterte eine zweite Belagerung Wiens."],
-        f:{ q:"Welche Stadt eroberten die Osmanen 1453?", a:["Konstantinopel", "Rom", "Paris"], e:"Konstantinopel, heute Istanbul." } },
+        aufgabe:{typ:"ursache",auftrag:"Warum suchten die Europäer einen Seeweg nach Asien?",links:"Ursache",rechts:"Folge",paare:[["Die Osmanen erobern 1453 Konstantinopel","Das Oströmische Reich endet"],["Die Osmanen kontrollieren die Handelswege","Gewürze werden in Europa sehr teuer"],["Gewürze sind teuer und begehrt","Europäer suchen einen Seeweg nach Indien"]]},
+        f:{q:"Welche Stadt eroberten die Osmanen 1453?",a:["Konstantinopel","Rom","Paris"],e:"Konstantinopel, heute Istanbul.",w:["Rom eroberten die Osmanen nie.","Paris eroberten die Osmanen nie."]} },
       { t:"Entdeckungen und Eroberungen",
         z:"ab 1492",
         bp:"3.2.2",
@@ -75,7 +77,7 @@ HM.epoche({
         merke:"„Entdeckung“ aus europäischer Sicht – Eroberung und Gewalt aus Sicht der Menschen in Amerika.",
         wusst:"Kartoffeln, Tomaten, Mais und Kakao kamen aus Amerika nach Europa.",
         aufgabe:{typ:"perspektive",auftrag:"Zwei Stimmen aus der Zeit um 1500 (sinngemäß wiedergegeben).",sichten:[["Christoph Kolumbus, Bordbuch 1492","Die Menschen hier sind freundlich und haben keine Waffen. Sie würden gute Diener abgeben und leicht Christen werden."],["Bartolomé de Las Casas, spanischer Mönch, 1552","Die Spanier haben die Menschen in diesen Ländern gequält, versklavt und getötet, nur um an Gold zu kommen."]],frage:"Entdeckung oder Eroberung? Beurteile, wie man die Ankunft der Europäer in Amerika bezeichnen sollte. Begründe."},
-        f:{ q:"Was wollte Kolumbus eigentlich erreichen?", a:["Indien auf dem Seeweg nach Westen", "Den Nordpol", "Afrika umrunden"], e:"Er hielt die Bewohner deshalb für „Indianer“." } }
+        f:{q:"Was wollte Kolumbus eigentlich erreichen?",a:["Indien auf dem Seeweg nach Westen","Den Nordpol","Afrika umrunden"],e:"Er hielt die Bewohner deshalb für „Indianer“.",w:["Zum Nordpol wollte Kolumbus nicht.","Afrika umrundete Vasco da Gama (1498)."]} }
     ] },
   { nr:2, titel:"Glaubensspaltung und Krieg",
     ziel:"Ich kann die Reformation, den Bauernkrieg und den Dreißigjährigen Krieg erklären.",
@@ -94,7 +96,8 @@ HM.epoche({
           "Luther lehrte: Der Mensch wird nicht durch gute Werke oder Geld gerettet, sondern allein durch Gottes Gnade und den Glauben; Grundlage ist allein die Bibel. 1521 sollte er auf dem Reichstag zu Worms vor Kaiser Karl V. widerrufen, weigerte sich aber.",
           "Über ihn wurde die Reichsacht verhängt. Kurfürst Friedrich der Weise ließ ihn zu seinem Schutz auf die Wartburg bringen, wo er das Neue Testament übersetzte. In Württemberg führte Herzog Ulrich 1534 die Reformation ein."],
         begriffe:[["Ablass", "Erlass von Sündenstrafen gegen Geld"], ["Reformation", "Erneuerung der Kirche"]],
-        f:{ q:"Was kritisierte Luther besonders?", a:["Den Verkauf von Ablassbriefen", "Den Buchdruck", "Die Entdeckung Amerikas"], e:"95 Thesen gegen den Ablasshandel." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Katholisch oder evangelisch? Ordne die Lehre zu.",links:"Aussage",rechts:"Konfession",paare:[["Der Papst ist das Oberhaupt der Kirche.","katholisch"],["Allein die Bibel zählt (sola scriptura).","evangelisch (Luther)"],["Gottesdienst und Bibel auf Deutsch","evangelisch: Muttersprache"],["Priester leben ehelos.","katholisch: Zölibat"]]},
+        f:{q:"Was kritisierte Luther besonders?",a:["Den Verkauf von Ablassbriefen","Den Buchdruck","Die Entdeckung Amerikas"],e:"95 Thesen gegen den Ablasshandel.",w:["Den Buchdruck nutzte Luther gerade, um seine Ideen zu verbreiten.","Mit der Entdeckung Amerikas hatte Luthers Kritik nichts zu tun."]} },
       { t:"Bauernkrieg 1525",
         z:"1524/25",
         bp:"3.2.2 + Landeskunde",
@@ -109,7 +112,7 @@ HM.epoche({
           "Die Zwölf Artikel wurden im März 1525 in Memmingen verfasst und tausendfach gedruckt. Sie gelten als eine der ersten schriftlichen Forderungen nach Freiheitsrechten in Europa.",
           "Luther stellte sich gegen die Aufständischen. Das Heer des Schwäbischen Bundes unter Georg Truchsess von Waldburg schlug die Bauernhaufen, etwa bei Böblingen im Mai 1525."],
         aufgabe:{typ:"quelle",auftrag:"Lies den Auszug aus den Forderungen der Bauern.",quelle:"Bisher war es Brauch, dass man uns als Leibeigene gehalten hat. Das ist zum Erbarmen, weil Christus uns alle mit seinem Blut erlöst hat. Darum ergibt sich aus der Heiligen Schrift, dass wir frei sind und frei sein wollen.",herkunft:"Zwölf Artikel, dritter Artikel, Memmingen 1525 (sinngemäß in heutigem Deutsch)",fragen:[{q:"Was fordern die Bauern in diesem Artikel?",a:["Das Ende der Leibeigenschaft","Die Abschaffung der Kirche","Einen neuen Kaiser"],e:"Leibeigene waren an ihren Herrn gebunden und unfrei."},{q:"Womit begründen die Bauern ihre Forderung?",a:["Mit der Bibel","Mit einem Gesetz des Kaisers","Mit ihrem Reichtum"],e:"Die Bauern beriefen sich – wie Luther – auf die Heilige Schrift."}]},
-        f:{ q:"Wie endete der Bauernkrieg?", a:["Die Fürsten schlugen die Bauern blutig nieder", "Die Bauern bekamen alle Rechte", "Die Bauern wurden Könige"], e:"Rund 70.000 Bauern kamen ums Leben." } },
+        f:{q:"Wie endete der Bauernkrieg?",a:["Die Fürsten schlugen die Bauern blutig nieder","Die Bauern bekamen alle Rechte","Die Bauern wurden Könige"],e:"Rund 70.000 Bauern kamen ums Leben.",w:["Die Bauern bekamen ihre Forderungen nicht – der Aufstand wurde niedergeschlagen.","Kein Bauer wurde König."]} },
       { t:"Dreißigjähriger Krieg",
         z:"1618–1648",
         bp:"3.2.2",
@@ -123,7 +126,8 @@ HM.epoche({
         mehr:[
           "Der Krieg begann 1618 mit dem Prager Fenstersturz: Protestantische Adlige warfen kaiserliche Beamte aus einem Fenster der Prager Burg. Bald griffen Dänemark, Schweden und Frankreich ein – es ging immer mehr um Macht statt um Glauben.",
           "Württemberg verlor nach der Schlacht bei Nördlingen 1634 weit über die Hälfte seiner Bevölkerung durch Gewalt, Hunger und Seuchen. Im Westfälischen Frieden wurden Katholiken, Lutheraner und Reformierte gleichgestellt."],
-        f:{ q:"Wie lange dauerte der Dreißigjährige Krieg?", a:["30 Jahre (1618–1648)", "3 Jahre", "100 Jahre"], e:"Der Name verrät es." } }
+        aufgabe:{typ:"ursache",auftrag:"Was folgte woraus?",links:"Ursache",rechts:"Folge",paare:[["Streit katholischer und protestantischer Fürsten","Krieg ab 1618"],["Armeen ernähren sich durch Plünderung","Dörfer werden zerstört, Menschen hungern"],["Hunger und Seuchen","In manchen Gegenden stirbt mehr als die Hälfte"],["Westfälischer Friede 1648","Konfessionen werden gleichberechtigt anerkannt"]]},
+        f:{q:"Wie lange dauerte der Dreißigjährige Krieg?",a:["30 Jahre (1618–1648)","3 Jahre","100 Jahre"],e:"Der Name verrät es.",w:["Der Name sagt es schon: dreißig Jahre.","Hundert Jahre dauerte ein anderer Krieg zwischen England und Frankreich."]} }
     ] },
   { nr:3, titel:"Absolutismus und Aufklärung",
     ziel:"Ich kann absolutistische Herrschaft beschreiben und die Gegenideen der Aufklärung erklären.",
@@ -142,7 +146,8 @@ HM.epoche({
           "Ludwig XIV. regierte 72 Jahre (1643–1715). Er holte den Adel an seinen Hof, damit dieser um seine Gunst wetteiferte statt ihn zu bekämpfen. Sein Minister Colbert förderte Manufakturen und den Export, um Geld in die Staatskasse zu bringen.",
           "Prunk, Schlossbauten und Kriege kosteten riesige Summen – die Schulden belasteten Frankreich noch lange. Herzog Eberhard Ludwig ließ ab 1704 das Schloss Ludwigsburg bauen, eines der größten Barockschlösser Deutschlands."],
         begriffe:[["absolut", "losgelöst, unbeschränkt"], ["Merkantilismus", "Wirtschaftspolitik: viel exportieren, wenig importieren"]],
-        f:{ q:"Welches Schloss in Baden-Württemberg ahmte Versailles nach?", a:["Ludwigsburg", "Burg Hohenzollern", "Heuneburg"], e:"Das Residenzschloss Ludwigsburg." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Worauf stützte der König seine Macht?",links:"Säule der Macht",rechts:"Erklärung",paare:[["stehendes Heer","Soldaten, auch im Frieden bezahlt"],["Beamte","verwalten das Land im Auftrag des Königs"],["Steuern","bezahlen Heer, Hof und Schlösser"],["Kirche","„König von Gottes Gnaden“"]]},
+        f:{q:"Welches Schloss in Baden-Württemberg ahmte Versailles nach?",a:["Ludwigsburg","Burg Hohenzollern","Heuneburg"],e:"Das Residenzschloss Ludwigsburg.",w:["Die Burg Hohenzollern ist eine mittelalterliche Burg (neu gebaut im 19. Jh.).","Die Heuneburg war eine Keltenstadt."]} },
       { t:"Aufklärung und Amerika",
         z:"18. Jahrhundert",
         bp:"3.2.3",
@@ -158,7 +163,7 @@ HM.epoche({
           "Nach dem Unabhängigkeitskrieg gaben sich die USA 1787 eine Verfassung mit Gewaltenteilung, die bis heute gilt. Doch die Freiheit galt nicht für alle: Die Sklaverei blieb in vielen Staaten erlaubt."],
         merke:"Gewaltenteilung: Gesetze machen (Legislative), ausführen (Exekutive), richten (Judikative) – getrennt!",
         aufgabe:{typ:"quelle",auftrag:"Lies den berühmten Satz des Philosophen Immanuel Kant.",quelle:"Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines anderen zu bedienen. Habe Mut, dich deines eigenen Verstandes zu bedienen!",herkunft:"Immanuel Kant: Beantwortung der Frage: Was ist Aufklärung? 1784 (leicht gekürzt)",fragen:[{q:"Was bedeutet „Unmündigkeit“ bei Kant?",a:["Sich nicht trauen, ohne Anleitung anderer selbst zu denken","Noch nicht volljährig sein","Nicht sprechen können"],e:"Gemeint ist: Man übernimmt einfach, was Autoritäten sagen."},{q:"Wozu fordert Kant die Menschen auf?",a:["Selbst zu denken und zu urteilen","Dem König zu gehorchen","Nur der Kirche zu glauben"],e:"„Sapere aude!“ – Wage, selbst zu denken."}]},
-        f:{ q:"Was forderte Montesquieu?", a:["Gewaltenteilung", "Absolutismus", "Ablasshandel"], e:"Getrennte Gewalten kontrollieren sich gegenseitig." } }
+        f:{q:"Was forderte Montesquieu?",a:["Gewaltenteilung","Absolutismus","Ablasshandel"],e:"Getrennte Gewalten kontrollieren sich gegenseitig.",w:["Absolutismus wollten die Aufklärer gerade überwinden.","Den Ablasshandel kritisierte Luther schon 1517."]} }
     ] }
   ]
 });

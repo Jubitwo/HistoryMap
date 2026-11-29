@@ -22,7 +22,7 @@ HM.stunde("mittelalter", {
       wusst: "Wikinger hatten keine Hörner an den Helmen – die wurden erst für Opern im 19. Jahrhundert erfunden.",
       begriffe: [["Skandinavien", "Dänemark, Norwegen, Schweden"], ["Haithabu", "großer Handelsort der Wikinger bei Schleswig"]],
       aufgabe: { typ: "perspektive", auftrag: "Zwei Sichtweisen auf die Wikinger (sinngemäß).", sichten: [["Ein englischer Mönch, 793", "Heiden aus dem Norden haben unser Kloster Lindisfarne verwüstet, Brüder getötet und die Schätze geraubt."], ["Ein Wikinger-Händler", "Wir bringen Pelze, Bernstein und Schwerter in fremde Länder und kaufen Silber und Seide. Wir sind Kaufleute und Seefahrer."]], frage: "Warum ist das Bild der Wikinger in den Quellen so unterschiedlich? Wer hat die meisten Berichte geschrieben, und was bedeutet das für unser Bild von ihnen?" },
-      f: { q: "Woher stammten die Wikinger?", a: ["Aus Skandinavien", "Aus Ägypten", "Aus Spanien"], e: "Heute Dänemark, Norwegen und Schweden." } },
+      f: {q:"Woher stammten die Wikinger?",a:["Aus Skandinavien","Aus Ägypten","Aus Spanien"],e:"Heute Dänemark, Norwegen und Schweden.",w:["Ägypten liegt in Afrika – die Wikinger kamen aus dem Norden.","Spanien überfielen die Wikinger zwar, sie stammten aber aus Skandinavien."]} },
     { t: "Seidenstraße und Mongolen",
       z: "ca. 1200 bis 1300",
       bp: "3.2.1",
@@ -39,6 +39,7 @@ HM.stunde("mittelalter", {
       ],
       merke: "Über die Seidenstraße kamen Waren, Erfindungen und Ideen aus Asien nach Europa – Marco Polo reiste bis nach China.",
       begriffe: [["Seidenstraße", "Netz von Handelswegen zwischen China und Europa"], ["Mongolen", "Reitervolk aus Zentralasien"], ["Dschingis Khan", "Gründer des Mongolenreichs (ca. 1162–1227)"]],
-      f: { q: "Was war die Seidenstraße?", a: ["Ein Netz von Handelswegen zwischen China und Europa", "Eine Straße in Rom", "Eine Burg in Frankreich"], e: "Auf ihr reisten Waren und Ideen." } }
+      aufgabe:{typ:"zuordnen",auftrag:"Was kam über die Seidenstraße nach Europa?",links:"Ware / Idee",rechts:"Herkunft",paare:[["Seide","China"],["Papier","China, über die arabische Welt"],["Gewürze wie Pfeffer","Indien und Südostasien"],["die Pest (1347)","Zentralasien, über Handelswege"]]},
+      f: {q:"Was war die Seidenstraße?",a:["Ein Netz von Handelswegen zwischen China und Europa","Eine Straße in Rom","Eine Burg in Frankreich"],e:"Auf ihr reisten Waren und Ideen.",w:["In Rom gab es berühmte Straßen wie die Via Appia – die Seidenstraße führte nach China.","Eine Burg ist kein Handelsweg."]} }
   ]
 });

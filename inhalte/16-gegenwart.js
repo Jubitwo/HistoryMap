@@ -30,7 +30,7 @@ HM.epoche({
         merke:"Die EU ist ein Friedensprojekt: Reisen ohne Grenzkontrollen, gemeinsamer Markt, gemeinsame Regeln.",
         wusst:"Dank EU kannst du in vielen Ländern ohne Pass-Kontrolle reisen und mit dem Euro bezahlen.",
         aufgabe:{typ:"ursache",auftrag:"Ordne die Jahreszahlen den Schritten der europäischen Einigung zu.",links:"Jahr",rechts:"Ereignis",paare:[["1957","Römische Verträge: Gründung der EWG"],["1993","Vertrag von Maastricht: die EU entsteht"],["1995","Schengen: Reisen ohne Grenzkontrollen"],["2002","Euro-Münzen und -Scheine im Geldbeutel"]]},
-        f:{ q:"Was war der Grundgedanke der europäischen Einigung?", a:["Frieden durch Zusammenarbeit", "Ein gemeinsamer Kaiser", "Krieg gegen Amerika"], e:"Nach zwei Weltkriegen sollte Krieg in Europa unmöglich werden." } },
+        f:{q:"Was war der Grundgedanke der europäischen Einigung?",a:["Frieden durch Zusammenarbeit","Ein gemeinsamer Kaiser","Krieg gegen Amerika"],e:"Nach zwei Weltkriegen sollte Krieg in Europa unmöglich werden.",w:["Einen gemeinsamen Kaiser gab es in der EU nie.","Die europäische Einigung war mit den USA verbündet."]} },
       { t:"Die digitale Revolution",
         z:"ab 1991",
         bp:"Ergänzung",
@@ -45,7 +45,7 @@ HM.epoche({
           "Das World Wide Web entstand am Forschungszentrum CERN bei Genf; 1991 ging die erste Website online. Suchmaschinen, Online-Handel und soziale Netzwerke veränderten Wirtschaft, Politik und Alltag.",
           "Digitale Medien liefern blitzschnell Informationen, verbreiten aber auch Falschmeldungen. Darum ist Quellenkritik heute wichtiger denn je – mit denselben Fragen wie in der Geschichte: Wer hat das gemacht? Wann? Mit welchem Ziel?"],
         aufgabe:{typ:"nachdenken",auftrag:"Im Internet verbreiten sich Nachrichten in Sekunden – auch falsche.",frage:"Woran erkennst du, ob eine Nachricht im Internet vertrauenswürdig ist? Nenne mindestens zwei Prüfschritte, die du auch bei historischen Quellen anwenden würdest."},
-        f:{ q:"Welche frühere Erfindung veränderte die Verbreitung von Wissen ähnlich stark wie das Internet?", a:["Der Buchdruck", "Das Rad", "Die Bronze"], e:"Beides sind Medienrevolutionen." } }
+        f:{q:"Welche frühere Erfindung veränderte die Verbreitung von Wissen ähnlich stark wie das Internet?",a:["Der Buchdruck","Das Rad","Die Bronze"],e:"Beides sind Medienrevolutionen.",w:["Das Rad veränderte den Transport, nicht die Verbreitung von Wissen.","Bronze war ein Werkstoff der Metallzeit."]} }
     ] },
   { nr:2, titel:"Herausforderungen unserer Zeit",
     ziel:"Ich kann aktuelle Herausforderungen nennen und erklären, wie heutige Ereignisse zu Geschichte werden.",
@@ -64,7 +64,8 @@ HM.epoche({
           "Containerschiffe transportieren heute den größten Teil des Welthandels. Globalisierung bringt Austausch und Wohlstand, aber auch Abhängigkeiten – das zeigte sich, als während der Corona-Pandemie Lieferketten unterbrochen waren.",
           "Im Pariser Abkommen (2015) einigten sich fast alle Staaten darauf, die Erwärmung deutlich unter 2 Grad zu halten, möglichst bei 1,5 Grad."],
         begriffe:[["Globalisierung", "weltweite Vernetzung von Wirtschaft und Kultur"]],
-        f:{ q:"Seit wann steigt der Ausstoß von Treibhausgasen stark an?", a:["Seit der Industrialisierung", "Seit der Steinzeit", "Seit dem Jahr 2020"], e:"Kohle, Öl und Gas seit dem 19. Jahrhundert." } },
+        aufgabe:{typ:"ursache",auftrag:"Ursachen und Folgen des Klimawandels",links:"Ursache",rechts:"Folge",paare:[["Verbrennen von Kohle, Öl und Gas seit der Industrialisierung","Mehr Treibhausgase in der Luft"],["Mehr Treibhausgase","Die Erde erwärmt sich"],["Erwärmung","Mehr Hitze, Dürren und Starkregen"],["Pariser Klimaabkommen 2015","Staaten wollen die Erwärmung begrenzen"]]},
+        f:{q:"Seit wann steigt der Ausstoß von Treibhausgasen stark an?",a:["Seit der Industrialisierung","Seit der Steinzeit","Seit dem Jahr 2020"],e:"Kohle, Öl und Gas seit dem 19. Jahrhundert.",w:["In der Steinzeit verbrannte man nur Holz – kaum Treibhausgase.","Der Anstieg begann schon vor über 150 Jahren."]} },
       { t:"Krisen unserer Zeit",
         z:"2001 bis heute",
         bp:"Ergänzung",
@@ -79,7 +80,8 @@ HM.epoche({
           "Nach den Anschlägen vom 11. September 2001 mit fast 3.000 Toten führten die USA und Verbündete Krieg in Afghanistan; auch die Bundeswehr war dort bis 2021 im Einsatz. 2015 suchten fast 900.000 Geflüchtete, viele aus Syrien, Schutz in Deutschland.",
           "Die Corona-Pandemie führte 2020/21 zu Schulschließungen und zu schnell entwickelten Impfstoffen – einer davon kam vom Mainzer Unternehmen Biontech. Seit dem russischen Angriff auf die Ukraine 2022 sind Millionen Menschen aus der Ukraine geflohen, viele nach Deutschland."],
         merke:"Geschichte ist nicht vorbei – auch heute erleben wir Ereignisse, die später im Geschichtsbuch stehen.",
-        f:{ q:"Welches Ereignis veränderte 2020 den Schulalltag weltweit?", a:["Die Corona-Pandemie", "Der Mauerfall", "Die Pest"], e:"Schulschließungen und Fernunterricht." } },
+        aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse unserer Zeit.",items:["Anschläge vom 11. September in den USA (2001)","Weltweite Finanzkrise (2008)","Viele Geflüchtete suchen Schutz in Europa (2015)","Corona-Pandemie (ab 2020)","Russland überfällt die Ukraine (24. Februar 2022)"]},
+        f:{q:"Welches Ereignis veränderte 2020 den Schulalltag weltweit?",a:["Die Corona-Pandemie","Der Mauerfall","Die Pest"],e:"Schulschließungen und Fernunterricht.",w:["Die Mauer fiel 1989.","Die Pest wütete im Mittelalter."]} },
       { t:"Du schreibst Geschichte",
         z:"heute",
         bp:"3.1.1",
@@ -93,7 +95,8 @@ HM.epoche({
         mehr:[
           "So gelingt ein Zeitzeugen-Interview: Fragen vorher aufschreiben, offene Fragen stellen („Wie war es, als …?“), das Gespräch nur mit Erlaubnis aufnehmen und danach aufschreiben.",
           "Erinnerungen sind persönlich und können sich mit der Zeit verändern. Vergleiche sie deshalb mit anderen Quellen, etwa alten Zeitungen im Stadtarchiv. Viele Gemeinden haben Heimatmuseen und Archive, die gerne helfen."],
-        f:{ q:"Was ist ein Gespräch mit deinen Großeltern über früher?", a:["Eine mündliche Quelle (Zeitzeugenbericht)", "Eine Sachquelle", "Eine Darstellung aus dem Schulbuch"], e:"Zeitzeugen liefern mündliche Quellen." } }
+        aufgabe:{typ:"nachdenken",auftrag:"In 100 Jahren lesen Schülerinnen und Schüler über unsere Zeit.",frage:"Welches Ereignis aus deinem Leben sollte in einem Geschichtsbuch stehen – und welche Quelle (Foto, Nachricht, Gegenstand, Erzählung) würde davon berichten? Begründe."},
+        f:{q:"Was ist ein Gespräch mit deinen Großeltern über früher?",a:["Eine mündliche Quelle (Zeitzeugenbericht)","Eine Sachquelle","Eine Darstellung aus dem Schulbuch"],e:"Zeitzeugen liefern mündliche Quellen.",w:["Eine Sachquelle ist ein Gegenstand.","Das Schulbuch ist eine Darstellung – Großeltern berichten als Zeitzeugen."]} }
     ] }
   ]
 });

@@ -20,7 +20,8 @@ HM.stunde("weimar", {
       ],
       merke: "9. November 1918: Der Kaiser dankt ab, Scheidemann ruft die Republik aus – das Ende der Monarchie in Deutschland.",
       begriffe: [["Novemberrevolution", "Revolution im November 1918, die die Monarchie beendete"], ["Rat", "von Arbeitern oder Soldaten gewählte Vertretung"], ["abdanken", "auf den Thron verzichten"]],
-      f: { q: "Was geschah am 9. November 1918?", a: ["Der Kaiser dankte ab und die Republik wurde ausgerufen", "Die Berliner Mauer fiel", "Hitler wurde Reichskanzler"], e: "Der 9. November ist ein Schicksalstag der deutschen Geschichte." } },
+      aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse vom Kriegsende bis zur Verfassung.",items:["Matrosenaufstand in Kiel (Anfang November 1918)","Abdankung des Kaisers, Ausrufung der Republik (9.11.1918)","Waffenstillstand (11.11.1918)","Wahl zur Nationalversammlung, erstmals mit Frauen (19.1.1919)","Weimarer Verfassung tritt in Kraft (August 1919)"]},
+      f: {q:"Was geschah am 9. November 1918?",a:["Der Kaiser dankte ab und die Republik wurde ausgerufen","Die Berliner Mauer fiel","Hitler wurde Reichskanzler"],e:"Der 9. November ist ein Schicksalstag der deutschen Geschichte.",w:["Die Mauer fiel auch an einem 9. November – aber 1989.","Hitler wurde am 30. Januar 1933 Reichskanzler."]} },
     { t: "Die Dolchstoßlegende",
       z: "ab 1919",
       bp: "3.2.7",
@@ -38,7 +39,7 @@ HM.stunde("weimar", {
       merke: "Die Dolchstoßlegende war eine Lüge der Generäle – sie schob die Schuld an der Niederlage auf Demokraten und Juden und schwächte die Republik.",
       begriffe: [["Legende", "hier: erfundene, falsche Geschichte"], ["Desinformation", "absichtlich verbreitete Falschinformation"]],
       aufgabe: { typ: "perspektive", auftrag: "Zwei Aussagen über das Kriegsende 1918 (sinngemäß).", sichten: [["Oberste Heeresleitung, 29. September 1918", "Die militärische Lage ist aussichtslos. Wir brauchen sofort einen Waffenstillstand."], ["Paul von Hindenburg, November 1919", "Das deutsche Heer ist von hinten erdolcht worden. Es war im Felde unbesiegt."]], frage: "Vergleiche die beiden Aussagen. Warum widersprechen sie sich – und warum war die zweite Aussage für die Demokratie so gefährlich?" },
-      f: { q: "Wer verlangte im Herbst 1918 tatsächlich den Waffenstillstand?", a: ["Die Oberste Heeresleitung selbst", "Die Juden", "Die Arbeiterräte"], e: "Die Dolchstoßlegende verdrehte diese Tatsache." } },
+      f: {q:"Wer verlangte im Herbst 1918 tatsächlich den Waffenstillstand?",a:["Die Oberste Heeresleitung selbst","Die Juden","Die Arbeiterräte"],e:"Die Dolchstoßlegende verdrehte diese Tatsache.",w:["Das war genau die Lüge der Dolchstoßlegende.","Die Räte entstanden erst in der Revolution – den Waffenstillstand forderte die Heeresleitung."]} },
     { t: "Gustav Stresemann",
       z: "1923 bis 1929",
       bp: "3.2.7",
@@ -55,6 +56,7 @@ HM.stunde("weimar", {
       ],
       merke: "Stresemann setzte auf Verständigung: Locarno 1925, Völkerbund 1926, Friedensnobelpreis mit Briand.",
       begriffe: [["Völkerbund", "Vorläufer der UNO zur Friedenssicherung"], ["Reparationen", "Wiedergutmachungszahlungen nach einem Krieg"]],
-      f: { q: "Wofür erhielt Stresemann den Friedensnobelpreis?", a: ["Für die Verständigung mit Frankreich", "Für den Bau von Autobahnen", "Für die Erfindung des Radios"], e: "Gemeinsam mit dem Franzosen Aristide Briand (1926)." } }
+      aufgabe:{typ:"zuordnen",auftrag:"Was erreichte Stresemann?",links:"Jahr",rechts:"Erfolg",paare:[["1923","Ende des Ruhrkampfs, neue stabile Währung"],["1924","Dawes-Plan: Reparationen angepasst"],["1925","Vertrag von Locarno"],["1926","Aufnahme in den Völkerbund, Friedensnobelpreis"]]},
+      f: {q:"Wofür erhielt Stresemann den Friedensnobelpreis?",a:["Für die Verständigung mit Frankreich","Für den Bau von Autobahnen","Für die Erfindung des Radios"],e:"Gemeinsam mit dem Franzosen Aristide Briand (1926).",w:["Die Autobahnen ließen später die Nationalsozialisten bauen – Pläne gab es schon vorher.","Das Radio erfand er nicht."]} }
   ]
 });

@@ -20,7 +20,8 @@ HM.stunde("griechenland", {
       ],
       merke: "Beim Scherbengericht konnten die Bürger Athens einen Politiker für zehn Jahre verbannen – zum Schutz vor Tyrannen.",
       begriffe: [["Ostrakon", "Tonscherbe für die Abstimmung"], ["Tyrann", "Alleinherrscher, der die Macht an sich gerissen hat"], ["Agora", "Markt- und Versammlungsplatz"]],
-      f: { q: "Wozu diente das Scherbengericht?", a: ["Um zu verhindern, dass einer zu mächtig wird", "Um Diebe zu bestrafen", "Um den Olympiasieger zu wählen"], e: "Der Verbannte durfte nach zehn Jahren zurückkehren." } },
+      aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Beim Scherbengericht ritzten die Bürger einen Namen in eine [Tonscherbe]. Bei mindestens [6.000] Stimmen musste der Politiker mit den meisten Stimmen Athen für [zehn] Jahre verlassen. So sollte verhindert werden, dass sich jemand zum [Tyrannen] macht.",extra:["Holztafel","600","König"]},
+      f: {q:"Wozu diente das Scherbengericht?",a:["Um zu verhindern, dass einer zu mächtig wird","Um Diebe zu bestrafen","Um den Olympiasieger zu wählen"],e:"Der Verbannte durfte nach zehn Jahren zurückkehren.",w:["Diebe wurden vor Gericht bestraft, nicht mit Scherben.","Olympiasieger wurden im Wettkampf ermittelt."]} },
     { t: "Im Haus eines Atheners",
       z: "5. Jh. v. Chr.",
       bp: "3.1.3",
@@ -38,6 +39,6 @@ HM.stunde("griechenland", {
       merke: "Im Oikos hatten Männer, Frauen und Sklaven ganz verschiedene Rollen – nur freie Männer bestimmten in der Polis mit.",
       begriffe: [["Oikos", "griechischer Haushalt"], ["Sklave", "Mensch, der einem anderen als Eigentum gehört"]],
       aufgabe: { typ: "zuordnen", auftrag: "Wer hatte im Oikos welche Aufgabe?", links: "Person", rechts: "Aufgabe", paare: [["Hausherr", "geht zur Volksversammlung"], ["Ehefrau", "leitet den Haushalt"], ["Sohn", "lernt Lesen, Musik und Sport"], ["Sklave", "arbeitet ohne Rechte und Lohn"]] },
-      f: { q: "Wer durfte im Oikos in der Volksversammlung mitbestimmen?", a: ["Nur der Hausherr als freier Bürger", "Die Ehefrau", "Die Sklaven"], e: "Frauen und Sklaven waren von der Politik ausgeschlossen." } }
+      f: {q:"Wer durfte im Oikos in der Volksversammlung mitbestimmen?",a:["Nur der Hausherr als freier Bürger","Die Ehefrau","Die Sklaven"],e:"Frauen und Sklaven waren von der Politik ausgeschlossen.",w:["Frauen durften in Athen nicht abstimmen.","Sklaven hatten keine politischen Rechte."]} }
   ]
 });

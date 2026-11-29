@@ -30,7 +30,7 @@ HM.epoche({
         merke:"Bronze = Kupfer + Zinn. Metall brachte Handel und Unterschiede zwischen Arm und Reich.",
         begriffe:[["Legierung", "Mischung aus Metallen"]],
         aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"Bronze ist eine Mischung aus [Kupfer] und [Zinn]. Weil man diese Rohstoffe nicht überall fand, entstand weiträumiger [Handel]. Manche Menschen wurden reich – die Unterschiede zwischen Arm und [Reich] wuchsen.",extra:["Eisen","Gold","Krieg"]},
-        f:{ q:"Woraus besteht Bronze?", a:["Kupfer und Zinn", "Eisen und Gold", "Stein und Ton"], e:"Bronze ist eine Legierung aus Kupfer und Zinn." } },
+        f:{q:"Woraus besteht Bronze?",a:["Kupfer und Zinn","Eisen und Gold","Stein und Ton"],e:"Bronze ist eine Legierung aus Kupfer und Zinn.",w:["Eisen und Gold ergeben keine Bronze – Bronze ist Kupfer mit Zinn.","Stein und Ton sind keine Metalle."]} },
       { t:"Eisen",
         z:"ab ca. 800 v. Chr.",
         bp:"3.1.2",
@@ -44,7 +44,8 @@ HM.epoche({
         mehr:[
           "Im Rennofen entstand aus Erz und Holzkohle eine schwammartige Eisenmasse (Luppe). Der Schmied erhitzte sie immer wieder und schlug mit dem Hammer die Schlacke heraus. Bei Neuenbürg im Nordschwarzwald fand man Reste keltischer Eisenverhüttung.",
           "Die ältere Eisenzeit (ca. 800–450 v. Chr.) heißt nach einem Fundort in Österreich Hallstattzeit, die jüngere (ca. 450–15 v. Chr.) nach einem Fundort in der Schweiz Latènezeit."],
-        f:{ q:"Warum setzte sich Eisen durch?", a:["Eisenerz gibt es fast überall und Eisen ist hart", "Eisen ist leichter als Holz", "Eisen rostet nie"], e:"Häufiges Vorkommen und Härte." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Bronze oder Eisen?",links:"Merkmal",rechts:"Metall",paare:[["Kupfer und Zinn müssen über weite Wege gehandelt werden","Bronze"],["Erz gibt es fast überall","Eisen"],["härter, braucht aber sehr heiße Öfen","Eisen (Herstellung)"],["früher genutzt (ab ca. 2200 v. Chr.)","Bronze (Zeit)"]]},
+        f:{q:"Warum setzte sich Eisen durch?",a:["Eisenerz gibt es fast überall und Eisen ist hart","Eisen ist leichter als Holz","Eisen rostet nie"],e:"Häufiges Vorkommen und Härte.",w:["Eisen ist schwerer als Holz.","Eisen rostet – das ist einer seiner Nachteile."]} },
       { t:"Die Kelten in Baden-Württemberg",
         z:"ca. 800–15 v. Chr.",
         bp:"Landeskunde",
@@ -59,7 +60,8 @@ HM.epoche({
           "Auf der Heuneburg lebten um 600 v. Chr. vermutlich mehrere Tausend Menschen. Ihre Lehmziegelmauer ist nördlich der Alpen einmalig und zeigt Kontakte zum Mittelmeer. Das Fürstengrab von Hochdorf wurde 1978 unberaubt ausgegraben; man kann es im Keltenmuseum Hochdorf besichtigen.",
           "Die Kelten selbst schrieben kaum. Vieles wissen wir aus Funden – und aus Berichten griechischer und römischer Autoren, die die Kelten aus ihrer eigenen Sicht beschrieben."],
         wusst:"Viele Fluss- und Ortsnamen sind keltisch, z. B. Neckar, Rhein und Donau.",
-        f:{ q:"Was war die Heuneburg?", a:["Eine frühe keltische Stadt an der Donau", "Eine römische Kaserne", "Eine Burg aus dem Mittelalter"], e:"Die Heuneburg war ein keltischer Fürstensitz." } }
+        aufgabe:{typ:"quelle",auftrag:"Untersuche die Grabbeigaben als Sachquelle.",quelle:"Im Grab des Keltenfürsten von Hochdorf (um 530 v. Chr.): ein bronzenes Sofa, ein vierrädriger Wagen, Trinkhörner, ein riesiger Bronzekessel aus Griechenland, Schuhe und ein Dolch mit Goldblech.",herkunft:"Fundbeschreibung, Fürstengrab von Eberdingen-Hochdorf (Kreis Ludwigsburg)",fragen:[{q:"Was verraten die Beigaben über den Toten?",a:["Er war reich und mächtig","Er war ein armer Bauer","Er war ein römischer Soldat"],e:"Gold und kostbare Beigaben zeigen hohen Rang."},{q:"Was zeigt der Kessel aus Griechenland?",a:["Die Kelten trieben Fernhandel","Die Kelten wohnten in Griechenland","Der Kessel wurde gestohlen"],e:"Waren aus dem Mittelmeerraum kamen über Handelswege an die Donau."}]},
+        f:{q:"Was war die Heuneburg?",a:["Eine frühe keltische Stadt an der Donau","Eine römische Kaserne","Eine Burg aus dem Mittelalter"],e:"Die Heuneburg war ein keltischer Fürstensitz.",w:["Die Römer kamen erst Jahrhunderte später an die Donau.","Die Heuneburg ist viel älter – um 600 v. Chr."]} }
     ] }
   ]
 });

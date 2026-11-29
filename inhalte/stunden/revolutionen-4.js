@@ -21,6 +21,6 @@ HM.stunde("revolutionen", {
       merke: "Im 19. Jahrhundert wanderten Hunderttausende aus dem Südwesten aus – wegen Hunger, Armut und Verfolgung (Push) und in der Hoffnung auf Land und Freiheit (Pull).",
       begriffe: [["Push-Faktor", "Grund, die Heimat zu verlassen"], ["Pull-Faktor", "Grund, in ein bestimmtes Land zu gehen"], ["Realteilung", "Aufteilung des Landes unter allen Erben"]],
       aufgabe: { typ: "zuordnen", auftrag: "Push oder Pull? Ordne die Gründe zu.", links: "Grund", rechts: "Faktor", paare: [["Missernte und Hunger", "Push-Faktor: treibt weg"], ["Billiges Land in Amerika", "Pull-Faktor: zieht an"], ["Verfolgung nach der Revolution 1849", "Push: politische Gründe"], ["Freiheit und Mitbestimmung in den USA", "Pull: politische Gründe"]] },
-      f: { q: "Was war ein wichtiger Grund für die Auswanderung im 19. Jahrhundert?", a: ["Hunger und Armut", "Zu viel Land für alle", "Ein Verbot, in Deutschland zu leben"], e: "Missernten und Realteilung machten viele Familien arm." } }
+      f: {q:"Was war ein wichtiger Grund für die Auswanderung im 19. Jahrhundert?",a:["Hunger und Armut","Zu viel Land für alle","Ein Verbot, in Deutschland zu leben"],e:"Missernten und Realteilung machten viele Familien arm.",w:["Im Gegenteil: Es gab zu wenig Land.","Auswandern war freiwillig – ein Verbot gab es nicht."]} }
   ]
 });

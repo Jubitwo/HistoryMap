@@ -21,7 +21,7 @@ HM.stunde("aegypten", {
       merke: "Beim Totengericht wurde das Herz gegen die Feder der Maat gewogen – nur wer gerecht gelebt hatte, kam ins Jenseits.",
       begriffe: [["Osiris", "Gott des Totenreichs"], ["Anubis", "Gott mit Schakalkopf, Wächter der Toten"], ["Maat", "Göttin der Wahrheit und Ordnung"]],
       aufgabe: { typ: "zuordnen", auftrag: "Wer hat beim Totengericht welche Aufgabe?", links: "Gott / Wesen", rechts: "Aufgabe", paare: [["Osiris", "Richter im Totenreich"], ["Anubis", "legt das Herz auf die Waage"], ["Thot", "schreibt das Urteil auf"], ["Ammit", "frisst das schwere Herz"], ["Maat", "ihre Feder steht für Wahrheit"]] },
-      f: { q: "Wogegen wurde das Herz beim Totengericht gewogen?", a: ["Gegen die Feder der Maat", "Gegen einen Goldbarren", "Gegen ein Brot"], e: "Die Feder steht für Wahrheit und Gerechtigkeit." } },
+      f: {q:"Wogegen wurde das Herz beim Totengericht gewogen?",a:["Gegen die Feder der Maat","Gegen einen Goldbarren","Gegen ein Brot"],e:"Die Feder steht für Wahrheit und Gerechtigkeit.",w:["Gold zählte im Totengericht nicht – es ging um gerechtes Leben.","Ein Brot war Grabbeigabe, aber nicht das Gegengewicht."]} },
     { t: "Familie und Alltag",
       z: "ca. 2500 bis 1000 v. Chr.",
       bp: "3.1.2",
@@ -38,6 +38,7 @@ HM.stunde("aegypten", {
       ],
       merke: "Die meisten Ägypter waren Bauern; Frauen hatten in Ägypten vergleichsweise viele Rechte.",
       begriffe: [["Lehmziegel", "Baustein aus getrocknetem Schlamm"]],
-      f: { q: "Was war in Ägypten für Frauen ungewöhnlich gut geregelt?", a: ["Sie durften Besitz haben und vor Gericht gehen", "Sie durften Pharao wählen", "Sie mussten nie arbeiten"], e: "Ägyptische Frauen hatten viele Rechte – gleichberechtigt waren sie aber nicht." } }
+      aufgabe:{typ:"zuordnen",auftrag:"Wer machte im ägyptischen Dorf was?",links:"Person",rechts:"Tätigkeit",paare:[["Bauer","Feldarbeit nach der Nilflut"],["Bäuerin","Brot backen, Bier brauen, Kinder versorgen"],["Junge","beim Vater auf dem Feld helfen"],["Bauer während der Nilflut","Arbeit für den Pharao, z. B. am Bau"]]},
+      f: {q:"Was war in Ägypten für Frauen ungewöhnlich gut geregelt?",a:["Sie durften Besitz haben und vor Gericht gehen","Sie durften Pharao wählen","Sie mussten nie arbeiten"],e:"Ägyptische Frauen hatten viele Rechte – gleichberechtigt waren sie aber nicht.",w:["Den Pharao wählte niemand – er erbte das Amt.","Frauen arbeiteten viel, im Haus und auf dem Feld."]} }
   ]
 });

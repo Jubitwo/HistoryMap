@@ -20,7 +20,8 @@ HM.stunde("teilung", {
       ],
       merke: "12–14 Millionen Deutsche verloren durch Flucht und Vertreibung ihre Heimat; über eine Million kamen in den Südwesten und halfen beim Wiederaufbau.",
       begriffe: [["Vertreibung", "erzwungenes Verlassen der Heimat"], ["Heimatvertriebene", "Menschen, die ihre Heimat verlassen mussten"], ["Integration", "Eingliederung in eine neue Gesellschaft"]],
-      f: { q: "Wie viele Deutsche verloren durch Flucht und Vertreibung ihre Heimat?", a: ["Etwa 12 bis 14 Millionen", "Etwa 1.000", "Etwa 100 Millionen"], e: "Weit über eine Million kamen in den Südwesten." } },
+      aufgabe:{typ:"nachdenken",auftrag:"Über eine Million Heimatvertriebene kamen nach 1945 in den Südwesten. Anfangs waren sie oft nicht willkommen.",frage:"Was brauchen Menschen, die ihre Heimat verloren haben, um in einem neuen Ort anzukommen? Vergleiche mit heute."},
+      f: {q:"Wie viele Deutsche verloren durch Flucht und Vertreibung ihre Heimat?",a:["Etwa 12 bis 14 Millionen","Etwa 1.000","Etwa 100 Millionen"],e:"Weit über eine Million kamen in den Südwesten.",w:["Es waren Millionen, nicht Tausende.","Hundert Millionen wären mehr als alle Deutschen damals."]} },
     { t: "Berlin-Blockade und Luftbrücke",
       z: "1948 bis 1949",
       bp: "3.2.9",
@@ -37,7 +38,8 @@ HM.stunde("teilung", {
       ],
       merke: "Berlin-Blockade 1948/49: Die Westmächte versorgten West-Berlin fast ein Jahr über die Luftbrücke.",
       begriffe: [["Luftbrücke", "Versorgung einer Stadt mit Flugzeugen"], ["Marshallplan", "US-Hilfe für den Wiederaufbau Westeuropas"], ["Währungsreform", "Einführung neuen Geldes (D-Mark 1948)"]],
-      f: { q: "Wie wurde West-Berlin während der Blockade versorgt?", a: ["Über eine Luftbrücke mit Flugzeugen", "Mit Schiffen über die Ostsee", "Gar nicht"], e: "Man nannte die Flugzeuge „Rosinenbomber“." } },
+      aufgabe:{typ:"ursache",auftrag:"Was folgte woraus?",links:"Ursache",rechts:"Folge",paare:[["Währungsreform in den Westzonen (1948)","Die Sowjetunion sperrt die Wege nach West-Berlin"],["Blockade West-Berlins","USA und Großbritannien richten die Luftbrücke ein"],["Erfolg der Luftbrücke","Die Sowjetunion beendet die Blockade (Mai 1949)"],["Der Konflikt verschärft sich","1949 entstehen zwei deutsche Staaten"]]},
+      f: {q:"Wie wurde West-Berlin während der Blockade versorgt?",a:["Über eine Luftbrücke mit Flugzeugen","Mit Schiffen über die Ostsee","Gar nicht"],e:"Man nannte die Flugzeuge „Rosinenbomber“.",w:["West-Berlin lag mitten in der sowjetischen Zone – nicht an der Ostsee.","Die Westmächte versorgten die Stadt fast ein Jahr lang aus der Luft."]} },
     { t: "Volksaufstand am 17. Juni 1953",
       z: "17. Juni 1953",
       bp: "3.2.9",
@@ -54,7 +56,8 @@ HM.stunde("teilung", {
       ],
       merke: "17. Juni 1953: Volksaufstand in der DDR für Freiheit und bessere Lebensbedingungen – von sowjetischen Panzern niedergeschlagen.",
       begriffe: [["Arbeitsnorm", "festgelegte Arbeitsmenge für einen Lohn"], ["SED", "Staatspartei der DDR"]],
-      f: { q: "Wie endete der Volksaufstand vom 17. Juni 1953?", a: ["Sowjetische Panzer schlugen ihn nieder", "Die DDR führte freie Wahlen ein", "Die Mauer fiel"], e: "Danach flohen noch mehr Menschen in den Westen." } },
+      aufgabe:{typ:"perspektive",auftrag:"Zwei Sichtweisen auf den 17. Juni 1953 (sinngemäß).",sichten:[["Die SED-Führung","Ein faschistischer Putschversuch, vom Westen gesteuert, wurde niedergeschlagen."],["Ein Bauarbeiter aus Ost-Berlin","Wir wollten weniger Normen, bessere Löhne und freie Wahlen. Wir sind auf die Straße gegangen, weil wir genug hatten."]],frage:"Wer beschreibt den 17. Juni zutreffender? Begründe mit dem, was du über die DDR weißt."},
+      f: {q:"Wie endete der Volksaufstand vom 17. Juni 1953?",a:["Sowjetische Panzer schlugen ihn nieder","Die DDR führte freie Wahlen ein","Die Mauer fiel"],e:"Danach flohen noch mehr Menschen in den Westen.",w:["Freie Wahlen gab es in der DDR erst 1990.","Die Mauer wurde erst 1961 gebaut."]} },
     { t: "1968 und neue Lebensformen",
       z: "1960er- und 1970er-Jahre",
       bp: "3.2.9",
@@ -71,6 +74,7 @@ HM.stunde("teilung", {
       ],
       merke: "In den 1960er/70er-Jahren veränderte ein Wertewandel die Bundesrepublik: mehr Mitbestimmung, Gleichberechtigung, Aufarbeitung der NS-Zeit.",
       begriffe: [["Wertewandel", "Veränderung dessen, was einer Gesellschaft wichtig ist"], ["Emanzipation", "Befreiung aus Abhängigkeit, z. B. Gleichberechtigung der Frauen"]],
-      f: { q: "Seit wann durften verheiratete Frauen in der Bundesrepublik ohne Erlaubnis des Mannes arbeiten?", a: ["Seit 1977", "Seit 1871", "Seit 1919"], e: "Das Familienrecht wurde 1977 reformiert." } }
+      aufgabe:{typ:"zuordnen",auftrag:"Was veränderte sich in den 1960er/70er-Jahren?",links:"Bereich",rechts:"Veränderung",paare:[["Familie","Frauen dürfen ohne Erlaubnis des Mannes arbeiten (1977)"],["Politik","Wahlalter sinkt von 21 auf 18 (1970)"],["Erinnerung","Junge Menschen fragen nach der NS-Vergangenheit"],["Umwelt","Protest gegen das Atomkraftwerk Wyhl (ab 1975)"]]},
+      f: {q:"Seit wann durften verheiratete Frauen in der Bundesrepublik ohne Erlaubnis des Mannes arbeiten?",a:["Seit 1977","Seit 1871","Seit 1919"],e:"Das Familienrecht wurde 1977 reformiert.",w:["1871 hatten Frauen noch viel weniger Rechte.","1919 bekamen Frauen das Wahlrecht – im Familienrecht blieben sie lange benachteiligt."]} }
   ]
 });

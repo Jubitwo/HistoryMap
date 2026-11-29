@@ -21,7 +21,7 @@ HM.stunde("rom", {
       merke: "Romulus und Remus sind ein Gründungsmythos. Tatsächlich wuchs Rom aus kleinen Dörfern am Tiber zusammen.",
       begriffe: [["Mythos / Sage", "überlieferte Erzählung, die nicht wörtlich stimmt"], ["Tiber", "Fluss, an dem Rom liegt"]],
       aufgabe: { typ: "luecke", auftrag: "Fülle die Lücken.", text: "Die Geschichte von Romulus und Remus ist ein [Mythos]. Archäologen fanden auf den Hügeln am [Tiber] Reste kleiner [Dörfer]. Sie wuchsen langsam zu einer [Stadt] zusammen.", extra: ["Bericht", "Nil", "Burgen"] },
-      f: { q: "Was ist die Geschichte von Romulus und Remus?", a: ["Ein Gründungsmythos", "Ein genauer Augenzeugenbericht", "Ein Gesetz"], e: "Mythen erklären Ursprünge – sie sind aber keine Tatsachenberichte." } },
+      f: {q:"Was ist die Geschichte von Romulus und Remus?",a:["Ein Gründungsmythos","Ein genauer Augenzeugenbericht","Ein Gesetz"],e:"Mythen erklären Ursprünge – sie sind aber keine Tatsachenberichte.",w:["Niemand war dabei – die Geschichte wurde erst viel später erzählt.","Ein Gesetz ist eine Regel. Romulus und Remus sind eine Sage."]} },
     { t: "Das römische Heer",
       z: "ca. 100 v. Chr. bis 400 n. Chr.",
       bp: "3.1.3",
@@ -38,7 +38,8 @@ HM.stunde("rom", {
       ],
       merke: "Das gut organisierte Heer aus Berufssoldaten eroberte das Reich – und baute Straßen, Lager und den Limes.",
       begriffe: [["Legion", "römischer Truppenverband mit ca. 5.000 Soldaten"], ["Legionär", "Soldat einer Legion"]],
-      f: { q: "Was mussten Legionäre außer Kämpfen noch tun?", a: ["Lager, Straßen und Brücken bauen", "Pyramiden errichten", "Bücher drucken"], e: "Viele Römerstraßen wurden von Soldaten gebaut." } },
+      aufgabe:{typ:"zuordnen",auftrag:"Was gehörte zur Ausrüstung eines Legionärs – und wofür?",links:"Ausrüstung",rechts:"Zweck",paare:[["Scutum (großer Schild)","Schutz, z. B. in der „Schildkröte“"],["Pilum (Wurfspeer)","auf den Feind werfen"],["Gladius (Kurzschwert)","Nahkampf"],["Schaufel und Hacke","Lager und Straßen bauen"]]},
+      f: {q:"Was mussten Legionäre außer Kämpfen noch tun?",a:["Lager, Straßen und Brücken bauen","Gladiatorenkämpfe im Kolosseum austragen","Die Felder der Senatoren bestellen"],e:"Viele Römerstraßen wurden von Soldaten gebaut.",w:["Gladiatoren waren meist Sklaven oder Berufskämpfer, keine Legionäre.","Die Felder bestellten Bauern und Sklaven."]} },
     { t: "Villa rustica und Rottweil",
       z: "ca. 73 bis 260 n. Chr.",
       bp: "3.1.3",
@@ -55,6 +56,7 @@ HM.stunde("rom", {
       ],
       merke: "Römische Gutshöfe (villa rustica) und Städte wie Rottweil sind Spuren des Imperium Romanum in Baden-Württemberg.",
       begriffe: [["villa rustica", "römischer Gutshof auf dem Land"], ["Hypokaustum", "römische Fußbodenheizung"], ["Alamannen", "germanischer Stamm, der nach den Römern hier siedelte"]],
-      f: { q: "Welche Stadt gilt als älteste Stadt Baden-Württembergs?", a: ["Rottweil", "Stuttgart", "Bad Saulgau"], e: "Die Römer nannten sie Arae Flaviae." } }
+      aufgabe:{typ:"zuordnen",auftrag:"Welches deutsche Wort stammt von welchem lateinischen?",links:"Latein",rechts:"Deutsch",paare:[["cellarium","Keller"],["strata","Straße"],["tegula","Ziegel"],["vinum","Wein"]]},
+      f: {q:"Welche Stadt gilt als älteste Stadt Baden-Württembergs?",a:["Rottweil","Stuttgart","Bad Saulgau"],e:"Die Römer nannten sie Arae Flaviae.",w:["Stuttgart entstand erst im Mittelalter.","Saulgau wird erst im Mittelalter erwähnt."]} }
   ]
 });

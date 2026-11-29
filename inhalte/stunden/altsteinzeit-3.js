@@ -21,6 +21,6 @@ HM.stunde("altsteinzeit", {
       merke: "Höhlenmalereien sind Bildquellen der Altsteinzeit – ihre Bedeutung können wir nur vermuten.",
       begriffe: [["Ocker", "farbige Erde, rot oder gelb"], ["Bildquelle", "Bild aus der Zeit selbst"]],
       aufgabe: { typ: "nachdenken", auftrag: "Niemand weiß sicher, warum die Menschen in Höhlen gemalt haben.", frage: "Stell eine eigene Vermutung auf: Warum haben die Menschen Tiere an Höhlenwände gemalt? Begründe deine Vermutung." },
-      f: { q: "Was ist auf Höhlenmalereien meistens zu sehen?", a: ["Tiere wie Pferde, Wisente und Mammuts", "Burgen und Ritter", "Pyramiden"], e: "Die Tiere waren für die Jäger und Sammler besonders wichtig." } }
+      f: {q:"Was ist auf Höhlenmalereien meistens zu sehen?",a:["Tiere wie Pferde, Wisente und Mammuts","Burgen und Ritter","Pyramiden"],e:"Die Tiere waren für die Jäger und Sammler besonders wichtig.",w:["Burgen und Ritter gab es erst im Mittelalter.","Pyramiden wurden erst viel später in Ägypten gebaut."]} }
   ]
 });

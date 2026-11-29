@@ -21,6 +21,7 @@ HM.stunde("jungsteinzeit", {
       merke: "Im Moor am Federsee blieben Funde aus der Steinzeit gut erhalten – darunter eines der ältesten Räder der Welt (um 2900 v. Chr.).",
       wusst: "Das Federseemuseum liegt nur wenige Kilometer von Bad Saulgau entfernt.",
       begriffe: [["Moor", "nasser Boden, in dem Funde lange erhalten bleiben"], ["Weltkulturerbe", "besonders wertvolles Erbe der Menschheit, von der UNESCO geschützt"]],
-      f: { q: "Warum sind Funde im Federseemoor so gut erhalten?", a: ["Im nassen Moorboden fehlt Sauerstoff", "Weil sie aus Plastik sind", "Weil sie in Pyramiden lagen"], e: "Ohne Sauerstoff verrottet Holz kaum." } }
+      aufgabe:{typ:"ursache",auftrag:"Was folgte woraus?",links:"Ursache",rechts:"Folge",paare:[["Im nassen Moor fehlt Sauerstoff","Holz und Pflanzen verrotten kaum"],["Funde bleiben gut erhalten","Archäologen können Häuser genau rekonstruieren"],["Rad und Wagen werden erfunden","Schwere Lasten lassen sich transportieren"]]},
+      f: {q:"Warum sind Funde im Federseemoor so gut erhalten?",a:["Im nassen Moorboden fehlt Sauerstoff","Weil sie aus Plastik sind","Weil sie in Pyramiden lagen"],e:"Ohne Sauerstoff verrottet Holz kaum.",w:["Plastik gibt es erst seit etwa 100 Jahren.","Pyramiden gibt es in Ägypten, nicht in Oberschwaben."]} }
   ]
 });

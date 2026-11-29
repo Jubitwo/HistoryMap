@@ -21,7 +21,7 @@ HM.stunde("industrie", {
       merke: "Eisenbahn, Dampfschiff und Telegraf machten die Welt im 19. Jahrhundert zu einem vernetzten Raum.",
       begriffe: [["Telegraf", "Gerät, das Nachrichten als elektrische Signale überträgt"], ["Vernetzung", "enge Verbindung von Orten durch Verkehr und Nachrichten"]],
       aufgabe: { typ: "zuordnen", auftrag: "Was veränderte welche Erfindung?", links: "Erfindung", rechts: "Veränderung", paare: [["Eisenbahn", "Reisen über Land in Stunden statt Tagen"], ["Dampfschiff", "Atlantik in etwa zehn Tagen"], ["Telegraf", "Nachrichten in Minuten über weite Strecken"], ["Einheitliche Uhrzeit", "Fahrpläne im ganzen Land"]] },
-      f: { q: "Was ermöglichte der Telegraf?", a: ["Nachrichten in Minuten über weite Strecken zu senden", "Mit dem Flugzeug zu reisen", "Bilder zu drucken"], e: "Seit 1866 auch durch ein Kabel unter dem Atlantik." } },
+      f: {q:"Was ermöglichte der Telegraf?",a:["Nachrichten in Minuten über weite Strecken zu senden","Mit dem Flugzeug zu reisen","Bilder zu drucken"],e:"Seit 1866 auch durch ein Kabel unter dem Atlantik.",w:["Das erste Motorflugzeug flog erst 1903.","Bilder druckte man mit Druckmaschinen."]} },
     { t: "Leben in der Großstadt",
       z: "ca. 1880 bis 1914",
       bp: "3.2.5",
@@ -38,6 +38,7 @@ HM.stunde("industrie", {
       ],
       merke: "Um 1900 entstand die moderne Großstadt: Strom, Straßenbahn, Kaufhaus – aber auch enge Mietskasernen. Frauen eroberten neue Berufe.",
       begriffe: [["Mietskaserne", "großes Mietshaus mit vielen kleinen Wohnungen"], ["Urbanisierung", "Wachstum der Städte"]],
-      f: { q: "In welchem deutschen Land durften Frauen ab 1900 als Erstes regulär studieren?", a: ["In Baden", "In Preußen", "In Bayern"], e: "Baden ließ Frauen ab 1900 zum Studium zu." } }
+      aufgabe:{typ:"zuordnen",auftrag:"Licht und Schatten der Großstadt um 1900",links:"Neuerung",rechts:"Bedeutung",paare:[["elektrisches Licht und Straßenbahn","Stadtleben wird schneller und heller"],["Mietskaserne","enge, dunkle Wohnungen für Arbeiterfamilien"],["Verkäuferin, Telefonistin","neue Berufe für Frauen"],["Kanalisation","weniger Seuchen"]]},
+      f: {q:"In welchem deutschen Land durften Frauen ab 1900 als Erstes regulär studieren?",a:["In Baden","In Preußen","In Bayern"],e:"Baden ließ Frauen ab 1900 zum Studium zu.",w:["Preußen erlaubte Frauen erst 1908 das reguläre Studium.","Bayern folgte 1903."]} }
   ]
 });

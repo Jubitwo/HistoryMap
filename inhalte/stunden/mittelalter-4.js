@@ -21,7 +21,7 @@ HM.stunde("mittelalter", {
       merke: "Mittelalter (ca. 500–1500): Frühmittelalter – Hochmittelalter – Spätmittelalter.",
       begriffe: [["Frühmittelalter", "ca. 500–1050"], ["Hochmittelalter", "ca. 1050–1250"], ["Spätmittelalter", "ca. 1250–1500"]],
       aufgabe: { typ: "zuordnen", auftrag: "Ordne die Ereignisse den Abschnitten des Mittelalters zu.", links: "Ereignis", rechts: "Abschnitt", paare: [["Kaiserkrönung Karls des Großen (800)", "Frühmittelalter"], ["Erster Kreuzzug (1096)", "Hochmittelalter"], ["Die Pest in Europa (ab 1347)", "Spätmittelalter"]] },
-      f: { q: "In welche drei Abschnitte teilt man das Mittelalter?", a: ["Früh-, Hoch- und Spätmittelalter", "Stein-, Bronze- und Eisenzeit", "Antike, Barock und Neuzeit"], e: "Die Grenzen sind ungefähre Angaben." } },
+      f: {q:"In welche drei Abschnitte teilt man das Mittelalter?",a:["Früh-, Hoch- und Spätmittelalter","Stein-, Bronze- und Eisenzeit","Antike, Barock und Neuzeit"],e:"Die Grenzen sind ungefähre Angaben.",w:["Stein-, Bronze- und Eisenzeit sind ältere Epochen.","Antike und Neuzeit liegen vor und nach dem Mittelalter; Barock ist ein Kunststil."]} },
     { t: "Vom Pagen zum Ritter",
       z: "ca. 1100 bis 1400",
       bp: "3.2.1",
@@ -39,7 +39,7 @@ HM.stunde("mittelalter", {
       merke: "Page – Knappe – Ritter: Ritter sollten tapfer, treu und höflich sein (ritterliche Tugenden).",
       begriffe: [["Page", "Junge, der auf einer Burg erzogen wird"], ["Knappe", "Gehilfe eines Ritters"], ["Ritterschlag", "feierliche Aufnahme in den Ritterstand"]],
       aufgabe: { typ: "reihenfolge", auftrag: "Bringe den Weg zum Ritter in die richtige Reihenfolge.", items: ["Geburt in einer Adelsfamilie", "mit 7 Jahren Page auf einer fremden Burg", "mit 14 Jahren Knappe eines Ritters", "mit etwa 21 Jahren Ritterschlag", "Teilnahme an Turnieren und Kriegszügen"] },
-      f: { q: "Wie hieß ein junger Gehilfe eines Ritters?", a: ["Knappe", "Vasall", "Zunftmeister"], e: "Vor dem Knappen war man Page." } },
+      f: {q:"Wie hieß ein junger Gehilfe eines Ritters?",a:["Knappe","Vasall","Zunftmeister"],e:"Vor dem Knappen war man Page.",w:["Ein Vasall ist ein Lehnsmann eines Herrn.","Ein Zunftmeister leitete eine Handwerkerzunft."]} },
     { t: "Handwerk und Zünfte",
       z: "ca. 1200 bis 1800",
       bp: "3.2.1",
@@ -56,7 +56,8 @@ HM.stunde("mittelalter", {
       ],
       merke: "Zünfte regelten Preise, Qualität und Ausbildung: Lehrling – Geselle – Meister (gilt bis heute).",
       begriffe: [["Zunft", "Zusammenschluss von Handwerkern eines Berufs"], ["Geselle", "ausgebildeter Handwerker, noch kein Meister"], ["Meisterstück", "Prüfungsarbeit, um Meister zu werden"]],
-      f: { q: "In welcher Reihenfolge verlief die Ausbildung im Handwerk?", a: ["Lehrling – Geselle – Meister", "Meister – Geselle – Lehrling", "Page – Knappe – Ritter"], e: "Diese Stufen gibt es im Handwerk bis heute." } },
+      aufgabe:{typ:"reihenfolge",auftrag:"Wie wurde man Meister? Ordne.",items:["Lehre bei einem Meister","Gesellenprüfung","Wanderschaft in andere Städte","Meisterstück anfertigen","Aufnahme in die Zunft als Meister"]},
+      f: {q:"In welcher Reihenfolge verlief die Ausbildung im Handwerk?",a:["Lehrling – Geselle – Meister","Meister – Geselle – Lehrling","Page – Knappe – Ritter"],e:"Diese Stufen gibt es im Handwerk bis heute.",w:["Meister war man erst am Ende der Ausbildung.","Page – Knappe – Ritter ist der Weg zum Ritter, nicht ins Handwerk."]} },
     { t: "Bad Saulgau im Mittelalter",
       z: "1239 bis 1806",
       bp: "3.2.1",
@@ -75,7 +76,7 @@ HM.stunde("mittelalter", {
       wusst: "Weil Saulgau so lange zu Österreich gehörte, findet man im Stadtmuseum sogar Spuren von Kaiserin Maria Theresia.",
       begriffe: [["Marktrecht", "Recht, einen Markt abzuhalten"], ["Spital", "Einrichtung für Alte, Kranke und Arme"], ["Vorderösterreich", "habsburgische Gebiete im Südwesten Deutschlands"]],
       aufgabe: { typ: "reihenfolge", auftrag: "Ordne die Ereignisse der Saulgauer Stadtgeschichte.", items: ["Saulgau wird als Stadt erwähnt (1239)", "Marktrecht durch König Rudolf (1288)", "Saulgau kommt an Habsburg (1299)", "Gründung des Spitals (1376)", "Großer Stadtbrand (1733)", "Saulgau wird württembergisch (1806)"] },
-      f: { q: "Zu welchem Herrscherhaus gehörte Saulgau von 1299 bis 1806?", a: ["Zu den Habsburgern (Österreich)", "Zu den Königen von Frankreich", "Zu den Römern"], e: "Saulgau war Teil von Vorderösterreich." } },
+      f: {q:"Zu welchem Herrscherhaus gehörte Saulgau von 1299 bis 1806?",a:["Zu den Habsburgern (Österreich)","Zu den Königen von Frankreich","Zu den Römern"],e:"Saulgau war Teil von Vorderösterreich.",w:["Saulgau gehörte nie zu Frankreich.","Die Römer waren über 1000 Jahre früher hier."]} },
     { t: "Romanik und Gotik",
       z: "ca. 1000 bis 1500",
       bp: "3.2.1",
@@ -93,6 +94,6 @@ HM.stunde("mittelalter", {
       merke: "Romanik: Rundbögen, dicke Mauern, kleine Fenster. Gotik: Spitzbögen, hohe Türme, große bunte Fenster.",
       begriffe: [["Romanik", "Baustil mit Rundbögen (ca. 1000–1250)"], ["Gotik", "Baustil mit Spitzbögen (ca. 1150–1500)"]],
       aufgabe: { typ: "zuordnen", auftrag: "Romanik oder Gotik? Ordne die Merkmale zu.", links: "Merkmal", rechts: "Baustil", paare: [["Rundbögen und dicke Mauern", "Romanik"], ["Spitzbögen und große bunte Fenster", "Gotik"]] },
-      f: { q: "Woran erkennt man eine gotische Kirche?", a: ["Spitzbögen und große bunte Fenster", "Rundbögen und winzige Fenster", "Ein flaches Dach aus Glas"], e: "Das Ulmer Münster ist ein Beispiel für die Gotik." } }
+      f: {q:"Woran erkennt man eine gotische Kirche?",a:["Spitzbögen und große bunte Fenster","Rundbögen und winzige Fenster","Ein flaches Dach aus Glas"],e:"Das Ulmer Münster ist ein Beispiel für die Gotik.",w:["Rundbögen und kleine Fenster sind typisch für die Romanik.","Ein flaches Glasdach gab es im Mittelalter nicht."]} }
   ]
 });

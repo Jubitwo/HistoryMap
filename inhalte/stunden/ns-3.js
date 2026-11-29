@@ -20,7 +20,8 @@ HM.stunde("ns", {
       ],
       merke: "Gleichschaltung: Parteien, Gewerkschaften, Länder, Presse und Vereine wurden 1933/34 unter NS-Kontrolle gebracht – es gab nur noch eine erlaubte Meinung.",
       begriffe: [["Gleichschaltung", "Ausrichtung aller Bereiche auf die NS-Ideologie"], ["Einparteienstaat", "Staat, in dem nur eine Partei erlaubt ist"]],
-      f: { q: "Was bedeutet Gleichschaltung?", a: ["Alle Bereiche der Gesellschaft wurden unter NS-Kontrolle gebracht", "Alle Menschen bekamen gleiche Rechte", "Alle Uhren wurden gleich gestellt"], e: "Es sollte nur noch eine Meinung geben." } },
+      aufgabe:{typ:"zuordnen",auftrag:"Was wurde wie gleichgeschaltet?",links:"Bereich",rechts:"Was geschah",paare:[["Parteien","verboten oder aufgelöst (bis Juli 1933)"],["Gewerkschaften","am 2. Mai 1933 zerschlagen"],["Länder wie Württemberg und Baden","verloren ihre Selbstständigkeit"],["Presse und Rundfunk","nur noch NS-Meinung erlaubt"]]},
+      f: {q:"Was bedeutet Gleichschaltung?",a:["Alle Bereiche der Gesellschaft wurden unter NS-Kontrolle gebracht","Alle Menschen bekamen gleiche Rechte","Alle Uhren wurden gleich gestellt"],e:"Es sollte nur noch eine Meinung geben.",w:["Im Gegenteil: Viele Menschen verloren ihre Rechte.","Mit Uhren hat das Wort nichts zu tun."]} },
     { t: "Krankenmord in Grafeneck",
       z: "1940",
       bp: "3.2.8",
@@ -37,7 +38,8 @@ HM.stunde("ns", {
       ],
       merke: "In Grafeneck wurden 1940 über 10.600 kranke und behinderte Menschen ermordet. Heute erinnert eine Gedenkstätte an sie.",
       begriffe: [["„Euthanasie“", "NS-Tarnwort für den Mord an kranken und behinderten Menschen"], ["Gedenkstätte", "Ort des Erinnerns an die Opfer"]],
-      f: { q: "Was geschah 1940 in Grafeneck?", a: ["Über 10.000 kranke und behinderte Menschen wurden ermordet", "Eine Burg wurde gebaut", "Ein Friedensvertrag wurde unterzeichnet"], e: "Grafeneck liegt auf der Schwäbischen Alb bei Gomadingen." } },
+      aufgabe:{typ:"nachdenken",auftrag:"In Grafeneck erinnert heute eine Gedenkstätte an über 10.600 ermordete Menschen. Viele Familien erfuhren nie, was wirklich geschah.",frage:"Was bedeutet es für uns heute, dass Menschen damals als „lebensunwert“ bezeichnet wurden? Wie können wir dafür sorgen, dass jeder Mensch geachtet wird?"},
+      f: {q:"Was geschah 1940 in Grafeneck?",a:["Über 10.000 kranke und behinderte Menschen wurden ermordet","Eine Burg wurde gebaut","Ein Friedensvertrag wurde unterzeichnet"],e:"Grafeneck liegt auf der Schwäbischen Alb bei Gomadingen.",w:["Grafeneck ist ein Schloss, gebaut lange vorher – 1940 wurde es zur Mordstätte.","Ein Friedensvertrag hat mit Grafeneck nichts zu tun."]} },
     { t: "Totaler Krieg und Kriegsende",
       z: "1943 bis 1945",
       bp: "3.2.8",
@@ -54,6 +56,7 @@ HM.stunde("ns", {
       ],
       merke: "Ab 1943 „totaler Krieg“ und Bombenkrieg; 8. Mai 1945: bedingungslose Kapitulation – Ende des Krieges in Europa und Befreiung vom Nationalsozialismus.",
       begriffe: [["totaler Krieg", "Einsatz aller Kräfte eines Landes für den Krieg"], ["Kapitulation", "Aufgabe im Krieg"]],
-      f: { q: "Wann endete der Zweite Weltkrieg in Europa?", a: ["Am 8. Mai 1945", "Am 9. November 1918", "Am 3. Oktober 1990"], e: "Mit der bedingungslosen Kapitulation der Wehrmacht." } }
+      aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse am Ende des Krieges.",items:["Niederlage bei Stalingrad (Anfang 1943)","Goebbels ruft den „totalen Krieg“ aus (Februar 1943)","Landung der Alliierten in der Normandie (Juni 1944)","Alliierte Truppen besetzen den Südwesten (April 1945)","Bedingungslose Kapitulation (8. Mai 1945)"]},
+      f: {q:"Wann endete der Zweite Weltkrieg in Europa?",a:["Am 8. Mai 1945","Am 9. November 1918","Am 3. Oktober 1990"],e:"Mit der bedingungslosen Kapitulation der Wehrmacht.",w:["Am 9. November 1918 dankte der Kaiser ab.","Am 3. Oktober 1990 wurde Deutschland wiedervereinigt."]} }
   ]
 });

@@ -27,7 +27,8 @@ HM.epoche({
           "Die Nationalsozialisten behaupteten, Menschen ließen sich in „Rassen“ mit unterschiedlichem Wert einteilen – das ist wissenschaftlich falsch. Juden wurden als Feinde dargestellt und für alle Probleme verantwortlich gemacht. Hitlers Buch „Mein Kampf“ (1925) enthielt diese Gedanken bereits.",
           "Die „Volksgemeinschaft“ versprach Zusammenhalt, schloss aber alle aus, die nicht dazugehören sollten. Wer widersprach, riskierte Verfolgung."],
         merke:"Rassismus, Antisemitismus, Führerprinzip und Krieg waren Kern der NS-Ideologie.",
-        f:{ q:"Was bedeutete das „Führerprinzip“?", a:["Einer bestimmt, alle anderen gehorchen", "Alle stimmen gemeinsam ab", "Das Parlament wählt den Führer jedes Jahr neu"], e:"Keine Demokratie, keine Mitbestimmung." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Was bedeuteten die Begriffe der NS-Ideologie – und warum waren sie gefährlich?",links:"Begriff",rechts:"Bedeutung",paare:[["Rassismus","Einteilung von Menschen in angeblich höher- und minderwertige „Rassen“"],["Antisemitismus","Hass auf Jüdinnen und Juden"],["„Volksgemeinschaft“","wer nicht dazugehören sollte, wurde ausgegrenzt"],["Führerprinzip","einer befiehlt, alle gehorchen"]]},
+        f:{q:"Was bedeutete das „Führerprinzip“?",a:["Einer bestimmt, alle anderen gehorchen","Alle stimmen gemeinsam ab","Das Parlament wählt den Führer jedes Jahr neu"],e:"Keine Demokratie, keine Mitbestimmung.",w:["Gemeinsam abstimmen ist Demokratie – das lehnten die Nationalsozialisten ab.","Wahlen eines Führers gab es nicht – Hitler blieb bis zum Tod."]} },
       { t:"Der Weg in die Diktatur",
         z:"1933/34",
         bp:"3.2.8",
@@ -43,7 +44,7 @@ HM.epoche({
           "Eines der ersten Konzentrationslager in Württemberg entstand im März 1933 auf dem Heuberg bei Stetten am kalten Markt – ganz in der Nähe der Zollernalb."],
         begriffe:[["Gleichschaltung", "alles wird unter NS-Kontrolle gebracht"], ["KZ", "Konzentrationslager"]],
         aufgabe:{typ:"quelle",auftrag:"Lies den ersten Artikel des „Ermächtigungsgesetzes“.",quelle:"Reichsgesetze können außer in dem in der Reichsverfassung vorgesehenen Verfahren auch durch die Reichsregierung beschlossen werden.",herkunft:"Gesetz zur Behebung der Not von Volk und Reich, Artikel 1, 24. März 1933",fragen:[{q:"Was bedeutet dieser Artikel?",a:["Die Regierung kann Gesetze ohne den Reichstag beschließen","Der Reichstag bekommt mehr Rechte","Nur das Volk darf Gesetze beschließen"],e:"Hitlers Regierung konnte nun allein Gesetze erlassen."},{q:"Warum bedeutete das Gesetz das Ende der Gewaltenteilung?",a:["Gesetze machen und ausführen lag nun in einer Hand","Weil die Gerichte abgeschafft wurden","Weil es keine Regierung mehr gab"],e:"Legislative und Exekutive waren nicht mehr getrennt – die Demokratie war beseitigt."}]},
-        f:{ q:"Was ermöglichte das Ermächtigungsgesetz?", a:["Gesetze ohne das Parlament zu erlassen", "Freie Wahlen", "Die Gründung von Parteien"], e:"Damit schaltete sich der Reichstag selbst aus." } },
+        f:{q:"Was ermöglichte das Ermächtigungsgesetz?",a:["Gesetze ohne das Parlament zu erlassen","Freie Wahlen","Die Gründung von Parteien"],e:"Damit schaltete sich der Reichstag selbst aus.",w:["Freie Wahlen wurden abgeschafft.","Andere Parteien wurden verboten."]} },
       { t:"Jugend und Propaganda",
         z:"1933–1945",
         bp:"3.2.8",
@@ -57,7 +58,8 @@ HM.epoche({
         mehr:[
           "Ab 1936 war die Hitlerjugend Staatsjugend, ab 1939 war der Dienst Pflicht. Jüdische Kinder durften ab November 1938 keine öffentlichen Schulen mehr besuchen. Am 10. Mai 1933 wurden in vielen Städten Bücher unerwünschter Autoren öffentlich verbrannt.",
           "Propaganda war überall: im Radio, in den Wochenschauen im Kino, auf Plakaten und in Schulbüchern. Wer ab 1939 ausländische Sender hörte, konnte ins Zuchthaus kommen."],
-        f:{ q:"Wozu diente die Propaganda?", a:["Die Menschen sollten nur die Meinung der Partei hören und glauben", "Sie informierte neutral", "Sie kritisierte Hitler"], e:"Propaganda = gezielte Beeinflussung." } }
+        aufgabe:{typ:"quelle",auftrag:"Untersuche die Propaganda (Beschreibung eines typischen Plakats).",quelle:"Ein Plakat der Hitlerjugend um 1936: Ein blonder Junge in Uniform blickt entschlossen in die Ferne, hinter ihm eine Fahne. Darunter steht: „Jugend dient dem Führer – Alle Zehnjährigen in die HJ“.",herkunft:"Beschreibung eines Werbeplakats der Hitlerjugend, um 1936",fragen:[{q:"Was will das Plakat erreichen?",a:["Alle Kinder sollen in die HJ und Hitler gehorchen","Kinder sollen über Politik frei diskutieren","Es wirbt für Urlaub"],e:"Propaganda will beeinflussen, nicht informieren."},{q:"Welches Ideal zeigt das Bild?",a:["Ein Junge als künftiger Soldat, der gehorcht","Ein Junge, der Bücher aller Meinungen liest","Ein Junge, der mit Kindern aus aller Welt spielt"],e:"Jungen sollten zu Soldaten erzogen werden."}]},
+        f:{q:"Wozu diente die Propaganda?",a:["Die Menschen sollten nur die Meinung der Partei hören und glauben","Sie informierte neutral","Sie kritisierte Hitler"],e:"Propaganda = gezielte Beeinflussung.",w:["Neutral war die Propaganda nie – sie verbreitete nur die Meinung der Partei.","Kritik an Hitler war verboten und wurde bestraft."]} }
     ] },
   { nr:2, titel:"Verfolgung, Krieg und Widerstand",
     ziel:"Ich kann Verfolgung, Krieg und Holocaust beschreiben und Formen des Widerstands nennen.",
@@ -76,7 +78,8 @@ HM.epoche({
           "Die Nürnberger Gesetze von 1935 nahmen Juden das Reichsbürgerrecht und verboten Ehen zwischen Juden und Nichtjuden. Beim Novemberpogrom 1938 wurden über 1.400 Synagogen und Betstuben zerstört, auch in Baden und Württemberg; Tausende jüdische Männer wurden in Konzentrationslager verschleppt.",
           "In Grafeneck wurden 1940 im Rahmen der „Aktion T4“ 10.654 Menschen mit Behinderungen und psychischen Erkrankungen ermordet. Heute erinnern in vielen Orten „Stolpersteine“ im Gehweg an Verfolgte, die dort wohnten."],
         merke:"Die Verfolgung begann mit Ausgrenzung im Alltag – und endete im Massenmord.",
-        f:{ q:"Was geschah in der Nacht vom 9. auf den 10. November 1938?", a:["Synagogen brannten, Juden wurden angegriffen (Novemberpogrom)", "Die Mauer fiel", "Die Republik wurde ausgerufen"], e:"Der 9. November ist ein Schicksalstag der deutschen Geschichte." } },
+        aufgabe:{typ:"reihenfolge",auftrag:"Die Entrechtung der Jüdinnen und Juden geschah Schritt für Schritt. Ordne.",items:["Boykott jüdischer Geschäfte (1. April 1933)","Nürnberger Gesetze (1935)","Novemberpogrom (9./10. November 1938)","Pflicht, den „Judenstern“ zu tragen (1941)","Deportationen in die Vernichtungslager (ab 1941/42)"]},
+        f:{q:"Was geschah in der Nacht vom 9. auf den 10. November 1938?",a:["Synagogen brannten, Juden wurden angegriffen (Novemberpogrom)","Die Mauer fiel","Die Republik wurde ausgerufen"],e:"Der 9. November ist ein Schicksalstag der deutschen Geschichte.",w:["Die Mauer fiel am 9. November 1989.","Die Republik wurde am 9. November 1918 ausgerufen."]} },
       { t:"Der Zweite Weltkrieg",
         z:"1939–1945",
         bp:"3.2.8",
@@ -90,7 +93,8 @@ HM.epoche({
         mehr:[
           "Der Krieg gegen die Sowjetunion war als Vernichtungskrieg geplant: Millionen Zivilisten und Kriegsgefangene starben durch Hunger, Massenerschießungen und Gewalt. Die Sowjetunion verlor insgesamt rund 27 Millionen Menschen.",
           "Millionen Zwangsarbeiterinnen und Zwangsarbeiter wurden nach Deutschland verschleppt und mussten in Fabriken und auf Bauernhöfen arbeiten. Luftangriffe zerstörten auch Städte im Südwesten, etwa Stuttgart, Heilbronn und Pforzheim."],
-        f:{ q:"Womit begann der Zweite Weltkrieg?", a:["Mit dem deutschen Überfall auf Polen 1939", "Mit dem Attentat von Sarajevo", "Mit dem Mauerbau"], e:"1. September 1939." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Erster oder Zweiter Weltkrieg?",links:"Merkmal",rechts:"Krieg",paare:[["Beginn mit dem Überfall auf Polen 1939","Zweiter Weltkrieg"],["Anlass: Attentat von Sarajevo 1914","Erster Weltkrieg"],["Vernichtungskrieg gegen die Bevölkerung im Osten","Zweiter Weltkrieg (Kriegsführung)"],["Stellungskrieg in Schützengräben","Erster Weltkrieg (Kriegsführung)"]]},
+        f:{q:"Womit begann der Zweite Weltkrieg?",a:["Mit dem deutschen Überfall auf Polen 1939","Mit dem Attentat von Sarajevo","Mit dem Mauerbau"],e:"1. September 1939.",w:["Das Attentat von Sarajevo löste den Ersten Weltkrieg aus.","Die Mauer wurde 1961 gebaut."]} },
       { t:"Holocaust – die Shoah",
         z:"1941–1945",
         bp:"3.2.8",
@@ -105,7 +109,8 @@ HM.epoche({
           "Ab 1941 mussten Juden in Deutschland einen gelben Stern tragen. Ab Herbst 1941 wurden sie in den Osten deportiert – aus Württemberg ab Ende 1941 über das Sammellager auf dem Killesberg in Stuttgart. In Vernichtungslagern wie Auschwitz-Birkenau, Treblinka oder Sobibor wurden Menschen in Gaskammern ermordet.",
           "Auch Hunderttausende Sinti und Roma wurden ermordet. Das Tagebuch der Anne Frank erzählt, wie sich ein jüdisches Mädchen in Amsterdam verstecken musste; sie starb 1945 im Lager Bergen-Belsen."],
         merke:"Erinnern ist Verantwortung: „Nie wieder!“",
-        f:{ q:"Wofür steht der 27. Januar?", a:["Gedenktag für die Opfer des Nationalsozialismus (Befreiung von Auschwitz)", "Tag der Deutschen Einheit", "Beginn des Zweiten Weltkriegs"], e:"Befreiung von Auschwitz 1945." } },
+        aufgabe:{typ:"nachdenken",auftrag:"Am 27. Januar erinnern wir an die Opfer des Nationalsozialismus. In vielen Orten liegen Stolpersteine mit den Namen von Verfolgten.",frage:"Warum ist es wichtig, an einzelne Menschen mit ihrem Namen zu erinnern und nicht nur an Zahlen?"},
+        f:{q:"Wofür steht der 27. Januar?",a:["Gedenktag für die Opfer des Nationalsozialismus (Befreiung von Auschwitz)","Tag der Deutschen Einheit","Beginn des Zweiten Weltkriegs"],e:"Befreiung von Auschwitz 1945.",w:["Der Tag der Deutschen Einheit ist der 3. Oktober.","Der Zweite Weltkrieg begann am 1. September 1939."]} },
       { t:"Widerstand – auch aus unserer Region",
         z:"1939–1944",
         bp:"3.2.8 + Landeskunde",
@@ -120,7 +125,7 @@ HM.epoche({
           "Georg Elser arbeitete monatelang an seiner Bombe im Münchner Bürgerbräukeller. Hitler verließ den Saal 13 Minuten vor der Explosion. Elser wurde 1945 im KZ Dachau ermordet. Hans und Sophie Scholl wurden am 18. Februar 1943 beim Verteilen von Flugblättern in der Münchner Universität entdeckt und vier Tage später hingerichtet.",
           "Stauffenberg wurde nach dem gescheiterten Attentat noch in derselben Nacht in Berlin erschossen. Auch einfache Menschen leisteten Widerstand, indem sie Juden versteckten oder mit Lebensmitteln versorgten – man nennt sie „Stille Helden“."],
         aufgabe:{typ:"nachdenken",auftrag:"Sophie Scholl war 21 Jahre alt, als sie 1943 für Flugblätter gegen das NS-Regime hingerichtet wurde.",frage:"Was bedeutet Zivilcourage für dich heute – in der Schule, im Internet oder auf der Straße? Nenne ein Beispiel."},
-        f:{ q:"Wer verübte am 20. Juli 1944 ein Attentat auf Hitler?", a:["Claus von Stauffenberg", "Georg Elser", "Otto von Bismarck"], e:"Elsers Attentat war 1939." } }
+        f:{q:"Wer verübte am 20. Juli 1944 ein Attentat auf Hitler?",a:["Claus von Stauffenberg","Georg Elser","Otto von Bismarck"],e:"Elsers Attentat war 1939.",w:["Georg Elser verübte schon am 8. November 1939 ein Attentat in München.","Bismarck lebte im 19. Jahrhundert."]} }
     ] }
   ]
 });

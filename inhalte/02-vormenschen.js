@@ -28,7 +28,8 @@ HM.epoche({
           "Der älteste bekannte Kandidat für einen Vormenschen ist Sahelanthropus („Toumaï“) aus dem Tschad, rund 7 Millionen Jahre alt. Viele Funde stammen aus Ostafrika: Dort hat Vulkanasche Knochen gut erhalten, und Erosion legt alte Erdschichten frei.",
           "Die Entwicklung des Menschen verlief nicht wie eine gerade Leiter, sondern wie ein verzweigter Busch: Oft lebten mehrere Menschenarten gleichzeitig, viele Zweige starben aus."],
         merke:"Alle Menschen haben ihre Wurzeln in Afrika.",
-        f:{ q:"Wo lebten die ersten Vormenschen?", a:["In Afrika", "In Europa", "In Amerika"], e:"Alle frühen Funde stammen aus Afrika." } },
+        aufgabe:{typ:"ursache",auftrag:"Was folgte woraus?",links:"Ursache",rechts:"Folge",paare:[["Das Klima in Afrika wird trockener","Wälder werden zu Savannen"],["In der Savanne lohnt sich der aufrechte Gang","Die Hände werden frei"],["Die ältesten Funde stammen aus Afrika","Afrika gilt als Wiege der Menschheit"]]},
+        f:{q:"Wo lebten die ersten Vormenschen?",a:["In Afrika","In Europa","In Amerika"],e:"Alle frühen Funde stammen aus Afrika.",w:["Die ältesten Funde stammen aus Afrika. Nach Europa kamen Menschen erst viel später.","Amerika erreichten Menschen erst vor wenigen zehntausend Jahren."]} },
       { t:"Lucy",
         z:"vor ca. 3,2 Mio. Jahren",
         bp:"3.1.2",
@@ -43,7 +44,8 @@ HM.epoche({
           "Lucy gehört zur Art Australopithecus afarensis („Südaffe aus der Afar-Region“). Etwa 40 Prozent ihres Skeletts sind erhalten – für einen so alten Fund sehr viel. Sie war ausgewachsen, wog vermutlich um die 30 Kilogramm und konnte aufrecht gehen und gut klettern.",
           "In Äthiopien heißt sie „Dinkinesh“ – das bedeutet „du bist wunderbar“. Das Original liegt im Nationalmuseum in Addis Abeba."],
         begriffe:[["Fossil", "versteinerter Rest eines Lebewesens"]],
-        f:{ q:"Was verrät Lucys Skelett?", a:["Sie ging schon aufrecht", "Sie konnte schreiben", "Sie benutzte Feuer"], e:"Becken und Beine zeigen den aufrechten Gang." } },
+        aufgabe:{typ:"quelle",auftrag:"Untersuche die Sachquelle.",quelle:"Ein Skelett, zu etwa 40 Prozent erhalten: kleiner Schädel, Becken und Beinknochen wie bei einem aufrecht gehenden Wesen, etwa 1,10 m groß, rund 3,2 Millionen Jahre alt.",herkunft:"Beschreibung des Fundes „Lucy“, Hadar (Äthiopien), gefunden 1974",fragen:[{q:"Woran erkennen Forschende, dass Lucy aufrecht ging?",a:["An Becken und Beinknochen","An ihrer Kleidung","An einer Inschrift"],e:"Die Form von Becken und Oberschenkel verrät die Gangart."},{q:"Was zeigt der kleine Schädel?",a:["Ihr Gehirn war noch etwa so klein wie das eines Schimpansen","Sie konnte schon sprechen und schreiben","Sie war ein Kind"],e:"Aufrechter Gang kam vor dem großen Gehirn."}]},
+        f:{q:"Was verrät Lucys Skelett?",a:["Sie ging schon aufrecht","Sie konnte schreiben","Sie benutzte Feuer"],e:"Becken und Beine zeigen den aufrechten Gang.",w:["Schrift gibt es erst seit etwa 5000 Jahren – Lucy lebte vor 3,2 Millionen Jahren.","Feuer nutzten erst viel spätere Menschen. Lucys Skelett zeigt vor allem den aufrechten Gang."]} },
       { t:"Warum aufrecht gehen?",
         z:"vor ca. 4 Mio. Jahren",
         bp:"3.1.2",
@@ -59,7 +61,7 @@ HM.epoche({
           "Wichtig ist die Reihenfolge: Zuerst kam der aufrechte Gang, viel später erst das große Gehirn."],
         merke:"Freie Hände waren der Schlüssel für Werkzeuge.",
         aufgabe:{typ:"ursache",auftrag:"Was folgt woraus? Ordne zu.",links:"Ursache",rechts:"Folge",paare:[["Aufrechter Gang auf zwei Beinen","Die Hände werden frei"],["Freie Hände","Werkzeuge herstellen und Dinge tragen"],["Es gibt keine Schrift","Wissen kommt nur aus Funden wie Knochen und Werkzeugen"]]},
-        f:{ q:"Welcher Vorteil des aufrechten Gangs war am wichtigsten?", a:["Die Hände wurden frei", "Man konnte schneller schwimmen", "Man brauchte weniger Schlaf"], e:"Freie Hände ermöglichten Tragen und Werkzeuge." } },
+        f:{q:"Welcher Vorteil des aufrechten Gangs war am wichtigsten?",a:["Die Hände wurden frei","Man konnte schneller schwimmen","Man brauchte weniger Schlaf"],e:"Freie Hände ermöglichten Tragen und Werkzeuge.",w:["Schwimmen hat mit dem aufrechten Gang nichts zu tun.","Für den Schlaf brachte der aufrechte Gang keinen Vorteil."]} },
       { t:"Wie wissen wir das?",
         bp:"3.1.1",
         figur:"geologe",
@@ -73,7 +75,8 @@ HM.epoche({
           "Die Fußspuren von Laetoli entstanden, als Vormenschen über feuchte Vulkanasche liefen, die danach hart wurde. Das Alter solcher Ascheschichten lässt sich über den Zerfall radioaktiver Stoffe bestimmen, z. B. mit der Kalium-Argon-Methode.",
           "Die bekannte C14-Methode reicht nur etwa 50.000 Jahre zurück – für Vormenschen ist sie zu „kurz“. Heute helfen außerdem Untersuchungen des Erbguts (DNA), Verwandtschaften zu verstehen."],
         merke:"Die Zeit ohne Schrift heißt Vorgeschichte.",
-        f:{ q:"Warum spricht man von „Vorgeschichte“?", a:["Es gibt noch keine schriftlichen Quellen", "Es war vor dem Urknall", "Damals gab es noch keine Menschen"], e:"Vorgeschichte = Zeit vor der Schrift." } }
+        aufgabe:{typ:"zuordnen",auftrag:"Was verrät welcher Fund?",links:"Fund",rechts:"Was er verrät",paare:[["Fußspuren von Laetoli","Vormenschen gingen aufrecht"],["Steinwerkzeuge","Sie stellten Werkzeuge her"],["Feuerstellen mit Asche","Sie nutzten das Feuer"],["Tierknochen mit Schnittspuren","Sie zerlegten Fleisch"]]},
+        f:{q:"Warum spricht man von „Vorgeschichte“?",a:["Es gibt noch keine schriftlichen Quellen","Es war vor dem Urknall","Damals gab es noch keine Menschen"],e:"Vorgeschichte = Zeit vor der Schrift.",w:["Vor dem Urknall gab es nichts. Vorgeschichte meint die Zeit der Menschen ohne Schrift.","Es gab schon Menschen – nur noch keine Schrift."]} }
     ] }
   ]
 });

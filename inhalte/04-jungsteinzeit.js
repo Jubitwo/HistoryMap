@@ -30,7 +30,7 @@ HM.epoche({
         merke:"Ackerbau + Viehzucht → Menschen werden sesshaft.",
         begriffe:[["Neolithikum", "Jungsteinzeit"], ["sesshaft", "an einem festen Ort wohnend"]],
         aufgabe:{typ:"perspektive",auftrag:"Zwei Menschen vor etwa 7.000 Jahren streiten sich.",sichten:[["Jäger","Ich ziehe mit meiner Gruppe, wohin ich will. Wir essen Fleisch, Beeren, Wurzeln und Fisch – je nach Jahreszeit."],["Bäuerin","Wir haben ein festes Haus und Vorräte für den Winter. Aber die Feldarbeit ist hart, und bei einer Missernte hungern wir."]],frage:"Wärst du lieber Jäger oder Bäuerin geblieben? Begründe mit Vor- und Nachteilen."},
-        f:{ q:"Was bedeutet „Neolithische Revolution“?", a:["Übergang zu Ackerbau, Viehzucht und Sesshaftigkeit", "Erfindung der Schrift", "Ein Krieg in der Steinzeit"], e:"Die Lebensweise änderte sich grundlegend." } },
+        f:{q:"Was bedeutet „Neolithische Revolution“?",a:["Übergang zu Ackerbau, Viehzucht und Sesshaftigkeit","Erfindung der Schrift","Ein Krieg in der Steinzeit"],e:"Die Lebensweise änderte sich grundlegend.",w:["Die Schrift entstand erst um 3300 v. Chr. in Mesopotamien.","Revolution meint hier eine große Veränderung, keinen Krieg."]} },
       { t:"Leben im Dorf",
         z:"bei uns ab ca. 5500 v. Chr.",
         bp:"3.1.2",
@@ -44,7 +44,8 @@ HM.epoche({
         mehr:[
           "Die Bandkeramiker kamen um 5500 v. Chr. aus dem Donauraum nach Mitteleuropa und brachten Ackerbau und Viehzucht mit. Sie siedelten bevorzugt auf fruchtbaren Lössböden, zum Beispiel am Neckar.",
           "Die Häuser waren 6 bis 7 Meter breit. Für Felder rodeten die Menschen Wald mit Steinbeilen. Ihren Namen hat die Kultur von den bandförmigen Mustern auf ihren Tongefäßen."],
-        f:{ q:"Woraus bestanden die Langhäuser?", a:["Holz, Lehm und Stroh", "Stein und Beton", "Eis und Fell"], e:"Holzpfosten, Wände aus Flechtwerk und Lehm, Dach aus Stroh oder Schilf." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Altsteinzeit oder Jungsteinzeit?",links:"Merkmal",rechts:"Zeit",paare:[["Zelt aus Fell, häufig umziehen","Altsteinzeit"],["Langhaus aus Holz, Lehm und Stroh","Jungsteinzeit"],["Jagen und Sammeln","Altsteinzeit: Nahrung"],["Ackerbau und Viehzucht","Jungsteinzeit: Nahrung"]]},
+        f:{q:"Woraus bestanden die Langhäuser?",a:["Holz, Lehm und Stroh","Stein und Beton","Eis und Fell"],e:"Holzpfosten, Wände aus Flechtwerk und Lehm, Dach aus Stroh oder Schilf.",w:["Beton gab es erst bei den Römern – und Steinhäuser bauten die ersten Bauern nicht.","Eis und Fell passen zu Zelten der Eiszeit, nicht zu Langhäusern."]} },
       { t:"Neue Erfindungen",
         z:"ab ca. 5500 v. Chr.",
         bp:"3.1.2",
@@ -58,7 +59,8 @@ HM.epoche({
         mehr:[
           "Die Töpferscheibe kam bei uns erst mit den Kelten auf. Steinbeile wurden geschliffen, durchbohrt und mit einem Holzstiel versehen. Aus Flachs gewann man Fasern für Leinen.",
           "Zu den ältesten Holzrädern Mitteleuropas gehören Funde aus dem Federseemoor in Oberschwaben (um 2900 v. Chr.) und aus Slowenien (um 3150 v. Chr.). Im Moor ist Holz unter Luftabschluss erhalten geblieben."],
-        f:{ q:"Warum wurden Tontöpfe so wichtig?", a:["Für Vorräte und zum Kochen", "Als Musikinstrumente", "Als Schmuck für Könige"], e:"Sesshafte Menschen lagern Vorräte." } }
+        aufgabe:{typ:"zuordnen",auftrag:"Welche Erfindung half wobei?",links:"Erfindung",rechts:"Nutzen",paare:[["Tontopf","Vorräte und Kochen"],["geschliffenes Steinbeil","Bäume fällen"],["Spinnen und Weben","Kleidung aus Flachs und Wolle"],["Rad und Wagen","Lasten transportieren"]]},
+        f:{q:"Warum wurden Tontöpfe so wichtig?",a:["Für Vorräte und zum Kochen","Als Musikinstrumente","Als Schmuck für Könige"],e:"Sesshafte Menschen lagern Vorräte.",w:["Musik gab es schon, aber Töpfe brauchte man vor allem für Vorräte.","Könige gab es in der Jungsteinzeit noch nicht."]} }
     ] },
   { nr:2, titel:"Folgen der Sesshaftigkeit",
     ziel:"Ich kann Vor- und Nachteile der Sesshaftigkeit nennen und Funde wie Pfahlbauten und Ötzi einordnen.",
@@ -79,7 +81,7 @@ HM.epoche({
         merke:"Sesshaftigkeit brachte Vorräte, Besitz, Arbeitsteilung – und Streit.",
         begriffe:[["Arbeitsteilung", "jeder übernimmt bestimmte Aufgaben"]],
         aufgabe:{typ:"ursache",auftrag:"Ordne jeder Ursache die passende Folge zu.",links:"Ursache",rechts:"Folge",paare:[["Ackerbau und Viehzucht","Die Menschen bleiben an einem Ort"],["Vorräte werden angelegt","Besitz entsteht – und Streit darum"],["Nicht alle müssen auf dem Feld arbeiten","Arbeitsteilung: Töpfer, Weber, Händler"]]},
-        f:{ q:"Was war eine Folge der Sesshaftigkeit?", a:["Arbeitsteilung und Besitz", "Alle Menschen wurden Nomaden", "Es gab keine Vorräte mehr"], e:"Besitz und Spezialisierung entstanden." } },
+        f:{q:"Was war eine Folge der Sesshaftigkeit?",a:["Arbeitsteilung und Besitz","Alle Menschen wurden Nomaden","Es gab keine Vorräte mehr"],e:"Besitz und Spezialisierung entstanden.",w:["Im Gegenteil: Nomaden wurden zu sesshaften Bauern.","Im Gegenteil: Erst jetzt konnte man große Vorräte anlegen."]} },
       { t:"Pfahlbauten und Ötzi",
         z:"ca. 4000–3300 v. Chr.",
         bp:"3.1.2 + Landeskunde",
@@ -94,7 +96,8 @@ HM.epoche({
           "Pfahlbauten standen am Ufer von Seen und Mooren, die mal trocken, mal überflutet waren. Weil Holz im sauerstoffarmen Schlamm nicht verrottet, kann man mit der Jahrringmethode (Dendrochronologie) sogar das Jahr bestimmen, in dem ein Baum gefällt wurde.",
           "Ötzi wurde 1991 von Wanderern am Tisenjoch gefunden. Seine Ausrüstung – Bogen, Köcher mit Pfeilen, Kupferbeil, Feuerschlagzeug mit Zunderschwamm – zeigt, wie gut die Menschen ausgerüstet waren. Er liegt heute im Museum in Bozen (Südtirol)."],
         wusst:"Ötzi hatte über 60 Tätowierungen und Pfeilspitzen-Verletzungen – er wurde vermutlich getötet.",
-        f:{ q:"Welches Werkzeug hatte Ötzi dabei?", a:["Ein Beil aus Kupfer", "Ein Schwert aus Eisen", "Ein Gewehr"], e:"Das Kupferbeil zeigt den Übergang zur Metallzeit." } }
+        aufgabe:{typ:"quelle",auftrag:"Untersuche Ötzis Ausrüstung als Sachquelle.",quelle:"Gefunden bei der Gletschermumie (um 3300 v. Chr.): Beil mit Kupferklinge, Feuersteindolch, Bogen und Köcher mit Pfeilen, Kleidung aus Fell und Leder, Schuhe mit Heu gefüttert, Birkenpilz, Glut in einem Rindenbehälter.",herkunft:"Fundliste der Gletschermumie „Ötzi“, Ötztaler Alpen, gefunden 1991",fragen:[{q:"Was zeigt das Kupferbeil?",a:["Metall kam am Ende der Jungsteinzeit langsam auf","Ötzi lebte in der Eisenzeit","Er war Schmied in einer Fabrik"],e:"Kupfer war das erste Metall, das Menschen nutzten."},{q:"Wozu diente wohl die Glut im Rindenbehälter?",a:["Um unterwegs Feuer machen zu können","Als Schmuck","Als Opfergabe für Götter"],e:"Feuer war überlebenswichtig."}]},
+        f:{q:"Welches Werkzeug hatte Ötzi dabei?",a:["Ein Beil aus Kupfer","Ein Schwert aus Eisen","Ein Gewehr"],e:"Das Kupferbeil zeigt den Übergang zur Metallzeit.",w:["Eisen wurde erst ab ca. 800 v. Chr. genutzt – Ötzi lebte um 3300 v. Chr.","Gewehre gibt es erst seit wenigen hundert Jahren."]} }
     ] }
   ]
 });

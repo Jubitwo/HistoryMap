@@ -29,7 +29,7 @@ HM.epoche({
           "Die Eisenbahn brauchte Kohle, Stahl und Maschinen und trieb so andere Industrien an. In Baden fuhr der erste Zug 1840 von Mannheim nach Heidelberg, in Württemberg 1845 von Cannstatt nach Untertürkheim."],
         merke:"Von der Handarbeit zur Maschinenarbeit: Dampfmaschine, Fabrik, Eisenbahn.",
         aufgabe:{typ:"ursache",auftrag:"Was folgt woraus?",links:"Ursache",rechts:"Folge",paare:[["Die Dampfmaschine","Fabriken brauchen keinen Fluss mehr als Antrieb"],["Die Eisenbahn","Waren und Menschen reisen schnell und billig"],["Fabriken entstehen in den Städten","Viele Menschen ziehen vom Land in die Stadt"]]},
-        f:{ q:"Welche Erfindung war der Motor der Industrialisierung?", a:["Die Dampfmaschine", "Das Smartphone", "Der Buchdruck"], e:"Die Dampfmaschine lieferte Energie für Fabriken und Bahnen." } },
+        f:{q:"Welche Erfindung war der Motor der Industrialisierung?",a:["Die Dampfmaschine","Das Smartphone","Der Buchdruck"],e:"Die Dampfmaschine lieferte Energie für Fabriken und Bahnen.",w:["Das Smartphone gibt es erst seit 2007.","Der Buchdruck war 300 Jahre früher."]} },
       { t:"Die soziale Frage",
         z:"19. Jahrhundert",
         bp:"3.2.5",
@@ -45,7 +45,7 @@ HM.epoche({
           "Die Städte wuchsen rasant: Berlin hatte 1850 etwa 400.000, um 1900 fast zwei Millionen Einwohner. Viele Familien lebten in einem einzigen Zimmer und vermieteten sogar Betten an „Schlafgänger“."],
         begriffe:[["Urbanisierung", "Verstädterung"], ["Proletariat", "Arbeiterschaft ohne Besitz"]],
         aufgabe:{typ:"perspektive",auftrag:"Drei Menschen um 1860 in einer Spinnerei.",sichten:[["Arbeiterin","Wir arbeiten 14 Stunden am Tag. Wer krank wird, verliert seine Arbeit und hat kein Geld mehr."],["Fabrikbesitzer","Ohne lange Arbeitszeiten und niedrige Löhne bin ich nicht billig genug gegen die Konkurrenz aus England."],["Junge, 10 Jahre","Ich krieche unter die Maschinen und knote gerissene Fäden. In die Schule gehe ich kaum."]],frage:"Wie beurteilst du die Arbeitsbedingungen? Wer hätte etwas ändern müssen – und wie?"},
-        f:{ q:"Was meint die „soziale Frage“?", a:["Die Not der Arbeiter in der Industrialisierung", "Eine Quizfrage im Fernsehen", "Den Streit um Bischöfe"], e:"Arbeitsbedingungen, Wohnungsnot, Armut." } },
+        f:{q:"Was meint die „soziale Frage“?",a:["Die Not der Arbeiter in der Industrialisierung","Eine Quizfrage im Fernsehen","Den Streit um Bischöfe"],e:"Arbeitsbedingungen, Wohnungsnot, Armut.",w:["Gemeint ist kein Quiz, sondern die Not der Arbeiter.","Der Streit um Bischöfe war der Investiturstreit im Mittelalter."]} },
       { t:"Antworten auf die soziale Frage",
         z:"ab ca. 1850",
         bp:"3.2.5",
@@ -60,7 +60,8 @@ HM.epoche({
           "Karl Marx und Friedrich Engels riefen 1848 im „Kommunistischen Manifest“ zum Umsturz auf. Die Sozialdemokraten wollten Verbesserungen durch Wahlen und Gesetze erreichen. Bismarck bekämpfte sie mit dem Sozialistengesetz (1878–1890) und führte zugleich die Sozialversicherung ein, um die Arbeiter an den Staat zu binden.",
           "Robert Bosch wird der Satz zugeschrieben: „Ich zahle nicht gute Löhne, weil ich viel Geld habe, sondern ich habe viel Geld, weil ich gute Löhne bezahle.“"],
         merke:"Selbsthilfe (Gewerkschaften), Kirche, Unternehmer und Staat (Sozialversicherung) antworteten auf die soziale Frage.",
-        f:{ q:"Was führte Bismarck ein?", a:["Die Sozialversicherung", "Das Frauenwahlrecht", "Den Euro"], e:"Kranken-, Unfall- und Rentenversicherung." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Wer antwortete wie auf die soziale Frage?",links:"Wer?",rechts:"Antwort",paare:[["Arbeiter","Gewerkschaften und SPD"],["Kirche","Adolph Kolping: Gesellenvereine"],["Unternehmer Robert Bosch","Achtstundentag (1906)"],["Staat (Bismarck)","Kranken-, Unfall- und Rentenversicherung"]]},
+        f:{q:"Was führte Bismarck ein?",a:["Die Sozialversicherung","Das Frauenwahlrecht","Den Euro"],e:"Kranken-, Unfall- und Rentenversicherung.",w:["Das Frauenwahlrecht kam erst 1918.","Den Euro gibt es seit 2002."]} },
       { t:"Erfinderland Baden-Württemberg",
         z:"1886–1900",
         bp:"3.2.5 + Landeskunde",
@@ -74,7 +75,8 @@ HM.epoche({
         mehr:[
           "1885 bauten Daimler und Maybach den „Reitwagen“, einen Vorläufer des Motorrads. Bertha Benz fuhr 1888 ohne Wissen ihres Mannes mit ihren zwei Söhnen von Mannheim nach Pforzheim. Unterwegs kaufte sie Benzin in einer Apotheke in Wiesloch – sie gilt als erste Tankstelle der Welt.",
           "Graf Ferdinand von Zeppelin ließ sein erstes Luftschiff LZ 1 im Jahr 1900 über dem Bodensee aufsteigen. Robert Bosch gründete 1886 in Stuttgart seine Werkstätte für Feinmechanik und Elektrotechnik."],
-        f:{ q:"Wer baute 1886 in Mannheim das erste Auto mit Benzinmotor?", a:["Carl Benz", "James Watt", "Johannes Gutenberg"], e:"Der Benz Patent-Motorwagen Nr. 1." } }
+        aufgabe:{typ:"zuordnen",auftrag:"Wer erfand oder leistete was?",links:"Person",rechts:"Leistung",paare:[["Carl Benz","Motorwagen mit Benzinmotor (1886)"],["Bertha Benz","erste Fernfahrt nach Pforzheim (1888)"],["Gottlieb Daimler","schnelllaufender Motor"],["Ferdinand Graf von Zeppelin","Luftschiff (1900)"]]},
+        f:{q:"Wer baute 1886 in Mannheim das erste Auto mit Benzinmotor?",a:["Carl Benz","James Watt","Johannes Gutenberg"],e:"Der Benz Patent-Motorwagen Nr. 1.",w:["James Watt verbesserte die Dampfmaschine in England.","Gutenberg erfand um 1450 den Buchdruck."]} }
     ] },
   { nr:2, titel:"Kaiserreich, Imperialismus, Erster Weltkrieg",
     ziel:"Ich kann das Kaiserreich beschreiben und erklären, wie Imperialismus und Erster Weltkrieg zusammenhängen.",
@@ -93,7 +95,8 @@ HM.epoche({
           "Baden ließ im Jahr 1900 als erstes deutsches Land Frauen regulär zum Studium zu. Erst das Reichsvereinsgesetz von 1908 erlaubte Frauen, Mitglied in politischen Parteien zu werden.",
           "Uniformen genossen enormes Ansehen: 1906 verkleidete sich ein Schuster als Hauptmann und besetzte mit gehorsamen Soldaten das Rathaus von Köpenick. Antisemitische Verbände verbreiteten Hass; jüdische Deutsche wurden zum Beispiel im Militär kaum befördert."],
         begriffe:[["Antisemitismus", "Feindschaft gegen Jüdinnen und Juden"], ["Obrigkeitsstaat", "Staat, der Gehorsam verlangt"]],
-        f:{ q:"Wer durfte im Kaiserreich den Reichstag wählen?", a:["Männer ab 25 Jahren", "Alle ab 16", "Nur der Adel"], e:"Frauen durften erst ab 1918/19 wählen." } },
+        aufgabe:{typ:"zuordnen",auftrag:"Wer hatte im Kaiserreich welche Macht?",links:"Wer?",rechts:"Macht",paare:[["Kaiser","ernennt den Reichskanzler, Oberbefehl über das Heer"],["Reichskanzler","leitet die Regierung, nur dem Kaiser verantwortlich"],["Reichstag","beschließt Gesetze und den Haushalt"],["Wähler","Männer ab 25 Jahren"]]},
+        f:{q:"Wer durfte im Kaiserreich den Reichstag wählen?",a:["Männer ab 25 Jahren","Alle ab 16","Nur der Adel"],e:"Frauen durften erst ab 1918/19 wählen.",w:["Wählen ab 16 gibt es heute in manchen Ländern – im Kaiserreich nicht.","Der Reichstag wurde von Männern aller Stände gewählt, nicht nur vom Adel."]} },
       { t:"Imperialismus", ernst:true,
         z:"ca. 1880–1914",
         bp:"3.2.6",
@@ -109,7 +112,7 @@ HM.epoche({
           "Als sich die Herero 1904 wehrten, befahl General von Trotha ihre Vernichtung: Viele wurden in die Wüste getrieben und verdursteten, Überlebende kamen in Lager. Schätzungen zufolge starben bis zu 80 Prozent der Herero und etwa die Hälfte der Nama. Auch in Deutsch-Ostafrika forderte die Niederschlagung des Maji-Maji-Aufstands (1905–1907) sehr viele Opfer."],
         merke:"Imperialismus = Streben nach Weltherrschaft durch Kolonien – mit Ausbeutung und Gewalt.",
         aufgabe:{typ:"nachdenken",auftrag:"Die Bundesregierung hat die Verbrechen an den Herero und Nama 2021 als Völkermord anerkannt. Viele Nachfahren fordern bis heute eine direkte Beteiligung an Gesprächen und Wiedergutmachung.",frage:"Warum ist es wichtig, dass ein Staat Verantwortung für Verbrechen in seiner Vergangenheit übernimmt?"},
-        f:{ q:"Was geschah 1904–1908 in Deutsch-Südwestafrika?", a:["Ein Völkermord an Herero und Nama", "Die Gründung der EU", "Die Erfindung der Eisenbahn"], e:"Deutschland hat dies 2021 als Völkermord anerkannt." } },
+        f:{q:"Was geschah 1904–1908 in Deutsch-Südwestafrika?",a:["Ein Völkermord an Herero und Nama","Die Gründung der EU","Die Erfindung der Eisenbahn"],e:"Deutschland hat dies 2021 als Völkermord anerkannt.",w:["Die EU wurde erst 1993 gegründet.","Die Eisenbahn wurde Anfang des 19. Jahrhunderts erfunden."]} },
       { t:"Der Erste Weltkrieg",
         z:"1914–1918",
         bp:"3.2.6",
@@ -124,7 +127,8 @@ HM.epoche({
           "Viele zogen 1914 begeistert in den Krieg und glaubten, er sei bis Weihnachten vorbei. In der Schlacht um Verdun (1916) starben in zehn Monaten rund 300.000 Soldaten. Zu Hause herrschte Hunger: Im „Steckrübenwinter“ 1916/17 fehlten Kartoffeln und Brot.",
           "Frauen arbeiteten in Fabriken, auch in der Rüstungsindustrie. Im November 1918 meuterten Matrosen in Kiel; die Revolution breitete sich aus, und Kaiser Wilhelm II. floh in die Niederlande."],
         merke:"Der Erste Weltkrieg gilt als „Urkatastrophe des 20. Jahrhunderts“.",
-        f:{ q:"Welches Ereignis löste den Ersten Weltkrieg aus?", a:["Das Attentat von Sarajevo 1914", "Der Sturm auf die Bastille", "Der Mauerfall"], e:"Die Ermordung von Franz Ferdinand am 28. Juni 1914." } }
+        aufgabe:{typ:"reihenfolge",auftrag:"Ordne die Ereignisse des Ersten Weltkriegs.",items:["Attentat von Sarajevo (28.6.1914)","Kriegsbeginn (August 1914)","Schlacht um Verdun (1916)","Kriegseintritt der USA (1917)","Waffenstillstand (11.11.1918)"]},
+        f:{q:"Welches Ereignis löste den Ersten Weltkrieg aus?",a:["Das Attentat von Sarajevo 1914","Der Sturm auf die Bastille","Der Mauerfall"],e:"Die Ermordung von Franz Ferdinand am 28. Juni 1914.",w:["Der Sturm auf die Bastille war 1789.","Die Mauer fiel 1989."]} }
     ] }
   ]
 });

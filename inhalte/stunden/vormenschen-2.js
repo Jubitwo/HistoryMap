@@ -21,6 +21,7 @@ HM.stunde("vormenschen", {
       merke: "Der Homo heidelbergensis aus Mauer bei Heidelberg ist einer der ältesten Menschenfunde Europas (ca. 600.000 Jahre).",
       wusst: "Der Unterkiefer von Mauer liegt heute in der Universität Heidelberg.",
       begriffe: [["Frühmensch", "Vorfahr des heutigen Menschen"], ["Fossil", "versteinerter Rest eines Lebewesens"]],
-      f: { q: "Wo wurde der Homo heidelbergensis gefunden?", a: ["In Mauer bei Heidelberg", "In Ägypten", "Am Bodensee"], e: "1907 in einer Sandgrube bei Heidelberg." } }
+      aufgabe:{typ:"luecke",auftrag:"Fülle die Lücken.",text:"1907 fand ein Arbeiter in einer [Sandgrube] in Mauer bei Heidelberg einen [Unterkiefer]. Er ist etwa [600.000] Jahre alt. Die Frühmenschen jagten [Waldelefanten] und Wildpferde.",extra:["Höhle","Schädel","6.000"]},
+      f: {q:"Wo wurde der Homo heidelbergensis gefunden?",a:["In Mauer bei Heidelberg","In Ägypten","Am Bodensee"],e:"1907 in einer Sandgrube bei Heidelberg.",w:["In Ägypten gab es viel später eine Hochkultur – der Fund stammt aus Baden.","Am Bodensee fand man Pfahlbauten aus der Jungsteinzeit, nicht diesen Unterkiefer."]} }
   ]
 });
