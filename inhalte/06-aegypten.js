@@ -16,6 +16,7 @@ HM.epoche({
         figur:"bauer_eg",
         rolle:"Bauer am Nil",
         hallo:"Wenn der Stern Sirius im Sommer wieder am Morgenhimmel auftaucht, kommt bald die Flut. Dann ruht die Arbeit auf den Feldern.",
+        einfach:"Ägypten liegt in der Wüste. Der Fluss Nil trat jedes Jahr über die Ufer. Danach war der Boden sehr fruchtbar. So konnten die Menschen viel Getreide anbauen.",
         txt:[
           "Ägypten liegt in der Wüste. Nur am Nil kann man leben. Jedes Jahr trat der Nil über die Ufer (Nilschwemme) und hinterließ fruchtbaren Schlamm.",
           "Um das Wasser zu nutzen, bauten die Menschen Kanäle, Deiche und Speicherbecken. Das schafft keiner allein – man brauchte Planung, Beamte und einen Kalender, der die Flut vorhersagte."],
@@ -30,6 +31,7 @@ HM.epoche({
         figur:"schreiber",
         rolle:"Beamter",
         hallo:"Ohne Organisation keine Bewässerung, ohne Bewässerung keine Ernte. Darum braucht unser Land Beamte wie mich.",
+        einfach:"Eine Hochkultur hat bestimmte Merkmale: einen Herrscher und eine Verwaltung, eine Schrift, Städte, Arbeitsteilung, eine Religion und Wissenschaft. Ägypten hatte all das.",
         txt:[
           "Eine Hochkultur erkennt man an mehreren Merkmalen: ein Staat mit Herrscher und Verwaltung, Schrift, Städte und große Bauwerke, Arbeitsteilung, eine gemeinsame Religion, Kalender und Wissenschaft.",
           "Vergleich: Während in Ägypten Pyramiden gebaut wurden, lebten die Menschen in Mitteleuropa noch in Dörfern der Jungsteinzeit – ohne Schrift."],
@@ -44,6 +46,7 @@ HM.epoche({
         figur:"schreiber_meso",
         rolle:"Schreiber aus Uruk",
         hallo:"Ich drücke meinen Griffel aus Schilfrohr in feuchten Ton. Getrocknet halten meine Tafeln Tausende Jahre.",
+        einfach:"Auch zwischen den Flüssen Euphrat und Tigris entstand eine Hochkultur. Das Land heißt Mesopotamien. Dort wurde die Keilschrift erfunden. König Hammurabi schrieb Gesetze auf.",
         txt:[
           "Zwischen Euphrat und Tigris (heute Irak) entstanden ebenfalls Hochkulturen, z. B. die Sumerer. Sie erfanden die Keilschrift, die man mit einem Griffel in Tontafeln drückte – eine der ersten Schriften der Welt.",
           "König Hammurabi von Babylon ließ um 1750 v. Chr. Gesetze in eine Steinsäule meißeln. Sie galten für alle."],
@@ -60,6 +63,7 @@ HM.epoche({
         figur:"priester",
         rolle:"Priester",
         hallo:"Der Pharao sorgt dafür, dass die Weltordnung erhalten bleibt – wir nennen sie Maat. Wir Priester helfen ihm dabei.",
+        einfach:"Der König in Ägypten hieß Pharao. Die Menschen glaubten, er sei ein Gott. Unter ihm standen Priester und Beamte. Die meisten Menschen waren Bauern.",
         txt:[
           "An der Spitze stand der Pharao. Er galt als Sohn des Sonnengottes und besaß das ganze Land. Unter ihm kamen Wesir, Priester und Beamte, dann Schreiber, Handwerker und Händler.",
           "Die meisten Menschen waren Bauern. Sie mussten Abgaben zahlen und während der Nilflut auf den Großbaustellen arbeiten. Ganz unten standen Sklaven. Man stellt das oft als Pyramide dar."],
@@ -74,6 +78,7 @@ HM.epoche({
         figur:"arbeiter_eg",
         rolle:"Arbeiter an der Pyramide",
         hallo:"Wir kommen aus den Dörfern am Nil. Während die Flut unsere Felder bedeckt, ziehen wir hier Steinblöcke – und bekommen dafür Brot und Bier.",
+        einfach:"Pyramiden sind riesige Gräber für Pharaonen. Tausende Arbeiter bauten viele Jahre daran. Die größte Pyramide steht in Gizeh. Sie ist über 4.500 Jahre alt.",
         txt:[
           "Pyramiden waren Grabmäler der Pharaonen. Die Cheops-Pyramide war ursprünglich etwa 146 m hoch und besteht aus über 2 Millionen Steinblöcken.",
           "Gebaut haben sie vor allem bezahlte Arbeiter und Bauern, die während der Nilflut nicht auf ihren Feldern arbeiten konnten – nicht hauptsächlich Sklaven, wie man lange dachte."],
@@ -92,6 +97,7 @@ HM.epoche({
         figur:"schreiber",
         rolle:"Schreiber",
         hallo:"Ich habe jahrelang in der Schreiberschule gelernt. Hunderte Zeichen muss ich auswendig können!",
+        einfach:"Die Ägypter schrieben mit Bildzeichen. Sie heißen Hieroglyphen. Nur wenige Menschen konnten lesen und schreiben. Das waren die Schreiber. Sie waren sehr wichtig für die Verwaltung.",
         txt:[
           "Die Ägypter schrieben mit Bildzeichen, den Hieroglyphen. Sie schrieben auf Papyrus, einem Papier aus der Papyrus-Pflanze.",
           "Schreiber waren hoch angesehen: Sie zählten Ernten, berechneten Steuern und schrieben Befehle auf. Erst 1822 gelang es dem Franzosen Champollion mit Hilfe des „Steins von Rosette“, die Hieroglyphen zu entziffern."],
@@ -104,6 +110,7 @@ HM.epoche({
         figur:"priester",
         rolle:"Balsamierer",
         hallo:"Eine Mumifizierung dauert etwa 70 Tage. Jeder Schritt ist genau festgelegt.",
+        einfach:"Die Ägypter glaubten an viele Götter. Sie glaubten an ein Leben nach dem Tod. Deshalb machten sie aus Toten Mumien. Sie gaben ihnen Dinge ins Grab mit.",
         txt:[
           "Die Ägypter glaubten an viele Götter (z. B. Re, Osiris, Anubis) und an ein Leben nach dem Tod. Damit die Seele zurückkehren konnte, musste der Körper erhalten bleiben: Er wurde mumifiziert.",
           "Im Totengericht wurde das Herz gegen eine Feder gewogen. Nur wer gerecht gelebt hatte, durfte ins Jenseits."],

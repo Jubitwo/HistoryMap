@@ -17,6 +17,7 @@ HM.epoche({
         figur:"gelehrter_isl",
         rolle:"Gelehrter aus Bagdad",
         hallo:"Im „Haus der Weisheit“ übersetzen wir griechische Bücher ins Arabische – Mathematik, Medizin, Sternkunde.",
+        einfach:"Im Jahr 622 entstand auf der Arabischen Halbinsel eine neue Religion: der Islam. Der Prophet heißt Mohammed. Der Islam verbreitete sich schnell bis nach Spanien.",
         txt:[
           "Um 610 begann Mohammed in Mekka, den Glauben an den einen Gott (Allah) zu predigen. 622 zog er nach Medina – mit diesem Jahr beginnt die islamische Zeitrechnung.",
           "In kurzer Zeit breitete sich der Islam von Arabien bis Spanien aus. In Städten wie Bagdad und Córdoba blühten Wissenschaft, Medizin und Mathematik. Unsere „arabischen Ziffern“ und die Null kamen über diesen Weg nach Europa."],
@@ -30,6 +31,7 @@ HM.epoche({
         figur:"franke",
         rolle:"Königsbote",
         hallo:"Ich reise im Auftrag König Karls durch das Reich und prüfe, ob Grafen und Bischöfe gerecht regieren.",
+        einfach:"Die Franken bauten ein großes Reich in Europa. Ihr berühmtester König war Karl der Große. Im Jahr 800 krönte ihn der Papst in Rom zum Kaiser.",
         txt:[
           "Der Frankenkönig Chlodwig ließ sich um 500 taufen – die Franken wurden Christen. Karl der Große vergrößerte das Reich stark. Am Weihnachtstag 800 krönte ihn der Papst in Rom zum Kaiser.",
           "Karl hatte keine Hauptstadt. Er reiste von Pfalz zu Pfalz, um überall nach dem Rechten zu sehen (Reisekönigtum). Er förderte Schulen und Klöster."],
@@ -48,6 +50,7 @@ HM.epoche({
         figur:"ritter",
         rolle:"Vasall",
         hallo:"Ich lege meine Hände in die Hände meines Herrn und schwöre ihm Treue. Dafür erhalte ich mein Lehen.",
+        einfach:"Im Mittelalter gab es drei Stände: Geistliche beten, Adlige kämpfen, Bauern arbeiten. Der König gab Adligen Land. Dafür mussten sie ihm treu dienen. Das nennt man Lehnswesen.",
         txt:[
           "Die Menschen glaubten, Gott habe ihnen ihren Platz zugewiesen: Der Klerus (Geistliche) betet, der Adel kämpft und schützt, die Bauern arbeiten. Man wurde in seinen Stand hineingeboren.",
           "Der König vergab Land (Lehen) an Adlige. Dafür schuldeten sie ihm Treue und Kriegsdienst. Diese gaben Teile weiter an Ritter. So entstand eine Pyramide aus Treueverhältnissen."],
@@ -62,6 +65,7 @@ HM.epoche({
         figur:"bauer_ma",
         rolle:"Hörige Bäuerin",
         hallo:"An mehreren Tagen in der Woche arbeite ich auf dem Feld des Herrn. Die übrige Zeit bleibt für unseren eigenen Acker.",
+        einfach:"Die meisten Menschen waren Bauern. Das Land gehörte einem Grundherrn. Die Bauern mussten ihm Abgaben geben und für ihn arbeiten. Viele waren unfrei.",
         txt:[
           "Über 90 % der Menschen lebten auf dem Land. Die meisten Bauern waren abhängig von einem Grundherrn. Sie mussten Abgaben zahlen (z. B. den Zehnten) und Frondienste leisten – also auf den Feldern des Herrn arbeiten.",
           "Dafür bot der Grundherr Schutz. Mit der Dreifelderwirtschaft (Wintergetreide, Sommergetreide, Brache) wurden die Ernten größer."],
@@ -75,6 +79,7 @@ HM.epoche({
         figur:"ritter",
         rolle:"Knappe",
         hallo:"Ich putze die Rüstung meines Ritters, versorge sein Pferd und übe täglich mit Schwert und Lanze.",
+        einfach:"Adlige wohnten auf Burgen. Burgen standen oft auf Bergen und hatten dicke Mauern. Ritter kämpften zu Pferd. Das Leben auf der Burg war oft kalt und eng.",
         txt:[
           "Burgen waren Wohnsitz, Verwaltungsort und Schutz für Adlige. Sie lagen oft auf Bergen – auf der Schwäbischen Alb gibt es viele, z. B. die Burg Hohenzollern.",
           "Ein Junge aus dem Adel wurde Page, dann Knappe und mit etwa 21 Jahren zum Ritter geschlagen. Ritter sollten tapfer, treu und fromm sein. Das Leben auf der Burg war oft kalt, eng und gar nicht so romantisch."],
@@ -87,6 +92,7 @@ HM.epoche({
         figur:"moench",
         rolle:"Mönch im Skriptorium",
         hallo:"An diesem Buch schreibe ich seit Monaten. Für das Pergament brauchte man die Häute vieler Kälber.",
+        einfach:"In Klöstern lebten Mönche und Nonnen. Sie beteten und arbeiteten. Viele konnten lesen und schreiben. Sie schrieben Bücher mit der Hand ab.",
         txt:[
           "Mönche und Nonnen lebten nach der Regel des heiligen Benedikt: „Ora et labora“ – bete und arbeite. Klöster waren Zentren der Bildung: Mönche schrieben Bücher von Hand ab, betrieben Schulen, Krankenpflege und Landwirtschaft.",
           "In Baden-Württemberg sind das Kloster Maulbronn und die Klosterinsel Reichenau UNESCO-Welterbe."],
@@ -105,6 +111,7 @@ HM.epoche({
         figur:"buerger_ma",
         rolle:"Schuhmachermeister",
         hallo:"Ich bin Meister und Mitglied der Zunft. Ohne die Zunft darf in unserer Stadt niemand Schuhe verkaufen.",
+        einfach:"Ab etwa 1100 entstanden viele Städte. Dort lebten Händler und Handwerker. Sie waren oft freier als die Bauern. Man sagte: Stadtluft macht frei.",
         txt:[
           "Ab dem 12. Jahrhundert entstanden viele neue Städte – oft an Handelswegen, Flüssen oder bei Burgen. Sie hatten Mauern, einen Markt und ein Rathaus.",
           "Die Bürger regierten sich mit einem Rat selbst. Handwerker schlossen sich in Zünften zusammen, die Preise, Qualität und Ausbildung regelten. „Stadtluft macht frei“: Wer als Unfreier ein Jahr und einen Tag in der Stadt lebte, wurde frei."],
@@ -119,6 +126,7 @@ HM.epoche({
         figur:"moench",
         rolle:"Klosterchronist",
         hallo:"Ich habe aufgeschrieben, wie der König drei Tage im Büßergewand im Schnee vor der Burg Canossa stand.",
+        einfach:"Kaiser und Papst stritten, wer Bischöfe einsetzen darf. Das nennt man Investiturstreit. Kaiser Heinrich IV. musste 1077 nach Canossa gehen und um Verzeihung bitten.",
         txt:[
           "Wer darf Bischöfe einsetzen – der Kaiser oder der Papst? Um diese Frage stritten König Heinrich IV. und Papst Gregor VII. (Investiturstreit).",
           "Der Papst bannte Heinrich. Um den Bann zu lösen, ging Heinrich 1077 im Winter nach Canossa und bat um Vergebung. Heute sagt man noch: „einen Gang nach Canossa machen“."],
@@ -132,6 +140,7 @@ HM.epoche({
         figur:"jude_ma",
         rolle:"Jüdischer Kaufmann aus Speyer",
         hallo:"Unsere Gemeinden in Speyer, Worms und Mainz gehören zu den ältesten in Europa. 1096 kamen die Kreuzfahrer auch zu uns …",
+        einfach:"Christliche Ritter zogen in Kriegen nach Jerusalem. Diese Kriege heißen Kreuzzüge. Dabei wurden auch Jüdinnen und Juden in deutschen Städten angegriffen und ermordet.",
         txt:[
           "1095 rief der Papst zum Kreuzzug auf, um Jerusalem von den Muslimen zu erobern. Es folgten mehrere Kreuzzüge mit vielen Toten auf allen Seiten. Gleichzeitig lernten Europäer über den Handel neue Waren und Wissen aus dem Orient kennen.",
           "Schon auf dem Weg ermordeten Kreuzfahrer 1096 viele Jüdinnen und Juden in Städten am Rhein. Jüdische Gemeinden lebten oft am Rand der Gesellschaft, durften viele Berufe nicht ausüben und wurden immer wieder verfolgt."],
@@ -145,6 +154,7 @@ HM.epoche({
         figur:"arzt_ma",
         rolle:"Stadtarzt",
         hallo:"Wir wissen nicht, woher die Seuche kommt. Manche sagen, es ist die schlechte Luft, andere sprechen von Gottes Strafe.",
+        einfach:"Ab 1347 kam eine schlimme Krankheit nach Europa: die Pest. Fast jeder dritte Mensch starb. Viele gaben fälschlich den Juden die Schuld. Es kam zu Morden an Juden.",
         txt:[
           "Über Handelsschiffe kam die Pest nach Europa. Ein Drittel der Bevölkerung starb. Niemand kannte die Ursache – Bakterien, übertragen durch Flöhe von Ratten.",
           "Viele suchten Schuldige: Juden wurden beschuldigt, Brunnen vergiftet zu haben. In vielen Städten wurden jüdische Gemeinden ermordet."],

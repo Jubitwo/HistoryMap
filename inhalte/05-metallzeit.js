@@ -17,6 +17,7 @@ HM.epoche({
         figur:"schmied",
         rolle:"Bronzegießer",
         hallo:"Zinn kommt von weit her – aus Gebirgen, viele Tagesreisen entfernt. Deshalb ist meine Bronze so wertvoll.",
+        einfach:"Bronze ist eine Mischung aus Kupfer und Zinn. Daraus machte man Werkzeuge, Waffen und Schmuck. Für Bronze brauchte man Handel. Manche Menschen wurden dadurch reich.",
         txt:[
           "Bronze besteht aus etwa 9 Teilen Kupfer und 1 Teil Zinn. Das Metall wird geschmolzen und in Formen gegossen.",
           "Kupfer und Zinn kamen selten an einem Ort vor – deshalb entstand Handel über weite Strecken. Wer Metall besaß, wurde reich und mächtig: Es bildeten sich Fürsten."],
@@ -32,6 +33,7 @@ HM.epoche({
         figur:"schmied",
         rolle:"Eisenschmied",
         hallo:"Im Rennofen wird das Erz glühend heiß – flüssig wird das Eisen aber nicht. Ich muss es lange schmieden.",
+        einfach:"Eisen ist härter als Bronze. Eisenerz gibt es fast überall. Deshalb konnten viele Menschen Eisenwerkzeuge bekommen. Das war ein großer Fortschritt für die Landwirtschaft.",
         txt:[
           "Eisenerz gibt es fast überall. Eisen ist härter und billiger als Bronze. Dafür braucht man aber sehr heiße Öfen.",
           "Pflugscharen, Äxte und Schwerter aus Eisen machten Arbeit und Krieg effektiver."],
@@ -45,6 +47,7 @@ HM.epoche({
         figur:"kelte",
         rolle:"Keltischer Händler",
         hallo:"Auf der Heuneburg treffen sich Händler von weit her. Ich habe Wein aus dem Süden in schönen griechischen Gefäßen dabei!",
+        einfach:"Die Kelten lebten vor über 2.500 Jahren auch bei uns. Sie waren gute Handwerker und Händler. Ein berühmter Ort ist die Heuneburg an der Donau. Dort gab es eine große Siedlung.",
         txt:[
           "Die Kelten lebten in weiten Teilen Europas. An der Donau bei Herbertingen lag die Heuneburg – um 600 v. Chr. eine der ältesten Städte nördlich der Alpen, mit einer Lehmziegelmauer nach Mittelmeer-Vorbild.",
           "In Hochdorf bei Eberdingen fand man das Grab eines Keltenfürsten (um 530 v. Chr.) mit goldverzierten Schuhen, einem Wagen und einem riesigen Bronzekessel."],

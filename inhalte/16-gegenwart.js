@@ -17,6 +17,7 @@ HM.epoche({
         figur:"eu",
         rolle:"Europaabgeordnete",
         hallo:"Im Europäischen Parlament sitzen 720 Abgeordnete aus 27 Ländern. Wir tagen in Straßburg – direkt an der Grenze zu Baden-Württemberg.",
+        einfach:"Nach den Kriegen wollten die Länder Europas zusammenarbeiten. Daraus wurde die Europäische Union (EU). Man kann ohne Grenzkontrollen reisen. Viele Länder zahlen mit dem Euro.",
         txt:[
           "Nach zwei Weltkriegen wollten europäische Staaten Frieden durch Zusammenarbeit: 1951 gründeten sechs Staaten die Montanunion (Kohle und Stahl), 1957 mit den Römischen Verträgen die Europäische Wirtschaftsgemeinschaft.",
           "1992 entstand mit dem Vertrag von Maastricht die Europäische Union (EU). Seit 2002 bezahlen wir mit Euro-Bargeld. 2004 traten viele Staaten aus Osteuropa bei, 2020 verließ Großbritannien die EU. Heute hat die EU 27 Mitglieder."],
@@ -32,6 +33,7 @@ HM.epoche({
         figur:"informatikerin",
         rolle:"Informatikerin",
         hallo:"In deiner Hosentasche steckt heute mehr Rechenleistung, als die NASA für die erste Mondlandung hatte.",
+        einfach:"Computer, Internet und Smartphones haben unser Leben stark verändert. Man kann weltweit sofort Nachrichten schicken. Dabei gibt es auch Gefahren, zum Beispiel Falschmeldungen.",
         txt:[
           "1991 machte Tim Berners-Lee das World Wide Web öffentlich. Ab 2007 brachten Smartphones das Internet in die Hosentasche. Soziale Netzwerke veränderten, wie Menschen kommunizieren und sich informieren.",
           "Heute verändert Künstliche Intelligenz Arbeit und Schule. Wie bei Buchdruck und Dampfmaschine gilt: Neue Technik bringt Chancen und Risiken."],
@@ -48,6 +50,7 @@ HM.epoche({
         figur:"klimaforscherin",
         rolle:"Klimaforscherin",
         hallo:"Seit Beginn der Industrialisierung ist es auf der Erde im Schnitt schon um mehr als 1 Grad wärmer geworden.",
+        einfach:"Die Länder der Welt sind heute eng verbunden. Waren kommen aus der ganzen Welt. Gleichzeitig wird es auf der Erde wärmer. Gegen den Klimawandel müssen alle Länder zusammenarbeiten.",
         txt:[
           "Waren werden heute weltweit hergestellt und gehandelt – dein Handy besteht aus Teilen aus vielen Ländern. Das nennt man Globalisierung.",
           "Der Ausstoß von Treibhausgasen seit der Industrialisierung erwärmt die Erde. Im Pariser Klimaabkommen (2015) vereinbarten fast alle Staaten, die Erwärmung zu begrenzen."],
@@ -62,6 +65,7 @@ HM.epoche({
         figur:"reporterin",
         rolle:"Reporterin",
         hallo:"Ich erlebe Geschichte live. Später werden Historiker meine Berichte als Quellen nutzen.",
+        einfach:"Auch heute gibt es große Krisen, zum Beispiel Kriege, Pandemien oder Flucht. Seit 2022 führt Russland Krieg gegen die Ukraine. Was heute passiert, ist morgen Geschichte.",
         txt:[
           "Am 11. September 2001 verübten Terroristen Anschläge in den USA. 2008 erschütterte eine weltweite Finanzkrise die Wirtschaft. 2015 suchten viele Menschen, die vor Krieg flohen, Schutz in Europa.",
           "2020 veränderte die Corona-Pandemie den Alltag weltweit – auch Schulen wurden geschlossen. Am 24. Februar 2022 begann Russland einen Angriffskrieg gegen die Ukraine – Krieg kehrte nach Europa zurück."],
@@ -76,6 +80,7 @@ HM.epoche({
         figur:"schuelerin",
         rolle:"Schülerin",
         hallo:"Wir machen ein Projekt: Wir interviewen Zeitzeugen aus unserem Ort. Machst du mit?",
+        einfach:"Auch du bist ein Teil der Geschichte. Du kannst mitbestimmen, zum Beispiel in der Schule oder später bei Wahlen. Demokratie braucht Menschen, die mitmachen.",
         txt:[
           "Frag deine Großeltern oder Eltern: Wie war es, als die Mauer fiel? Wie war die Schule früher? Damit sammelst du mündliche Quellen.",
           "Überlege: Welches Ereignis aus deinem Leben würdest du in 100 Jahren ins Geschichtsbuch schreiben? Welche Quelle würde davon erzählen?"],

@@ -17,6 +17,7 @@ HM.epoche({
         figur:"grieche",
         rolle:"Kolonist aus Korinth",
         hallo:"Unser Land ist steinig und knapp. Darum ziehen wir mit dem Schiff los und gründen an einer fremden Küste eine neue Stadt.",
+        einfach:"Griechenland hat viele Berge und Inseln. Deshalb gab es kein großes gemeinsames Reich. Es gab viele kleine Stadtstaaten. Ein Stadtstaat heißt Polis.",
         txt:[
           "Griechenland ist gebirgig und von Meer umgeben. Deshalb entstand kein großer Staat, sondern viele kleine Stadtstaaten, die Poleis (Einzahl: Polis), z. B. Athen, Sparta, Korinth.",
           "Weil das Land knapp war, gründeten Griechen Kolonien rund um das Mittelmeer – sogar Marseille in Frankreich."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"grieche",
         rolle:"Teilnehmer in Olympia",
         hallo:"Ich trainiere seit Monaten für den Stadionlauf. Der Sieger bekommt keinen Pokal – sondern einen Kranz aus Olivenzweigen.",
+        einfach:"Die Griechen glaubten an viele Götter. Der wichtigste Gott war Zeus. Zu seinen Ehren gab es in Olympia Sportwettkämpfe. Das waren die ersten Olympischen Spiele.",
         txt:[
           "Obwohl die Poleis oft verfeindet waren, fühlten sich alle als Griechen: gleiche Sprache, gleiche Götter. Die Götter wohnten nach dem Glauben auf dem Olymp, Göttervater war Zeus.",
           "Zu Ehren des Zeus fanden in Olympia alle vier Jahre Spiele statt. Währenddessen herrschte Waffenruhe. Teilnehmen durften nur freie griechische Männer."],
@@ -48,6 +50,7 @@ HM.epoche({
         figur:"grieche",
         rolle:"Athener Bürger",
         hallo:"Heute ist Volksversammlung auf dem Pnyx-Hügel. Jeder Bürger darf reden – wenn er sich traut!",
+        einfach:"In Athen entstand die Demokratie. Die Bürger stimmten selbst über Gesetze ab. Aber nur Männer mit Bürgerrecht durften mitmachen. Frauen, Fremde und Sklaven durften nicht abstimmen.",
         txt:[
           "In Athen entwickelte sich die Demokratie („Herrschaft des Volkes“). Durch die Reformen des Kleisthenes entschied die Volksversammlung über Gesetze, Krieg und Frieden. Ämter wurden oft ausgelost. Mit dem Scherbengericht konnte man gefährliche Politiker verbannen.",
           "Aber: Mitbestimmen durften nur freie Männer mit athenischen Eltern. Frauen, Sklaven und Zugezogene (Metöken) waren ausgeschlossen – das waren die meisten Einwohner."],
@@ -62,6 +65,7 @@ HM.epoche({
         figur:"hoplit",
         rolle:"Spartanischer Krieger",
         hallo:"Mit sieben Jahren kam ich in die Agoge, die harte Ausbildung. Wir lernten kämpfen, Hunger ertragen und gehorchen.",
+        einfach:"Sparta war ein anderer Stadtstaat. Dort wurden Jungen schon als Kinder zu Soldaten erzogen. Das Leben war streng. Sklaven, die Heloten, mussten die Felder bearbeiten.",
         txt:[
           "In Sparta bestimmte das Militär das Leben. Jungen kamen mit sieben Jahren in eine harte Ausbildung. Die Arbeit auf den Feldern machten unterworfene Menschen, die Heloten.",
           "Spartas Frauen hatten mehr Rechte als in Athen: Sie trieben Sport und durften Besitz haben."],
@@ -79,6 +83,7 @@ HM.epoche({
         figur:"hoplit",
         rolle:"Hoplit aus Athen",
         hallo:"Bei Marathon standen wir in einer engen Reihe, Schild an Schild – das nennt man Phalanx.",
+        einfach:"Das große Perserreich griff Griechenland an. Die Griechen hielten zusammen und gewannen. Später eroberte Alexander der Große ein riesiges Reich bis nach Indien.",
         txt:[
           "Das riesige Perserreich griff Griechenland an. 490 v. Chr. siegten die Athener bei Marathon, 480 v. Chr. siegte die griechische Flotte bei Salamis.",
           "Später eroberte Alexander der Große aus Makedonien ein Reich bis nach Indien. Griechische Sprache und Kultur verbreiteten sich weit (Hellenismus)."],
@@ -92,6 +97,7 @@ HM.epoche({
         figur:"philosoph",
         rolle:"Philosoph",
         hallo:"„Ich weiß, dass ich nichts weiß“ – so soll es mein Lehrer Sokrates gesagt haben. Darum stellen wir Fragen!",
+        einfach:"Vieles von den Griechen gibt es noch heute: die Demokratie, das Theater, die Olympischen Spiele, viele Wörter und die Philosophie. Auch unser Alphabet geht auf die Griechen zurück.",
         txt:[
           "Vieles stammt von den Griechen: Theater, Philosophie (Sokrates, Platon, Aristoteles), Mathematik (Satz des Pythagoras), die Idee der Demokratie und die Olympischen Spiele.",
           "Auch viele Wörter: Demokratie, Politik, Theater, Mathematik, Geografie."],

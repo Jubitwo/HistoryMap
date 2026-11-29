@@ -90,6 +90,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lo-gelb);outlin
 .kasten{padding:12px 14px;margin:14px 0;background:#fff;box-shadow:0 0 0 2px var(--lo-tinte)}
 .merke{background:#fff7d1;border-left:8px solid #e0b400}
 .wusst{background:#f1f4f8}
+.niveau{display:inline-flex;gap:0;box-shadow:0 0 0 2px var(--lo-blau)}
+.niveau button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 12px;border:0;background:#fff;color:var(--lo-blau);cursor:pointer}
+.niveau button[aria-pressed=true]{background:var(--lo-blau);color:#fff}
+.lese-kopf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px}
+.lese-kopf .knopf{min-height:40px;font-size:14px;padding:0 12px}
+.vorl[aria-pressed=true]{background:var(--lo-orange)!important;color:#fff!important}
+p.einfach{font-size:19px;line-height:1.7}
+details.kasten summary{cursor:pointer;min-height:32px}
+.notiz-zeige{background:#fff;border-left:4px solid var(--lo-blau);padding:6px 10px;margin:6px 0;font-size:14px}
 .gedenk{background:#eef0f2;border-left:8px solid #5b6470}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .genauer{border-top:8px solid var(--epo,#6b7a90)}
@@ -248,6 +257,7 @@ textarea{resize:vertical}
     <b>Haare</b><div class="wahl" id="w-haar"></div>
     <b>Hautfarbe</b><div class="wahl" id="w-haut"></div>
     <b>Kleidung</b><div class="wahl" id="w-farbe"></div>
+    <b>Lesestufe</b> <small>(kannst du jederzeit ändern)</small><div id="w-niveau" style="margin:6px 0 14px"></div>
     <button class="knopf voll" id="los" style="width:100%">Zeitreise starten</button>
   </div>
 </div>

@@ -523,6 +523,26 @@ $("#b-menue").onclick = () => menue(true);
 $("#m-zu").onclick = () => menue(false);
 $("#menue").addEventListener("click", ev => { const b = ev.target.closest("[data-m]"); if (b) { menue(false); document.getElementById(b.dataset.m).click(); } else if (ev.target.id === "menue") menue(false); });
 
+/* ---------- Vorlesen, Lesestufen, Notizen ---------- */
+const kannSprechen = "speechSynthesis" in window;
+let stimme = null;
+function sucheStimme() { if (!kannSprechen) return; const v = speechSynthesis.getVoices().filter(x => /^de/i.test(x.lang)); stimme = v.find(x => /google|anna|helena|katja|petra/i.test(x.name)) || v[0] || null; }
+if (kannSprechen) { sucheStimme(); speechSynthesis.onvoiceschanged = sucheStimme; }
+function vorlesen(text, knopf) {
+  if (!kannSprechen) { toast("Dein Browser kann leider nicht vorlesen."); return; }
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); document.querySelectorAll(".vorl").forEach(b => b.setAttribute("aria-pressed", "false")); if (knopf && knopf.dataset.laeuft) { delete knopf.dataset.laeuft; return; } }
+  const u = new SpeechSynthesisUtterance(String(text).replace(/[„“]/g, "").replace(/\bv\. Chr\./g, "vor Christus").replace(/\bn\. Chr\./g, "nach Christus").replace(/\bca\./g, "circa").replace(/\bz\. B\./g, "zum Beispiel"));
+  u.lang = "de-DE"; u.rate = .95; if (stimme) u.voice = stimme;
+  if (knopf) { knopf.dataset.laeuft = 1; knopf.setAttribute("aria-pressed", "true"); u.onend = u.onerror = () => { delete knopf.dataset.laeuft; knopf.setAttribute("aria-pressed", "false"); }; }
+  speechSynthesis.speak(u);
+}
+const stillLesen = () => { if (kannSprechen) speechSynthesis.cancel(); };
+const NIVEAUS = [["G", "Einfach", "kurze, einfache Texte"], ["M", "Normal", "ganzer Text, Vertiefung zum Aufklappen"], ["E", "Experte", "alles offen, mit Vertiefung"]];
+const niveauKnoepfe = id => `<div class="niveau" role="group" aria-label="Lesestufe" id="${id}">${NIVEAUS.map(n => `<button data-nv="${n[0]}" aria-pressed="${(S.niveau || "M") === n[0]}" title="${n[2]}">${n[1]}</button>`).join("")}</div>`;
+function niveauBinden(id, danach) { const w = document.getElementById(id); if (w) w.querySelectorAll("[data-nv]").forEach(b => b.onclick = () => { S.niveau = b.dataset.nv; speichern(); danach(); }); }
+const notizFeld = (key, label) => `<details class="kasten notiz"${S.notizen[key] ? " open" : ""}><summary><b>${esc(label)}</b></summary><textarea data-notiz="${esc(key)}" rows="3" placeholder="Was ist dir wichtig? Was willst du dir merken? Was fragst du dich?" style="width:100%;font:inherit;font-size:16px;padding:8px;margin-top:8px;border:0;box-shadow:0 0 0 2px var(--lo-blau)">${esc(S.notizen[key] || "")}</textarea><small>Wird automatisch gespeichert und erscheint im Lernnachweis.</small></details>`;
+function notizenBinden(root) { root.querySelectorAll("[data-notiz]").forEach(t => t.oninput = () => { const v = t.value.trim(); if (v) S.notizen[t.dataset.notiz] = v.slice(0, 1500); else delete S.notizen[t.dataset.notiz]; speichern(); }); }
+
 /* ---------- Dialog ---------- */
 const dlg = $("#dialog");
 const dialogOffen = () => dlg.classList.contains("offen");
@@ -541,17 +561,23 @@ function fertigTippen() {
   clearInterval(tippen); tippen = null; $("#d-text").textContent = seiten[seiteNr];
   if (seiteNr < seiten.length - 1) {
     $("#d-weiter").textContent = `${seiteNr + 1}/${seiten.length}`;
-    $("#d-knoepfe").innerHTML = `<button>Weiter ▶</button>`; $("#d-knoepfe button").onclick = ev => { ev.stopPropagation(); dialogWeiter(); }; return;
+    $("#d-knoepfe").innerHTML = `<button>Weiter ▶</button>`; $("#d-knoepfe button").onclick = ev => { ev.stopPropagation(); stillLesen(); dialogWeiter(); }; vorlKnopfDialog(); return;
   }
   $("#d-knoepfe").innerHTML = knoepfe.map((k, i) => `<button data-i="${i}" ${k[2] ? "disabled" : ""}>${esc(k[0])}</button>`).join("");
-  $("#d-knoepfe").querySelectorAll("button").forEach(b => b.onclick = ev => { ev.stopPropagation(); const k = knoepfe[+b.dataset.i]; dialogZu(); k[1] && k[1](); });
+  $("#d-knoepfe").querySelectorAll("button[data-i]").forEach(b => b.onclick = ev => { ev.stopPropagation(); const k = knoepfe[+b.dataset.i]; dialogZu(); k[1] && k[1](); });
+  vorlKnopfDialog();
+}
+function vorlKnopfDialog() {
+  if (!kannSprechen) return;
+  $("#d-knoepfe").insertAdjacentHTML("beforeend", `<button class="vorl" aria-pressed="false" aria-label="Vorlesen">🔊 Vorlesen</button>`);
+  const b = $("#d-knoepfe .vorl"); b.onclick = ev => { ev.stopPropagation(); vorlesen(seiten[seiteNr], b); };
 }
 function dialogWeiter() {
   if (tippen) { fertigTippen(); return; }
   if (seiteNr < seiten.length - 1) { seiteNr++; tippeSeite(); return; }
   const k = knoepfe.find(x => !x[2]); dialogZu(); k && k[1] && k[1]();
 }
-function dialogZu() { dlg.classList.remove("offen"); document.body.classList.remove("dlg-offen"); clearInterval(tippen); tippen = null; questAnzeigen(); }
+function dialogZu() { stillLesen(); dlg.classList.remove("offen"); document.body.classList.remove("dlg-offen"); clearInterval(tippen); tippen = null; questAnzeigen(); }
 dlg.addEventListener("click", ev => { if (!ev.target.closest("button")) dialogWeiter(); });
 
 function sprich(n) {
@@ -590,7 +616,7 @@ function zeigePanel(titel, unter, farbe, html) {
   panel.classList.add("offen"); $("#schliessen").focus({ preventScroll:true });
   inhalt.querySelectorAll("canvas[data-fig]").forEach(c => portrait(c, c.dataset.fig === "spieler" ? spielerLook() : c.dataset.fig));
 }
-function schliesse() { panel.classList.remove("offen"); questAnzeigen(); }
+function schliesse() { stillLesen(); panel.classList.remove("offen"); questAnzeigen(); }
 $("#schliessen").addEventListener("click", schliesse);
 const wissen = s => s.merke || s.txt[0];
 /* Gedenk-Modus: NS-Zeit und Völkermorde – keine Punkte, keine Jubeltöne, ruhige Sprache */
@@ -638,14 +664,22 @@ function station(ei, si) {
   let h = (still && !e.gedenken ? `<div class="kasten gedenk" style="padding:8px 12px"><b>Diese Station handelt von einem Völkermord.</b> Hier gibt es keine Punkte – lies in Ruhe.</div>` : "") + `<div class="sprecher"><canvas data-fig="${esc(s.figur || "default")}" width="20" height="26"></canvas><div><b>${esc(s.rolle || "")}</b>${esc(s.hallo || "")}</div></div>`;
   if (s.stunde) h += `<div class="kasten" style="border-left:8px solid var(--epo);padding:8px 12px"><b>Stunde ${s.stunde.nr}: ${esc(s.stunde.titel)}</b>${s.stunde.ziel ? `<br><small>Lernziel: ${esc(s.stunde.ziel)}</small>` : ""}</div>`;
   h += `<span class="tag">Level ${ei} · Station ${si + 1} von ${e.stationen.length}</span>${s.z ? `<span class="tag">${esc(s.z)}</span>` : ""}${s.bp ? `<span class="tag">Bildungsplan ${esc(s.bp)}</span>` : ""}`;
-  h += s.txt.map(p => `<p>${esc(p)}</p>`).join("");
+  const nv = S.niveau || "M", txtH = s.txt.map(p => `<p>${esc(p)}</p>`).join(""), mehrH = (s.mehr || []).map(p => `<p>${esc(p)}</p>`).join("");
+  h += `<div class="lese-kopf">${niveauKnoepfe("nvst")}${kannSprechen ? `<button class="knopf vorl" id="vorl" aria-pressed="false">🔊 Vorlesen</button>` : ""}</div><div id="lesetext">`;
+  if (nv === "G" && s.einfach) h += `<p class="einfach">${esc(s.einfach)}</p>`;
+  else h += txtH;
   if (s.merke) h += `<div class="kasten merke"><h3>Merke</h3>${esc(s.merke)}</div>`;
-  if (s.mehr && s.mehr.length) h += `<div class="kasten genauer"><h3>Genauer hingeschaut</h3>${s.mehr.map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+  h += `</div>`;
+  if (nv === "G" && s.einfach) h += `<details class="kasten genauer"><summary><b>Ganzen Text lesen</b></summary>${txtH}${mehrH}</details>`;
+  else if (mehrH) h += nv === "E" ? `<div class="kasten genauer"><h3>Genauer hingeschaut</h3>${mehrH}</div>` : `<details class="kasten genauer"><summary><b>Genauer hingeschaut</b> (für Profis)</summary>${mehrH}</details>`;
   if (s.wusst) h += `<div class="kasten wusst"><h3>Wusstest du?</h3>${esc(s.wusst)}</div>`;
   if (s.begriffe && s.begriffe.length) h += `<div class="kasten"><h3>Fachbegriffe</h3><dl>${s.begriffe.map(b => `<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join("")}</dl></div>`;
   if (s.f) h += frageHTML(s.f, "fr");
   h += `<div id="belohnung">${S.done[k] ? `<p class="rueck ok" style="margin-top:12px">Diese Wissenskarte hast du schon.</p>` : ""}</div><div class="reihe" id="nach"></div>`;
+  if (s.stunde) h += notizFeld(e.id + "-" + s.stunde.nr, `Meine Notizen zu Stunde ${s.stunde.nr}`);
   zeigePanel(s.t, `Level ${ei} · ${e.name}`, e.farbe, h);
+  niveauBinden("nvst", () => station(ei, si)); notizenBinden(inhalt);
+  const vb = $("#vorl"); if (vb) vb.onclick = () => vorlesen([s.hallo || "", $("#lesetext").innerText].join(". "), vb);
   const weiter = () => {
     const a = aktuelleAufgabe(ei);
     $("#nach").innerHTML = `<button class="knopf voll" id="wz">${a.npc && a.npc.typ === "station" ? "Weiter zu Station " + (a.npc.si + 1) : a.tor ? "Zum Zeittor" : "Zur Chronistin"}</button><button class="knopf" id="zu2">Zurück ins Spiel</button>`;
@@ -820,7 +854,7 @@ function wissensbuch(nur) {
       return `<h3 style="margin-top:22px">Level ${i}: ${esc(e.name)} <small style="font-weight:400">(${n}/${e.stationen.length}${S.stamps[e.id] ? " · Stempel ✓" : ""})</small></h3>
         ${S.chronik[e.id] ? `<p style="font-size:14px"><b>Beginn:</b> ${esc(e.beginn.ereignis)} · <b>Ende:</b> ${esc(e.ende.ereignis)}</p>` : ""}
         ${e.stunden.map(st => `<p style="margin:12px 0 0"><b>Stunde ${st.nr}: ${esc(st.titel)}</b>${st.ziel ? `<br><small>Lernziel: ${esc(st.ziel)}</small>` : ""}</p>
-        <div class="wkarten">${st.stationen.map(s => { const k = e.stationen.indexOf(s); return S.done[stKey(i, k)] ? `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}<br><button class="knopf" data-l="${i}:${k}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ganz lesen</button></div>` : `<div class="wkarte leer"><b>Station ${k + 1}: ???</b>Sprich mit ${esc(s.rolle || "der Person")}, um diese Karte zu bekommen.</div>`; }).join("")}</div>`).join("")}`;
+        ${S.notizen[e.id + "-" + st.nr] ? `<p class="notiz-zeige"><b>Meine Notiz:</b> ${esc(S.notizen[e.id + "-" + st.nr])}</p>` : ""}<div class="wkarten">${st.stationen.map(s => { const k = e.stationen.indexOf(s); return S.done[stKey(i, k)] ? `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}<br><button class="knopf" data-l="${i}:${k}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ganz lesen</button></div>` : `<div class="wkarte leer"><b>Station ${k + 1}: ???</b>Sprich mit ${esc(s.rolle || "der Person")}, um diese Karte zu bekommen.</div>`; }).join("")}</div>`).join("")}`;
     }).join("")}`);
   inhalt.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const [i, k] = b.dataset.l.split(":").map(Number); station(i, k); });
   const a = $("#alle"); if (a) a.onclick = () => wissensbuch();
@@ -832,10 +866,12 @@ function zeitpass() {
     `<div class="sprecher"><canvas data-fig="spieler" width="20" height="26"></canvas><div><b>${esc(S.name || "Zeitreisende Person")}</b>Wissenskarten: ${Object.keys(S.done).length} von ${totalSt} · XP: ${S.xp}</div></div>
     ${S.finale ? `<div class="kasten ergebnis"><b>Du hast die Zeitreise geschafft!</b> <button class="knopf" id="urk" style="margin-left:8px">Urkunde zeigen</button></div>` : ""}
     <div class="paesse">${E.map((e, i) => `<button class="pass ${S.stamps[e.id] ? "hat" : ""}" style="--epo:${e.farbe}" data-z="${i}" ${levelOffen(i) ? "" : "disabled"}><div class="rund">${S.stamps[e.id] ? "✓" : levelOffen(i) ? i : "🔒"}</div>Level ${i}<br>${esc(e.kurz)}</button>`).join("")}</div>
+    <h3 style="margin-top:20px">Lesestufe</h3><p style="margin:4px 0 8px;font-size:14px">Einfach: kurze Texte in einfacher Sprache · Normal: ganzer Text · Experte: alles mit Vertiefung offen.</p>${niveauKnoepfe("nvpass")}
     <div class="reihe" style="margin-top:24px"><button class="knopf voll" id="sichern">Spielstand sichern / laden</button><button class="knopf" id="ln">Lernnachweis</button><button class="knopf" id="neu">Figur &amp; Name ändern</button><button class="knopf" id="reset">Fortschritt zurücksetzen (Lehrkraft)</button></div><p id="resetfrage"></p>`);
   inhalt.querySelectorAll(".pass").forEach(b => b.onclick = () => { schliesse(); reise(+b.dataset.z); });
   $("#neu").onclick = () => { schliesse(); startDialog(false); };
   const u = $("#urk"); if (u) u.onclick = urkunde;
+  niveauBinden("nvpass", zeitpass);
   $("#sichern").onclick = spielstandPanel; $("#ln").onclick = () => lernnachweis(S, false);
   $("#reset").onclick = () => mitPin(() => { zeitpass(); resetFrage(); });
   const resetFrage = () => {
@@ -1030,6 +1066,8 @@ function startDialog() {
   };
   const alleWahl = () => { wahl("#w-hut", HUETE, "hut", x => x[2]); wahl("#w-haar", HAARE, "haar", x => x[2]); wahl("#w-haut", HAUTE, "haut", (x, i) => "Hautfarbe " + (i + 1)); wahl("#w-farbe", FARBEN, "farbe", x => x[2]); portrait($("#vorschau"), spielerLook()); };
   alleWahl();
+  const nvw = () => { $("#w-niveau").innerHTML = niveauKnoepfe("nvstart"); niveauBinden("nvstart", nvw); };
+  nvw();
   $("#name").value = S.name || ""; $("#name-fehler").textContent = "";
   if (!istTouch) setTimeout(() => $("#name").focus(), 50);
   const los = () => {

@@ -17,6 +17,7 @@ HM.epoche({
         figur:"gelehrter",
         rolle:"Maler in Florenz",
         hallo:"Wir studieren alte römische Statuen und zeichnen Menschen genau nach der Natur – sogar ihre Muskeln und Knochen.",
+        einfach:"Renaissance heißt Wiedergeburt. Man interessierte sich wieder für die Kunst und das Wissen der Griechen und Römer. Der Mensch stand mehr im Mittelpunkt. Berühmt ist Leonardo da Vinci.",
         txt:[
           "Gelehrte und Künstler entdeckten die Antike wieder („Renaissance“ = Wiedergeburt). Der Mensch und seine Fähigkeiten rückten in den Mittelpunkt (Humanismus). Leonardo da Vinci war Maler, Erfinder und Forscher zugleich.",
           "Nikolaus Kopernikus erklärte 1543: Nicht die Erde, sondern die Sonne steht im Mittelpunkt. Diese „Kopernikanische Wende“ widersprach der Lehre der Kirche. Galileo Galilei bestätigte sie mit dem Fernrohr."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"drucker",
         rolle:"Geselle in Gutenbergs Werkstatt",
         hallo:"Ich setze Buchstabe für Buchstabe in den Winkelhaken – spiegelverkehrt, sonst steht nachher alles falsch herum!",
+        einfach:"Um 1450 erfand Johannes Gutenberg den Buchdruck mit beweglichen Buchstaben. Jetzt konnte man Bücher schnell und billig herstellen. Viel mehr Menschen konnten lesen und Neues erfahren.",
         txt:[
           "Johannes Gutenberg aus Mainz erfand den Buchdruck mit beweglichen Metall-Lettern. Buchstaben konnten immer neu zusammengesetzt werden. Um 1454 druckte er die berühmte Gutenberg-Bibel.",
           "Bücher wurden viel billiger und schneller hergestellt. Flugblätter verbreiteten Nachrichten und neue Ideen. Man nennt das eine Medienrevolution."],
@@ -45,6 +47,7 @@ HM.epoche({
         figur:"osmane",
         rolle:"Osmanischer Kaufmann",
         hallo:"Die Stadt am Bosporus ist jetzt die Hauptstadt unseres Reiches. Hier treffen sich Händler aus drei Kontinenten.",
+        einfach:"Die Osmanen eroberten 1453 die Stadt Konstantinopel, heute Istanbul. Das Osmanische Reich wurde sehr groß und mächtig. 1529 standen osmanische Truppen vor Wien.",
         txt:[
           "1453 eroberten die Osmanen Konstantinopel (heute Istanbul) – das Oströmische Reich endete. Das Osmanische Reich wurde eine Großmacht von Nordafrika bis zum Balkan. 1529 belagerten die Osmanen Wien.",
           "Weil die Osmanen die Handelswege nach Asien kontrollierten, suchten Europäer einen Seeweg nach Indien."],
@@ -58,6 +61,7 @@ HM.epoche({
         figur:"seefahrer",
         rolle:"Matrose auf der Santa María",
         hallo:"Seit wir die Kanarischen Inseln verlassen haben, sind über fünf Wochen vergangen. Viele glauben schon nicht mehr an Land …",
+        einfach:"1492 kam Kolumbus nach Amerika. Für Europa war das eine Entdeckung. Für die Menschen in Amerika war es eine Eroberung. Viele starben durch Gewalt und Krankheiten.",
         txt:[
           "Christoph Kolumbus wollte nach Westen um die Welt nach Indien segeln. 1492 erreichte er stattdessen Amerika. 1498 fand Vasco da Gama den Seeweg um Afrika nach Indien.",
           "Für die Menschen in Amerika war das eine Katastrophe: Spanier wie Hernán Cortés zerstörten das Reich der Azteken (1521). Eingeschleppte Krankheiten, Gewalt und Zwangsarbeit töteten Millionen. Später wurden Millionen Afrikanerinnen und Afrikaner als Sklaven nach Amerika verschleppt."],
@@ -77,6 +81,7 @@ HM.epoche({
         figur:"student16",
         rolle:"Student in Wittenberg",
         hallo:"Doktor Luther schreibt auf Deutsch – so versteht jeder, worum es geht. Seine Flugschriften sind sofort ausverkauft!",
+        einfach:"Martin Luther kritisierte 1517 die Kirche, zum Beispiel den Ablasshandel. Daraus entstand eine neue Kirche: die evangelische Kirche. Die Christen waren nun gespalten.",
         txt:[
           "Die Kirche verkaufte Ablassbriefe: Wer zahlte, dem sollten die Strafen für Sünden erlassen werden. Der Mönch Martin Luther kritisierte das 1517 in 95 Thesen.",
           "Durch den Buchdruck verbreiteten sich seine Ideen rasend schnell. Luther übersetzte die Bibel ins Deutsche. Die Kirche spaltete sich in Katholiken und Protestanten. Im Augsburger Religionsfrieden (1555) durfte jeder Landesherr die Religion seiner Untertanen bestimmen."],
@@ -91,6 +96,7 @@ HM.epoche({
         figur:"bauer_ma",
         rolle:"Bauer aus Baltringen",
         hallo:"Wir wollen nur, was gerecht ist – und die Bibel gibt uns recht! Darum haben wir unsere Forderungen aufgeschrieben.",
+        einfach:"Die Bauern wollten mehr Rechte und weniger Abgaben. Sie schrieben ihre Forderungen auf: die Zwölf Artikel, auch in Memmingen. Die Fürsten schlugen den Aufstand blutig nieder.",
         txt:[
           "Viele Bauern litten unter hohen Abgaben und Frondiensten. Angeregt durch die Reformation forderten sie in den „Zwölf Artikeln“ (Memmingen 1525) mehr Rechte: freie Pfarrerwahl, Ende der Leibeigenschaft, gerechte Abgaben.",
           "Besonders in Oberschwaben, z. B. mit dem Baltringer Haufen, erhoben sich Tausende Bauern. Die Heere der Fürsten schlugen den Aufstand blutig nieder."],
@@ -104,6 +110,7 @@ HM.epoche({
         figur:"soldat30",
         rolle:"Söldner",
         hallo:"Ich kämpfe für den, der mich bezahlt. Und wenn kein Sold kommt, holen wir uns, was wir brauchen – von den Bauern.",
+        einfach:"Von 1618 bis 1648 gab es einen langen Krieg in Deutschland. Es ging um Religion und Macht. Viele Dörfer wurden zerstört. Viele Menschen starben. 1648 schloss man Frieden.",
         txt:[
           "Ein Streit zwischen katholischen und protestantischen Fürsten wurde zu einem europäischen Krieg. Armeen zogen plündernd durchs Land, dazu kamen Hunger und Seuchen. In manchen Gegenden starb mehr als die Hälfte der Menschen.",
           "Der Westfälische Frieden (1648) beendete den Krieg."],
@@ -121,6 +128,7 @@ HM.epoche({
         figur:"adlige",
         rolle:"Hofdame in Versailles",
         hallo:"Am Hof ist alles genau geregelt – sogar, wer dem König morgens beim Ankleiden das Hemd reichen darf.",
+        einfach:"Im Absolutismus hatte der König die ganze Macht. Er musste niemanden fragen. Das berühmteste Beispiel ist Ludwig XIV. in Frankreich. Er baute das Schloss Versailles.",
         txt:[
           "König Ludwig XIV. von Frankreich (der „Sonnenkönig“) herrschte uneingeschränkt (absolut). Ihm wird der Satz „Der Staat bin ich“ zugeschrieben. Er stützte sich auf Beamte, ein stehendes Heer und Steuern.",
           "Sein prunkvolles Schloss Versailles ahmten viele Fürsten nach – z. B. das Residenzschloss Ludwigsburg."],
@@ -135,6 +143,7 @@ HM.epoche({
         figur:"gelehrter",
         rolle:"Leser im Kaffeehaus",
         hallo:"Hier im Kaffeehaus lesen wir Zeitungen und streiten über Freiheit und Vernunft.",
+        einfach:"In der Aufklärung sagten Menschen: Denk selbst nach! Alle Menschen haben Rechte. Die Macht im Staat soll geteilt werden. 1776 erklärten die USA ihre Unabhängigkeit.",
         txt:[
           "Philosophen forderten, selbst zu denken statt blind zu gehorchen. Immanuel Kant schrieb 1784: „Habe Mut, dich deines eigenen Verstandes zu bedienen!“ Montesquieu forderte die Gewaltenteilung, Rousseau die Herrschaft des Volkes.",
           "In Amerika setzten Kolonisten diese Ideen um: 1776 erklärten sie ihre Unabhängigkeit von Großbritannien. Die Unabhängigkeitserklärung nennt Menschenrechte wie Leben und Freiheit."],

@@ -17,6 +17,7 @@ HM.epoche({
         figur:"lokfuehrer",
         rolle:"Lokführer",
         hallo:"Meine Lok heißt „Adler“ und kommt aus England. Mit rund 30 Kilometern pro Stunde fahren wir von Nürnberg nach Fürth!",
+        einfach:"Mit der Dampfmaschine wurde vieles anders. Maschinen machten jetzt die Arbeit in Fabriken. Es gab Eisenbahnen. Viele Menschen zogen vom Land in die Städte.",
         txt:[
           "James Watt verbesserte 1769 die Dampfmaschine. Jetzt konnten Maschinen in Fabriken viel mehr herstellen als Menschen mit der Hand. Es begann in England mit Spinn- und Webmaschinen.",
           "In Deutschland fuhr 1835 die erste Eisenbahn von Nürnberg nach Fürth. Kohle, Eisen und Eisenbahn trieben die Industrialisierung voran."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"arbeiterin",
         rolle:"Textilarbeiterin",
         hallo:"Ich stehe von sechs Uhr morgens bis acht Uhr abends an der Spinnmaschine. Meine Kinder arbeiten auch – sonst reicht das Geld nicht.",
+        einfach:"Die Arbeit in den Fabriken war hart. Man arbeitete bis zu 16 Stunden am Tag, auch Kinder. Der Lohn war sehr niedrig. Die Wohnungen waren eng und schmutzig.",
         txt:[
           "Millionen Menschen zogen vom Land in die Städte (Urbanisierung). Arbeiter schufteten 12 bis 16 Stunden täglich, auch Kinder. Die Löhne waren niedrig, es gab keinen Schutz bei Krankheit oder Unfall.",
           "Familien lebten in engen, dunklen Mietskasernen. Diese Not der Arbeiter nannte man die „soziale Frage“."],
@@ -45,6 +47,7 @@ HM.epoche({
         figur:"arbeiter",
         rolle:"Gewerkschafter",
         hallo:"Allein ist ein Arbeiter machtlos. Gemeinsam können wir streiken und bessere Löhne verlangen!",
+        einfach:"Arbeiter gründeten Gewerkschaften und kämpften gemeinsam für bessere Löhne. Auch Kirchen und manche Unternehmer halfen. Der Staat führte Versicherungen bei Krankheit und Unfall ein.",
         txt:[
           "Arbeiter gründeten Gewerkschaften und die Sozialdemokratische Partei (SPD). Kirchen halfen, z. B. Adolph Kolping mit Gesellenvereinen. Manche Unternehmer sorgten für ihre Arbeiter – Robert Bosch in Stuttgart führte 1906 den Achtstundentag ein.",
           "Reichskanzler Bismarck führte die Sozialversicherung ein: Krankenversicherung (1883), Unfallversicherung (1884), Renten- und Invalidenversicherung (1889). Sie gibt es bis heute."],
@@ -59,6 +62,7 @@ HM.epoche({
         figur:"ingenieur",
         rolle:"Mechaniker in Cannstatt",
         hallo:"Herr Daimler und Herr Maybach tüfteln im Gartenhaus an einem kleinen, schnellen Motor. Die Nachbarn hielten sie erst für Geldfälscher!",
+        einfach:"Viele wichtige Erfindungen kommen aus Baden-Württemberg. Carl Benz baute das erste Auto. Gottlieb Daimler baute Motoren. Robert Bosch gründete eine große Firma.",
         txt:[
           "Carl Benz baute 1886 in Mannheim den ersten Motorwagen mit Benzinmotor. Seine Frau Bertha Benz fuhr 1888 damit über 100 km nach Pforzheim – die erste Fernfahrt mit einem Auto. In Cannstatt entwickelten Gottlieb Daimler und Wilhelm Maybach schnelllaufende Motoren.",
           "In Friedrichshafen stieg 1900 das erste Zeppelin-Luftschiff auf. Robert Bosch machte mit der Zündung für Motoren eine Weltfirma groß."],
@@ -76,6 +80,7 @@ HM.epoche({
         figur:"frauenrechtlerin",
         rolle:"Frauenrechtlerin",
         hallo:"Wir Frauen dürfen nicht wählen und lange auch nicht studieren. Das muss sich ändern!",
+        einfach:"Im Kaiserreich hatte der Kaiser viel Macht. Es gab einen Reichstag, aber nur Männer durften wählen. Das Militär war sehr wichtig. Die Menschen sollten gehorchen.",
         txt:[
           "Der Kaiser ernannte den Reichskanzler – nicht das Parlament. Männer ab 25 durften den Reichstag wählen, Frauen nicht. Das Militär war hoch angesehen, Gehorsam wurde großgeschrieben (Obrigkeitsstaat).",
           "Gegen Jüdinnen und Juden verbreitete sich ein neuer, rassistischer Antisemitismus, obwohl sie seit 1871 rechtlich gleichgestellt waren. Kaiser Wilhelm II. (ab 1888) wollte Deutschland zur Weltmacht machen."],
@@ -90,6 +95,7 @@ HM.epoche({
         figur:"forscherin",
         rolle:"Historikerin aus Windhoek",
         hallo:"In Namibia erinnern wir uns bis heute an den Völkermord. Viele Nachfahren der Opfer fordern eine echte Entschuldigung und Wiedergutmachung.",
+        einfach:"Europäische Länder eroberten Gebiete in Afrika und Asien. Diese Gebiete heißen Kolonien. Auch Deutschland hatte Kolonien. In Namibia ermordeten deutsche Truppen viele Herero und Nama.",
         txt:[
           "Europäische Staaten teilten fast ganz Afrika und große Teile Asiens unter sich auf. Auf der Berliner Konferenz 1884/85 wurden Grenzen am Tisch gezogen – ohne die Menschen vor Ort zu fragen. Begründet wurde das mit Rassismus: Europäer hielten sich für „höherwertig“.",
           "Auch Deutschland hatte Kolonien, z. B. Deutsch-Südwestafrika (heute Namibia). Dort verübten deutsche Truppen 1904–1908 einen Völkermord an den Herero und Nama."],
@@ -104,6 +110,7 @@ HM.epoche({
         figur:"soldat14",
         rolle:"Soldat an der Westfront",
         hallo:"Im Schützengraben steht das Wasser knöcheltief. Seit Wochen haben wir keinen Meter Boden gewonnen.",
+        einfach:"1914 begann der Erste Weltkrieg. Er dauerte bis 1918. Soldaten kämpften jahrelang in Schützengräben. Etwa 17 Millionen Menschen starben. Deutschland verlor den Krieg.",
         txt:[
           "Die Großmächte rüsteten auf und bildeten Bündnisse. Am 28. Juni 1914 wurde der österreichische Thronfolger in Sarajevo ermordet. Durch die Bündnisse wurde daraus ein Weltkrieg.",
           "An der Westfront erstarrte der Krieg in Schützengräben (z. B. Verdun 1916). Neue Waffen wie Maschinengewehre, Giftgas und Panzer forderten Millionen Opfer – etwa 17 Millionen Tote. 1917 kam es in Russland zur Oktoberrevolution, und die USA traten in den Krieg ein. Am 11. November 1918 endete der Krieg mit einem Waffenstillstand."],

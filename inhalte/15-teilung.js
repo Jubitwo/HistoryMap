@@ -17,6 +17,7 @@ HM.epoche({
         figur:"truemmerfrau",
         rolle:"Trümmerfrau",
         hallo:"Stein für Stein klopfen wir den Mörtel ab. Aus den Ziegeln werden neue Häuser.",
+        einfach:"Nach dem Krieg war Deutschland zerstört. Die Siegermächte teilten es in vier Zonen. Millionen Menschen mussten ihre Heimat verlassen. Es gab wenig zu essen.",
         txt:[
           "Viele Städte lagen in Trümmern. Frauen räumten Schutt weg („Trümmerfrauen“). Rund 12 bis 14 Millionen Deutsche flohen aus den Ostgebieten oder wurden vertrieben.",
           "Die Siegermächte USA, Sowjetunion, Großbritannien und Frankreich teilten Deutschland in vier Besatzungszonen. In den Nürnberger Prozessen wurden Hauptkriegsverbrecher verurteilt."],
@@ -30,6 +31,7 @@ HM.epoche({
         figur:"pilot",
         rolle:"Pilot der Luftbrücke",
         hallo:"Alle paar Minuten landet ein Flugzeug in Berlin-Tempelhof. Die Kinder nennen uns „Rosinenbomber“, weil wir Süßigkeiten abwerfen.",
+        einfach:"Nach dem Krieg standen sich die USA und die Sowjetunion feindlich gegenüber. Sie führten keinen direkten Krieg, aber sie rüsteten auf. Das nennt man Kalten Krieg.",
         txt:[
           "Die USA (Demokratie, Marktwirtschaft) und die Sowjetunion (kommunistische Diktatur, Planwirtschaft) wurden Gegner. Sie kämpften nicht direkt gegeneinander, sondern rüsteten mit Atomwaffen auf – darum „Kalter“ Krieg.",
           "Es entstanden Bündnisse: die NATO im Westen (1949) und der Warschauer Pakt im Osten (1955). 1948/49 blockierte die Sowjetunion West-Berlin – die Westmächte versorgten die Stadt mit der Luftbrücke."],
@@ -44,6 +46,7 @@ HM.epoche({
         figur:"reporter",
         rolle:"Rundfunkreporter",
         hallo:"9. Dezember 1951: Volksabstimmung über den Südweststaat! In Württemberg und Nordbaden sind viele dafür, in Südbaden sind viele dagegen.",
+        einfach:"1949 entstanden zwei deutsche Staaten: im Westen die Bundesrepublik, im Osten die DDR. 1952 wurde das Bundesland Baden-Württemberg gegründet.",
         txt:[
           "1949 entstanden zwei Staaten: im Westen die Bundesrepublik Deutschland mit dem Grundgesetz (23. Mai 1949), im Osten die Deutsche Demokratische Republik (DDR, 7. Oktober 1949).",
           "1952 schlossen sich Württemberg-Baden, Baden und Württemberg-Hohenzollern nach einer Volksabstimmung zum Bundesland Baden-Württemberg zusammen."],
@@ -62,6 +65,7 @@ HM.epoche({
         figur:"gastarbeiter",
         rolle:"Gastarbeiter aus Italien",
         hallo:"1956 bin ich nach Stuttgart gekommen. Ich wollte zwei Jahre bleiben – heute leben meine Enkel hier.",
+        einfach:"In der Bundesrepublik ging es wirtschaftlich schnell bergauf. Es gab wieder Arbeit. Viele kauften Autos und Fernseher. Gastarbeiter aus anderen Ländern halfen beim Aufbau.",
         txt:[
           "Mit der Sozialen Marktwirtschaft (Ludwig Erhard) und Hilfe aus den USA (Marshallplan) ging es schnell aufwärts – das „Wirtschaftswunder“. Viele konnten sich Kühlschrank, Fernseher und Auto leisten.",
           "Ab 1955 kamen Gastarbeiter aus Italien, später aus Spanien, Griechenland, der Türkei und anderen Ländern. Die Bundesrepublik band sich an den Westen (NATO, Europäische Gemeinschaft)."],
@@ -75,6 +79,7 @@ HM.epoche({
         figur:"ddr_jugend",
         rolle:"Jugendliche aus Leipzig",
         hallo:"Bei uns gibt es keine Arbeitslosen – aber auch keine freien Wahlen. Und auf ein Auto warten meine Eltern seit über zehn Jahren.",
+        einfach:"Die DDR war eine Diktatur. Eine Partei, die SED, bestimmte alles. Die Stasi überwachte die Menschen. 1961 baute die DDR eine Mauer, damit niemand in den Westen fliehen konnte.",
         txt:[
           "In der DDR bestimmte die SED (Partei). Freie Wahlen, Pressefreiheit und Reisefreiheit gab es nicht. Die Staatssicherheit (Stasi) überwachte die Menschen. Am 17. Juni 1953 schlugen sowjetische Panzer einen Volksaufstand nieder.",
           "Weil Millionen in den Westen flohen, baute die DDR am 13. August 1961 die Berliner Mauer. An der Grenze galt ein Schießbefehl – über 100 Menschen starben allein an der Berliner Mauer."],
@@ -89,6 +94,7 @@ HM.epoche({
         figur:"ddr_jugend",
         rolle:"Demonstrant in Leipzig",
         hallo:"9. Oktober 1989: Wir sind 70.000 Menschen in Leipzig, mit Kerzen in den Händen. Keine Gewalt!",
+        einfach:"1989 demonstrierten viele Menschen in der DDR friedlich für Freiheit. Am 9. November 1989 fiel die Mauer. Am 3. Oktober 1990 wurde Deutschland wieder ein Land.",
         txt:[
           "In der Sowjetunion leitete Michail Gorbatschow Reformen ein. In der DDR gingen 1989 Hunderttausende auf die Straße, z. B. bei den Montagsdemonstrationen in Leipzig: „Wir sind das Volk!“",
           "Am 9. November 1989 öffnete sich die Mauer. Nach freien Wahlen in der DDR und dem Zwei-plus-Vier-Vertrag mit den Siegermächten wurde Deutschland am 3. Oktober 1990 wiedervereinigt."],
@@ -107,6 +113,7 @@ HM.epoche({
         figur:"studentin",
         rolle:"Studentin aus Ghana",
         hallo:"Ghana wurde 1957 als eine der ersten Kolonien südlich der Sahara unabhängig. Meine Großeltern haben die ganze Nacht gefeiert!",
+        einfach:"Nach dem Zweiten Weltkrieg wurden viele Kolonien in Afrika und Asien unabhängig. Das nennt man Dekolonisierung. Indien wurde 1947 unabhängig. Viele Länder kämpften lange für ihre Freiheit.",
         txt:[
           "Nach dem Krieg wurden die Kolonien unabhängig. Indien erkämpfte 1947 mit gewaltfreiem Widerstand unter Mahatma Gandhi seine Unabhängigkeit. 1960 wurden allein 17 afrikanische Staaten unabhängig („Afrikanisches Jahr“).",
           "Viele Probleme reichen bis heute: Grenzen, die Kolonialmächte willkürlich gezogen hatten, führten zu Konflikten. Wirtschaftliche Abhängigkeit und Armut blieben in vielen Ländern."],

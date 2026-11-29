@@ -17,6 +17,7 @@ HM.epoche({
         figur:"roemer",
         rolle:"Römischer Bürger",
         hallo:"Alle Wege führen nach Rom – unsere gepflasterten Straßen sind zusammen über 80.000 Kilometer lang!",
+        einfach:"Rom war zuerst ein kleines Dorf. Erst regierten Könige, dann gab es eine Republik, später Kaiser. Rom eroberte ein riesiges Reich rund um das Mittelmeer.",
         txt:[
           "Zuerst regierten Könige. 509 v. Chr. vertrieben die Römer den König und gründeten eine Republik. Durch Kriege eroberte Rom Italien und das ganze Mittelmeer.",
           "Um 117 n. Chr. reichte das Reich von Britannien bis Ägypten und vom Atlantik bis Mesopotamien – rund 60 Millionen Menschen lebten darin."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"senator",
         rolle:"Senator",
         hallo:"Mein Gewand hat einen breiten Purpurstreifen – daran erkennt man uns Senatoren.",
+        einfach:"In der Republik gab es keinen König. Zwei Konsuln führten den Staat, immer nur für ein Jahr. Der Senat beriet sie. Die reichen Familien hatten aber die meiste Macht.",
         txt:[
           "In der Republik („öffentliche Sache“) regierten jedes Jahr zwei neu gewählte Konsuln. Der Senat, eine Versammlung erfahrener Adliger, beriet sie.",
           "Die reichen Patrizier hatten zuerst alle Macht. Die Plebejer (das einfache Volk) erkämpften sich mehr Rechte, z. B. Volkstribune, die gegen Beschlüsse Einspruch erheben konnten."],
@@ -45,6 +47,7 @@ HM.epoche({
         figur:"roemer",
         rolle:"Beamter des Kaisers",
         hallo:"Augustus sagt, er habe die Republik wiederhergestellt. Aber wer befiehlt dem Heer? Augustus.",
+        einfach:"Nach vielen Bürgerkriegen wurde Augustus der erste Kaiser. Er hatte die ganze Macht. Danach herrschte lange Zeit Frieden im Reich. Das nennt man Pax Romana.",
         txt:[
           "Nach Bürgerkriegen (Caesar wurde 44 v. Chr. ermordet) wurde Octavian der erste Kaiser. Er nannte sich Augustus („der Erhabene“).",
           "Offiziell blieb die Republik bestehen, doch tatsächlich hatte Augustus die ganze Macht. Es folgte eine lange Friedenszeit, die Pax Romana."],
@@ -61,6 +64,7 @@ HM.epoche({
         figur:"roemerin",
         rolle:"Römische Mutter",
         hallo:"Wir wohnen im dritten Stock einer Insula. Wasser holen wir am Brunnen – und mit offenem Feuer muss man sehr vorsichtig sein.",
+        einfach:"In Rom lebten über eine Million Menschen. Reiche wohnten in schönen Häusern, Arme in engen Mietshäusern. Es gab Thermen zum Baden und Spiele im Kolosseum.",
         txt:[
           "Rom hatte etwa eine Million Einwohner. Arme Menschen wohnten in engen, mehrstöckigen Mietshäusern (Insulae), Reiche in Villen. Es gab Thermen, Wasserleitungen (Aquädukte) und Toiletten mit Wasserspülung.",
           "Die Familie führte der Vater (pater familias) mit großer Macht. Viele Arbeiten machten Sklaven. Kaiser hielten das Volk mit „Brot und Spielen“ zufrieden, z. B. Gladiatorenkämpfen im Kolosseum."],
@@ -75,6 +79,7 @@ HM.epoche({
         figur:"legionaer",
         rolle:"Soldat am Limes",
         hallo:"Ich stehe Wache auf einem Turm am Limes. Von hier sehe ich den nächsten Turm – im Notfall geben wir Signale.",
+        einfach:"Die Römer kamen auch nach Baden-Württemberg. Sie bauten eine lange Grenze mit Wachtürmen. Sie heißt Limes. Die Menschen hier übernahmen viel von den Römern.",
         txt:[
           "9 n. Chr. besiegten Germanen unter Arminius drei römische Legionen (Varusschlacht). Danach sicherten die Römer ihre Grenze: den Limes, eine rund 550 km lange Grenzanlage mit Wachtürmen und Kastellen – auch quer durch Baden-Württemberg. Seit 2005 ist er UNESCO-Welterbe.",
           "Die Römer brachten Straßen, Steinhäuser, Wein und Latein mit (Romanisierung). Rottweil (Arae Flaviae) gilt als älteste Stadt Baden-Württembergs."],
@@ -90,6 +95,7 @@ HM.epoche({
         figur:"haendler_cn",
         rolle:"Händler auf der Seidenstraße",
         hallo:"Ich bringe Seide nach Westen. Wie man sie herstellt, verraten wir niemandem!",
+        einfach:"Zur gleichen Zeit gab es in China ein großes Kaiserreich. Die Chinesen bauten die Große Mauer. Über die Seidenstraße handelten China und Rom mit Waren wie Seide.",
         txt:[
           "Am anderen Ende der Welt herrschte die Han-Dynastie über ein ähnlich großes Reich. Gegen Angreifer aus dem Norden wurde die Große Mauer ausgebaut.",
           "Über die Seidenstraße kamen chinesische Seide und Gewürze bis nach Rom. In China wurde um 105 n. Chr. das Papier verbessert und verbreitet."],
@@ -107,6 +113,7 @@ HM.epoche({
         figur:"christin",
         rolle:"Christin in Rom",
         hallo:"Früher trafen wir uns heimlich in Privathäusern. Seit Kaiser Konstantin dürfen wir unseren Glauben offen leben.",
+        einfach:"Zuerst wurden Christen im Römischen Reich verfolgt. Kaiser Konstantin erlaubte das Christentum. Später wurde es die einzige erlaubte Religion im Reich.",
         txt:[
           "Die Christen glaubten nur an einen Gott und verweigerten das Opfer für den Kaiser. Deshalb wurden sie lange verfolgt.",
           "Kaiser Konstantin erlaubte 313 das Christentum. 380 machte Kaiser Theodosius es zur Staatsreligion – nun wurden andere Religionen verboten."],
@@ -120,6 +127,7 @@ HM.epoche({
         figur:"germane",
         rolle:"Germanischer Krieger",
         hallo:"Wir dienen schon lange im römischen Heer. Jetzt nehmen sich unsere Anführer selbst die Macht.",
+        einfach:"Das Römische Reich wurde geteilt. Germanische Völker kamen in das Reich. 476 setzte ein Germane den letzten Kaiser in Westrom ab. Damit beginnt das Mittelalter.",
         txt:[
           "Um 375 drangen die Hunnen aus Asien nach Europa vor. Viele germanische Völker flohen und zogen ins Römische Reich – die Völkerwanderung.",
           "395 wurde das Reich geteilt. Das Westreich war geschwächt: Geldnot, Machtkämpfe, Angriffe. 476 setzte der germanische Heerführer Odoaker den letzten Kaiser Romulus Augustulus ab. Das Oströmische Reich (Byzanz) bestand bis 1453."],

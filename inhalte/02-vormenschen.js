@@ -17,6 +17,7 @@ HM.epoche({
         figur:"forscherin",
         rolle:"Paläoanthropologin",
         hallo:"Ich suche nach Knochen unserer Vorfahren – am liebsten im Ostafrikanischen Grabenbruch.",
+        einfach:"Die ersten Vorfahren der Menschen lebten in Afrika. Dort hat man die ältesten Knochen gefunden. Alle Menschen auf der Welt stammen ursprünglich aus Afrika.",
         txt:[
           "Die ältesten Spuren von Vormenschen hat man in Afrika gefunden. Dort wurde das Klima trockener, Wälder wichen offenen Graslandschaften (Savanne).",
           "Menschen stammen nicht vom Schimpansen ab – aber Menschen und Schimpansen haben gemeinsame Vorfahren."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"forscher",
         rolle:"Mitglied des Grabungsteams",
         hallo:"Am 24. November 1974 entdeckten wir in Hadar in Äthiopien einen kleinen Armknochen – und dann immer mehr Teile eines Skeletts!",
+        einfach:"Lucy ist ein berühmtes Skelett aus Äthiopien in Afrika. Sie lebte vor etwa 3,2 Millionen Jahren. Lucy konnte schon aufrecht auf zwei Beinen gehen.",
         txt:[
           "1974 fanden Forscher in Äthiopien das Skelett einer jungen Vormenschen-Frau. Sie nannten sie „Lucy“ – nach einem Beatles-Lied, das im Lager lief.",
           "Lucy war etwa 1,10 m groß. Ihr Becken und ihre Beine zeigen: Sie ging aufrecht. Ihr Gehirn war aber noch so klein wie das eines Schimpansen."],
@@ -44,6 +46,7 @@ HM.epoche({
         figur:"urmensch",
         rolle:"Ein Vormensch (so könnte er gewesen sein)",
         hallo:"Hmm … auf zwei Beinen sehe ich die Raubkatzen im hohen Gras schon von Weitem!",
+        einfach:"Die Vorfahren der Menschen gingen irgendwann auf zwei Beinen. So hatten sie die Hände frei. Mit freien Händen konnten sie tragen und Werkzeuge benutzen.",
         txt:[
           "Auf zwei Beinen konnte man in der Savanne über das hohe Gras schauen und Feinde früher sehen.",
           "Vor allem wurden die Hände frei: zum Tragen von Nahrung, für Kinder – und später zum Herstellen von Werkzeugen."],
@@ -57,6 +60,7 @@ HM.epoche({
         figur:"geologe",
         rolle:"Datierungs-Experte",
         hallo:"Ohne Altersbestimmung wüssten wir nicht, ob ein Knochen tausend oder drei Millionen Jahre alt ist.",
+        einfach:"Aus dieser Zeit gibt es keine Schrift. Forscherinnen und Forscher graben Knochen und Werkzeuge aus. Daraus finden sie heraus, wie die Menschen damals gelebt haben.",
         txt:[
           "Aus dieser Zeit gibt es keine Schrift. Forscher arbeiten mit Fossilien, Fußspuren (z. B. in Laetoli, Tansania, ca. 3,6 Mio. Jahre alt) und Steinwerkzeugen.",
           "Mit naturwissenschaftlichen Methoden bestimmen sie das Alter der Funde. Jeder neue Fund kann unser Bild verändern."],

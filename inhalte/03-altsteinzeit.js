@@ -17,6 +17,7 @@ HM.epoche({
         figur:"fell",
         rolle:"Werkzeugmacher",
         hallo:"Siehst du, wie ich den Feuerstein schlage? Ein falscher Schlag – und alles ist kaputt.",
+        einfach:"Die Menschen machten Werkzeuge aus Stein, zum Beispiel den Faustkeil. Später lernten sie, Feuer zu nutzen. Feuer gab Wärme, Licht, Schutz und gekochtes Essen.",
         txt:[
           "Die ersten Werkzeuge waren einfache, scharfkantige Steine. Später entstand der Faustkeil – ein Allzweckwerkzeug zum Schneiden, Schaben und Hacken.",
           "Der Homo erectus („aufgerichteter Mensch“) nutzte Feuer. Feuer gab Wärme und Licht, schützte vor Tieren und machte Fleisch durch Garen bekömmlicher."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"fell_frau",
         rolle:"Sammlerin",
         hallo:"Heute haben wir Beeren, Wurzeln und Pilze gefunden. Die Jäger sind seit drei Tagen unterwegs.",
+        einfach:"In der Altsteinzeit jagten die Menschen Tiere und sammelten Pflanzen. Sie hatten kein festes Zuhause. Sie zogen den Tieren hinterher. Solche Menschen nennt man Nomaden.",
         txt:[
           "Die Menschen lebten in kleinen Gruppen von etwa 20 bis 30 Personen. Sie jagten Tiere und sammelten Beeren, Nüsse, Wurzeln und Pilze.",
           "Weil sie den Tierherden folgten, zogen sie umher. Sie waren Nomaden und wohnten in Zelten aus Fellen oder in Höhleneingängen."],
@@ -46,6 +48,7 @@ HM.epoche({
         figur:"fell",
         rolle:"Jäger",
         hallo:"Ein Mammut versorgt unsere ganze Gruppe wochenlang mit Fleisch, Fett, Fell und Knochen.",
+        einfach:"Damals war es oft sehr kalt. Das nennt man Eiszeit. Die Menschen jagten Mammuts und Rentiere. Sie trugen Kleidung aus Fell und wohnten in Zelten oder unter Felsdächern.",
         txt:[
           "In der letzten Kaltzeit war es in Mitteleuropa viel kälter als heute. Gletscher reichten von den Alpen bis weit ins Vorland.",
           "Es lebten Mammuts, Wollnashörner, Rentiere und Höhlenbären. Die Menschen nutzten alles vom Tier: Fleisch, Fell für Kleidung, Knochen und Geweih für Nadeln und Speerspitzen."],
@@ -63,6 +66,7 @@ HM.epoche({
         figur:"fell",
         rolle:"Neandertaler (so könnte er gewesen sein)",
         hallo:"Ich bin keine Keule schwingende Witzfigur! Ich mache Werkzeuge, Feuer und kümmere mich um Verletzte.",
+        einfach:"Der Neandertaler lebte lange in Europa. Dann kam der Homo sapiens aus Afrika. Das ist der heutige Mensch. Beide lebten eine Zeit lang nebeneinander. Der Neandertaler starb aus.",
         txt:[
           "Der Neandertaler lebte vor etwa 400.000 bis 40.000 Jahren in Europa. Benannt ist er nach dem Neandertal bei Düsseldorf, wo man 1856 Knochen fand. Er war gut an die Kälte angepasst.",
           "Der moderne Mensch, Homo sapiens („weiser Mensch“), entstand vor etwa 300.000 Jahren in Afrika und kam vor rund 45.000 Jahren nach Europa. Beide begegneten sich – viele Menschen haben heute noch ein wenig Neandertaler-Erbgut."],
@@ -77,6 +81,7 @@ HM.epoche({
         figur:"forscherin",
         rolle:"Archäologin auf der Alb",
         hallo:"Den Löwenmenschen haben wir aus Hunderten Bruchstücken wieder zusammengesetzt – ein Riesenpuzzle!",
+        einfach:"In Höhlen auf der Schwäbischen Alb hat man sehr alte Kunst gefunden. Es gibt kleine Figuren aus Elfenbein und Flöten aus Knochen. Sie sind etwa 40.000 Jahre alt.",
         txt:[
           "In Höhlen der Schwäbischen Alb wurden einige der ältesten Kunstwerke der Welt gefunden: der Löwenmensch aus dem Hohlenstein-Stadel (aus Mammut-Elfenbein), die Venus vom Hohle Fels und Flöten aus Vogelknochen aus dem Geißenklösterle.",
           "Seit 2017 sind die „Höhlen und Eiszeitkunst der Schwäbischen Alb“ UNESCO-Welterbe. Auch in Frankreich gibt es berühmte Höhlenmalereien, z. B. in Lascaux."],

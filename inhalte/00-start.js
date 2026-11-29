@@ -16,6 +16,7 @@ HM.epoche({
         figur:"forscherin",
         rolle:"Historikerin",
         hallo:"Willkommen in der Zeitwerkstatt! Ich bin Historikerin. Mein Beruf: Spuren aus der Vergangenheit sammeln und prüfen – wie eine Detektivin.",
+        einfach:"Geschichte erzählt, was früher passiert ist. Wir wissen das durch Quellen. Quellen sind Spuren aus der alten Zeit, zum Beispiel ein Brief oder ein Werkzeug.",
         txt:[
           "Geschichte ist alles, was Menschen früher erlebt und getan haben. Historikerinnen und Historiker versuchen herauszufinden, wie es wirklich war.",
           "Dazu brauchen sie Spuren aus der Vergangenheit. Solche Spuren nennt man Quellen. Was wir über die Vergangenheit erzählen, ist immer eine Darstellung – sie kann sich ändern, wenn neue Quellen gefunden werden."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"archivar",
         rolle:"Archivar",
         hallo:"In meinem Archiv lagern Urkunden, Briefe und Fotos. Manche Pergamente hier sind über 800 Jahre alt – bitte nur mit Handschuhen anfassen!",
+        einfach:"Es gibt verschiedene Quellen: Dinge (Sachquellen), Texte (Schriftquellen), Bilder (Bildquellen) und Erzählungen (mündliche Quellen). Frage bei jeder Quelle: Wer hat sie gemacht? Wann? Warum?",
         txt:[
           "Es gibt verschiedene Arten von Quellen: Sachquellen (Gegenstände wie Werkzeuge, Münzen, Gebäude), Schriftquellen (Briefe, Urkunden, Inschriften), Bildquellen (Gemälde, Fotos, Plakate) und mündliche Quellen (Erzählungen von Zeitzeugen).",
           "Jede Quelle muss man prüfen: Wer hat sie gemacht? Wann? Warum? Eine Quelle kann einseitig sein."],
@@ -45,6 +47,7 @@ HM.epoche({
         figur:"moench",
         rolle:"Mönch",
         hallo:"Ich zähle die Jahre ab Christi Geburt. Ausgedacht hat sich diese Zählung ein Mönch namens Dionysius im Jahr 525.",
+        einfach:"Wir zählen die Jahre ab Christi Geburt. Was davor war, heißt „vor Christus“ (v. Chr.). 100 Jahre sind ein Jahrhundert. Das Jahr 1492 gehört zum 15. Jahrhundert.",
         txt:[
           "Bei uns zählen wir die Jahre ab der Geburt von Jesus Christus. Was davor war, heißt „vor Christus“ (v. Chr.), danach „nach Christus“ (n. Chr.). Ein Jahr 0 gibt es nicht: Auf 1 v. Chr. folgt 1 n. Chr.",
           "Vor Christus zählt man rückwärts: 753 v. Chr. liegt also früher als 500 v. Chr. Hundert Jahre sind ein Jahrhundert. Das Jahr 1789 gehört zum 18. Jahrhundert (1701–1800)."],
@@ -60,6 +63,7 @@ HM.epoche({
         figur:"lehrerin",
         rolle:"Geschichtslehrerin",
         hallo:"Ohne Ordnung wäre Geschichte ein riesiges Durcheinander. Darum teilen wir sie in Epochen ein – wie Kapitel in einem Buch.",
+        einfach:"Geschichte ist sehr lang. Deshalb teilt man sie in Abschnitte. Diese Abschnitte heißen Epochen. Eine Epoche beginnt und endet meistens mit einem wichtigen Ereignis.",
         txt:[
           "Die Geschichte ist sehr lang. Damit man den Überblick behält, teilt man sie in Abschnitte: die Epochen. Eine Epoche hat typische Merkmale, z. B. wie Menschen leben und arbeiten.",
           "Epochen beginnen und enden meist mit einem großen Wendepunkt – einer Erfindung, einem Krieg, einer Revolution. Diese Grenzen haben Menschen später festgelegt. Die Menschen damals wussten nicht, dass sie „im Mittelalter“ leben!"],

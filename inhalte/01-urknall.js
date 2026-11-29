@@ -17,6 +17,7 @@ HM.epoche({
         figur:"astronomin",
         rolle:"Astronomin",
         hallo:"Mit großen Teleskopen schauen wir weit ins All – und damit in die Vergangenheit. Denn Licht braucht Zeit, bis es bei uns ankommt.",
+        einfach:"Vor etwa 13,8 Milliarden Jahren ist das Weltall entstanden. Das nennt man Urknall. Am Anfang war alles winzig klein und sehr heiß. Dann dehnte sich das Weltall aus.",
         txt:[
           "Am Anfang war alles in einem winzigen, unvorstellbar heißen Punkt zusammengedrängt. Dann dehnte sich das Universum blitzschnell aus – das nennt man Urknall.",
           "Nach und nach kühlte es ab. Es bildeten sich die ersten Atome, später Sterne und Galaxien. Das Universum dehnt sich bis heute aus."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"geologe",
         rolle:"Geologe",
         hallo:"Ich lese Steine wie ein Buch. Die ältesten Mineralkörnchen der Erde sind über 4 Milliarden Jahre alt.",
+        einfach:"Vor etwa 4,6 Milliarden Jahren entstand unsere Sonne. Aus Staub und Gestein bildete sich die Erde. Am Anfang war die Erde glühend heiß. Später entstanden die Meere.",
         txt:[
           "Aus einer Wolke aus Staub und Gas entstand unsere Sonne. Aus den Resten ballten sich Planeten zusammen – auch die Erde.",
           "Am Anfang war die Erde glühend heiß. Erst als sie abkühlte, bildeten sich eine feste Kruste, Wolken und schließlich Ozeane."],
@@ -44,6 +46,7 @@ HM.epoche({
         figur:"biologin",
         rolle:"Biologin",
         hallo:"Ohne Einzeller kein Sauerstoff – und ohne Sauerstoff keine Tiere. Wir verdanken den Winzlingen alles!",
+        einfach:"Das erste Leben entstand im Meer. Es waren winzige Lebewesen aus nur einer Zelle. Erst viel später gab es Pflanzen, Fische, Dinosaurier und Säugetiere.",
         txt:[
           "Im Meer entstanden die ersten winzigen Lebewesen: Einzeller. Sehr lange gab es nur sie.",
           "Vor etwa 540 Millionen Jahren tauchten plötzlich viele neue Tierarten auf. Später eroberten Pflanzen und Tiere das Land. Von ca. 235 bis 66 Millionen Jahren lebten die Dinosaurier. Ein riesiger Asteroid beendete ihre Zeit – danach breiteten sich die Säugetiere aus."],
@@ -57,6 +60,7 @@ HM.epoche({
         figur:"uhrmacherin",
         rolle:"Uhrmacherin",
         hallo:"Ich habe die ganze Erdgeschichte auf eine Uhr gepackt. Rate mal, wann die Menschen auftauchen!",
+        einfach:"Stell dir die ganze Erdgeschichte als einen Tag mit 24 Stunden vor. Dann gibt es Menschen erst in den letzten Sekunden vor Mitternacht. Die Menschheit ist also noch sehr jung.",
         txt:[
           "Stell dir die 4,6 Milliarden Jahre der Erde als einen einzigen Tag mit 24 Stunden vor.",
           "Dann entsteht das Leben schon früh am Morgen. Die Dinosaurier leben erst ab etwa 22:45 Uhr. Und der moderne Mensch (Homo sapiens) taucht erst ungefähr 6 Sekunden vor Mitternacht auf!"],

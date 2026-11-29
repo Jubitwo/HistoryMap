@@ -17,6 +17,7 @@ HM.epoche({
         figur:"bauer_neo",
         rolle:"Frühe Bäuerin",
         hallo:"Wir heben die größten Körner auf und säen sie wieder aus. So wird unser Getreide Jahr für Jahr besser.",
+        einfach:"Vor etwa 12.000 Jahren begannen Menschen, Pflanzen anzubauen und Tiere zu halten. Jetzt blieben sie an einem Ort. Sie wurden sesshaft. Diese große Veränderung heißt Neolithische Revolution.",
         txt:[
           "Im „Fruchtbaren Halbmond“ (heute Irak, Syrien, Türkei, Israel) säten Menschen erstmals Getreide wie Weizen und Gerste. Sie zähmten Schafe, Ziegen, Rinder und Schweine.",
           "Diese Veränderung war so groß, dass man sie „Revolution“ nennt – auch wenn sie Tausende Jahre dauerte."],
@@ -32,6 +33,7 @@ HM.epoche({
         figur:"bauer_neo",
         rolle:"Bauer der Bandkeramik",
         hallo:"Unser Langhaus steht auf fünf Reihen von Holzpfosten. Innen ist Platz für die Familie, Vorräte und Werkzeug.",
+        einfach:"Die Menschen bauten feste Häuser aus Holz und Lehm. Mehrere Häuser bildeten ein Dorf. Auf den Feldern wuchs Getreide. Im Stall lebten Kühe, Schafe und Schweine.",
         txt:[
           "Die ersten Bauern bei uns bauten große Langhäuser aus Holz, Lehm und Stroh – bis zu 40 m lang. Darin lebten Familien, oft mit Vorräten und manchmal mit Tieren unter einem Dach.",
           "Nach ihren verzierten Tontöpfen nennt man diese Menschen „Bandkeramiker“."],
@@ -44,6 +46,7 @@ HM.epoche({
         figur:"bauer_neo",
         rolle:"Töpferin",
         hallo:"Ich lege Tonwülste aufeinander und forme daraus ein Gefäß. Dann brenne ich es im Feuer. Eine Töpferscheibe gibt es noch nicht.",
+        einfach:"In der Jungsteinzeit gab es neue Erfindungen. Die Menschen machten Töpfe aus Ton und Stoffe am Webstuhl. Steinbeile wurden geschliffen. Später kam das Rad dazu.",
         txt:[
           "Wer sesshaft ist, braucht neue Dinge: Töpfe aus gebranntem Ton zum Kochen und für Vorräte, geschliffene Steinbeile zum Bäumefällen, Spinnen und Weben für Kleidung aus Flachs und Wolle.",
           "Um 3500 v. Chr. wurden Rad und Wagen erfunden – auch in Süddeutschland fand man sehr alte Holzräder."],
@@ -60,6 +63,7 @@ HM.epoche({
         figur:"bauer_neo",
         rolle:"Dorfältester",
         hallo:"Seit wir Vorräte haben, müssen wir sie auch bewachen. Früher hatten wir nicht so viel zu verlieren.",
+        einfach:"Als die Menschen sesshaft waren, hatten sie Vorräte und Besitz. Nicht alle hatten gleich viel. Es gab mehr Arbeitsteilung. Es gab aber auch Streit um Land und Vorräte.",
         txt:[
           "Vorräte bedeuteten mehr Sicherheit – die Bevölkerung wuchs. Aber es gab auch neue Probleme: Besitz musste verteidigt werden, es kam zu Streit und Kämpfen.",
           "Nicht mehr alle machten alles: Manche wurden Töpfer, andere Bauern oder Werkzeugmacher. Diese Arbeitsteilung ist ein Schritt hin zu späteren Hochkulturen."],
@@ -75,6 +79,7 @@ HM.epoche({
         figur:"forscher",
         rolle:"Unterwasser-Archäologe",
         hallo:"Im Schlamm des Bodensees haben sich Holzpfähle, Stoffreste und sogar verkohlte Brotreste aus der Steinzeit erhalten!",
+        einfach:"Am Bodensee bauten Menschen Häuser auf Pfählen am Wasser. Ötzi ist ein Mann, der vor über 5.000 Jahren in den Alpen gestorben ist. Man fand ihn im Eis mit seiner Kleidung und seinen Werkzeugen.",
         txt:[
           "Am Bodensee und am Federsee bauten Menschen Häuser auf Pfählen am Ufer. Sie gehören seit 2011 zum UNESCO-Welterbe. In Unteruhldingen kann man nachgebaute Pfahlbauten besuchen.",
           "Um 3300 v. Chr. starb in den Ötztaler Alpen ein Mann, der 1991 als Gletschermumie gefunden wurde: Ötzi. Er trug ein Kupferbeil bei sich – Metall kam also schon langsam auf."],

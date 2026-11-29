@@ -17,6 +17,7 @@ HM.epoche({
         figur:"frau20",
         rolle:"Wählerin",
         hallo:"19. Januar 1919: Zum ersten Mal stehe ich in einer Wahlkabine. Über 80 Prozent von uns Frauen haben gewählt!",
+        einfach:"Nach dem Krieg musste der Kaiser gehen. 1919 wurde Deutschland eine Demokratie. Die Verfassung wurde in Weimar beschlossen. Zum ersten Mal durften auch Frauen wählen.",
         txt:[
           "Weil es in Berlin unruhig war, tagte die Nationalversammlung in Weimar. Sie beschloss 1919 eine Verfassung. Zum ersten Mal durften Frauen wählen (19. Januar 1919). Friedrich Ebert wurde erster Reichspräsident.",
           "Der Reichspräsident hatte viel Macht: Mit Artikel 48 konnte er Notverordnungen erlassen – das wurde später gefährlich."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"zeitungsjunge",
         rolle:"Zeitungsjunge",
         hallo:"Extrablatt! Deutschland muss den Vertrag von Versailles unterschreiben! Alle reden vom „Schandfrieden“.",
+        einfach:"Nach dem Krieg musste Deutschland einen Friedensvertrag unterschreiben. Deutschland verlor Gebiete und musste viel Geld zahlen. Viele Deutsche fanden den Vertrag ungerecht.",
         txt:[
           "Der Friedensvertrag von Versailles legte fest: Deutschland ist schuld am Krieg (Artikel 231), muss Gebiete abgeben, sein Heer verkleinern und hohe Wiedergutmachungen (Reparationen) zahlen.",
           "Viele Deutsche empfanden den Vertrag als Demütigung. Rechte Gruppen verbreiteten die Lüge, das Heer sei „im Felde unbesiegt“ und von Demokraten „von hinten erdolcht“ worden (Dolchstoßlegende)."],
@@ -45,6 +47,7 @@ HM.epoche({
         figur:"frau20",
         rolle:"Hausfrau",
         hallo:"Ich hole den Lohn meines Mannes mittags ab und kaufe sofort ein – am Abend ist das Geld schon weniger wert!",
+        einfach:"1923 verlor das Geld fast seinen ganzen Wert. Ein Brot kostete Milliarden Mark. Viele Menschen verloren ihr Erspartes. Hitler versuchte in München einen Putsch.",
         txt:[
           "Weil Deutschland Reparationen nicht zahlte, besetzte Frankreich das Ruhrgebiet. Die Regierung druckte immer mehr Geld – es kam zur Hyperinflation. Im November 1923 kostete ein Brot über 200 Milliarden Mark. Ersparnisse waren wertlos.",
           "Im selben Jahr versuchte Adolf Hitler in München mit einem Putsch die Macht zu ergreifen. Er scheiterte und kam kurz ins Gefängnis."],
@@ -62,6 +65,7 @@ HM.epoche({
         figur:"mann20",
         rolle:"Kinobesitzer",
         hallo:"Heute läuft „Metropolis“ – ein Film über eine Stadt der Zukunft. So etwas hat noch niemand gesehen!",
+        einfach:"Ab 1924 ging es Deutschland besser. In den Städten gab es Kino, Jazz und neue Mode. Frauen wurden selbstständiger. Diese Zeit heißt die Goldenen Zwanziger.",
         txt:[
           "Mit neuem Geld (Rentenmark) und Krediten aus den USA ging es wieder bergauf. Kino, Radio, Jazz und neue Mode prägten die Städte. Die Bauhaus-Schule entwickelte modernes Design.",
           "Viele Frauen arbeiteten nun als Angestellte und lebten selbstständiger. Vergleich: Auch Frankreich hatte Krisen, doch dort blieb die Demokratie bestehen – sie war älter und gefestigter."],
@@ -75,6 +79,7 @@ HM.epoche({
         figur:"arbeiter",
         rolle:"Arbeitsloser",
         hallo:"Seit zwei Jahren habe ich keine Arbeit. Auf der Straße werben Nationalsozialisten und Kommunisten um Leute wie mich.",
+        einfach:"1929 begann eine weltweite Wirtschaftskrise. Millionen Menschen wurden arbeitslos. Viele wählten Parteien, die gegen die Demokratie waren. 1933 wurde Hitler Reichskanzler.",
         txt:[
           "1929 brach die Börse in New York zusammen. Die USA forderten ihre Kredite zurück. In Deutschland waren 1932 rund 6 Millionen Menschen arbeitslos.",
           "Viele verloren das Vertrauen in die Demokratie und wählten radikale Parteien, vor allem die NSDAP. Regierungen regierten nur noch mit Notverordnungen. Am 30. Januar 1933 ernannte Reichspräsident Hindenburg Hitler zum Reichskanzler."],

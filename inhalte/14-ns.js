@@ -17,6 +17,7 @@ HM.epoche({
         figur:"zeitzeugin",
         rolle:"Zeitzeugin (heute)",
         hallo:"Ich war damals ein Kind. In der Schule lernten wir, manche Menschen seien weniger wert. Das war eine Lüge – mit tödlichen Folgen.",
+        einfach:"Die Nationalsozialisten glaubten, manche Menschen seien mehr wert als andere. Sie hassten Jüdinnen und Juden. Ein Führer sollte alles bestimmen. Sie wollten Krieg führen.",
         txt:[
           "Die Nationalsozialisten teilten Menschen in angeblich „höher-“ und „minderwertige Rassen“ ein. Im Zentrum stand ein radikaler Antisemitismus. Alle Deutschen sollten eine „Volksgemeinschaft“ bilden – wer nicht dazugehören sollte, wurde ausgegrenzt.",
           "Es galt das Führerprinzip: Hitler bestimmte alles. Ein Ziel war „Lebensraum im Osten“ – also Krieg."],
@@ -31,6 +32,7 @@ HM.epoche({
         figur:"abgeordneter",
         rolle:"SPD-Abgeordneter",
         hallo:"„Freiheit und Leben kann man uns nehmen, die Ehre nicht“ – das sagte unser Vorsitzender Otto Wels im Reichstag.",
+        einfach:"1933 wurde Hitler Reichskanzler. In wenigen Monaten zerstörten die Nationalsozialisten die Demokratie. Andere Parteien wurden verboten. Gegner kamen ins Gefängnis oder ins KZ.",
         txt:[
           "Nach dem Reichstagsbrand (Februar 1933) wurden Grundrechte außer Kraft gesetzt. Mit dem Ermächtigungsgesetz (März 1933) konnte die Regierung ohne Parlament Gesetze erlassen.",
           "Parteien und Gewerkschaften wurden verboten, Länder, Presse und Vereine „gleichgeschaltet“. Gegner kamen in Konzentrationslager. Nach Hindenburgs Tod 1934 war Hitler „Führer und Reichskanzler“."],
@@ -44,6 +46,7 @@ HM.epoche({
         figur:"zeitzeuge",
         rolle:"Zeitzeuge, damals 12 Jahre alt",
         hallo:"Am Anfang fand ich die Hitlerjugend toll: Zeltlager, Lieder, Abenteuer. Später ging es nur noch ums Marschieren und Gehorchen.",
+        einfach:"Kinder und Jugendliche sollten in die Hitlerjugend oder den Bund Deutscher Mädel. Zeitungen, Radio und Filme verbreiteten nur die Meinung der Nationalsozialisten. Das nennt man Propaganda.",
         txt:[
           "Jungen mussten in die Hitlerjugend (HJ), Mädchen in den Bund Deutscher Mädel (BDM). Dort gab es Zeltlager und Sport – aber auch Drill und Ideologie. Jungen sollten Soldaten werden, Mädchen Mütter.",
           "Joseph Goebbels steuerte die Propaganda: Radio (der billige „Volksempfänger“), Zeitungen, Filme und Aufmärsche verbreiteten nur die Meinung der Partei."],
@@ -61,6 +64,7 @@ HM.epoche({
         figur:"zeitzeugin",
         rolle:"Überlebende",
         hallo:"Erst durften wir nicht mehr ins Schwimmbad, dann nicht mehr zur Schule. Am Ende wollten sie uns ermorden.",
+        einfach:"Jüdinnen und Juden wurden Schritt für Schritt ausgegrenzt. Sie verloren ihre Arbeit und ihre Rechte. Im November 1938 wurden Synagogen angezündet. Auch Sinti und Roma und andere Gruppen wurden verfolgt.",
         txt:[
           "Schritt für Schritt wurden Jüdinnen und Juden entrechtet: Boykott jüdischer Geschäfte (1933), Nürnberger Gesetze (1935), Novemberpogrom (9./10. November 1938), bei dem Synagogen brannten.",
           "Verfolgt wurden auch Sinti und Roma, politische Gegner, Homosexuelle und Menschen mit Behinderungen. In Grafeneck auf der Schwäbischen Alb wurden 1940 über 10.000 Menschen mit Behinderungen ermordet. Heute ist dort eine Gedenkstätte."],
@@ -75,6 +79,7 @@ HM.epoche({
         figur:"zeitzeugin",
         rolle:"Zeitzeugin, damals 14 Jahre alt",
         hallo:"Wenn die Sirenen heulten, rannten wir in den Luftschutzkeller. Am Morgen danach standen ganze Straßen in Flammen.",
+        einfach:"1939 überfiel Deutschland Polen. So begann der Zweite Weltkrieg. Über 60 Millionen Menschen starben. Am 8. Mai 1945 endete der Krieg in Europa.",
         txt:[
           "Mit dem Überfall auf Polen am 1. September 1939 begann Deutschland den Zweiten Weltkrieg. 1941 griff es die Sowjetunion an – einen Vernichtungskrieg gegen die Bevölkerung.",
           "Nach der Niederlage bei Stalingrad (1942/43) wendete sich der Krieg. Die Alliierten landeten 1944 in der Normandie. Bombenangriffe zerstörten deutsche Städte. Über 60 Millionen Menschen starben weltweit."],
@@ -88,6 +93,7 @@ HM.epoche({
         figur:"guide",
         rolle:"Guide in einer Gedenkstätte",
         hallo:"Hinter jeder Zahl steht ein Mensch mit Namen, Familie und Träumen. Darum erzählen wir hier ihre Geschichten.",
+        einfach:"Die Nationalsozialisten ermordeten etwa sechs Millionen Jüdinnen und Juden aus ganz Europa. Das nennt man Holocaust oder Shoah. Viele wurden in Vernichtungslagern wie Auschwitz ermordet.",
         txt:[
           "Die Nationalsozialisten ermordeten rund 6 Millionen Jüdinnen und Juden aus ganz Europa. Auf der Wannseekonferenz 1942 organisierten sie den Völkermord. Menschen wurden in Vernichtungslager wie Auschwitz-Birkenau deportiert und dort getötet.",
           "Am 27. Januar 1945 befreite die Rote Armee Auschwitz. Dieser Tag ist heute Gedenktag für die Opfer des Nationalsozialismus."],
@@ -102,6 +108,7 @@ HM.epoche({
         figur:"guide",
         rolle:"Mitarbeiterin einer Gedenkstätte",
         hallo:"Widerstand hatte viele Formen: Flugblätter, das Verstecken von Verfolgten – oder ein Attentat.",
+        einfach:"Einige Menschen wehrten sich gegen die Nationalsozialisten. Sophie Scholl und die Weiße Rose verteilten Flugblätter. Georg Elser aus Württemberg plante ein Attentat. Stauffenberg versuchte 1944, Hitler zu töten.",
         txt:[
           "Georg Elser aus Königsbronn versuchte am 8. November 1939 allein, Hitler mit einer Bombe zu töten. Die Geschwister Hans und Sophie Scholl (aufgewachsen u. a. in Forchtenberg und Ulm) verteilten mit der „Weißen Rose“ Flugblätter – sie wurden 1943 hingerichtet.",
           "Claus Schenk Graf von Stauffenberg verübte am 20. Juli 1944 ein Attentat auf Hitler, das scheiterte. Er verbrachte Teile seiner Jugend im Schloss Lautlingen (heute Albstadt) – dort erinnert eine Gedenkstätte an ihn."],

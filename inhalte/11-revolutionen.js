@@ -17,6 +17,7 @@ HM.epoche({
         figur:"bauer_fr",
         rolle:"Bäuerin",
         hallo:"Wir zahlen Steuern an den König, den Zehnten an die Kirche und Abgaben an den Grundherrn. Und das Brot wird immer teurer!",
+        einfach:"In Frankreich hatte der König die Macht. Adel und Kirche zahlten kaum Steuern. Der dritte Stand, also die meisten Menschen, musste alles bezahlen. Brot war teuer und viele hungerten.",
         txt:[
           "Im Ancien Régime („alte Herrschaft“) gab es drei Stände: Klerus, Adel und den Dritten Stand (Bürger und Bauern). Der Dritte Stand machte etwa 98 % der Bevölkerung aus und zahlte fast alle Steuern.",
           "Der Staat hatte riesige Schulden, nach Missernten stieg der Brotpreis. Um Geld zu bekommen, rief König Ludwig XVI. 1789 die Generalstände ein."],
@@ -30,6 +31,7 @@ HM.epoche({
         figur:"revolutionaer",
         rolle:"Pariser Handwerker",
         hallo:"Wir waren in der Bastille, um Pulver für unsere Gewehre zu holen. Jetzt reißen wir das Gefängnis Stein für Stein ab!",
+        einfach:"1789 wehrten sich die Menschen in Frankreich. Am 14. Juli stürmten sie das Gefängnis Bastille. Sie schrieben die Menschenrechte auf: Freiheit, Gleichheit, Brüderlichkeit.",
         txt:[
           "Die Vertreter des Dritten Standes erklärten sich zur Nationalversammlung und schworen im Ballhaus, nicht auseinanderzugehen, bis Frankreich eine Verfassung hat.",
           "Am 14. Juli 1789 stürmten Pariser die Bastille, ein Gefängnis und Symbol der Königsmacht. Im August wurden die Vorrechte des Adels abgeschafft und die „Erklärung der Menschen- und Bürgerrechte“ verkündet: Alle Menschen sind frei und gleich an Rechten. Olympe de Gouges forderte 1791 dieselben Rechte auch für Frauen."],
@@ -44,6 +46,7 @@ HM.epoche({
         figur:"revolutionaer",
         rolle:"Jakobiner",
         hallo:"Die Revolution ist in Gefahr! Feinde im Ausland und Verräter im Inneren – sagt Robespierre.",
+        einfach:"Frankreich wurde eine Republik. Der König wurde hingerichtet. Dann regierte Robespierre mit Gewalt. Tausende Menschen wurden getötet. Diese Zeit nennt man Terrorherrschaft.",
         txt:[
           "1791 bekam Frankreich eine Verfassung mit einem König, dessen Macht begrenzt war. 1792 wurde die Republik ausgerufen, 1793 wurde der König hingerichtet.",
           "Unter Robespierre begann eine Schreckensherrschaft: Tausende angebliche Feinde der Revolution wurden mit der Guillotine hingerichtet. 1794 wurde Robespierre selbst gestürzt."],
@@ -61,6 +64,7 @@ HM.epoche({
         figur:"soldat_nap",
         rolle:"Soldat aus Württemberg",
         hallo:"Unser König stellt Napoleon Soldaten – auch für den Feldzug nach Russland. Ob ich zurückkomme?",
+        einfach:"Napoleon wurde Kaiser von Frankreich und eroberte viele Länder. Er veränderte auch Deutschland. Durch ihn entstanden das Königreich Württemberg und das Großherzogtum Baden.",
         txt:[
           "Der General Napoleon Bonaparte übernahm 1799 die Macht und krönte sich 1804 zum Kaiser. Sein Gesetzbuch (Code civil) sicherte die Gleichheit vor dem Gesetz. Er eroberte große Teile Europas.",
           "Napoleon ordnete Deutschland neu: 1806 endete das Heilige Römische Reich. Württemberg wurde Königreich, Baden Großherzogtum – beide viel größer als vorher. 1815 wurde Napoleon bei Waterloo endgültig besiegt."],
@@ -75,6 +79,7 @@ HM.epoche({
         figur:"student19",
         rolle:"Burschenschaftler",
         hallo:"Wir Studenten tragen Schwarz-Rot-Gold. Wir wollen ein einiges Deutschland mit Verfassung – aber die Fürsten verbieten uns den Mund.",
+        einfach:"Nach Napoleon trafen sich die Fürsten 1815 in Wien. Sie wollten die alte Ordnung zurück. Viele Menschen wollten aber Freiheit und ein einiges Deutschland. Das wurde verboten.",
         txt:[
           "Auf dem Wiener Kongress 1815 ordneten die Fürsten Europa neu. Sie wollten die alte Ordnung wiederherstellen (Restauration). Statt eines Nationalstaats gab es den Deutschen Bund mit 39 Einzelstaaten.",
           "Viele Bürger wollten aber Einheit und Freiheit. Es herrschte Zensur. Beim Hambacher Fest 1832 forderten Tausende ein geeintes, freies Deutschland – mit den Farben Schwarz-Rot-Gold."],
@@ -93,6 +98,7 @@ HM.epoche({
         figur:"revolutionaer48",
         rolle:"Freischärler aus Baden",
         hallo:"Hecker hoch! Wir ziehen vom Bodensee los, um die Republik auszurufen!",
+        einfach:"1848 forderten die Menschen Freiheit und Einheit. In der Paulskirche in Frankfurt traf sich ein Parlament. Es schrieb Grundrechte auf. Die Fürsten beendeten die Revolution mit Soldaten, auch in Rastatt in Baden.",
         txt:[
           "Im März 1848 kam es in vielen deutschen Staaten zu Aufständen. In der Frankfurter Paulskirche tagte das erste gewählte deutsche Parlament. Es beschloss Grundrechte und eine Verfassung. Der preußische König lehnte die angebotene Kaiserkrone aber ab.",
           "In Baden kämpften Revolutionäre wie Friedrich Hecker und Gustav Struve sogar für eine Republik. 1849 endete die Revolution mit der Kapitulation der Festung Rastatt."],
@@ -107,6 +113,7 @@ HM.epoche({
         figur:"soldat_pr",
         rolle:"Preußischer Offizier",
         hallo:"Im Spiegelsaal von Versailles waren fast nur Fürsten und Offiziere. Abgeordnete aus den Parlamenten? Fehlanzeige.",
+        einfach:"Nach drei Kriegen gründete Preußen 1871 das Deutsche Kaiserreich. Wilhelm I. wurde Kaiser. Wichtigster Politiker war Otto von Bismarck. Deutschland war jetzt ein Staat.",
         txt:[
           "Der preußische Ministerpräsident Otto von Bismarck wollte die Einheit „mit Eisen und Blut“. Nach Kriegen gegen Dänemark (1864), Österreich (1866) und Frankreich (1870/71) wurde 1871 im Spiegelsaal von Versailles der preußische König Wilhelm I. zum Deutschen Kaiser ausgerufen.",
           "Die Einheit kam „von oben“ – von Fürsten und Militär, nicht vom Volk. Auch Baden und Württemberg traten bei."],
