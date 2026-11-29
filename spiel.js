@@ -813,7 +813,8 @@ function sprich(n) {
 function sprichChronistin(n) {
   const i = n.ei, e = E[i], name = i === 0 ? "Professorin Chrona" : "Chronistin · Level " + i;
   const fehlt = e.stationen.length - karten(i), letzt = i === letzterLevel(), nx = naechsterLevel(i);
-  if (!S.chronik[e.id]) return dialog(name, n.fig, [`Willkommen in Level ${i}: „${e.name}“ (${e.zeit})!`, "Bevor du losziehst, erkläre ich dir, warum diese Epoche beginnt und warum sie endet. Das ist der Rahmen für alles, was du hier lernst."], [["Steckbrief lesen", () => zentrale(i)], ["Später", null]]);
+  const frueher = Object.keys(S.done).filter(k => { const x = zsInfo(k); return x && x.ei < i; }).length;
+  if (!S.chronik[e.id]) return dialog(name, n.fig, [`Willkommen in Level ${i}: „${e.name}“ (${e.zeit})!`, ...(frueher >= 3 && !e.gedenken ? ["Bevor es losgeht: Weißt du noch, was du in den früheren Leveln gelernt hast? Drei kurze Fragen zum Aufwärmen!"] : []), "Dann erkläre ich dir, warum diese Epoche beginnt und warum sie endet. Das ist der Rahmen für alles, was du hier lernst."], frueher >= 3 && !e.gedenken ? [["Aufwärmen (3 Fragen)", () => gedaechtnis(i, () => zentrale(i))], ["Gleich zum Steckbrief", () => zentrale(i)], ["Später", null]] : [["Steckbrief lesen", () => zentrale(i)], ["Später", null]]);
   const f = fokusIn(i);
   if (f && !stundeFertig(i, f)) return stundenStart(i, f);
   if (fehlt > 0) return dialog(name, n.fig, `Sprich mit allen Menschen in diesem Level und löse ihre Fragen. Dir fehlen noch ${fehlt} Wissenskarte${fehlt === 1 ? "" : "n"}. Der gelbe Pfeil zeigt dir den Weg!`, [["Weg zur nächsten Person", wegZeigen], ["Steckbrief", () => zentrale(i)], ["Tschüss", null]]);
@@ -1154,8 +1155,32 @@ function fragenRunde(fr, titel, farbe, grenze, fertig, still) {
   };
   zeige();
 }
+/* ---------- Fragen-Pool: abwechslungsreiche Fragen zu einer Station ---------- */
+function stationsFragen(ei, s) {
+  const e = E[ei], fr = [], j = jahrVon(s.z);
+  if (s.f) fr.push(Object.assign({ typ:"quiz" }, s.f));
+  if (j !== null) { const schwelle = Math.max(40, Math.abs(j) * .12), kand = E.flatMap(x => x.stationen).filter(x => x.z && x.z !== s.z && jahrVon(x.z) !== null && Math.abs(jahrVon(x.z) - j) > schwelle).sort((x, y) => Math.abs(jahrVon(x.z) - j) - Math.abs(jahrVon(y.z) - j)).map(x => x.z).filter((z, k, a) => a.indexOf(z) === k), andereZ = mische(kand.slice(0, 6)).slice(0, 2);
+    if (andereZ.length === 2) fr.push({ typ:"datum", q:`Wann gehört „${s.t}“ hin?`, a:[s.z, ...andereZ], e:`„${s.t}“: ${s.z}.` }); }
+  const a = s.aufgabe; if (a && (a.typ === "zuordnen" || a.typ === "ursache") && a.paare.length >= 3) { const p = mische(a.paare.slice())[0]; fr.push({ typ:"paar", q:a.typ === "ursache" ? `Was folgte aus: „${p[0]}“?` : `Was gehört zu „${p[0]}“?`, a:[p[1], ...mische(a.paare.filter(x => x !== p)).slice(0, 2).map(x => x[1])], e:"" }); }
+  if (a && a.typ === "reihenfolge" && a.items.length >= 3) { const k = 1 + Math.floor(Math.random() * (a.items.length - 1)); fr.push({ typ:"folge", q:`Was kam direkt vor „${a.items[k]}“?`, a:[a.items[k - 1], ...mische(a.items.filter((x, n) => n !== k && n !== k - 1)).slice(0, 2)], e:a.auftrag || "" }); }
+  if (s.begriffe && s.begriffe.length) { const b = mische(s.begriffe.slice())[0], alleB = E.flatMap(x => x.stationen).flatMap(x => x.begriffe || []), f2 = mische(alleB.filter(x => x[0] !== b[0] && x[1] !== b[1])).slice(0, 2).map(x => x[1]); if (f2.length === 2) fr.push({ typ:"begriff", q:`Was bedeutet „${b[0]}“?`, a:[b[1], ...f2], e:"" }); }
+  return fr.filter(f => f.a && f.a.length >= 2 && new Set(f.a).size === f.a.length);
+}
+/* ---------- Gedächtnistraining: Wiederholung früherer Inhalte ---------- */
+function gedaechtnis(vorLevel, danach) {
+  const pool = Object.keys(S.done).map(k => zsInfo(k)).filter(x => x && (vorLevel === undefined || x.ei < vorLevel) && !gedenkt(x.ei, x.s));
+  const fr = mische(pool).slice(0, 12).flatMap(x => mische(stationsFragen(x.ei, x.s)).slice(0, 1)).slice(0, vorLevel === undefined ? 6 : 3);
+  if (fr.length < 2) { if (danach) return danach(); return toast("Sammle erst ein paar Wissenskarten – dann kannst du hier wiederholen.", 3000); }
+  fragenRunde(fr, "Gedächtnistraining", "#6a4c93", 0, richtig => {
+    S.xp += richtig * 3; S.wdh = (S.wdh || 0) + 1; aktualisiere();
+    zeigePanel("Gedächtnistraining", "Ergebnis", "#6a4c93", `<div class="kasten ergebnis"><h3>${richtig} von ${fr.length} beim ersten Versuch richtig (+${richtig * 3} XP)</h3>Wer regelmäßig wiederholt, vergisst weniger. Das Training findest du jederzeit im Menü ☰.</div>
+      <div class="reihe"><button class="knopf voll" id="wz">${danach ? "Weiter" : "Zurück ins Spiel"}</button><button class="knopf" id="nochm">Noch eine Runde</button></div>`);
+    $("#wz").onclick = () => danach ? danach() : schliesse(); $("#nochm").onclick = () => gedaechtnis(vorLevel, danach);
+  });
+}
+
 function quiz(ei, zsFehler) {
-  const e = E[ei], fr = mische(e.stationen.filter(s => s.f).map(s => s.f)).slice(0, 3);
+  const e = E[ei], fr = mische(e.stationen.flatMap(s => mische(stationsFragen(ei, s)).slice(0, 1))).slice(0, 5);
   const mitMerke = e.stationen.filter(s => s.merke);
   if (mitMerke.length >= 3) mische(mitMerke).slice(0, 2).forEach(s => fr.push({ q:`Welcher Merksatz gehört zur Station „${s.t}“?`, a:[s.merke, ...mische(mitMerke.filter(x => x !== s)).slice(0, 2).map(x => x.merke)], e:"" }));
   const alleBegr = []; E.forEach(x => x.stationen.forEach(s => (s.begriffe || []).forEach(b => alleBegr.push(b))));
@@ -1378,6 +1403,7 @@ $("#b-pass").onclick = zeitpass;
 $("#b-stand").onclick = () => spielstandPanel();
 $("#b-zm").onclick = () => zeitmaschine();
 $("#b-zs").onclick = () => zeitstrahlAnsicht();
+$("#b-gt").onclick = () => gedaechtnis();
 
 function steuerungHTML() {
   return `<div class="steuer">
@@ -1726,7 +1752,7 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
-  HM.dev = { zeitstrahlAnsicht, jahrVon, NPC, titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
+  HM.dev = { gedaechtnis, stationsFragen, zeitstrahlAnsicht, jahrVon, NPC, titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
   $("#start").style.display = "none";
   let titelGesehen = false; try { titelGesehen = sessionStorage.getItem("hm-titel") === "1"; } catch (e) {}
   const weiterNachTitel = () => { if (S.name && S.intro) { questAnzeigen(); if (zoneJetzt >= 0) zeigeBanner(zoneJetzt); } else startDialog(); };
