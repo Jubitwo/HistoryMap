@@ -377,7 +377,7 @@ function hinweis() {
   if (!naechster || ueberlagert()) { h.style.display = "none"; return; }
   const n = naechster;
   const was = n.typ === "chronist" ? (n.ei === 0 ? "Professorin Chrona" : `Chronistin von „${E[n.ei].kurz}“`) : `${E[n.ei].stationen[n.si].rolle || "Person"} (Station ${n.si + 1})`;
-  h.innerHTML = `${istTouch ? "<kbd>A</kbd>" : "<kbd>E</kbd>"} sprechen mit ${esc(was)}`; h.style.display = "block";
+  h.innerHTML = istTouch ? `Tippe auf die Person oder <kbd>A</kbd>: sprechen mit ${esc(was)}` : `<kbd>E</kbd> sprechen mit ${esc(was)}`; h.style.display = "block";
 }
 $("#hinweis").onclick = () => naechster && sprich(naechster);
 
@@ -528,15 +528,35 @@ const kannSprechen = "speechSynthesis" in window;
 let stimme = null;
 function sucheStimme() { if (!kannSprechen) return; const v = speechSynthesis.getVoices().filter(x => /^de/i.test(x.lang)); stimme = v.find(x => /google|anna|helena|katja|petra/i.test(x.name)) || v[0] || null; }
 if (kannSprechen) { sucheStimme(); speechSynthesis.onvoiceschanged = sucheStimme; }
+let leseKnopf = null, leseNr = 0;
+const LESEPUFFER = [];
+function vorlesenAus() { leseNr++; if (kannSprechen) speechSynthesis.cancel(); LESEPUFFER.length = 0; if (leseKnopf) { leseKnopf.setAttribute("aria-pressed", "false"); leseKnopf.textContent = "🔊 Vorlesen"; } leseKnopf = null; }
 function vorlesen(text, knopf) {
-  if (!kannSprechen) { toast("Dein Browser kann leider nicht vorlesen."); return; }
-  if (speechSynthesis.speaking) { speechSynthesis.cancel(); document.querySelectorAll(".vorl").forEach(b => b.setAttribute("aria-pressed", "false")); if (knopf && knopf.dataset.laeuft) { delete knopf.dataset.laeuft; return; } }
-  const u = new SpeechSynthesisUtterance(String(text).replace(/[„“]/g, "").replace(/\bv\. Chr\./g, "vor Christus").replace(/\bn\. Chr\./g, "nach Christus").replace(/\bca\./g, "circa").replace(/\bz\. B\./g, "zum Beispiel"));
-  u.lang = "de-DE"; u.rate = .95; if (stimme) u.voice = stimme;
-  if (knopf) { knopf.dataset.laeuft = 1; knopf.setAttribute("aria-pressed", "true"); u.onend = u.onerror = () => { delete knopf.dataset.laeuft; knopf.setAttribute("aria-pressed", "false"); }; }
-  speechSynthesis.speak(u);
+  if (!kannSprechen || typeof SpeechSynthesisUtterance === "undefined") { toast("Dein Browser kann leider nicht vorlesen."); return; }
+  const warAn = knopf && leseKnopf === knopf;
+  vorlesenAus(); if (warAn) return;
+  if (!stimme) sucheStimme();
+  const sauber = String(text).replace(/[„“"»«]/g, "").replace(/\bv\. Chr\./g, "vor Christus").replace(/\bn\. Chr\./g, "nach Christus").replace(/\bca\./g, "circa").replace(/\bz\. B\./g, "zum Beispiel").replace(/\bd\. h\./g, "das heißt").replace(/\s+/g, " ").trim();
+  // in kurze Stücke teilen: Chrome bricht lange Texte sonst nach ca. 15 Sekunden ab
+  const teile = (sauber.match(/[^.!?;:]+[.!?;:]*/g) || [sauber]).map(x => x.trim()).filter(x => x.length > 1);
+  const nr = ++leseNr;
+  if (knopf) { leseKnopf = knopf; knopf.setAttribute("aria-pressed", "true"); knopf.textContent = "⏹ Stopp"; }
+  let i = 0;
+  const weiter = () => {
+    if (nr !== leseNr) return;
+    if (i >= teile.length) { vorlesenAus(); return; }
+    const u = new SpeechSynthesisUtterance(teile[i++]);
+    u.lang = "de-DE"; u.rate = .95; if (stimme) u.voice = stimme;
+    u.onend = () => setTimeout(weiter, 40);
+    u.onerror = ev => { if (nr !== leseNr) return; if (ev.error === "interrupted" || ev.error === "canceled") return; if (ev.error === "not-allowed") toast("Vorlesen wurde blockiert. Tippe noch einmal auf „Vorlesen“."); else if (ev.error === "synthesis-failed" || ev.error === "language-unavailable" || ev.error === "voice-unavailable") toast("Auf diesem Gerät ist keine deutsche Stimme installiert."); vorlesenAus(); };
+    LESEPUFFER.push(u); // Verweis halten, sonst gehen Ereignisse in manchen Browsern verloren
+    speechSynthesis.resume(); speechSynthesis.speak(u);
+  };
+  // nach cancel() kurz warten – sonst verschluckt Chrome das erste Stück
+  setTimeout(weiter, 80);
+  setTimeout(() => { if (nr === leseNr && kannSprechen && !speechSynthesis.speaking && !speechSynthesis.pending) toast("Es ist nichts zu hören? Prüfe, ob dein Gerät stumm geschaltet ist."); }, 1800);
 }
-const stillLesen = () => { if (kannSprechen) speechSynthesis.cancel(); };
+const stillLesen = () => { if (leseKnopf || (kannSprechen && speechSynthesis.speaking)) vorlesenAus(); };
 const NIVEAUS = [["G", "Einfach", "kurze, einfache Texte"], ["M", "Normal", "ganzer Text, Vertiefung zum Aufklappen"], ["E", "Experte", "alles offen, mit Vertiefung"]];
 const niveauKnoepfe = id => `<div class="niveau" role="group" aria-label="Lesestufe" id="${id}">${NIVEAUS.map(n => `<button data-nv="${n[0]}" aria-pressed="${(S.niveau || "M") === n[0]}" title="${n[2]}">${n[1]}</button>`).join("")}</div>`;
 function niveauBinden(id, danach) { const w = document.getElementById(id); if (w) w.querySelectorAll("[data-nv]").forEach(b => b.onclick = () => { S.niveau = b.dataset.nv; speichern(); danach(); }); }
@@ -569,7 +589,7 @@ function fertigTippen() {
 }
 function vorlKnopfDialog() {
   if (!kannSprechen) return;
-  $("#d-knoepfe").insertAdjacentHTML("beforeend", `<button class="vorl" aria-pressed="false" aria-label="Vorlesen">🔊 Vorlesen</button>`);
+  $("#d-knoepfe").insertAdjacentHTML("beforeend", `<button class="vorl" aria-pressed="false">🔊 Vorlesen</button>`);
   const b = $("#d-knoepfe .vorl"); b.onclick = ev => { ev.stopPropagation(); vorlesen(seiten[seiteNr], b); };
 }
 function dialogWeiter() {
@@ -744,7 +764,7 @@ function station(ei, si) {
   if (s.stunde) h += notizFeld(e.id + "-" + s.stunde.nr, `Meine Notizen zu Stunde ${s.stunde.nr}`);
   zeigePanel(s.t, `Level ${ei} · ${e.name}`, e.farbe, h);
   niveauBinden("nvst", () => station(ei, si)); notizenBinden(inhalt);
-  const vb = $("#vorl"); if (vb) vb.onclick = () => vorlesen([s.hallo || "", $("#lesetext").innerText].join(". "), vb);
+  const vb = $("#vorl"); if (vb) vb.onclick = () => vorlesen((s.hallo ? s.hallo.replace(/[.!?]?$/, ".") + " " : "") + $("#lesetext").innerText.replace(/\n+/g, ". ").replace(/\.\s*\./g, "."), vb);
   const weiter = () => {
     const a = aktuelleAufgabe(ei);
     $("#nach").innerHTML = `<button class="knopf voll" id="wz">${a.npc && a.npc.typ === "station" ? "Weiter zu Station " + (a.npc.si + 1) : a.tor ? "Zum Zeittor" : "Zur Chronistin"}</button><button class="knopf" id="zu2">Zurück ins Spiel</button>`;
@@ -963,7 +983,7 @@ $("#b-stand").onclick = () => spielstandPanel();
 function steuerungHTML() {
   return `<div class="steuer">
     <div class="kasten"><h3>Am Computer</h3><div class="tasten"><span></span><span>↑</span><span></span><span>←</span><span>↓</span><span>→</span></div><br>Laufen mit den <b>Pfeiltasten</b> oder <b>W A S D</b>, rennen mit <b>Umschalt</b>.<br>Sprechen mit <b>E</b>, <b>Leertaste</b> oder <b>Enter</b>.<br>Oder einfach auf den Weg oder eine Person <b>klicken</b>.<br><small>M = Karte · B = Wissensbuch · Q = Weg zeigen · H = Hilfe</small></div>
-    <div class="kasten"><h3>Am Handy / Tablet</h3>Laufen mit dem <b>Steuerkreuz</b> unten links.<br>Sprechen mit dem blauen <b>A-Knopf</b> unten rechts.<br>Oder einfach auf den Weg oder eine Person <b>tippen</b> – deine Figur läuft selbst hin.<br>Menü: <b>☰</b> oben rechts.</div>
+    <div class="kasten"><h3>Am Handy / Tablet</h3><b>Tippe</b> auf eine Stelle auf dem Weg – deine Figur läuft selbst hin.<br><b>Tippe auf eine Person</b>, um hinzulaufen und mit ihr zu sprechen.<br>Stehst du schon daneben, geht auch der blaue <b>A-Knopf</b> unten rechts.<br>Menü: <b>☰</b> oben rechts.</div>
   </div>`;
 }
 function hilfe() {
@@ -1204,7 +1224,7 @@ function einfuehrung() {
   const fi = S.fokus ? E.findIndex(e => e.id === S.fokus.id) : -1, fst = fi >= 0 ? fokusIn(fi) : null;
   if (!fst) reise(0);
   const steuer = istTouch
-    ? "So steuerst du: Lauf mit dem Steuerkreuz unten links. Oder tippe einfach auf eine Stelle auf dem Weg – deine Figur läuft selbst hin. Stehst du neben einer Person, drückst du den blauen A-Knopf, um zu sprechen."
+    ? "So steuerst du: Tippe auf eine Stelle auf dem Weg – deine Figur läuft selbst hin. Tippe auf eine Person, um zu ihr zu laufen und mit ihr zu sprechen. Stehst du schon daneben, geht auch der blaue A-Knopf."
     : "So steuerst du: Lauf mit den Pfeiltasten oder W A S D, mit der Umschalttaste rennst du. Du kannst auch auf den Weg klicken. Stehst du neben einer Person, drückst du E oder die Leertaste, um zu sprechen.";
   dialog("Professorin Chrona", "lehrerin", [
     `Hallo ${S.name}! Ich bin Professorin Chrona. Willkommen in meiner Zeitwerkstatt – hier beginnt deine Reise vom Urknall bis heute.`,

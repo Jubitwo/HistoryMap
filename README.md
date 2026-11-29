@@ -18,7 +18,7 @@ Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg,
 ## Steuerung
 
 - Computer: Pfeiltasten oder W A S D (Umschalt = rennen), E/Leertaste = sprechen, Klick auf Weg oder Person
-- Handy/Tablet: Steuerkreuz unten links, A-Knopf = sprechen, Tippen auf Weg oder Person, Menü ☰
+- Handy/Tablet: auf den Weg tippen = hinlaufen, auf eine Person tippen = hinlaufen und sprechen, A-Knopf = sprechen, Menü ☰
 - Tasten: M = Karte, B = Wissensbuch, Q = Weg zeigen, H = Hilfe
 - Man kann nur auf Wegen, Straßen und Plätzen laufen
 
