@@ -2,593 +2,174 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zeitreise Geschichtskarte</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HistoryMap – Zeitreise</title>
 <style id="lernoptik-seite">
-/* VOICE: abenteuerlich, aber ruhig lesbar – ein Atlas, den man begehen kann
-   IDEA: ein gezeichneter Reise-Atlas auf Karopapier, Epochen als Bezirke an einer Zeitstraße
-   PICTURE: die begehbare Karte selbst, mit Wahrzeichen je Epoche und blauem Avatar
-   COLOUR and TYPE: Lernoptik Karoheft – Blau = was du steuerst, Orange = Ergebnis, Gelb = Merke; Lexend
-   LAYOUT: Karte füllt den Bildschirm, Leiste oben, Zeitleiste unten, Infos als Seitenblatt */
-@font-face{font-family:"Lexend";src:url("lernoptik/lexend-regular.woff") format("woff");font-weight:400;font-display:swap}@font-face{font-family:"Lexend";src:url("lernoptik/lexend-medium.woff") format("woff");font-weight:500 600;font-display:swap}@font-face{font-family:"Lexend";src:url("lernoptik/lexend-bold.woff") format("woff");font-weight:700 800;font-display:swap}
-:root{color-scheme:light;--lo-blau:#1d5bd8;--lo-orange:#e06d06;--lo-gruen:#16804c;--lo-rot:#c4322b;--lo-gelb:#ffe27a;--lo-tinte:#17212e;--lo-papier:#fbfaf5;--linie:#dfe6ee;--font:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* VOICE: 8-Bit-Abenteuer mit ernsthaftem Inhalt
+   IDEA: ein begehbares Retro-Rollenspiel durch die Zeit – Wege, Dörfer, Städte, Menschen der Epoche
+   PICTURE: die Pixelwelt selbst, bildschirmfüllend
+   COLOUR and TYPE: Lernoptik – Blau = bedienen, Orange = Ergebnis, Gelb = Merke; Lexend für Texte, Pixelrahmen
+   LAYOUT: Spielwelt voll, Leiste oben, Zeitleiste unten, Dialog unten, Infoseite rechts */
+@font-face{font-family:"Lexend";src:url("lernoptik/lexend-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Lexend";src:url("lernoptik/lexend-medium.woff") format("woff");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Lexend";src:url("lernoptik/lexend-bold.woff") format("woff");font-weight:700 800;font-display:swap}
+:root{color-scheme:light;--lo-blau:#1d5bd8;--lo-orange:#e06d06;--lo-gruen:#16804c;--lo-rot:#c4322b;--lo-gelb:#ffe27a;--lo-tinte:#17212e;--papier:#fffdf3;--font:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--px:0 0 0 3px var(--lo-tinte),5px 5px 0 3px rgba(23,33,46,.35)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--lo-papier);color:var(--lo-tinte);font:16px/1.55 var(--font)}
+html,body{margin:0;height:100%;overflow:hidden;background:#17212e;color:var(--lo-tinte);font:16px/1.55 var(--font)}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--lo-blau);outline-offset:2px}
-#welt{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
-.leiste{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px max(12px,2vw);background:rgba(251,250,245,.94);border-bottom:1px solid var(--linie);z-index:5}
-.leiste h1{font-size:19px;margin:0 auto 0 0;line-height:1.1}
-.leiste h1 small{display:block;font-size:13px;font-weight:400;color:#56657a}
-.stat{font-size:14px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--linie);white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lo-gelb);outline-offset:2px}
+#spiel{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;display:block}
+.leiste{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:5;pointer-events:none}
+.leiste>*{pointer-events:auto}
+.leiste h1{margin:0 auto 0 0;font-size:17px;line-height:1.1;background:var(--papier);padding:6px 10px;box-shadow:var(--px)}
+.leiste h1 small{display:block;font-size:12px;font-weight:400;color:#56657a}
+.stat{font-size:14px;padding:6px 10px;background:var(--papier);box-shadow:var(--px);white-space:nowrap}
 .stat b{color:var(--lo-orange)}
-.knopf{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--lo-blau);background:#fff;color:var(--lo-blau);font-weight:600}
-.knopf.voll{background:var(--lo-blau);color:#fff}
-.knopf:hover{background:#eaf1fd}.knopf.voll:hover{background:#174bb3}
-.zoom{position:fixed;right:14px;top:84px;display:flex;flex-direction:column;gap:6px;z-index:4}
-.zoom .knopf{width:44px;padding:0;font-size:22px}
-#mini{position:fixed;right:14px;bottom:86px;width:190px;height:150px;background:#fff;border:2px solid var(--lo-tinte);border-radius:12px;z-index:4;cursor:pointer;box-shadow:0 6px 18px rgba(23,33,46,.18)}
-#leiste-unten{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(12px,2vw);background:rgba(251,250,245,.95);border-top:1px solid var(--linie);z-index:5}
-#leiste-unten button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid transparent;background:#fff;color:var(--lo-tinte);font-size:14px;display:flex;align-items:center;gap:6px;box-shadow:0 1px 0 var(--linie)}
-#leiste-unten button.hier{border-color:var(--lo-blau);color:var(--lo-blau);font-weight:700}
-#leiste-unten i{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid currentColor}
+.knopf{min-height:44px;padding:8px 14px;border:0;background:#fff;color:var(--lo-blau);font-weight:700;box-shadow:0 0 0 3px var(--lo-blau),4px 4px 0 3px var(--lo-tinte)}
+.knopf:hover{background:#eaf1fd}.knopf:active{transform:translate(2px,2px);box-shadow:0 0 0 3px var(--lo-blau),2px 2px 0 3px var(--lo-tinte)}
+.knopf.voll{background:var(--lo-blau);color:#fff}.knopf.voll:hover{background:#174bb3}
+#mini{position:fixed;right:14px;bottom:84px;width:150px;z-index:4;cursor:pointer;image-rendering:pixelated;box-shadow:var(--px);background:#17212e}
+#leiste-unten{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(12px,2vw) max(12px,env(safe-area-inset-bottom));background:rgba(23,33,46,.88);z-index:5}
+#leiste-unten button{flex:none;scroll-snap-align:start;min-height:40px;padding:4px 10px;border:0;background:var(--papier);color:var(--lo-tinte);font-size:14px;display:flex;align-items:center;gap:6px;box-shadow:0 0 0 2px #000}
+#leiste-unten button.hier{background:var(--lo-gelb);font-weight:700}
+#leiste-unten i{width:12px;height:12px;display:inline-block;border:2px solid currentColor}
 #leiste-unten i.stempel{background:var(--lo-gruen);border-color:var(--lo-gruen)}
-#banner{position:fixed;left:50%;top:92px;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:4;opacity:0;transition:opacity .5s}
+#banner{position:fixed;left:50%;top:76px;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:4;opacity:0;transition:opacity .4s;background:var(--papier);padding:8px 16px;box-shadow:var(--px);border-top:6px solid var(--epo,#999);max-width:92vw}
 #banner.zeig{opacity:1}
-#banner b{display:block;font-size:clamp(26px,4.5vw,44px);line-height:1.05;text-shadow:0 2px 0 #fff,0 0 12px #fff}
-#banner span{font-size:16px;background:#fff;padding:2px 10px;border-radius:999px;border:1px solid var(--linie)}
-#hinweis{position:fixed;z-index:4;pointer-events:none;background:var(--lo-tinte);color:#fff;font-size:14px;padding:6px 10px;border-radius:8px;transform:translate(-50%,-100%);white-space:nowrap;display:none}
-#panel{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:#fff;z-index:10;box-shadow:-10px 0 40px rgba(23,33,46,.25);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+#banner b{display:block;font-size:clamp(20px,3.6vw,32px);line-height:1.1}
+#banner span{font-size:14px;color:#3c4a5e}
+#hinweis{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:4;background:var(--lo-tinte);color:#fff;font-size:15px;padding:8px 14px;box-shadow:0 0 0 3px #fff;display:none;max-width:90vw;text-align:center}
+#hinweis kbd{background:var(--lo-gelb);color:var(--lo-tinte);padding:0 6px;font:inherit;font-weight:700}
+/* Dialog */
+#dialog{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(760px,94vw);background:var(--lo-tinte);color:#fff;z-index:8;display:none;gap:14px;padding:14px 16px;box-shadow:0 0 0 4px #fff,0 0 0 8px var(--lo-tinte)}
+#dialog.offen{display:flex}
+#portrait{width:72px;height:90px;image-rendering:pixelated;background:#2a3a52;flex:none;box-shadow:0 0 0 3px #fff}
+#d-name{color:var(--lo-gelb);font-size:15px;display:block}
+#d-text{margin:4px 0 10px;font-size:17px;min-height:3em}
+#d-knoepfe{display:flex;gap:10px;flex-wrap:wrap}
+#d-knoepfe button{min-height:44px;padding:6px 14px;border:0;background:#fff;color:var(--lo-blau);font-weight:700;box-shadow:0 0 0 3px var(--lo-blau)}
+#d-knoepfe button:first-child{background:var(--lo-blau);color:#fff;box-shadow:0 0 0 3px #fff}
+/* Infoseite */
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--papier);z-index:10;box-shadow:-6px 0 0 var(--lo-tinte),-12px 0 0 rgba(23,33,46,.3);transform:translateX(110%);transition:transform .25s;display:flex;flex-direction:column}
 #panel.offen{transform:none}
-#panel header{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 12px;border-bottom:4px solid var(--epo,#6b7a90)}
-#panel header h2{font-size:26px;line-height:1.1;margin:0;flex:1;text-wrap:balance}
-#panel header p{margin:4px 0 0;font-size:14px;color:#56657a}
-#schliessen{width:44px;height:44px;border-radius:10px;border:2px solid var(--lo-blau);background:#fff;color:var(--lo-blau);font-size:22px;flex:none}
-#inhalt{overflow-y:auto;padding:16px 18px 28px;background:var(--lo-papier) linear-gradient(#e8eef5 1px,transparent 1px) 0 0/22px 22px,var(--lo-papier) linear-gradient(90deg,#e8eef5 1px,transparent 1px) 0 0/22px 22px;background-blend-mode:multiply}
+#panel header{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;background:var(--epo,#6b7a90);color:#fff}
+#panel header h2{font-size:24px;line-height:1.1;margin:0;flex:1;text-wrap:balance}
+#panel header p{margin:4px 0 0;font-size:14px;opacity:.9}
+#schliessen{width:44px;height:44px;border:0;background:#fff;color:var(--lo-tinte);font-size:22px;font-weight:700;flex:none;box-shadow:0 0 0 3px var(--lo-tinte)}
+#inhalt{overflow-y:auto;padding:16px 18px 28px;background-color:var(--papier);background-image:linear-gradient(#e8eef5 1px,transparent 1px),linear-gradient(90deg,#e8eef5 1px,transparent 1px);background-size:22px 22px}
 #inhalt p{margin:0 0 12px;max-width:68ch}
-.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:#eef2f7;color:#3c4a5e;margin:0 6px 6px 0}
-.kasten{border-radius:10px;padding:12px 14px;margin:14px 0;background:#fff;border:1px solid var(--linie)}
-.merke{background:#fff7d1;border-left:6px solid #e0b400}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;background:#eef2f7;color:#3c4a5e;margin:0 6px 6px 0;box-shadow:0 0 0 1px #c3ccd8}
+.kasten{padding:12px 14px;margin:14px 0;background:#fff;box-shadow:0 0 0 2px var(--lo-tinte)}
+.merke{background:#fff7d1;border-left:8px solid #e0b400}
 .wusst{background:#f1f4f8}
-.beginn{border-left:6px solid var(--lo-gruen)}
-.ende{border-left:6px solid var(--lo-rot)}
-.kasten h3{font-size:16px;margin:0 0 4px}
-.ergebnis{background:#fff1e3;border-left:6px solid var(--lo-orange)}
+.genauer{border-top:8px solid var(--epo,#6b7a90)}
+.beginn{border-left:8px solid var(--lo-gruen)}.ende{border-left:8px solid var(--lo-rot)}
+.kasten h3{font-size:16px;margin:0 0 6px}
+.ergebnis{background:#fff1e3;border-left:8px solid var(--lo-orange)}
+.sprecher{display:flex;gap:12px;align-items:center;margin:4px 0 14px;padding:10px;background:var(--lo-tinte);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--lo-tinte)}
+.sprecher canvas{width:48px;height:60px;image-rendering:pixelated;background:#2a3a52;flex:none}
+.sprecher b{color:var(--lo-gelb);display:block;font-size:14px}
 dl{margin:0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 12px;font-size:15px}dt{font-weight:700}dd{margin:0}
-.frage{background:#fff;border-top:4px solid var(--lo-blau);border-radius:10px;padding:14px;margin-top:16px;box-shadow:0 1px 0 var(--linie)}
+.frage{background:#fff;border-top:6px solid var(--lo-blau);padding:14px;margin-top:16px;box-shadow:0 0 0 2px var(--lo-tinte)}
 .frage h3{margin:0 0 10px;font-size:17px}
-.antw{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:10px 12px;border-radius:10px;border:2px solid var(--lo-blau);background:#fff;color:var(--lo-tinte)}
+.antw{display:block;width:100%;text-align:left;min-height:44px;margin:8px 0;padding:10px 12px;border:0;background:#fff;color:var(--lo-tinte);box-shadow:0 0 0 3px var(--lo-blau)}
 .antw:hover:not(:disabled){background:#eaf1fd}
-.antw.ok{border-color:var(--lo-gruen);background:#e5f4ec}
-.antw.falsch{border-color:var(--lo-rot);background:#fbe9e8}
+.antw.ok{box-shadow:0 0 0 3px var(--lo-gruen);background:#e5f4ec}.antw.falsch{box-shadow:0 0 0 3px var(--lo-rot);background:#fbe9e8}
 .antw:disabled{cursor:default}
 .rueck{margin-top:8px;font-weight:600}.rueck.ok{color:var(--lo-gruen)}.rueck.falsch{color:var(--lo-rot)}
-.reihe{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.reihe{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .liste{list-style:none;padding:0;margin:8px 0}
-.liste li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--linie)}
-.punkt{width:22px;height:22px;border-radius:50%;flex:none;border:3px solid var(--epo,#999);background:#fff}
-.punkt.fertig{background:var(--lo-gruen);border-color:var(--lo-gruen)}
-.zs-ziel{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-left:14px;border-left:4px solid var(--lo-orange)}
-.zs-ziel div{background:#fff1e3;border-radius:8px;padding:6px 10px}
-.zs-ziel b{color:var(--lo-orange);margin-right:8px}
-.wackel{animation:wackel .35s}
-@keyframes wackel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.paesse{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.pass{border:2px dashed #c3ccd8;border-radius:12px;padding:10px;text-align:center;font-size:14px;background:#fff}
-.pass.hat{border:3px solid var(--epo);background:#fff}
-.pass .rund{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:#c3ccd8;transform:rotate(-12deg)}
+.liste li{display:flex;gap:8px;align-items:center;padding:5px 0}
+.punkt{width:18px;height:18px;flex:none;box-shadow:0 0 0 3px var(--epo,#999);background:#fff}
+.punkt.fertig{background:var(--lo-gruen);box-shadow:0 0 0 3px var(--lo-gruen)}
+.zs-ziel{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-left:14px;border-left:6px solid var(--lo-orange)}
+.zs-ziel div{background:#fff1e3;padding:6px 10px}.zs-ziel b{color:var(--lo-orange);margin-right:8px}
+.wackel{animation:wackel .35s}@keyframes wackel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.paesse{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.pass{padding:10px;text-align:center;font-size:14px;background:#fff;border:0;box-shadow:0 0 0 2px #c3ccd8}
+.pass.hat{box-shadow:0 0 0 3px var(--epo)}
+.pass .rund{width:52px;height:52px;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;color:#fff;background:#c3ccd8;transform:rotate(-12deg)}
 .pass.hat .rund{background:var(--epo)}
-table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border-bottom:1px solid var(--linie);padding:6px;text-align:left;vertical-align:top}
-pre{background:#17212e;color:#e8eef5;padding:12px;border-radius:10px;font-size:13px;overflow-x:auto}
-#start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(23,33,46,.55);padding:16px}
-#start .karte{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-#start h2{font-size:32px;line-height:1.05;margin:0 0 8px}
-#start input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--lo-blau);border-radius:10px;margin:6px 0 12px}
-.huete{display:flex;gap:8px;margin-bottom:14px}
-.huete button{flex:1;min-height:64px;border-radius:12px;border:2px solid var(--linie);background:#fff}
-.huete button[aria-pressed=true]{border-color:var(--lo-blau);background:#eaf1fd}
-@media(max-width:600px){.leiste h1 small,.nur-gross{display:none}#mini{width:130px;height:104px;bottom:76px}#panel{top:auto;height:82vh;width:100%;border-radius:16px 16px 0 0;transform:translateY(105%)}#panel.offen{transform:none}.zoom{top:auto;bottom:190px}}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;font-size:12px}
+.galerie div{background:#fff;box-shadow:0 0 0 1px #c3ccd8;padding:4px;text-align:center}
+.galerie canvas{width:32px;height:40px;image-rendering:pixelated;display:block;margin:0 auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border-bottom:1px solid #dfe6ee;padding:6px;text-align:left;vertical-align:top}
+pre{background:#17212e;color:#e8eef5;padding:12px;font-size:13px;overflow-x:auto}
+/* Steuerkreuz */
+#pad{position:fixed;left:14px;bottom:84px;z-index:6;display:none;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:2px}
+#pad button,#a-knopf{border:0;background:rgba(255,253,243,.9);color:var(--lo-tinte);font-size:22px;font-weight:800;box-shadow:0 0 0 3px var(--lo-tinte);touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button:active,#a-knopf:active{background:var(--lo-gelb)}
+#a-knopf{position:fixed;right:178px;bottom:110px;width:72px;height:72px;border-radius:50%;z-index:6;display:none;background:var(--lo-blau);color:#fff}
+.touch #pad{display:grid}.touch #a-knopf{display:block}
+/* große Karte, Start */
+#karte{position:fixed;inset:0;z-index:9;background:rgba(23,33,46,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+#karte.offen{display:flex}
+#karte canvas{max-width:100%;max-height:calc(100% - 90px);image-rendering:pixelated;box-shadow:0 0 0 4px #fff;cursor:pointer}
+#karte p{color:#fff;margin:0}
+#start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(23,33,46,.75);padding:16px;overflow:auto}
+#start .karte{background:var(--papier);max-width:520px;width:100%;padding:22px;box-shadow:var(--px)}
+#start h2{font-size:30px;line-height:1.05;margin:0 0 8px}
+#start input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:0;box-shadow:0 0 0 3px var(--lo-blau);margin:8px 0 14px}
+.wahl{display:flex;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
+.wahl button{min-width:56px;min-height:56px;border:0;background:#fff;box-shadow:0 0 0 2px #c3ccd8;padding:4px}
+.wahl button[aria-pressed=true]{box-shadow:0 0 0 4px var(--lo-blau);background:#eaf1fd}
+.wahl canvas{width:40px;height:50px;image-rendering:pixelated;display:block}
+#vorschau{width:64px;height:80px;image-rendering:pixelated;float:right;background:#2a3a52;box-shadow:0 0 0 3px var(--lo-tinte)}
+@media(max-width:700px){.leiste h1 small,.nur-gross{display:none}#mini{width:96px;bottom:84px}#panel{top:auto;height:86vh;width:100%;transform:translateY(110%)}#panel.offen{transform:none}#dialog{bottom:250px}#a-knopf{right:20px;bottom:200px}#pad{bottom:180px}}
 @media(prefers-reduced-motion:reduce){#panel,#banner{transition:none}.wackel{animation:none}}
 </style>
 </head>
 <body>
-<svg id="welt" aria-label="Begehbare Geschichtskarte" role="application"><g id="kamera"></g></svg>
+<canvas id="spiel" aria-label="Pixel-Spielwelt HistoryMap"></canvas>
 
 <div class="leiste">
-  <h1>Zeitreise<small>Geschichte von Urknall bis heute</small></h1>
+  <h1>HistoryMap<small>Zeitreise vom Urknall bis heute</small></h1>
   <span class="stat">XP <b id="xp">0</b></span>
   <span class="stat nur-gross">Stationen <b id="st">0</b></span>
   <span class="stat">Stempel <b id="sp">0</b></span>
   <button class="knopf" id="b-karte" title="Taste M">Karte</button>
   <button class="knopf" id="b-pass">Zeitpass</button>
   <button class="knopf" id="b-hilfe">Hilfe</button>
+  <button class="knopf nur-gross" id="b-ton" aria-pressed="true">Ton an</button>
   <button class="knopf nur-gross" id="b-lk">Für Lehrkräfte</button>
 </div>
-<div class="zoom"><button class="knopf" id="z-plus" aria-label="Hineinzoomen">+</button><button class="knopf" id="z-minus" aria-label="Herauszoomen">−</button></div>
-<svg id="mini" aria-label="Minikarte – antippen zum Hinreisen"></svg>
-<nav id="leiste-unten" aria-label="Zeitleiste: Epochen"></nav>
+<canvas id="mini" aria-label="Minikarte – antippen für die große Karte"></canvas>
+<nav id="leiste-unten" aria-label="Zeitleiste: Schnellreise zu den Epochen"></nav>
 <div id="banner" aria-live="polite"><b></b><span></span></div>
-<div id="hinweis"></div>
+<div id="hinweis" aria-live="polite"></div>
 
-<aside id="panel" role="dialog" aria-modal="false" aria-labelledby="p-titel">
+<div id="pad" aria-label="Steuerkreuz">
+  <span></span><button data-k="arrowup" aria-label="hoch">▲</button><span></span>
+  <button data-k="arrowleft" aria-label="links">◀</button><span></span><button data-k="arrowright" aria-label="rechts">▶</button>
+  <span></span><button data-k="arrowdown" aria-label="runter">▼</button><span></span>
+</div>
+<button id="a-knopf" aria-label="Sprechen / öffnen">A</button>
+
+<div id="dialog" role="dialog" aria-live="polite"><canvas id="portrait" width="16" height="20"></canvas><div style="flex:1"><b id="d-name"></b><p id="d-text"></p><div id="d-knoepfe"></div></div></div>
+
+<aside id="panel" role="dialog" aria-labelledby="p-titel">
   <header><div><h2 id="p-titel"></h2><p id="p-unter"></p></div><button id="schliessen" aria-label="Schließen">×</button></header>
   <div id="inhalt"></div>
 </aside>
 
+<div id="karte"><p><b>Weltkarte</b> – tippe auf eine Epoche, um dorthin zu reisen. (M oder Esc schließt)</p><canvas id="karte-c"></canvas></div>
+
 <div id="start">
   <div class="karte">
+    <canvas id="vorschau" width="16" height="20"></canvas>
     <h2>Bereit für die Zeitreise?</h2>
-    <p>Lauf mit deinem Avatar durch die Geschichte – vom Urknall bis heute. Besuche Stationen, öffne Zeittore und sammle Stempel für deinen Zeitpass.</p>
+    <p>Lauf über die Wege der Geschichte – vom Urknall bis heute. Sprich mit den Menschen jeder Epoche, öffne Zeittore und sammle Stempel für deinen Zeitpass.</p>
     <label for="name"><b>Dein Name</b></label>
-    <input id="name" maxlength="16" autocomplete="off" placeholder="z. B. Mia">
-    <b>Dein Hut</b>
-    <div class="huete" id="huete"></div>
+    <input id="name" maxlength="14" autocomplete="off" placeholder="z. B. Mia">
+    <b>Hut</b><div class="wahl" id="w-hut"></div>
+    <b>Haare</b><div class="wahl" id="w-haar"></div>
+    <b>Hautfarbe</b><div class="wahl" id="w-haut"></div>
     <button class="knopf voll" id="los" style="width:100%">Los geht's</button>
   </div>
 </div>
 
 <script src="epochen.js"></script>
-<script>
-{
-const E = (window.ZEITREISE && window.ZEITREISE.epochen) || [];
-const NS = "http://www.w3.org/2000/svg";
-const COLS = 4, ZW = 1100, ZH = 860;
-const ROWS = Math.ceil(E.length / COLS);
-const WW = COLS * ZW, WH = ROWS * ZH;
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mische = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const hell = (hex, t) => { const n = parseInt(hex.slice(1), 16); const r = n >> 16, g = (n >> 8) & 255, b = n & 255; const m = v => Math.round(v + (255 - v) * t); return `rgb(${m(r)},${m(g)},${m(b)})`; };
-
-/* ---------- Speicher ---------- */
-const KEY = "zeitreise-v1";
-let S = { name:"", hut:0, xp:0, done:{}, stamps:{}, tore:{}, pos:null };
-try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g) S = Object.assign(S, g); } catch (e) {}
-const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-
-/* ---------- Layout der Karte ---------- */
-const Z = E.map((ep, i) => {
-  const r = Math.floor(i / COLS), c = r % 2 ? COLS - 1 - (i % COLS) : i % COLS;
-  const x = c * ZW, y = r * ZH;
-  return { ep, i, x, y, cx: x + ZW / 2, cy: y + ZH / 2 };
-});
-const INT = []; // Interaktive Punkte
-Z.forEach(z => {
-  INT.push({ typ:"epoche", ei:z.i, x:z.cx, y:z.cy - 10, r:105 });
-  const n = z.ep.stationen.length;
-  z.ep.stationen.forEach((s, k) => {
-    const a = -Math.PI / 2 + (k + .5) * 2 * Math.PI / n;
-    INT.push({ typ:"station", ei:z.i, si:k, x:z.cx + Math.cos(a) * 380, y:z.cy + Math.sin(a) * 270, r:40 });
-  });
-});
-for (let i = 0; i < Z.length - 1; i++) INT.push({ typ:"tor", ei:i, x:(Z[i].cx + Z[i + 1].cx) / 2, y:(Z[i].cy + Z[i + 1].cy) / 2, r:60 });
-const stKey = (ei, si) => E[ei].id + ":" + si;
-const totalSt = E.reduce((a, e) => a + e.stationen.length, 0);
-
-/* ---------- Wahrzeichen ---------- */
-function sym(name, f) {
-  const sh = `<ellipse cx="0" cy="92" rx="120" ry="22" fill="rgba(23,33,46,.13)"/>`;
-  const d = {
-    start:`<circle r="78" fill="#fff" stroke="#17212e" stroke-width="7"/><circle r="64" fill="none" stroke="${f}" stroke-width="3" stroke-dasharray="4 13"/><path d="M0 0V-48M0 0L34 18" stroke="#17212e" stroke-width="8" stroke-linecap="round"/><circle r="8" fill="${f}"/><rect x="-14" y="-98" width="28" height="18" rx="4" fill="#17212e"/>`,
-    galaxie:`<circle r="98" fill="#1b1f4a"/><path d="M0 0C30-10 40 30 10 45S-55 30-50-5 0-70 40-55 80 20 55 55" fill="none" stroke="#c9d4ff" stroke-width="6" stroke-linecap="round"/><path d="M0 0C-30 10-40-30-10-45S55-30 50 5 0 70-40 55-80-20-55-55" fill="none" stroke="#ffe27a" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle r="12" fill="#fff"/>${[[-70,-60],[66,-40],[-40,70],[60,64],[0,-82]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff"/>`).join("")}`,
-    spuren:`<ellipse cx="0" cy="40" rx="120" ry="52" fill="#e9c98e"/>${[[-80,60],[-50,38],[-20,62],[10,40],[40,64],[70,42]].map((p,k)=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="9" ry="15" fill="#8a5a2b" transform="rotate(${k%2?20:-10} ${p[0]} ${p[1]})"/>`).join("")}<path d="M-30-60c0-30 30-40 40-10 10 30-20 50-40 10z" fill="#a5652d"/><circle cx="-5" cy="-80" r="16" fill="#a5652d"/>`,
-    hoehle:`<path d="M-120 85C-115 0-70-80 0-82S115 0 120 85Z" fill="#9a8a78"/><path d="M-110 85C-100 20-60-55 0-60" fill="none" stroke="#b9ab9a" stroke-width="8"/><path d="M-50 85C-50 20-25-15 0-15S50 20 50 85Z" fill="#2c2620"/><path d="M-16 85L0 40L16 85ZM-6 85L8 52L20 85Z" fill="#e06d06"/><path d="M-6 85L2 62L10 85Z" fill="#ffe27a"/>`,
-    langhaus:`<rect x="-105" y="10" width="210" height="70" fill="#8a5a2b"/><path d="M-120 14L-80-60H80L120 14Z" fill="#e3c25c" stroke="#b8952f" stroke-width="4"/><rect x="-14" y="38" width="28" height="42" fill="#3e2a16"/>${[-95,-82,82,95].map(x=>`<path d="M${x} 85V40M${x} 48l-8-8M${x} 48l8-8M${x} 60l-8-8M${x} 60l8-8" stroke="#c9a227" stroke-width="3"/>`).join("")}`,
-    kelten:`<ellipse cx="0" cy="70" rx="125" ry="40" fill="#7aa35a"/><path d="M-95 70V0H95V70" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-dasharray="14 5"/><path d="M-60 20l30-35 30 35zM10 20l30-35 30 35z" fill="#c9a227"/><rect x="-55" y="20" width="50" height="40" fill="#b5762a"/><rect x="15" y="20" width="50" height="40" fill="#b5762a"/><rect x="-14" y="30" width="28" height="40" fill="#3e2a16"/>`,
-    pyramide:`<circle cx="70" cy="-60" r="26" fill="#ffe27a"/><path d="M-120 80L-35-70L50 80Z" fill="#e3c27a"/><path d="M-35-70L50 80H-10Z" fill="#c99a2e"/><path d="M20 80L75-15L125 80Z" fill="#e3c27a"/><path d="M75-15L125 80H95Z" fill="#c99a2e"/><path d="M-130 92Q0 80 130 96" stroke="#2f7fb5" stroke-width="10" fill="none"/>`,
-    tempel:`<path d="M-110-30L0-90L110-30Z" fill="#fff" stroke="${f}" stroke-width="5"/><rect x="-110" y="-32" width="220" height="16" fill="#eef4fb" stroke="${f}" stroke-width="4"/>${[-88,-44,0,44,88].map(x=>`<rect x="${x-10}" y="-16" width="20" height="86" fill="#fff" stroke="#c3ccd8" stroke-width="2"/>`).join("")}<rect x="-125" y="70" width="250" height="14" fill="#eef4fb" stroke="${f}" stroke-width="4"/>`,
-    kolosseum:`<path d="M-125 85V-40Q0-85 125-40V85Z" fill="#d98c5f"/><path d="M-125-40Q0-85 125-40" fill="none" stroke="#a8552b" stroke-width="6"/>${[-30,10,50].map(y=>[-96,-58,-20,18,56,94].map(x=>`<path d="M${x-12} ${y+24}V${y+8}a12 12 0 0 1 24 0V${y+24}Z" fill="#6e3218"/>`).join("")).join("")}`,
-    burg:`<rect x="-80" y="-10" width="160" height="95" fill="#a7a3b5"/><rect x="-115" y="-60" width="50" height="145" fill="#8d88a0"/><rect x="65" y="-60" width="50" height="145" fill="#8d88a0"/>${[-115,-98,-81,65,82,99].map(x=>`<rect x="${x}" y="-74" width="12" height="16" fill="#8d88a0"/>`).join("")}<path d="M-25 85V35a25 25 0 0 1 50 0V85Z" fill="#3a3046"/><path d="M-90-60V-110" stroke="#17212e" stroke-width="4"/><path d="M-90-110H-50L-62-98L-50-86H-90Z" fill="${f}"/>`,
-    schiff:`<path d="M-120 30H120L90 80H-90Z" fill="#7a4a24"/><path d="M-30 30V-90M40 30V-70" stroke="#3e2a16" stroke-width="6"/><path d="M-80 20Q-30 -30 -80-80H20Q-20-30 20 20Z" fill="#fff" stroke="#c3ccd8" stroke-width="3"/><path d="M-38-60h16M-30-68v16" stroke="#c4322b" stroke-width="5"/><path d="M5 20Q45-20 5-60H75Q45-20 75 20Z" fill="#fff" stroke="#c3ccd8" stroke-width="3"/><path d="M-130 90q20-12 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#2f7fb5" stroke-width="6"/>`,
-    revolution:`<rect x="-70" y="-30" width="140" height="115" fill="#8d8f99"/><rect x="-100" y="-70" width="45" height="155" fill="#7a7c86"/><rect x="55" y="-70" width="45" height="155" fill="#7a7c86"/>${[-100,-85,-70,55,70,85].map(x=>`<rect x="${x}" y="-84" width="11" height="16" fill="#7a7c86"/>`).join("")}<path d="M78-70V-130" stroke="#17212e" stroke-width="4"/><rect x="80" y="-130" width="17" height="32" fill="#2b4c9b"/><rect x="97" y="-130" width="17" height="32" fill="#fff"/><rect x="114" y="-130" width="17" height="32" fill="#c4322b"/><path d="M-20 85V40h40v45" fill="#3a3a44"/>`,
-    fabrik:`<path d="M-120 85V0L-80-30V0L-40-30V0L0-30V0L40-30V85Z" fill="#8a7f78"/><rect x="40" y="-20" width="80" height="105" fill="#6e6560"/><rect x="60" y="-100" width="22" height="80" fill="#5c5c5c"/><rect x="92" y="-80" width="18" height="60" fill="#5c5c5c"/>${[[71,-115,16],[82,-140,20],[100,-96,12],[106,-118,15]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#c3c7cf" opacity=".85"/>`).join("")}${[-100,-60,-20,15].map(x=>`<rect x="${x}" y="30" width="22" height="26" fill="#ffe27a"/>`).join("")}`,
-    parlament:`<rect x="-120" y="-10" width="240" height="95" fill="#e9e1d0"/><path d="M-50-10a50 50 0 0 1 100 0Z" fill="#cfe3f2" stroke="#7a8ea3" stroke-width="4"/><path d="M-50-10h100M0-60V-10M-28-50L-10-10M28-50L10-10" stroke="#7a8ea3" stroke-width="3"/>${[-100,-70,-40,-10,20,50,80].map(x=>`<rect x="${x}" y="5" width="16" height="70" fill="#fff" stroke="#c3ccd8" stroke-width="2"/>`).join("")}<path d="M60-60V-100" stroke="#17212e" stroke-width="4"/><rect x="62" y="-100" width="36" height="8" fill="#17212e"/><rect x="62" y="-92" width="36" height="8" fill="#c4322b"/><rect x="62" y="-84" width="36" height="8" fill="#e0b400"/>`,
-    gedenken:`${[[-95,-10,40,95],[-45,-40,40,125],[5,-20,40,105],[55,-50,40,135]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" fill="#5a5d63" stroke="#3d3d3d" stroke-width="3"/>`).join("")}<rect x="-10" y="60" width="20" height="25" fill="#fff"/><path d="M0 34c8 10 8 18 0 26-8-8-8-16 0-26z" fill="#e06d06"/><path d="M0 44c4 6 4 10 0 14-4-4-4-8 0-14z" fill="#ffe27a"/>`,
-    mauer:`<rect x="-125" y="20" width="85" height="65" fill="#b9bec7" stroke="#8d939e" stroke-width="3"/><rect x="40" y="20" width="85" height="65" fill="#b9bec7" stroke="#8d939e" stroke-width="3"/><path d="M-40 20l12 18-6 14 10 33M40 20l-10 20 8 12-10 33" stroke="#8d939e" stroke-width="3" fill="none"/><rect x="-75" y="-70" width="150" height="20" fill="#e9e1d0" stroke="#a89f8a" stroke-width="3"/>${[-70,-38,-6,26,58].map(x=>`<rect x="${x}" y="-50" width="12" height="70" fill="#e9e1d0" stroke="#a89f8a" stroke-width="2"/>`).join("")}<path d="M-20-70l20-24 20 24" fill="#16804c"/>`,
-    globus:`<circle r="95" fill="#2f7fb5"/><path d="M-60-50c20-20 50-10 55 10s-20 30-10 50-30 20-45 0-20-40 0-60zM20-70c30 0 60 20 55 50s-35 10-40 30-25 20-30-10 5-70 15-70zM-10 55c20-5 45 5 40 25-25 15-50 0-40-25z" fill="#5fae6d"/><ellipse rx="95" ry="38" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M0-95V95" stroke="#fff" stroke-width="3" opacity=".7"/>${[[-80,-60],[70,-70],[90,50],[-70,75]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#e06d06"/>`).join("")}<path d="M-80-60L70-70L90 50L-70 75Z" fill="none" stroke="#e06d06" stroke-width="2.5" stroke-dasharray="6 6"/>`
-  };
-  return sh + (d[name] || d.start);
-}
-
-/* ---------- Welt zeichnen ---------- */
-const svg = $("#welt"), cam = $("#kamera");
-function zeichneWelt() {
-  let h = `<defs><pattern id="karo" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#dfe6ee" stroke-width="1.5"/></pattern>
-  <filter id="schatten" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#17212e" flood-opacity=".18"/></filter></defs>
-  <rect x="-2000" y="-2000" width="${WW + 4000}" height="${WH + 4000}" fill="#f3f1e8"/><rect width="${WW}" height="${WH}" fill="url(#karo)"/>`;
-  Z.forEach(z => {
-    const f = z.ep.farbe, dunkel = z.ep.id === "urknall";
-    h += `<rect x="${z.x + 28}" y="${z.y + 28}" width="${ZW - 56}" height="${ZH - 56}" rx="70" fill="${dunkel ? "#262a5e" : hell(f, .82)}" stroke="${f}" stroke-width="4" stroke-dasharray="18 10"/>`;
-    let seed = z.i * 97 + 13; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    for (let k = 0; k < 26; k++) {
-      const px = z.x + 80 + rnd() * (ZW - 160), py = z.y + 150 + rnd() * (ZH - 220);
-      h += dunkel ? `<circle cx="${px}" cy="${py}" r="${1.5 + rnd() * 3}" fill="#fff" opacity="${.4 + rnd() * .6}"/>`
-                  : `<path d="M${px} ${py}l-6-12M${px} ${py}l0-15M${px} ${py}l6-12" stroke="${hell(f, .45)}" stroke-width="3" stroke-linecap="round"/>`;
-    }
-    h += `<text x="${z.x + 70}" y="${z.y + 98}" font-size="40" font-weight="800" fill="${dunkel ? "#fff" : "#17212e"}">${z.i}  ·  ${esc(z.ep.name.length > 34 ? z.ep.kurz : z.ep.name)}</text>
-          <text x="${z.x + 72}" y="${z.y + 130}" font-size="22" fill="${dunkel ? "#c9d4ff" : "#3c4a5e"}">${esc(z.ep.zeit)}</text>`;
-  });
-  // Zeitstraße
-  const pts = Z.map(z => `${z.cx},${z.cy}`).join(" ");
-  h += `<polyline points="${pts}" fill="none" stroke="#d9c9a3" stroke-width="64" stroke-linejoin="round" stroke-linecap="round"/>
-        <polyline points="${pts}" fill="none" stroke="#efe4c8" stroke-width="50" stroke-linejoin="round" stroke-linecap="round"/>
-        <polyline points="${pts}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="22 18"/>`;
-  Z.forEach(z => h += `<circle cx="${z.cx}" cy="${z.cy}" r="150" fill="#efe4c8" stroke="#d9c9a3" stroke-width="7"/>`);
-  INT.forEach((p, n) => {
-    if (p.typ === "epoche") {
-      h += `<g class="ia" data-n="${n}" transform="translate(${p.x} ${p.y - 30})" filter="url(#schatten)" style="cursor:pointer">${sym(E[p.ei].bild, E[p.ei].farbe)}</g>
-            <g id="stempel-${p.ei}"></g>`;
-    } else if (p.typ === "station") {
-      const s = E[p.ei].stationen[p.si], t = s.t.length > 24 ? s.t.slice(0, 23) + "…" : s.t;
-      const w = Math.max(80, t.length * 9.2 + 24);
-      h += `<g class="ia" data-n="${n}" transform="translate(${p.x} ${p.y})" style="cursor:pointer">
-        <rect x="${-w / 2}" y="40" width="${w}" height="30" rx="15" fill="#fff" stroke="#dfe6ee" stroke-width="2"/>
-        <text y="61" text-anchor="middle" font-size="16" fill="#17212e">${esc(t)}</text>
-        <circle id="st-${n}" r="32" fill="#fff" stroke="${E[p.ei].farbe}" stroke-width="7" filter="url(#schatten)"/>
-        <text id="stt-${n}" y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#17212e">${p.si + 1}</text></g>`;
-    } else {
-      const ziel = E[p.ei + 1];
-      h += `<g class="ia" data-n="${n}" transform="translate(${p.x} ${p.y})" style="cursor:pointer" filter="url(#schatten)">
-        <circle r="70" fill="none" stroke="${ziel.farbe}" stroke-width="5" stroke-dasharray="8 10" opacity=".7"/>
-        <path d="M-46 40V-10a46 46 0 0 1 92 0V40" fill="none" stroke="#17212e" stroke-width="20" stroke-linecap="round"/>
-        <path d="M-46 40V-10a46 46 0 0 1 92 0V40" fill="none" stroke="${ziel.farbe}" stroke-width="12" stroke-linecap="round"/>
-        <path d="M-30 40V-8a30 30 0 0 1 60 0V40Z" fill="${hell(ziel.farbe, .6)}" opacity=".8"/>
-        <rect x="-50" y="52" width="100" height="26" rx="13" fill="#17212e"/><text y="70" text-anchor="middle" font-size="15" fill="#fff">Zeittor</text></g>`;
-    }
-  });
-  h += `<g id="avatar"></g>`;
-  cam.innerHTML = h;
-}
-
-/* ---------- Avatar ---------- */
-const HUETE = [
-  { n:"Forscherhut", d:`<path d="M-22-50h44l-6-14h-32z" fill="#8a6d3b"/><rect x="-28" y="-52" width="56" height="6" rx="3" fill="#6b5230"/>` },
-  { n:"Mütze", d:`<path d="M-18-48a18 18 0 0 1 36 0z" fill="#e06d06"/><circle cy="-66" r="5" fill="#ffe27a"/>` },
-  { n:"Krone", d:`<path d="M-17-48l2-16 8 8 7-12 7 12 8-8 2 16z" fill="#e0b400" stroke="#b8952f" stroke-width="2"/>` }
-];
-function avatarSVG(t) {
-  const sw = Math.sin(t * 12) * (bewegt ? 18 : 0);
-  return `<ellipse cy="38" rx="24" ry="8" fill="rgba(23,33,46,.22)"/>
-    <g transform="scale(${blick} 1)">
-      <rect x="-11" y="8" width="9" height="28" rx="4" fill="#17212e" transform="rotate(${sw} -6 10)"/>
-      <rect x="2" y="8" width="9" height="28" rx="4" fill="#17212e" transform="rotate(${-sw} 6 10)"/>
-      <rect x="-26" y="-22" width="14" height="30" rx="5" fill="#123f9a"/>
-      <rect x="-17" y="-26" width="34" height="40" rx="12" fill="#1d5bd8"/>
-      <circle cy="-38" r="15" fill="#f2c9a0"/><circle cx="6" cy="-40" r="2.5" fill="#17212e"/>
-      ${HUETE[S.hut % HUETE.length].d}
-    </g>
-    ${S.name ? `<rect x="${-S.name.length * 4.6 - 10}" y="-102" width="${S.name.length * 9.2 + 20}" height="24" rx="12" fill="#1d5bd8"/><text y="-85" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${esc(S.name)}</text>` : ""}`;
-}
-
-/* ---------- Kamera & Bewegung ---------- */
-let ax = Z[0] ? Z[0].cx : 0, ay = Z[0] ? Z[0].cy + 150 : 0;
-if (S.pos && isFinite(S.pos[0])) { ax = Math.min(WW - 40, Math.max(40, S.pos[0])); ay = Math.min(WH - 40, Math.max(40, S.pos[1])); }
-let zoom = innerWidth < 600 ? .55 : .8, kartenModus = false, ziel = null, offenNach = null, blick = 1, bewegt = false;
-let tx = 0, ty = 0;
-const tasten = new Set();
-function kamera() {
-  const vw = innerWidth, vh = innerHeight;
-  if (kartenModus) {
-    const z = Math.min((vw - 40) / WW, (vh - 200) / WH);
-    tx = (vw - WW * z) / 2; ty = 80 + (vh - 160 - WH * z) / 2;
-    cam.setAttribute("transform", `translate(${tx} ${ty}) scale(${z})`); cam._z = z;
-  } else {
-    tx = vw / 2 - ax * zoom; ty = vh / 2 + 10 - ay * zoom;
-    cam.setAttribute("transform", `translate(${tx} ${ty}) scale(${zoom})`); cam._z = zoom;
-  }
-}
-const zuWelt = (sx, sy) => [(sx - tx) / cam._z, (sy - ty) / cam._z];
-const zuBild = (wx, wy) => [wx * cam._z + tx, wy * cam._z + ty];
-
-let zoneJetzt = -1, naechster = null, letztSp = 0;
-function zoneVon(x, y) { return Z.findIndex(z => x >= z.x && x < z.x + ZW && y >= z.y && y < z.y + ZH); }
-
-let tAlt = performance.now();
-function schritt(t) {
-  const dt = Math.min(.05, (t - tAlt) / 1000); tAlt = t;
-  let dx = 0, dy = 0;
-  if (!panelOffen() && !kartenModus) {
-    if (tasten.has("arrowleft") || tasten.has("a")) dx--;
-    if (tasten.has("arrowright") || tasten.has("d")) dx++;
-    if (tasten.has("arrowup") || tasten.has("w")) dy--;
-    if (tasten.has("arrowdown") || tasten.has("s")) dy++;
-  }
-  const v = 460 * (tasten.has("shift") ? 1.8 : 1);
-  if (dx || dy) { ziel = null; offenNach = null; const l = Math.hypot(dx, dy); dx /= l; dy /= l; }
-  else if (ziel) {
-    const ex = ziel[0] - ax, ey = ziel[1] - ay, l = Math.hypot(ex, ey);
-    if (l < 8) { ziel = null; if (offenNach) { const o = offenNach; offenNach = null; oeffne(o); } }
-    else { dx = ex / l; dy = ey / l; if (l < v * dt) { dx *= l / (v * dt); dy *= l / (v * dt); } }
-  }
-  bewegt = !!(dx || dy);
-  if (bewegt) {
-    ax = Math.min(WW - 30, Math.max(30, ax + dx * v * dt)); ay = Math.min(WH - 30, Math.max(30, ay + dy * v * dt));
-    if (dx) blick = dx < 0 ? -1 : 1;
-  }
-  const av = $("#avatar"); av.setAttribute("transform", `translate(${ax} ${ay})`); av.innerHTML = avatarSVG(t / 1000);
-  kamera();
-  // Bezirk
-  const zn = zoneVon(ax, ay);
-  if (zn !== zoneJetzt && zn >= 0) { zoneJetzt = zn; zeigeBanner(zn); leisteMarkieren(); }
-  // nächster Punkt
-  let best = null, bd = 1e9;
-  INT.forEach(p => { const d = Math.hypot(p.x - ax, p.y - ay) - p.r; if (d < bd) { bd = d; best = p; } });
-  naechster = bd < 70 ? best : null;
-  const hw = $("#hinweis");
-  if (naechster && !panelOffen() && !kartenModus) {
-    const [sx, sy] = zuBild(naechster.x, naechster.y - (naechster.typ === "epoche" ? 140 : 50));
-    hw.style.left = sx + "px"; hw.style.top = sy + "px"; hw.style.display = "block";
-    hw.textContent = (innerWidth < 700 ? "Antippen: " : "E / Leertaste: ") + ({ epoche:"Epochen-Zentrale", station:"Station öffnen", tor:"Zeittor ansehen" })[naechster.typ];
-  } else hw.style.display = "none";
-  miniAvatar();
-  if (t - letztSp > 2000) { letztSp = t; S.pos = [Math.round(ax), Math.round(ay)]; speichern(); }
-  requestAnimationFrame(schritt);
-}
-
-let bannerT;
-function zeigeBanner(i) {
-  const b = $("#banner"); b.querySelector("b").textContent = E[i].name; b.querySelector("span").textContent = E[i].zeit;
-  b.classList.add("zeig"); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove("zeig"), 2600);
-}
-
-/* ---------- Minikarte ---------- */
-const mini = $("#mini");
-function zeichneMini() {
-  mini.setAttribute("viewBox", `0 0 ${WW} ${WH}`); mini.setAttribute("preserveAspectRatio", "xMidYMid meet");
-  mini.innerHTML = Z.map(z => `<rect x="${z.x + 30}" y="${z.y + 30}" width="${ZW - 60}" height="${ZH - 60}" rx="80" fill="${S.stamps[z.ep.id] ? z.ep.farbe : hell(z.ep.farbe, .6)}"/>`).join("")
-    + `<polyline points="${Z.map(z => z.cx + "," + z.cy).join(" ")}" fill="none" stroke="#fff" stroke-width="60" stroke-linejoin="round"/>`
-    + `<circle id="mini-av" r="110" fill="#1d5bd8" stroke="#fff" stroke-width="30"/>`;
-}
-function miniAvatar() { const m = $("#mini-av"); if (m) { m.setAttribute("cx", ax); m.setAttribute("cy", ay); } }
-mini.addEventListener("click", ev => {
-  const r = mini.getBoundingClientRect(), s = Math.min(r.width / WW, r.height / WH);
-  const ox = (r.width - WW * s) / 2, oy = (r.height - WH * s) / 2;
-  const x = (ev.clientX - r.left - ox) / s, y = (ev.clientY - r.top - oy) / s;
-  const zi = zoneVon(x, y); if (zi >= 0) reise(zi);
-});
-
-/* ---------- Zeitleiste ---------- */
-function zeichneLeiste() {
-  $("#leiste-unten").innerHTML = E.map((e, i) => `<button data-z="${i}" style="--c:${e.farbe}"><i class="${S.stamps[e.id] ? "stempel" : ""}" style="color:${e.farbe}"></i>${esc(e.kurz)}</button>`).join("");
-  leisteMarkieren();
-}
-function leisteMarkieren() {
-  document.querySelectorAll("#leiste-unten button").forEach(b => {
-    const hier = +b.dataset.z === zoneJetzt; b.classList.toggle("hier", hier);
-    if (hier) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
-  });
-  const h = document.querySelector("#leiste-unten .hier"); if (h) h.scrollIntoView({ block:"nearest", inline:"nearest" });
-}
-$("#leiste-unten").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) reise(+b.dataset.z); });
-function reise(i) { ax = Z[i].cx; ay = Z[i].cy + 150; ziel = null; offenNach = null; if (kartenModus) karte(false); }
-
-/* ---------- Fortschritt ---------- */
-function aktualisiere() {
-  $("#xp").textContent = S.xp;
-  $("#st").textContent = Object.keys(S.done).length + "/" + totalSt;
-  $("#sp").textContent = Object.keys(S.stamps).length + "/" + E.length;
-  INT.forEach((p, n) => {
-    if (p.typ !== "station") return;
-    const f = S.done[stKey(p.ei, p.si)], c = document.getElementById("st-" + n), tt = document.getElementById("stt-" + n);
-    if (c) { c.setAttribute("fill", f ? "#16804c" : "#fff"); tt.setAttribute("fill", f ? "#fff" : "#17212e"); tt.textContent = f ? "✓" : p.si + 1; }
-  });
-  Z.forEach(z => {
-    const g = document.getElementById("stempel-" + z.i);
-    if (g) g.innerHTML = S.stamps[z.ep.id] ? `<g transform="translate(${z.cx + 120} ${z.cy - 140}) rotate(-14)"><circle r="44" fill="#fff" stroke="#16804c" stroke-width="6"/><text y="-4" text-anchor="middle" font-size="15" font-weight="800" fill="#16804c">BESTANDEN</text><text y="16" text-anchor="middle" font-size="13" fill="#16804c">Stempel</text></g>` : "";
-  });
-  zeichneMini(); zeichneLeiste(); speichern();
-}
-
-/* ---------- Panel ---------- */
-const panel = $("#panel"), inhalt = $("#inhalt");
-const panelOffen = () => panel.classList.contains("offen");
-function zeigePanel(titel, unter, farbe, html) {
-  $("#p-titel").textContent = titel; $("#p-unter").textContent = unter || "";
-  panel.style.setProperty("--epo", farbe || "#6b7a90"); inhalt.style.setProperty("--epo", farbe || "#6b7a90");
-  inhalt.innerHTML = html; inhalt.scrollTop = 0; panel.classList.add("offen"); $("#schliessen").focus({ preventScroll:true });
-}
-function schliesse() { panel.classList.remove("offen"); svg.focus && svg.focus(); }
-$("#schliessen").addEventListener("click", schliesse);
-
-function oeffne(p) {
-  if (p.typ === "station") station(p.ei, p.si);
-  else if (p.typ === "epoche") zentrale(p.ei);
-  else tor(p.ei);
-}
-
-function frageHTML(f, id) {
-  const ant = mische(f.a.map((t, k) => ({ t, k })));
-  return `<div class="frage" id="${id}"><h3>Kontrollfrage: ${esc(f.q)}</h3>${ant.map(a => `<button class="antw" data-k="${a.k}">${esc(a.t)}</button>`).join("")}<div class="rueck" aria-live="polite"></div></div>`;
-}
-function frageBinden(id, f, beiRichtig) {
-  const box = document.getElementById(id);
-  box.addEventListener("click", ev => {
-    const b = ev.target.closest(".antw"); if (!b || b.disabled) return;
-    const ok = b.dataset.k === "0", r = box.querySelector(".rueck");
-    if (ok) {
-      b.classList.add("ok"); box.querySelectorAll(".antw").forEach(x => x.disabled = true);
-      r.className = "rueck ok"; r.textContent = "Richtig! " + (f.e || ""); beiRichtig && beiRichtig();
-    } else {
-      b.classList.add("falsch"); b.disabled = true; r.className = "rueck falsch"; r.textContent = "Noch nicht richtig – versuch es noch einmal.";
-    }
-  });
-}
-
-function station(ei, si) {
-  const e = E[ei], s = e.stationen[si], k = stKey(ei, si);
-  let h = `<span class="tag">Station ${si + 1} von ${e.stationen.length}</span>${s.z ? `<span class="tag">${esc(s.z)}</span>` : ""}${s.bp ? `<span class="tag">Bildungsplan ${esc(s.bp)}</span>` : ""}`;
-  h += s.txt.map(p => `<p>${esc(p)}</p>`).join("");
-  if (s.merke) h += `<div class="kasten merke"><h3>Merke</h3>${esc(s.merke)}</div>`;
-  if (s.wusst) h += `<div class="kasten wusst"><h3>Wusstest du?</h3>${esc(s.wusst)}</div>`;
-  if (s.begriffe && s.begriffe.length) h += `<div class="kasten"><h3>Fachbegriffe</h3><dl>${s.begriffe.map(b => `<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join("")}</dl></div>`;
-  if (s.f) h += frageHTML(s.f, "fr");
-  if (S.done[k]) h += `<p class="rueck ok" style="margin-top:12px">Diese Station hast du schon geschafft.</p>`;
-  h += `<div class="reihe">${si + 1 < e.stationen.length ? `<button class="knopf voll" id="weiter">Zur nächsten Station laufen</button>` : `<button class="knopf voll" id="zurzentrale">Zur Epochen-Zentrale laufen</button>`}</div>`;
-  zeigePanel(s.t, e.name, e.farbe, h);
-  if (s.f) frageBinden("fr", s.f, () => { if (!S.done[k]) { S.done[k] = 1; S.xp += 10; aktualisiere(); } });
-  const lauf = typ => { const p = INT.find(q => q.typ === typ && q.ei === ei && (typ !== "station" || q.si === si + 1)); schliesse(); ziel = [p.x, p.y + (typ === "epoche" ? 120 : 0)]; offenNach = p; };
-  const w = $("#weiter"); if (w) w.onclick = () => lauf("station");
-  const zz = $("#zurzentrale"); if (zz) zz.onclick = () => lauf("epoche");
-}
-
-function zentrale(ei) {
-  const e = E[ei];
-  let h = `<span class="tag">${esc(e.zeit)}</span>${e.bp ? `<span class="tag">Bildungsplan ${esc(e.bp)}</span>` : ""}
-    <div class="kasten beginn"><h3>Warum beginnt diese Epoche?</h3><b>${esc(e.beginn.ereignis)}</b><br>${esc(e.beginn.grund)}</div>
-    <div class="kasten ende"><h3>Warum endet sie?</h3><b>${esc(e.ende.ereignis)}</b><br>${esc(e.ende.grund)}</div>
-    <h3>Stationen in diesem Bezirk</h3><ul class="liste">${e.stationen.map((s, k) => `<li><span class="punkt ${S.done[stKey(ei, k)] ? "fertig" : ""}"></span><button class="knopf" data-s="${k}" style="flex:1;text-align:left;border-width:1px">${k + 1}. ${esc(s.t)}</button></li>`).join("")}</ul>
-    <div class="kasten ergebnis"><h3>Epochen-Prüfung</h3>${S.stamps[e.id] ? "Bestanden – der Stempel ist in deinem Zeitpass." : "Ordne Ereignisse auf dem Zeitstrahl und beantworte Quizfragen. Mit 80 % bekommst du den Stempel."}</div>
-    <div class="reihe"><button class="knopf voll" id="pruef">${S.stamps[e.id] ? "Prüfung wiederholen" : "Prüfung starten"}</button></div>`;
-  zeigePanel(e.name, "Epochen-Zentrale", e.farbe, h);
-  inhalt.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const p = INT.find(q => q.typ === "station" && q.ei === ei && q.si === +b.dataset.s); schliesse(); ziel = [p.x, p.y]; offenNach = p; });
-  $("#pruef").onclick = () => pruefung(ei);
-}
-
-function andere(ei, feld, n) {
-  return mische(E.map((x, i) => i).filter(i => i !== ei && E[i].id !== "start" && !E[i][feld].ereignis.startsWith("offen") && E[i][feld].ereignis !== E[ei][feld].ereignis)).slice(0, n).map(i => E[i][feld].ereignis);
-}
-
-function tor(i) {
-  const a = E[i], b = E[i + 1], key = a.id + ">" + b.id;
-  const f = { q:`Mit welchem Ereignis beginnt die Epoche „${b.kurz}“?`, a:[b.beginn.ereignis, ...andere(i + 1, "beginn", 2)], e:"" };
-  let h = `<p>Hier endet <b>${esc(a.name)}</b> und es beginnt <b>${esc(b.name)}</b>.</p>
-    <div class="kasten ende"><h3>Warum endet „${esc(a.kurz)}“?</h3><b>${esc(a.ende.ereignis)}</b><br>${esc(a.ende.grund)}</div>
-    <div class="kasten beginn"><h3>Warum beginnt „${esc(b.kurz)}“?</h3><b>${esc(b.beginn.ereignis)}</b><br>${esc(b.beginn.grund)}</div>
-    ${frageHTML(f, "tf")}
-    <div class="reihe"><button class="knopf voll" id="durch">Durch das Tor nach „${esc(b.kurz)}“</button><button class="knopf" id="zurueck">Zurück nach „${esc(a.kurz)}“</button></div>`;
-  zeigePanel("Zeittor", a.kurz + " → " + b.kurz, b.farbe, h);
-  frageBinden("tf", f, () => { if (!S.tore[key]) { S.tore[key] = 1; S.xp += 5; aktualisiere(); } });
-  $("#durch").onclick = () => { schliesse(); ax = Z[i + 1].cx; ay = Z[i + 1].cy + 150; };
-  $("#zurueck").onclick = () => { schliesse(); ax = Z[i].cx; ay = Z[i].cy + 150; };
-}
-
-/* ---------- Prüfung: Zeitstrahl + Quiz ---------- */
-function pruefung(ei) {
-  const e = E[ei];
-  const ev = mische(e.zeitstrahl || []); const sortiert = (e.zeitstrahl || []).slice().sort((x, y) => x[0] - y[0]);
-  let gesetzt = 0, fehler = 0;
-  const male = () => {
-    let h = `<p><b>Teil 1: Zeitstrahl.</b> Tippe die Ereignisse in der richtigen Reihenfolge an – das früheste zuerst.</p>
-      <div class="zs-ziel" aria-live="polite">${sortiert.slice(0, gesetzt).map(z => `<div><b>${esc(z[1])}</b>${esc(z[2])}</div>`).join("") || "<div>noch leer</div>"}</div>
-      <div>${ev.filter(z => sortiert.indexOf(z) >= gesetzt).map(z => `<button class="antw" data-i="${ev.indexOf(z)}">${esc(z[2])}</button>`).join("")}</div>
-      <p class="rueck" id="zsr"></p>`;
-    if (gesetzt === sortiert.length) h += `<div class="kasten ergebnis">Zeitstrahl fertig – mit <b>${fehler}</b> Fehlversuch${fehler === 1 ? "" : "en"}.</div><div class="reihe"><button class="knopf voll" id="zumquiz">Weiter zu Teil 2: Quiz</button></div>`;
-    zeigePanel("Prüfung: " + e.kurz, "Teil 1 von 2", e.farbe, h);
-    inhalt.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
-      const z = ev[+b.dataset.i];
-      if (z === sortiert[gesetzt]) { gesetzt++; male(); }
-      else { fehler++; b.classList.add("falsch", "wackel"); const r = $("#zsr"); r.className = "rueck falsch"; r.textContent = "Noch nicht – es gibt ein früheres Ereignis."; setTimeout(() => b.classList.remove("wackel", "falsch"), 500); }
-    });
-    const q = $("#zumquiz"); if (q) q.onclick = () => quiz(ei, fehler);
-  };
-  if (sortiert.length) male(); else quiz(ei, 0);
-}
-
-function quiz(ei, zsFehler) {
-  const e = E[ei];
-  let fr = mische(e.stationen.filter(s => s.f).map(s => s.f)).slice(0, 5);
-  if (e.id !== "start") fr.push({ q:`Womit beginnt die Epoche „${e.kurz}“?`, a:[e.beginn.ereignis, ...andere(ei, "beginn", 2)], e:e.beginn.grund });
-  if (e.id !== "start" && !e.ende.ereignis.startsWith("offen")) fr.push({ q:`Womit endet die Epoche „${e.kurz}“?`, a:[e.ende.ereignis, ...andere(ei, "ende", 2)], e:e.ende.grund });
-  let n = 0, richtig = 0;
-  const zeige = () => {
-    if (n >= fr.length) return fertig();
-    const f = fr[n]; let erster = true;
-    zeigePanel("Prüfung: " + e.kurz, `Teil 2 · Frage ${n + 1} von ${fr.length}`, e.farbe, frageHTML(f, "qz") + `<div class="reihe"><button class="knopf voll" id="naechste" hidden>Nächste Frage</button></div>`);
-    const box = $("#qz");
-    box.addEventListener("click", evt => { const b = evt.target.closest(".antw"); if (b && b.dataset.k !== "0") erster = false; }, true);
-    frageBinden("qz", f, () => { if (erster) richtig++; $("#naechste").hidden = false; $("#naechste").focus(); });
-    $("#naechste").onclick = () => { n++; zeige(); };
-  };
-  const fertig = () => {
-    const proz = Math.round(richtig / fr.length * 100), ok = proz >= 80;
-    if (ok && !S.stamps[e.id]) { S.stamps[e.id] = 1; S.xp += 50; aktualisiere(); }
-    zeigePanel("Ergebnis: " + e.kurz, ok ? "Bestanden!" : "Fast geschafft", e.farbe,
-      `<div class="kasten ergebnis" aria-live="polite"><h3>${richtig} von ${fr.length} Fragen beim ersten Versuch richtig = ${proz} %</h3>Zeitstrahl: ${zsFehler} Fehlversuch${zsFehler === 1 ? "" : "e"}.</div>
-       <p class="rueck ${ok ? "ok" : "falsch"}">${ok ? "Super! Der Stempel für „" + esc(e.kurz) + "“ ist jetzt in deinem Zeitpass." : "Du brauchst 80 %. Schau dir die Stationen noch einmal an und versuch es erneut."}</p>
-       <div class="reihe"><button class="knopf voll" id="nochmal">Noch einmal</button>${ei + 1 < E.length ? `<button class="knopf" id="naechsteEp">Weiter zum Zeittor</button>` : ""}</div>`);
-    $("#nochmal").onclick = () => pruefung(ei);
-    const ne = $("#naechsteEp"); if (ne) ne.onclick = () => { const p = INT.find(q => q.typ === "tor" && q.ei === ei); schliesse(); ziel = [p.x, p.y]; offenNach = p; };
-  };
-  zeige();
-}
-
-/* ---------- Zeitpass, Hilfe, Lehrkräfte ---------- */
-function zeitpass() {
-  const h = `<p>Für jede bestandene Epochen-Prüfung bekommst du einen Stempel. Stationen: <b>${Object.keys(S.done).length}</b> von ${totalSt} · XP: <b>${S.xp}</b></p>
-    <div class="paesse">${E.map((e, i) => `<button class="pass ${S.stamps[e.id] ? "hat" : ""}" style="--epo:${e.farbe}" data-z="${i}"><div class="rund">${S.stamps[e.id] ? "✓" : i}</div>${esc(e.kurz)}</button>`).join("")}</div>
-    <div class="reihe" style="margin-top:24px"><button class="knopf" id="reset">Fortschritt zurücksetzen</button></div><p id="resetfrage"></p>`;
-  zeigePanel("Zeitpass" + (S.name ? " von " + S.name : ""), Object.keys(S.stamps).length + " von " + E.length + " Stempeln", "#1d5bd8", h);
-  inhalt.querySelectorAll(".pass").forEach(b => b.onclick = () => { schliesse(); reise(+b.dataset.z); });
-  $("#reset").onclick = () => {
-    $("#resetfrage").innerHTML = `<b>Wirklich alles löschen?</b> <button class="knopf" id="resetja" style="border-color:var(--lo-rot);color:var(--lo-rot)">Ja, löschen</button>`;
-    $("#resetja").onclick = () => { S = Object.assign(S, { xp:0, done:{}, stamps:{}, tore:{} }); aktualisiere(); zeitpass(); };
-  };
-}
-function hilfe() {
-  zeigePanel("So funktioniert's", "Steuerung und Ziele", "#1d5bd8", `
-    <dl><dt>Laufen</dt><dd>Pfeiltasten oder W A S D (mit Umschalt schneller) – oder auf die Karte klicken/tippen</dd>
-    <dt>Öffnen</dt><dd>E, Leertaste oder Enter – oder direkt auf Station, Wahrzeichen oder Zeittor tippen</dd>
-    <dt>Karte</dt><dd>Taste M oder „Karte“: ganze Welt sehen, Bezirk antippen zum Hinreisen</dd>
-    <dt>Zoomen</dt><dd>+ und − oder Mausrad</dd><dt>Schließen</dt><dd>Esc</dd></dl>
-    <div class="kasten merke"><h3>Dein Auftrag</h3>Besuche in jedem Bezirk die Stationen (10 XP), öffne die Zeittore (5 XP) und bestehe an jedem Wahrzeichen die Epochen-Prüfung (50 XP + Stempel).</div>
-    <div class="kasten"><h3>Farben</h3><b style="color:var(--lo-blau)">Blau</b> = das bedienst du · <b style="color:var(--lo-orange)">Orange</b> = Ergebnis · <b style="color:var(--lo-gruen)">Grün</b> = richtig · <b style="color:var(--lo-rot)">Rot</b> = noch nicht richtig · Gelb = Merke</div>`);
-}
-function lehrkraefte() {
-  zeigePanel("Für Lehrkräfte", "Inhalte, Bildungsplan, Erweitern", "#17212e", `
-    <p>Alle Inhalte stehen in <b>epochen.js</b>. Die Karte baut sich aus dieser Datei automatisch auf: Jede Epoche wird ein Bezirk, Zeittore und Zeitleiste entstehen von selbst.</p>
-    <div class="kasten merke"><h3>Neue Station ergänzen</h3>In der passenden Epoche bei <code>stationen</code> einen Block kopieren. Bei der Frage steht die richtige Antwort immer an erster Stelle – die Seite mischt selbst.</div>
-    <pre>{ t:"Titel", z:"Zeitangabe", bp:"3.2.1",
-  txt:["Absatz 1", "Absatz 2"],
-  merke:"…", wusst:"…",
-  begriffe:[["Begriff","Erklärung"]],
-  f:{ q:"Frage?", a:["richtig","falsch","falsch"], e:"Erklärung" } }</pre>
-    <div class="kasten"><h3>Neue Epoche</h3>Ganzen Epochen-Block kopieren, neue <code>id</code> vergeben, <code>beginn</code> und <code>ende</code> (Ereignis + Grund) ausfüllen, Wahrzeichen über <code>bild</code> wählen und <code>zeitstrahl</code> mit Sortierjahren anlegen (v. Chr. negativ).</div>
-    <h3>Bezug zum Bildungsplan (Sek I Geschichte BW 2016)</h3>
-    <div style="overflow-x:auto"><table><thead><tr><th>Bezirk</th><th>BP</th><th>Stationen</th></tr></thead><tbody>
-    ${E.map(e => `<tr><td>${esc(e.name)}</td><td>${esc(e.bp)}</td><td>${e.stationen.length}</td></tr>`).join("")}</tbody></table></div>
-    <p style="margin-top:12px;font-size:14px">Fortschritt wird nur im Browser des jeweiligen Geräts gespeichert, es werden keine Daten verschickt. Die Schrift Lexend wird lokal aus dem Ordner <code>lernoptik/</code> geladen (fehlt sie, wird die Systemschrift genutzt).</p>`);
-}
-$("#b-pass").onclick = zeitpass; $("#b-hilfe").onclick = hilfe; $("#b-lk").onclick = lehrkraefte;
-
-/* ---------- Kartenmodus & Zoom ---------- */
-function karte(an) { kartenModus = an; if (an) $("#banner").classList.remove("zeig"); $("#b-karte").classList.toggle("voll", an); $("#b-karte").textContent = an ? "Zurück" : "Karte"; svg.style.cursor = an ? "pointer" : "crosshair"; }
-$("#b-karte").onclick = () => karte(!kartenModus);
-const setZoom = z => { zoom = Math.min(1.5, Math.max(.3, z)); if (kartenModus) karte(false); };
-$("#z-plus").onclick = () => setZoom(zoom * 1.2); $("#z-minus").onclick = () => setZoom(zoom / 1.2);
-svg.addEventListener("wheel", ev => { ev.preventDefault(); setZoom(zoom * (ev.deltaY < 0 ? 1.1 : 1 / 1.1)); }, { passive:false });
-
-/* ---------- Eingaben ---------- */
-svg.addEventListener("pointerdown", ev => {
-  if (panelOffen()) schliesse();
-  const [wx, wy] = zuWelt(ev.clientX, ev.clientY);
-  if (kartenModus) { const zi = zoneVon(wx, wy); if (zi >= 0) reise(zi); return; }
-  const g = ev.target.closest(".ia");
-  if (g) { const p = INT[+g.dataset.n]; if (Math.hypot(p.x - ax, p.y - ay) - p.r < 70) { ziel = null; oeffne(p); } else { ziel = [p.x, p.y + (p.typ === "epoche" ? 130 : 0)]; offenNach = p; } }
-  else { ziel = [wx, wy]; offenNach = null; }
-});
-addEventListener("keydown", ev => {
-  if (ev.target.tagName === "INPUT") return;
-  const k = ev.key.toLowerCase();
-  if (k === "escape") { if (panelOffen()) schliesse(); else if (kartenModus) karte(false); return; }
-  if (panelOffen()) return;
-  if (["arrowleft","arrowright","arrowup","arrowdown","w","a","s","d","shift"].includes(k)) { tasten.add(k); if (k.startsWith("arrow")) ev.preventDefault(); }
-  if ((k === "e" || k === " " || k === "enter") && naechster && !kartenModus) { ev.preventDefault(); oeffne(naechster); }
-  if (k === "m") karte(!kartenModus);
-});
-addEventListener("keyup", ev => tasten.delete(ev.key.toLowerCase()));
-addEventListener("blur", () => tasten.clear());
-
-/* ---------- Start ---------- */
-$("#huete").innerHTML = HUETE.map((h, i) => `<button aria-pressed="${i === S.hut}" data-h="${i}" aria-label="${h.n}"><svg viewBox="-30 -75 60 60" width="48" height="48"><circle cy="-38" r="15" fill="#f2c9a0"/>${h.d}</svg></button>`).join("");
-$("#huete").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; S.hut = +b.dataset.h; document.querySelectorAll("#huete button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-$("#name").value = S.name || "";
-const los = () => { S.name = $("#name").value.trim().slice(0, 16); speichern(); $("#start").remove(); hilfe(); };
-$("#los").onclick = los; $("#name").addEventListener("keydown", ev => { if (ev.key === "Enter") los(); });
-if (S.name) { $("#start").remove(); }
-
-if (!E.length) { document.body.insertAdjacentHTML("beforeend", `<p style="position:fixed;top:40%;left:0;right:0;text-align:center">Die Datei epochen.js wurde nicht gefunden.</p>`); }
-else { zeichneWelt(); aktualisiere(); addEventListener("resize", kamera); requestAnimationFrame(schritt); }
-}
-</script>
+<script src="grafik.js"></script>
+<script src="spiel.js"></script>
 </body>
 </html>

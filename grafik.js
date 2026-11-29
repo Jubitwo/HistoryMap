@@ -1,0 +1,327 @@
+/* =====================================================================
+   HISTORYMAP – Pixelgrafik (8 Bit)
+   Alles wird mit Rechtecken auf eine kleine Leinwand gezeichnet und
+   dann vergrößert. Hier stehen: Landschaften, Wege, Gebäude, Deko,
+   Wahrzeichen und Figuren.
+   ===================================================================== */
+window.GFX = (function () {
+const T = 16;
+const R = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const ell = (c, cx, cy, rx, ry, col) => { for (let dy = -ry; dy <= ry; dy++) { const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (dy / ry) ** 2))); R(c, cx - w, cy + dy, w * 2 + 1, 1, col); } };
+const tri = (c, cx, y, h, col, st = 1) => { for (let i = 0; i < h; i++) R(c, cx - i * st, y + i, i * st * 2 + 1, 1, col); };
+const schatten = (c, cx, cy, rx) => ell(c, cx, cy, rx, Math.max(2, rx / 4 | 0), "rgba(0,0,0,.18)");
+
+/* ---------- Ziffern 3x5 für Schilder ---------- */
+const ZIF = [0x7b6f,0x2c97,0x73e7,0x73cf,0x5bc9,0x79cf,0x79ef,0x7292,0x7bef,0x7bcf];
+function ziffer(c, x, y, n, col) { const b = ZIF[n]; for (let i = 0; i < 15; i++) if (b & (1 << (14 - i))) R(c, x + i % 3, y + (i / 3 | 0), 1, 1, col); }
+function zahl(c, x, y, n, col) { String(n).split("").forEach((d, k) => ziffer(c, x + k * 4, y, +d, col)); }
+
+/* ---------- Landschaften ---------- */
+const WELT = {
+  labor:      { boden:["#c8a878","#b89868","#d4b688"], weg:"teppich", haus:"labor", dichte:.22, deko:"holz",
+                props:[["regal",3],["globus",1],["standuhr",1],["pflanze",2],["tisch",2],["fass",1]], chronist:"lehrerin", passanten:["forscher","archivar"] },
+  all:        { boden:["#12143a","#0d0f2e","#1b1e4d"], weg:"stern", haus:"sternwarte", dichte:.25, deko:"sterne",
+                props:[["planet",2],["stern",4],["asteroid",2],["komet",1]], unten:{ boden:["#3d3a2c","#34311f","#4a4634"], props:[["vulkan",1],["farn",4],["dino",1],["fels",2]] }, chronist:"astronomin", passanten:[] },
+  savanne:    { boden:["#c9b25a","#b49a45","#dccb7a"], weg:"erde", haus:"grabung", dichte:.18, deko:"gras",
+                props:[["akazie",3],["fels",2],["termiten",1],["grasbusch",4],["antilope",1]], chronist:"forscherin", passanten:["urmensch"] },
+  eiszeit:    { boden:["#e8eef5","#d6dfea","#ffffff"], weg:"schnee", haus:"zelt", dichte:.2, deko:"schnee",
+                props:[["tanne",3],["fels_s",2],["mammut",1],["feuer",1],["rentier",1],["schneehaufen",2]], chronist:"fell_frau", passanten:["fell","fell_frau"] },
+  dorf:       { boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", haus:"langhaus", dichte:.24, deko:"blumen",
+                props:[["laubbaum",3],["acker",5],["schaf",2],["rind",1],["zaun",1],["busch",2]], chronist:"bauer_neo", passanten:["bauer_neo","bauer_neo"] },
+  wald:       { boden:["#4e7a3a","#426b31","#5c8a46"], weg:"erde", haus:"rundhaus", dichte:.32, deko:"gras",
+                props:[["eiche",4],["tanne",2],["grabhuegel",1],["palisade",1],["feuer",1],["busch",2]], chronist:"kelte", passanten:["kelte","schmied"] },
+  wueste:     { boden:["#e6c98a","#d9b874","#f0d9a0"], weg:"sand", haus:"lehmhaus", dichte:.14, deko:"kiesel",
+                props:[["palme",2],["obelisk",1],["minipyramide",1],["esel",1],["fels",1],["duene",2]], ufer:[["papyrus",3],["palme",2]], chronist:"schreiber", passanten:["bauer_eg","arbeiter_eg"] },
+  aegaeis:    { boden:["#c8c07a","#b5ad68","#d6cf90"], weg:"kies", haus:"griechhaus", dichte:.2, deko:"kiesel",
+                props:[["olive",4],["zypresse",2],["saeule",1],["amphore",1],["fels",2],["ziege",1]], chronist:"philosoph", passanten:["grieche","hoplit"] },
+  rom:        { boden:["#8ab05a","#7a9e4c","#9cc06a"], weg:"roemerstrasse", haus:"villa", dichte:.2, deko:"blumen",
+                props:[["pinie",3],["zypresse",2],["meilenstein",1],["statue",1],["saeule",1],["weinrebe",2]], chronist:"senator", passanten:["roemer","legionaer"] },
+  mittelalter:{ boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", haus:"fachwerk", dichte:.24, deko:"blumen",
+                props:[["laubbaum",3],["acker",3],["brunnen",1],["marktstand",1],["schaf",1],["busch",2],["zaun",1]], chronist:"moench", passanten:["bauer_ma","buerger_ma"] },
+  barock:     { boden:["#6aa04a","#5c8e40","#7ab45a"], weg:"kies", haus:"stadthaus", dichte:.22, deko:"blumen",
+                props:[["hecke",4],["springbrunnen",1],["statue",1],["laubbaum",2],["blumenbeet",2]], chronist:"gelehrter", passanten:["adlige","student16"] },
+  stadt19:    { boden:["#8aa86a","#7a9a5c","#9ab87a"], weg:"pflaster", haus:"pariser", dichte:.2, deko:"gras",
+                props:[["laubbaum",3],["laterne",2],["barrikade",1],["fahne_fr",1],["bank",1],["blumenbeet",1]], chronist:"student19", passanten:["revolutionaer","bauer_fr"] },
+  industrie:  { boden:["#7a7a6a","#6a6a5c","#8a8a78"], weg:"pflaster", haus:"backstein", dichte:.2, deko:"kiesel",
+                props:[["schlot",2],["kohle",2],["fass",2],["busch",1],["laterne",1],["lore",1]], chronist:"arbeiterin", passanten:["arbeiter","ingenieur"] },
+  weimar:     { boden:["#7a9a5a","#6a8a4c","#8aaa6a"], weg:"asphalt", haus:"wohnhaus20", dichte:.2, deko:"gras",
+                props:[["laterne",3],["litfass",2],["auto20",2],["laubbaum",2],["bank",1]], chronist:"frau20", passanten:["mann20","zeitungsjunge"] },
+  gedenken:   { boden:["#6a6a60","#5c5c52","#76766a"], weg:"pflaster", haus:"ruine", dichte:.18, deko:"kiesel",
+                props:[["truemmer",3],["kahlbaum",2],["gedenkstein",2],["kerze",2]], chronist:"guide", passanten:["zeitzeugin"] },
+  teilung:    { boden:["#7a9a5a","#6a8a4c","#8aaa6a"], weg:"asphalt", haus:"altbau", dichte:.18, deko:"gras",
+                props:[["laterne",2],["kaefer",1],["laubbaum",2],["bank",1]], ost:{ boden:["#8a8a72","#7a7a64","#96967e"], props:[["laterne",2],["trabi",2],["kahlbaum",1],["wachturm",1]] }, chronist:"reporter", passanten:["truemmerfrau","ddr_jugend"] },
+  modern:     { boden:["#6ab04a","#5aa040","#7ac05a"], weg:"asphalt", haus:"glas", dichte:.2, deko:"blumen",
+                props:[["windrad",1],["solar",2],["laubbaum",3],["fahrrad",2],["eu_fahne",1],["bank",1]], chronist:"eu", passanten:["schuelerin","informatikerin"] }
+};
+
+function boden(c, x, y, b, deko, rnd) {
+  R(c, x, y, T, T, b[0]);
+  for (let i = 0; i < 4; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .5 ? b[1] : b[2]);
+  const r = rnd();
+  if (deko === "gras" && r < .25) { const gx = x + 2 + (rnd() * 11 | 0), gy = y + 4 + (rnd() * 9 | 0); R(c, gx, gy, 1, 3, b[1]); R(c, gx + 2, gy + 1, 1, 2, b[1]); R(c, gx - 2, gy + 1, 1, 2, b[1]); }
+  if (deko === "blumen" && r < .12) { const gx = x + 3 + (rnd() * 10 | 0), gy = y + 3 + (rnd() * 10 | 0); R(c, gx, gy, 2, 2, ["#f2e14a","#e86a8a","#ffffff","#8ab0ff"][rnd() * 4 | 0]); }
+  if (deko === "kiesel" && r < .2) R(c, x + (rnd() * 13 | 0), y + (rnd() * 13 | 0), 2, 1, "#9a8f7a");
+  if (deko === "schnee" && r < .15) R(c, x + (rnd() * 14 | 0), y + (rnd() * 14 | 0), 1, 1, "#9fb3cc");
+  if (deko === "sterne" && r < .35) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .3 ? "#ffe27a" : "#ffffff");
+  if (deko === "holz") { R(c, x, y + 7, T, 1, b[1]); R(c, x + (y / 16 % 2 ? 4 : 11), y, 1, 7, b[1]); R(c, x + (y / 16 % 2 ? 9 : 2), y + 8, 1, 8, b[1]); }
+}
+
+const WEG = {
+  erde:   ["#9a7a50","#86683f","#ae8e62"], sand: ["#c9a466","#b8935a","#d8b67a"], schnee: ["#b8c4d4","#a5b2c4","#cbd5e2"],
+  kies:   ["#d8d2c0","#c4bda8","#e8e2d2"], pflaster: ["#8a8a8a","#6e6e6e","#a0a0a0"], roemerstrasse: ["#7a7a82","#5c5c64","#8e8e96"],
+  asphalt:["#4a4a50","#3a3a40","#5a5a60"], stern: ["#5a3fa8","#46308a","#7a5fd0"], teppich: ["#a03a3a","#802a2a","#e0b040"]
+};
+function weg(c, x, y, art, nb, rnd) { // nb: [oben, rechts, unten, links] begehbar?
+  const w = WEG[art] || WEG.erde;
+  R(c, x, y, T, T, w[0]);
+  if (art === "pflaster" || art === "roemerstrasse") {
+    const s = art === "pflaster" ? 4 : 8;
+    for (let yy = 0; yy < T; yy += s) for (let xx = (yy / s % 2) * (s / 2); xx < T; xx += s) { R(c, x + xx, y + yy, s - 1, s - 1, w[2]); R(c, x + xx, y + yy + s - 2, s - 1, 1, w[1]); }
+  } else if (art === "asphalt") {
+    for (let i = 0; i < 3; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, w[2]);
+  } else if (art === "stern") {
+    for (let i = 0; i < 3; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .5 ? "#c9b8ff" : "#ffffff");
+  } else if (art === "teppich") {
+    R(c, x, y, T, T, w[0]); for (let i = 2; i < T; i += 6) R(c, x + i, y + i % 12, 2, 2, w[1]);
+  } else {
+    for (let i = 0; i < 5; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), rnd() < .5 ? 2 : 1, 1, rnd() < .5 ? w[1] : w[2]);
+  }
+  const k = art === "teppich" ? w[2] : w[1];
+  if (!nb[0]) R(c, x, y, T, 1, k); if (!nb[2]) R(c, x, y + T - 1, T, 1, k);
+  if (!nb[3]) R(c, x, y, 1, T, k); if (!nb[1]) R(c, x + T - 1, y, 1, T, k);
+  if (art === "asphalt") { if (!nb[0]) R(c, x, y, T, 2, "#a8a8a8"); if (!nb[2]) R(c, x, y + T - 2, T, 2, "#a8a8a8"); if (!nb[3]) R(c, x, y, 2, T, "#a8a8a8"); if (!nb[1]) R(c, x + T - 2, y, 2, T, "#a8a8a8"); }
+}
+function wasser(c, x, y, rnd) { R(c, x, y, T, T, "#2f7fb5"); for (let i = 0; i < 3; i++) R(c, x + (rnd() * 12 | 0), y + (rnd() * 15 | 0), 4, 1, "#4c9ad0"); }
+function bruecke(c, x, y) { R(c, x, y, T, T, "#8a5a2b"); for (let i = 0; i < T; i += 4) R(c, x, y + i, T, 1, "#6b4520"); R(c, x, y, 1, T, "#4a2f14"); R(c, x + T - 1, y, 1, T, "#4a2f14"); }
+
+/* ---------- Deko-Objekte: [Breite, Höhe in Kacheln, Zeichenfunktion] ---------- */
+const P = {
+  laubbaum:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,6);R(c,x+7,y+9,2,6,"#6b4520");ell(c,x+8,y+6,6,5,"#3f7a2f");ell(c,x+7,y+5,4,3,"#5a9a3f");R(c,x+5,y+3,2,1,"#7ab85a");}],
+  eiche:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,7);R(c,x+7,y+9,3,6,"#5a3a1a");ell(c,x+8,y+6,7,6,"#2f5a24");ell(c,x+7,y+5,4,3,"#3f7a2f");}],
+  tanne:[1,1,(c,x,y,r,w)=>{schatten(c,x+8,y+15,5);R(c,x+7,y+12,2,4,"#5a3a1a");const g=w==="eiszeit"?"#2f5a4a":"#24502c";tri(c,x+8,y,6,g);tri(c,x+8,y+4,6,g);tri(c,x+8,y+7,6,g);if(w==="eiszeit"){R(c,x+6,y+5,4,1,"#fff");R(c,x+5,y+9,6,1,"#fff");}}],
+  akazie:[1,1,(c,x,y)=>{schatten(c,x+8,y+15,6);R(c,x+7,y+6,2,10,"#6b4520");R(c,x+4,y+5,3,1,"#6b4520");R(c,x+10,y+4,3,1,"#6b4520");R(c,x,y+2,16,3,"#5c7a2a");R(c,x+2,y+1,12,1,"#6e8f34");}],
+  palme:[1,1,(c,x,y)=>{schatten(c,x+8,y+15,5);for(let i=0;i<10;i++)R(c,x+8+(i<5?0:1),y+5+i,2,1,"#8a6a3a");R(c,x+2,y+3,12,2,"#3f8a3a");R(c,x+5,y+1,6,2,"#4f9a45");R(c,x+1,y+5,3,1,"#3f8a3a");R(c,x+12,y+5,3,1,"#3f8a3a");R(c,x+7,y+5,2,2,"#6b4520");}],
+  olive:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,6);R(c,x+7,y+9,2,6,"#7a6a5a");R(c,x+6,y+11,1,2,"#7a6a5a");ell(c,x+8,y+6,6,4,"#7a8a5a");R(c,x+5,y+4,3,2,"#9aaa7a");}],
+  zypresse:[1,1,(c,x,y)=>{schatten(c,x+8,y+15,3);ell(c,x+8,y+7,3,8,"#24502c");R(c,x+7,y+3,1,8,"#2f6a3a");}],
+  pinie:[1,1,(c,x,y)=>{schatten(c,x+8,y+15,6);R(c,x+7,y+5,2,11,"#7a4a2a");ell(c,x+8,y+4,8,3,"#3f6a2f");R(c,x+3,y+2,10,1,"#5a8a3f");}],
+  kahlbaum:[1,1,(c,x,y)=>{R(c,x+7,y+4,2,12,"#4a3a2a");R(c,x+4,y+5,3,1,"#4a3a2a");R(c,x+9,y+3,4,1,"#4a3a2a");R(c,x+3,y+3,1,2,"#4a3a2a");R(c,x+12,y+1,1,2,"#4a3a2a");}],
+  busch:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,6);ell(c,x+8,y+11,6,4,"#3f7a2f");R(c,x+5,y+9,3,1,"#5a9a3f");}],
+  hecke:[1,1,(c,x,y)=>{R(c,x+1,y+5,14,10,"#2f6a2a");R(c,x+1,y+5,14,2,"#4a8a3a");R(c,x+1,y+14,14,1,"#1f4a1a");}],
+  grasbusch:[1,1,(c,x,y)=>{for(let i=0;i<6;i++)R(c,x+3+i*2,y+8-(i%3)*2,1,7+(i%3)*2,"#9a8a3a");}],
+  farn:[1,1,(c,x,y)=>{for(let i=0;i<5;i++){R(c,x+8,y+4+i*2,1,1,"#2f6a2a");R(c,x+3+i,y+6+i,4,1,"#3f8a3a");R(c,x+9,y+5+i,4-i/2,1,"#3f8a3a");}R(c,x+8,y+3,1,12,"#2f5a24");}],
+  pflanze:[1,1,(c,x,y)=>{R(c,x+5,y+10,6,5,"#b5762a");R(c,x+5,y+10,6,1,"#8a5a2b");ell(c,x+8,y+6,5,4,"#3f8a3a");}],
+  papyrus:[1,1,(c,x,y)=>{for(let i=0;i<4;i++){R(c,x+3+i*3,y+4+i%2*2,1,11,"#4f8a3a");R(c,x+2+i*3,y+2+i%2*2,3,2,"#7ab05a");}}],
+  weinrebe:[1,1,(c,x,y)=>{R(c,x+2,y+3,1,12,"#6b4520");R(c,x+13,y+3,1,12,"#6b4520");R(c,x+2,y+4,12,1,"#6b4520");ell(c,x+8,y+8,6,3,"#4f8a3a");R(c,x+5,y+10,2,2,"#5a2a6a");R(c,x+10,y+9,2,2,"#5a2a6a");}],
+  fels:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,6);ell(c,x+8,y+11,6,4,"#8a8580");R(c,x+5,y+8,4,2,"#a8a29c");}],
+  fels_s:[1,1,(c,x,y)=>{ell(c,x+8,y+11,6,4,"#8a8f99");R(c,x+3,y+7,10,2,"#ffffff");}],
+  schneehaufen:[1,1,(c,x,y)=>{ell(c,x+8,y+12,7,3,"#ffffff");R(c,x+4,y+13,8,1,"#c8d4e2");}],
+  duene:[1,1,(c,x,y)=>{ell(c,x+8,y+12,8,3,"#d9b874");R(c,x+3,y+10,7,1,"#f0d9a0");}],
+  termiten:[1,1,(c,x,y)=>{schatten(c,x+8,y+15,5);tri(c,x+8,y+2,8,"#a5652d");R(c,x+5,y+9,6,6,"#a5652d");R(c,x+7,y+4,1,8,"#8a5225");}],
+  acker:[1,1,(c,x,y,r,w)=>{R(c,x,y,T,T,"#8a6a3a");for(let i=1;i<T;i+=3){R(c,x+1,y+i,14,1,"#6b4f2a");if(w!=="dorf"||i%2)for(let j=1;j<15;j+=2)R(c,x+j,y+i-1,1,1,"#d9c060");}}],
+  blumenbeet:[1,1,(c,x,y,r)=>{R(c,x+1,y+6,14,8,"#5a3a1a");for(let i=0;i<8;i++)R(c,x+2+(i*7)%13,y+7+(i*5)%6,2,2,["#e86a8a","#f2e14a","#ffffff","#c4322b"][i%4]);}],
+  zaun:[1,1,(c,x,y)=>{R(c,x,y+8,16,1,"#8a6a3a");R(c,x,y+12,16,1,"#8a6a3a");for(let i=1;i<16;i+=5)R(c,x+i,y+6,2,9,"#6b4520");}],
+  palisade:[1,1,(c,x,y)=>{for(let i=0;i<16;i+=3){R(c,x+i,y+2,3,13,"#7a5a3a");R(c,x+i+1,y+1,1,1,"#7a5a3a");R(c,x+i,y+2,1,13,"#5a3a1a");}}],
+  grabhuegel:[2,1,(c,x,y)=>{ell(c,x+16,y+11,15,5,"#4f8a3a");ell(c,x+16,y+10,11,4,"#5c9a46");R(c,x+15,y+3,2,4,"#8a8580");}],
+  feuer:[1,1,(c,x,y)=>{for(let i=0;i<5;i++)R(c,x+3+i*2,y+12-(i%2),3,2,"#6b4520");R(c,x+4,y+14,8,1,"#5a5a5a");},"feuer"],
+  stern:[1,1,(c,x,y)=>{},"stern"],
+  planet:[2,2,(c,x,y,r)=>{const f=["#c0603a","#4a8ac0","#c0a04a","#8a5ac0"][r()*4|0];ell(c,x+16,y+16,11,11,f);ell(c,x+13,y+13,5,5,"rgba(255,255,255,.25)");if(r()<.5){R(c,x+1,y+16,30,2,"#e0d0a0");}}],
+  asteroid:[1,1,(c,x,y)=>{ell(c,x+8,y+8,5,4,"#7a7068");R(c,x+6,y+6,2,2,"#5a524a");R(c,x+10,y+9,1,1,"#5a524a");}],
+  komet:[2,1,(c,x,y)=>{for(let i=0;i<14;i++)R(c,x+2+i,y+8+(i>>2),2,1,i<7?"rgba(180,220,255,.4)":"#cfe8ff");ell(c,x+20,y+11,3,3,"#ffffff");}],
+  vulkan:[2,2,(c,x,y)=>{tri(c,x+16,y+6,26,"#5a4a3a");R(c,x+13,y+6,7,3,"#e06d06");R(c,x+14,y+9,2,6,"#e06d06");R(c,x+17,y+9,1,9,"#c4322b");},"lava"],
+  dino:[2,1,(c,x,y)=>{schatten(c,x+16,y+15,12);R(c,x+6,y+6,16,6,"#4f8a3a");R(c,x+20,y+2,4,6,"#4f8a3a");R(c,x+22,y,6,4,"#4f8a3a");R(c,x+26,y+1,1,1,"#000");R(c,x,y+7,6,2,"#4f8a3a");R(c,x+8,y+12,3,4,"#3f7a2f");R(c,x+16,y+12,3,4,"#3f7a2f");for(let i=0;i<4;i++)R(c,x+8+i*3,y+5,2,1,"#c0a040");}],
+  mammut:[2,2,(c,x,y)=>{schatten(c,x+16,y+30,13);R(c,x+5,y+10,22,14,"#6b4a2b");ell(c,x+24,y+10,7,7,"#6b4a2b");R(c,x+28,y+14,3,12,"#6b4a2b");R(c,x+24,y+20,6,2,"#f2efe0");R(c,x+29,y+21,2,3,"#f2efe0");R(c,x+7,y+24,4,6,"#5a3a1a");R(c,x+19,y+24,4,6,"#5a3a1a");R(c,x+25,y+8,1,1,"#000");for(let i=0;i<20;i+=3)R(c,x+6+i,y+22,2,3,"#5a3a1a");}],
+  rentier:[1,1,(c,x,y)=>{R(c,x+3,y+7,9,4,"#8a6a4a");R(c,x+11,y+4,3,4,"#8a6a4a");R(c,x+10,y+1,1,3,"#5a3a1a");R(c,x+14,y+1,1,3,"#5a3a1a");R(c,x+4,y+11,1,4,"#5a3a1a");R(c,x+10,y+11,1,4,"#5a3a1a");R(c,x+4,y+7,8,1,"#e8e0d0");}],
+  antilope:[1,1,(c,x,y)=>{R(c,x+3,y+7,9,4,"#b5762a");R(c,x+11,y+4,3,4,"#b5762a");R(c,x+12,y+1,1,3,"#3a2a1a");R(c,x+4,y+11,1,4,"#8a5225");R(c,x+10,y+11,1,4,"#8a5225");R(c,x+3,y+10,9,1,"#f2efe0");}],
+  schaf:[1,1,(c,x,y)=>{ell(c,x+7,y+9,5,3,"#f2efe0");R(c,x+11,y+7,3,3,"#3a3a3a");R(c,x+4,y+12,1,3,"#3a3a3a");R(c,x+9,y+12,1,3,"#3a3a3a");}],
+  rind:[1,1,(c,x,y)=>{R(c,x+2,y+6,10,5,"#8a5a3a");R(c,x+11,y+5,4,4,"#8a5a3a");R(c,x+11,y+4,1,1,"#e8e0d0");R(c,x+14,y+4,1,1,"#e8e0d0");R(c,x+3,y+11,2,4,"#6b4520");R(c,x+9,y+11,2,4,"#6b4520");R(c,x+5,y+7,3,2,"#e8e0d0");}],
+  ziege:[1,1,(c,x,y)=>{R(c,x+3,y+7,8,4,"#e8e0d0");R(c,x+10,y+4,3,4,"#e8e0d0");R(c,x+10,y+2,1,2,"#7a6a5a");R(c,x+4,y+11,1,4,"#7a6a5a");R(c,x+9,y+11,1,4,"#7a6a5a");R(c,x+12,y+8,1,2,"#bbb");}],
+  esel:[1,1,(c,x,y)=>{R(c,x+2,y+7,10,4,"#8a8580");R(c,x+11,y+4,3,5,"#8a8580");R(c,x+11,y+1,1,3,"#8a8580");R(c,x+13,y+1,1,3,"#8a8580");R(c,x+3,y+11,1,4,"#5a5550");R(c,x+10,y+11,1,4,"#5a5550");R(c,x+5,y+5,4,2,"#c0a060");}],
+  obelisk:[1,2,(c,x,y)=>{schatten(c,x+8,y+30,5);R(c,x+5,y+6,6,24,"#d9c08a");tri(c,x+8,y+2,4,"#e0b030");R(c,x+5,y+6,2,24,"#c9b07a");for(let i=0;i<5;i++)R(c,x+8,y+9+i*4,1,2,"#8a6a3a");}],
+  minipyramide:[2,1,(c,x,y)=>{tri(c,x+16,y+1,15,"#e3c27a");for(let i=0;i<15;i++)R(c,x+16,y+1+i,i+1,1,"#c99a2e");}],
+  saeule:[1,2,(c,x,y)=>{schatten(c,x+8,y+30,5);R(c,x+4,y+4,8,3,"#f2efe0");R(c,x+5,y+7,6,21,"#e8e2d2");R(c,x+6,y+7,1,21,"#c8c2b2");R(c,x+9,y+7,1,21,"#c8c2b2");R(c,x+4,y+28,8,3,"#d8d2c0");}],
+  amphore:[1,1,(c,x,y)=>{ell(c,x+8,y+9,4,5,"#c0603a");R(c,x+7,y+2,2,3,"#c0603a");R(c,x+5,y+3,1,3,"#a04a2a");R(c,x+10,y+3,1,3,"#a04a2a");R(c,x+5,y+9,6,1,"#1a1a1a");}],
+  statue:[1,2,(c,x,y)=>{R(c,x+3,y+22,10,9,"#c8c2b2");R(c,x+3,y+22,10,2,"#e8e2d2");R(c,x+6,y+6,4,16,"#e8e2d2");ell(c,x+8,y+5,2,2,"#e8e2d2");R(c,x+10,y+8,3,2,"#e8e2d2");}],
+  meilenstein:[1,1,(c,x,y)=>{R(c,x+5,y+3,6,12,"#b8b0a0");R(c,x+5,y+3,6,2,"#d8d2c0");R(c,x+6,y+7,4,1,"#5a5a5a");R(c,x+6,y+9,3,1,"#5a5a5a");}],
+  brunnen:[1,1,(c,x,y)=>{ell(c,x+8,y+11,6,3,"#8a8580");ell(c,x+8,y+10,4,2,"#2f7fb5");R(c,x+2,y+2,1,9,"#6b4520");R(c,x+13,y+2,1,9,"#6b4520");R(c,x+2,y+2,12,1,"#6b4520");R(c,x+7,y+3,1,5,"#8a8a8a");}],
+  marktstand:[2,1,(c,x,y)=>{R(c,x+2,y+8,28,7,"#8a6a3a");R(c,x+1,y+2,30,4,"#c4322b");for(let i=1;i<30;i+=6)R(c,x+i,y+2,3,4,"#f2efe0");R(c,x+4,y+7,5,2,"#e06d06");R(c,x+12,y+7,5,2,"#7ab05a");R(c,x+21,y+7,5,2,"#e3c25c");}],
+  springbrunnen:[2,2,(c,x,y)=>{ell(c,x+16,y+20,14,7,"#c8c2b2");ell(c,x+16,y+19,11,5,"#4c9ad0");R(c,x+15,y+8,2,11,"#c8c2b2");R(c,x+12,y+6,8,2,"#c8c2b2");R(c,x+15,y+2,2,4,"#9fd0ff");}],
+  laterne:[1,1,(c,x,y,r,w)=>{R(c,x+7,y+3,2,12,"#2a2a2a");R(c,x+5,y+14,6,2,"#2a2a2a");R(c,x+5,y,6,4,w==="modern"?"#cfd8e3":"#2a2a2a");R(c,x+6,y+1,4,2,"#ffe27a");}],
+  bank:[1,1,(c,x,y)=>{R(c,x+1,y+8,14,2,"#8a5a2b");R(c,x+1,y+5,14,2,"#8a5a2b");R(c,x+2,y+10,1,4,"#2a2a2a");R(c,x+13,y+10,1,4,"#2a2a2a");}],
+  barrikade:[2,1,(c,x,y)=>{R(c,x+2,y+8,8,7,"#8a6a3a");R(c,x+9,y+5,9,10,"#6b4520");ell(c,x+22,y+11,5,4,"#7a5a3a");R(c,x+12,y+3,8,2,"#a0a0a0");R(c,x+26,y+6,4,9,"#8a6a3a");}],
+  fahne_fr:[1,2,(c,x,y)=>{R(c,x+3,y+2,1,30,"#3a3a3a");R(c,x+4,y+2,4,8,"#2b4c9b");R(c,x+8,y+2,4,8,"#ffffff");R(c,x+12,y+2,4,8,"#c4322b");}],
+  schlot:[1,2,(c,x,y)=>{R(c,x+4,y+2,8,30,"#8a3a2a");for(let i=4;i<30;i+=4)R(c,x+4,y+i,8,1,"#6e2a1e");R(c,x+3,y+2,10,2,"#5a2a1e");},"rauch"],
+  kohle:[1,1,(c,x,y)=>{ell(c,x+8,y+11,6,4,"#2a2a2a");R(c,x+5,y+8,2,1,"#4a4a4a");R(c,x+9,y+10,2,1,"#4a4a4a");}],
+  fass:[1,1,(c,x,y)=>{R(c,x+4,y+4,8,11,"#8a5a2b");R(c,x+4,y+6,8,1,"#3a3a3a");R(c,x+4,y+12,8,1,"#3a3a3a");R(c,x+5,y+4,2,11,"#a06a3a");}],
+  lore:[1,1,(c,x,y)=>{R(c,x+1,y+13,14,1,"#5a5a5a");R(c,x+3,y+5,10,6,"#6a6a6a");R(c,x+4,y+4,8,2,"#2a2a2a");R(c,x+4,y+11,2,2,"#2a2a2a");R(c,x+10,y+11,2,2,"#2a2a2a");}],
+  litfass:[1,1,(c,x,y)=>{R(c,x+4,y+2,8,13,"#e8dcc0");R(c,x+3,y,10,2,"#2a5a3a");R(c,x+4,y+4,8,3,"#c4322b");R(c,x+4,y+9,8,3,"#2b4c9b");}],
+  auto20:[2,1,(c,x,y)=>{schatten(c,x+16,y+15,12);R(c,x+3,y+7,26,5,"#1a1a1a");R(c,x+9,y+2,12,6,"#1a1a1a");R(c,x+11,y+3,8,3,"#9fd0ff");R(c,x+5,y+11,5,4,"#3a3a3a");R(c,x+22,y+11,5,4,"#3a3a3a");R(c,x+27,y+8,2,2,"#ffe27a");}],
+  trabi:[2,1,(c,x,y)=>{schatten(c,x+16,y+15,12);R(c,x+4,y+6,24,6,"#9ab0a0");R(c,x+9,y+2,13,5,"#9ab0a0");R(c,x+11,y+3,9,3,"#cfe8ff");R(c,x+6,y+11,4,4,"#2a2a2a");R(c,x+22,y+11,4,4,"#2a2a2a");}],
+  kaefer:[2,1,(c,x,y)=>{schatten(c,x+16,y+15,12);ell(c,x+16,y+8,12,5,"#c4322b");R(c,x+4,y+8,24,4,"#c4322b");R(c,x+12,y+4,8,3,"#cfe8ff");R(c,x+6,y+11,4,4,"#2a2a2a");R(c,x+22,y+11,4,4,"#2a2a2a");}],
+  wachturm:[1,2,(c,x,y)=>{R(c,x+5,y+8,6,24,"#a0a0a0");R(c,x+2,y+2,12,7,"#8a8a8a");R(c,x+3,y+4,10,2,"#3a4a5a");R(c,x+1,y,14,2,"#5a5a5a");}],
+  truemmer:[1,1,(c,x,y)=>{R(c,x+2,y+10,12,5,"#8a7a6a");R(c,x+4,y+7,5,3,"#a04a3a");R(c,x+9,y+5,3,5,"#6a5a4a");R(c,x+3,y+12,2,1,"#5a4a3a");}],
+  gedenkstein:[1,1,(c,x,y)=>{R(c,x+4,y+3,8,12,"#4a4a4e");R(c,x+4,y+3,8,1,"#6a6a6e");R(c,x+6,y+7,4,1,"#9a9aa0");R(c,x+6,y+9,4,1,"#9a9aa0");}],
+  kerze:[1,1,(c,x,y)=>{R(c,x+6,y+9,4,6,"#f2efe0");R(c,x+5,y+14,6,1,"#8a8a8a");},"kerze"],
+  windrad:[1,3,(c,x,y)=>{R(c,x+7,y+10,2,38,"#e8eef5");R(c,x+6,y+46,4,2,"#a0a0a0");},"rotor"],
+  solar:[1,1,(c,x,y)=>{R(c,x+1,y+5,14,8,"#2a3a6a");for(let i=1;i<15;i+=4)R(c,x+i,y+5,1,8,"#8aa0d0");R(c,x+1,y+9,14,1,"#8aa0d0");R(c,x+7,y+13,2,3,"#8a8a8a");}],
+  fahrrad:[1,1,(c,x,y)=>{ell(c,x+4,y+11,3,3,"#2a2a2a");ell(c,x+4,y+11,2,2,"rgba(0,0,0,0)");ell(c,x+12,y+11,3,3,"#2a2a2a");R(c,x+4,y+8,8,1,"#1d5bd8");R(c,x+7,y+6,1,5,"#1d5bd8");R(c,x+6,y+5,3,1,"#2a2a2a");}],
+  eu_fahne:[1,2,(c,x,y)=>{R(c,x+2,y+2,1,30,"#8a8a8a");R(c,x+3,y+2,12,9,"#003399");for(let i=0;i<8;i++){const a=i/8*6.28;R(c,x+9+Math.cos(a)*3,y+6+Math.sin(a)*3,1,1,"#ffcc00");}}],
+  regal:[1,1,(c,x,y)=>{R(c,x+1,y+1,14,14,"#6b4520");for(let r=0;r<3;r++)for(let i=0;i<6;i++)R(c,x+2+i*2,y+2+r*4,2,3,["#c4322b","#2b4c9b","#16804c","#e0b400","#6a4c93"][(i+r)%5]);}],
+  globus:[1,1,(c,x,y)=>{R(c,x+6,y+12,4,3,"#6b4520");ell(c,x+8,y+7,5,5,"#2f7fb5");R(c,x+5,y+5,3,3,"#5aa05a");R(c,x+9,y+8,2,2,"#5aa05a");}],
+  standuhr:[1,1,(c,x,y)=>{R(c,x+4,y,8,16,"#6b4520");ell(c,x+8,y+4,3,3,"#f2efe0");R(c,x+8,y+2,1,2,"#000");R(c,x+7,y+10,2,4,"#e0b400");}],
+  tisch:[1,1,(c,x,y)=>{R(c,x+1,y+6,14,3,"#8a5a2b");R(c,x+2,y+9,1,6,"#6b4520");R(c,x+13,y+9,1,6,"#6b4520");R(c,x+4,y+4,4,2,"#f2efe0");R(c,x+10,y+3,2,3,"#2b4c9b");}]
+};
+
+/* ---------- Stationsgebäude (3x3 Kacheln = 48x48) ---------- */
+function dach(c, x, y, w, h, col, dunkel) { for (let i = 0; i < h; i++) R(c, x + h - i - 1, y + i, w - 2 * (h - i - 1), 1, i % 3 ? col : dunkel); }
+const HAUS = {
+  labor:(c,x,y)=>{R(c,x+2,y+6,44,36,"#6b4520");for(let r=0;r<4;r++)for(let i=0;i<10;i++)R(c,x+4+i*4,y+8+r*8,3,6,["#c4322b","#2b4c9b","#16804c","#e0b400","#6a4c93","#f2efe0"][(i*3+r)%6]);R(c,x+2,y+42,44,4,"#4a2f14");},
+  sternwarte:(c,x,y)=>{R(c,x+6,y+22,36,22,"#d8d8e0");ell(c,x+24,y+22,18,14,"#e8e8f0");R(c,x+22,y+8,5,16,"#3a3f8f");R(c,x+20,y+32,8,12,"#5a5a6a");},
+  grabung:(c,x,y)=>{R(c,x+2,y+26,28,18,"#8a6a3a");for(let i=2;i<30;i+=7)R(c,x+i,y+26,1,18,"#f2efe0");for(let i=26;i<44;i+=6)R(c,x+2,y+i,28,1,"#f2efe0");tri(c,x+38,y+10,14,"#e8dcc0");R(c,x+36,y+18,4,6,"#5a4a3a");},
+  zelt:(c,x,y)=>{tri(c,x+24,y+6,36,"#8a6a4a",0.9);for(let i=0;i<36;i+=4)R(c,x+24-i*0.9,y+6+i,i*1.8,1,"#6b4f30");R(c,x+20,y+30,8,12,"#3a2a1a");R(c,x+18,y+2,2,6,"#e8e0d0");R(c,x+28,y+2,2,6,"#e8e0d0");},
+  langhaus:(c,x,y)=>{R(c,x+4,y+24,40,20,"#8a5a2b");for(let i=6;i<44;i+=6)R(c,x+i,y+24,1,20,"#6b4520");dach(c,x,y+6,48,20,"#d9b84a","#b8952f");R(c,x+20,y+32,8,12,"#3e2a16");},
+  rundhaus:(c,x,y)=>{R(c,x+8,y+26,32,18,"#a08060");for(let i=10;i<40;i+=3)R(c,x+i,y+26,1,18,"#8a6a4a");tri(c,x+24,y+2,26,"#c9a440",1);R(c,x+20,y+32,8,12,"#3e2a16");},
+  lehmhaus:(c,x,y)=>{R(c,x+4,y+14,40,30,"#d9b874");R(c,x+4,y+14,40,3,"#c9a466");R(c,x+8,y+20,6,5,"#5a4a3a");R(c,x+30,y+20,6,5,"#5a4a3a");R(c,x+20,y+30,8,14,"#5a3a1a");R(c,x+38,y+8,6,6,"#d9b874");},
+  griechhaus:(c,x,y)=>{R(c,x+4,y+18,40,26,"#f2efe0");dach(c,x+2,y+8,44,10,"#c0603a","#a04a2a");for(let i=0;i<4;i++)R(c,x+8+i*10,y+20,4,24,"#e0dccc");R(c,x+20,y+30,8,14,"#5a4a3a");},
+  villa:(c,x,y)=>{R(c,x+4,y+18,40,26,"#e8d8b0");dach(c,x+2,y+8,44,10,"#b0402a","#8a2a1a");R(c,x+18,y+30,12,14,"#5a3a1a");R(c,x+8,y+24,6,6,"#3a2a1a");R(c,x+34,y+24,6,6,"#3a2a1a");R(c,x+4,y+40,40,4,"#c8b890");},
+  fachwerk:(c,x,y)=>{R(c,x+4,y+18,40,26,"#f2efe0");for(const v of [4,16,30,43])R(c,x+v,y+18,2,26,"#4a2f14");R(c,x+4,y+30,40,2,"#4a2f14");R(c,x+6,y+20,10,10,"rgba(0,0,0,0)");for(let i=0;i<4;i++)R(c,x+6+i*3,y+20+i*3,2,2,"#4a2f14");dach(c,x+2,y,44,18,"#8a3a2a","#6e2a1e");R(c,x+20,y+32,8,12,"#5a3a1a");R(c,x+34,y+22,6,6,"#9fd0ff");},
+  stadthaus:(c,x,y)=>{R(c,x+6,y+8,36,36,"#f0d8a8");tri(c,x+24,y,9,"#f0d8a8",2);for(let r=0;r<2;r++)for(let i=0;i<3;i++)R(c,x+10+i*11,y+14+r*10,6,7,"#5a7aa0");R(c,x+20,y+34,8,10,"#6b4520");R(c,x+6,y+8,36,2,"#c8a878");},
+  pariser:(c,x,y)=>{R(c,x+4,y+16,40,28,"#e8dcc0");R(c,x+2,y+6,44,10,"#5a6a80");for(let i=0;i<4;i++)R(c,x+7+i*10,y+8,5,6,"#e8dcc0");for(let i=0;i<4;i++){R(c,x+7+i*10,y+20,5,8,"#3a4a6a");R(c,x+6+i*10,y+28,7,1,"#2a2a2a");}R(c,x+20,y+32,8,12,"#3a2a2a");},
+  backstein:(c,x,y)=>{R(c,x+4,y+12,40,32,"#a04a3a");for(let r=12;r<44;r+=3)for(let i=(r%2)*3;i<40;i+=6)R(c,x+4+i,y+r,5,2,"#b85a46");for(let i=0;i<3;i++)R(c,x+8+i*12,y+18,7,8,"#3a4a5a");R(c,x+20,y+32,8,12,"#3a2a1a");R(c,x+34,y+2,6,10,"#8a3a2a");R(c,x+2,y+10,44,2,"#5a2a1e");},
+  wohnhaus20:(c,x,y)=>{R(c,x+4,y+8,40,36,"#f2efe0");R(c,x+4,y+8,40,3,"#c8c2b2");for(let r=0;r<2;r++)R(c,x+8,y+16+r*11,32,5,"#3a4a6a");R(c,x+30,y+34,8,10,"#1d5bd8");R(c,x+4,y+38,24,2,"#c8c2b2");},
+  ruine:(c,x,y)=>{R(c,x+4,y+20,40,24,"#8a7a6a");R(c,x+4,y+10,10,10,"#8a7a6a");R(c,x+30,y+14,14,6,"#8a7a6a");R(c,x+18,y+26,6,8,"#3a3a3a");R(c,x+32,y+26,6,8,"#3a3a3a");ell(c,x+24,y+44,18,3,"#6a5a4a");R(c,x+20,y+36,10,8,"#5a4a3a");},
+  altbau:(c,x,y)=>{R(c,x+4,y+6,40,38,"#e0cfa8");for(let r=0;r<3;r++)for(let i=0;i<4;i++)R(c,x+8+i*9,y+10+r*10,5,7,"#4a5a7a");R(c,x+20,y+34,8,10,"#5a3a1a");R(c,x+2,y+4,44,3,"#a08a6a");},
+  plattenbau:(c,x,y)=>{R(c,x+2,y+2,44,42,"#b8b8b0");for(let r=0;r<5;r++){R(c,x+2,y+2+r*8,44,1,"#8a8a84");for(let i=0;i<5;i++)R(c,x+5+i*8,y+4+r*8,5,4,"#4a5a6a");}R(c,x+20,y+36,8,8,"#5a5a5a");},
+  glas:(c,x,y)=>{R(c,x+6,y,36,44,"#5a8ac0");for(let i=6;i<42;i+=6)R(c,x+i,y,1,44,"#3a6aa0");for(let r=0;r<44;r+=6)R(c,x+6,y+r,36,1,"#3a6aa0");R(c,x+8,y+2,6,20,"rgba(255,255,255,.35)");R(c,x+18,y+34,12,10,"#2a3a5a");}
+};
+
+/* ---------- Wahrzeichen (10x7 Kacheln = 160x112) ---------- */
+const LM = {
+  start:(c,x,y,f)=>{schatten(c,x+80,y+106,70);R(c,x+20,y+50,120,56,"#c9b27a");dach(c,x+12,y+30,136,22,"#8a5a2b","#6b4520");R(c,x+60,y+10,40,44,"#a07a4a");tri(c,x+80,y-2,14,"#6b4520",1.5);ell(c,x+80,y+32,16,16,"#f2efe0");ell(c,x+80,y+32,13,13,"#ffffff");R(c,x+79,y+21,2,12,"#17212e");R(c,x+80,y+31,9,2,"#17212e");R(c,x+70,y+80,20,26,"#5a3a1a");for(let i=0;i<4;i++)R(c,x+28+i*30+(i>1?24:0),y+62,14,14,"#9fd0ff");},
+  galaxie:(c,x,y)=>{ell(c,x+80,y+56,64,40,"rgba(120,90,200,.25)");for(let i=0;i<260;i++){const a=i*.12,r=4+i*.22;R(c,x+80+Math.cos(a)*r,y+56+Math.sin(a)*r*.6,2,2,i%3?"#c9b8ff":"#ffe27a");R(c,x+80-Math.cos(a)*r,y+56-Math.sin(a)*r*.6,2,2,i%4?"#9fd0ff":"#ffffff");}ell(c,x+80,y+56,10,7,"#fff8d0");},
+  spuren:(c,x,y)=>{R(c,x+10,y+46,100,56,"#b8955a");for(let i=10;i<110;i+=10)R(c,x+i,y+46,1,56,"#f2efe0");for(let j=46;j<102;j+=10)R(c,x+10,y+j,100,1,"#f2efe0");for(let i=0;i<8;i++){const fx=x+20+i*11,fy=y+90-i*5;ell(c,fx,fy,2,4,"#6b4520");}tri(c,x+132,y+38,30,"#e8dcc0");R(c,x+128,y+58,8,10,"#5a4a3a");R(c,x+116,y+80,30,16,"#8a6a3a");R(c,x+120,y+76,22,4,"#f2efe0");},
+  hoehle:(c,x,y)=>{schatten(c,x+80,y+106,76);ell(c,x+80,y+70,76,44,"#8a7a6a");ell(c,x+70,y+56,50,30,"#9a8a7a");ell(c,x+80,y+92,26,20,"#2a221a");R(c,x+54,y+92,52,20,"#2a221a");R(c,x+30,y+56,10,6,"#a0402a");R(c,x+40,y+54,4,4,"#a0402a");R(c,x+110,y+60,14,6,"#7a3a1a");R(c,x+112,y+66,2,4,"#7a3a1a");R(c,x+120,y+66,2,4,"#7a3a1a");R(c,x+46,y+44,4,5,"#c06a3a");},
+  langhaus:(c,x,y)=>{schatten(c,x+80,y+108,72);R(c,x+14,y+58,132,48,"#8a5a2b");for(let i=16;i<146;i+=8)R(c,x+i,y+58,1,48,"#6b4520");dach(c,x+4,y+18,152,44,"#d9b84a","#b8952f");R(c,x+72,y+76,16,30,"#3e2a16");for(let i=0;i<5;i++)R(c,x+20+i*28,y+100,2,8,"#6b4520");},
+  kelten:(c,x,y)=>{ell(c,x+80,y+84,80,28,"#5c9a46");R(c,x+8,y+40,144,56,"#e8dcc0");for(let i=8;i<152;i+=4)R(c,x+i,y+40,1,56,"#d8ccb0");for(let i=0;i<6;i++)R(c,x+8+i*27,y+30,14,14,"#f2efe0");R(c,x+70,y+70,20,26,"#5a3a1a");tri(c,x+40,y+10,22,"#c9a440");tri(c,x+120,y+10,22,"#c9a440");R(c,x+32,y+30,16,12,"#a08060");R(c,x+112,y+30,16,12,"#a08060");},
+  pyramide:(c,x,y)=>{ell(c,x+132,y+16,12,12,"#ffe27a");schatten(c,x+70,y+108,70);for(let i=0;i<70;i++){R(c,x+60-i,y+30+i*1.1,i*2+1,2,"#e3c27a");R(c,x+60,y+30+i*1.1,i+1,2,"#c99a2e");}for(let i=0;i<40;i++){R(c,x+128-i,y+64+i,i*2+1,1,"#e3c27a");R(c,x+128,y+64+i,i+1,1,"#c99a2e");}},
+  tempel:(c,x,y)=>{schatten(c,x+80,y+108,76);R(c,x+4,y+96,152,12,"#d8d2c0");R(c,x+10,y+90,140,6,"#e8e2d2");for(let i=0;i<8;i++){R(c,x+16+i*18,y+40,10,50,"#f2efe0");R(c,x+18+i*18,y+40,2,50,"#d8d2c0");}R(c,x+8,y+30,144,10,"#e8e2d2");for(let i=0;i<9;i++)R(c,x+10+i*16,y+32,8,6,i%2?"#2f7fb5":"#c0603a");for(let i=0;i<24;i++)R(c,x+80-i*3,y+6+i,i*6+1,1,"#f2efe0");R(c,x+60,y+20,40,6,"#2f7fb5");},
+  kolosseum:(c,x,y)=>{schatten(c,x+80,y+108,78);ell(c,x+80,y+70,76,40,"#d9c7a0");R(c,x+4,y+30,152,70,"#d9c7a0");for(let r=0;r<3;r++)for(let i=0;i<12;i++){R(c,x+10+i*12,y+38+r*20,7,12,"#8a7a5a");R(c,x+10+i*12,y+38+r*20,7,2,"#c8b690");}R(c,x+4,y+30,152,4,"#c8b690");R(c,x+4,y+96,152,4,"#b8a680");R(c,x+120,y+20,36,12,"#c8b690");},
+  burg:(c,x,y,f)=>{schatten(c,x+80,y+108,78);R(c,x+10,y+50,140,56,"#a7a3b5");for(let i=10;i<150;i+=10)R(c,x+i,y+44,6,6,"#a7a3b5");R(c,x+60,y+6,40,100,"#8d88a0");for(let i=60;i<100;i+=9)R(c,x+i,y,6,6,"#8d88a0");R(c,x+70,y+20,6,10,"#3a3046");R(c,x+86,y+20,6,10,"#3a3046");R(c,x+66,y+76,28,30,"#3a3046");ell(c,x+80,y+76,14,10,"#3a3046");R(c,x+78,y-20,2,20,"#17212e");R(c,x+80,y-20,18,10,f);R(c,x+4,y+40,20,66,"#8d88a0");R(c,x+136,y+40,20,66,"#8d88a0");},
+  schiff:(c,x,y)=>{R(c,x,y+70,160,42,"#2f7fb5");for(let i=0;i<10;i++)R(c,x+(i*37)%150,y+76+(i*13)%30,8,1,"#4c9ad0");R(c,x,y+66,160,6,"#8a7a6a");R(c,x+30,y+84,80,14,"#7a4a24");R(c,x+20,y+80,100,6,"#8a5a2b");R(c,x+60,y+30,3,52,"#3e2a16");R(c,x+90,y+40,3,42,"#3e2a16");R(c,x+42,y+34,38,30,"#f2efe0");R(c,x+58,y+40,8,2,"#c4322b");R(c,x+61,y+37,2,8,"#c4322b");R(c,x+80,y+44,26,22,"#f2efe0");R(c,x+108,y+8,48,58,"#e8d8b0");dach(c,x+104,y,56,12,"#8a3a2a","#6e2a1e");R(c,x+124,y+44,12,22,"#5a3a1a");R(c,x+112,y+20,10,10,"#3a4a6a");R(c,x+140,y+20,10,10,"#3a4a6a");},
+  revolution:(c,x,y)=>{schatten(c,x+80,y+108,78);R(c,x+20,y+40,120,66,"#6a6a72");for(const tx of [10,52,92,134]){R(c,x+tx-4,y+24,24,82,"#5a5a62");for(let i=0;i<4;i++)R(c,x+tx-4+i*7,y+18,4,6,"#5a5a62");}R(c,x+70,y+80,20,26,"#2a2a30");R(c,x+79,y-12,2,32,"#17212e");R(c,x+81,y-12,8,14,"#2b4c9b");R(c,x+89,y-12,8,14,"#ffffff");R(c,x+97,y-12,8,14,"#c4322b");for(let i=0;i<5;i++)R(c,x+20+i*8,y+100+i%2*2,6,4,"#8a7a6a");},
+  fabrik:(c,x,y)=>{R(c,x,y+100,160,2,"#5a5a5a");R(c,x,y+106,160,2,"#5a5a5a");for(let i=0;i<160;i+=6)R(c,x+i,y+99,3,10,"#6b4520");R(c,x+10,y+40,110,56,"#a04a3a");for(let i=0;i<5;i++){for(let k=0;k<12;k++)R(c,x+10+i*22+k,y+40-k,22-k*2>0?2:0,1,"#7a3a2a");}for(let i=0;i<5;i++)R(c,x+16+i*20,y+56,10,14,"#e0c070");R(c,x+124,y+4,14,92,"#8a3a2a");R(c,x+144,y+30,10,66,"#8a3a2a");R(c,x+20,y+86,40,12,"#2a2a2a");R(c,x+50,y+80,14,18,"#2a2a2a");R(c,x+54,y+74,4,8,"#2a2a2a");ell(c,x+28,y+98,5,5,"#c4322b");ell(c,x+46,y+98,5,5,"#c4322b");},
+  parlament:(c,x,y)=>{schatten(c,x+80,y+108,78);R(c,x+6,y+44,148,62,"#d8c8a0");for(const tx of [6,134])R(c,x+tx,y+30,20,76,"#c8b890");R(c,x+50,y+44,60,62,"#e0d0a8");tri(c,x+80,y+30,16,"#c8b890",3.5);for(let i=0;i<6;i++)R(c,x+54+i*10,y+56,5,40,"#f2efe0");ell(c,x+80,y+20,22,14,"#9fc0d0");for(let i=-20;i<22;i+=6)R(c,x+80+i,y+8,1,14,"#5a7a8a");R(c,x+79,y-16,2,14,"#17212e");R(c,x+81,y-16,16,4,"#000000");R(c,x+81,y-12,16,4,"#dd0000");R(c,x+81,y-8,16,4,"#ffcc00");for(let i=0;i<6;i++)R(c,x+14+i*20+(i>2?40:0),y+60,8,12,"#5a6a80");},
+  gedenken:(c,x,y)=>{for(let r=0;r<5;r++)for(let i=0;i<9;i++){const h=10+((i*7+r*3)%5)*5;R(c,x+6+i*17,y+20+r*18-h+20,13,h,"#5a5d63");R(c,x+6+i*17,y+20+r*18-h+20,13,2,"#7a7d83");}R(c,x+74,y+100,12,8,"#f2efe0");},
+  mauer:(c,x,y)=>{schatten(c,x+80,y+70,70);R(c,x+20,y+20,120,12,"#e8dcc0");for(let i=0;i<6;i++)R(c,x+24+i*22,y+32,10,40,"#e8dcc0");R(c,x+20,y+70,120,4,"#c8bca0");R(c,x+66,y+4,28,16,"#e8dcc0");R(c,x+70,y,20,6,"#4a6a4a");R(c,x+74,y-6,4,6,"#4a6a4a");R(c,x+84,y-6,4,6,"#4a6a4a");for(let i=0;i<10;i++){R(c,x+i*16,y+84,15,26,"#c8c8c0");R(c,x+i*16,y+82,15,4,"#e8e8e0");}R(c,x+30,y+92,12,4,"#c4322b");R(c,x+100,y+90,20,6,"#2b4c9b");},
+  globus:(c,x,y)=>{R(c,x+4,y+20,56,86,"#5a8ac0");for(let i=4;i<60;i+=8)R(c,x+i,y+20,1,86,"#3a6aa0");for(let r=20;r<106;r+=8)R(c,x+4,y+r,56,1,"#3a6aa0");schatten(c,x+104,y+106,30);R(c,x+98,y+86,12,20,"#8a8a8a");ell(c,x+104,y+56,30,30,"#2f7fb5");R(c,x+86,y+40,16,14,"#5aa05a");R(c,x+108,y+60,14,16,"#5aa05a");R(c,x+92,y+70,8,6,"#5aa05a");R(c,x+140,y+30,2,76,"#8a8a8a");R(c,x+142,y+30,16,12,"#003399");for(let i=0;i<8;i++){const a=i/8*6.28;R(c,x+150+Math.cos(a)*4,y+36+Math.sin(a)*4,1,1,"#ffcc00");}}
+};
+
+/* ---------- Figuren ---------- */
+const HAUT = { h1:"#f2c9a0", h2:"#d9a066", h3:"#a86b3c", h4:"#6b4226" };
+// haut|haar|oben|unten|hut|hutfarbe|merkmale (k=langes Gewand, b=Bart, g=Brille, l=lange Haare, d=Dutt)
+const FIG = {
+  spieler:"h1|#5a3a1a|#1d5bd8|#17212e|tropen|#c9b27a|",
+  forscherin:"h1|#8a5a2b|#c9b27a|#6b5a3a|tropen|#c9b27a|l", forscher:"h2|#3b2a1a|#c9b27a|#6b5a3a|tropen|#c9b27a|b",
+  archivar:"h1|#9a9a9a|#5a4a3a|#3a3a3a|||g", moench:"h1|#6b4a2b|#6b4a2b|#3e2a16|tonsur||k", lehrerin:"h1|#c0392b|#2f7fb5|#3a3a4a|||lg",
+  astronomin:"h2|#2a1a0a|#ffffff|#3a3a5a|||lg", geologe:"h1|#7a5a3a|#b5762a|#4a4a4a|kappe|#3a5a3a|b", biologin:"h3|#1a1a1a|#ffffff|#2f7f5a|||dg",
+  uhrmacherin:"h1|#a05a2a|#5a3a6a|#3a2a2a|||l", urmensch:"h3|#2a1a0a|#7a5030|#7a5030|||b",
+  fell:"h2|#3b2a1a|#8a6d3b|#6b5230|kapuze|#a08050|b", fell_frau:"h2|#3b2a1a|#8a6d3b|#6b5230|||l",
+  bauer_neo:"h2|#5a3a1a|#d8c9a0|#8a7a5a|||", schmied:"h1|#3b2a1a|#7a4a2a|#3a3a3a|||b", kelte:"h1|#c06a2a|#3a7a3a|#a03a2a|||b",
+  bauer_eg:"h3|#1a1a1a|h3|#f2efe0|||", schreiber:"h3|#1a1a1a|#f2efe0|#f2efe0|||k", priester:"h3|h3|#f2efe0|#e0c070|||k",
+  arbeiter_eg:"h3|#1a1a1a|h3|#f2efe0|kopftuch|#f2efe0|", schreiber_meso:"h3|#1a1a1a|#d8c9a0|#8a5a3a|||kb",
+  grieche:"h2|#3b2a1a|#f2efe0|#2f7fb5|||kb", hoplit:"h2|#3b2a1a|#a03a2a|#c08a2a|helm_gr|#c08a2a|", philosoph:"h2|#bbbbbb|#f2efe0|#8a7a5a|||kb",
+  roemer:"h1|#3b2a1a|#f2efe0|#f2efe0|||k", senator:"h1|#9a9a9a|#f2efe0|#7a2a6a|||k", roemerin:"h1|#3b2a1a|#b5762a|#e0c070|||kd",
+  legionaer:"h1|#3b2a1a|#a03a2a|#7a7a7a|helm_rom|#9aa0a6|", haendler_cn:"h1|#1a1a1a|#2a5a9a|#1a1a1a|han|#1a1a1a|k",
+  christin:"h1|#5a3a1a|#8aa0c0|#6a6a6a|kopftuch|#e8e0d0|k", germane:"h1|#c0a060|#5a6a3a|#6b5230|||b",
+  gelehrter_isl:"h2|#1a1a1a|#2a6a5a|#e0c070|turban|#f2efe0|kb", franke:"h1|#7a5a3a|#3a5a9a|#8a6d3b|||b",
+  ritter:"h1|#7a5a3a|#9aa0a6|#6a6a6a|helm_ritter|#9aa0a6|", bauer_ma:"h1|#7a5a3a|#8a6d3b|#5a4a3a|strohhut|#e3c25c|",
+  buerger_ma:"h1|#5a3a1a|#2a5a9a|#8a3a2a|barett|#8a3a2a|", jude_ma:"h1|#3b2a1a|#4a4a6a|#2a2a3a|||kb",
+  arzt_ma:"h1|#5a3a1a|#6a2a2a|#3a2a2a|barett|#2a2a2a|k", gelehrter:"h1|#5a3a1a|#1a1a1a|#3a3a3a|barett|#7a2a2a|b",
+  drucker:"h1|#7a5a3a|#e8e0d0|#5a4a3a|kappe|#5a4a3a|", osmane:"h2|#1a1a1a|#a03a2a|#2a5a9a|turban|#f2efe0|kb",
+  seefahrer:"h2|#3b2a1a|#a07a3a|#5a4a3a|muetze|#a03a2a|b", student16:"h1|#7a5a3a|#3a3a5a|#2a2a2a|barett|#2a2a2a|",
+  soldat30:"h1|#7a5a3a|#a03a2a|#e0c070|landsknecht|#5a3a2a|b", adlige:"h1|#eeeeee|#7a9ad0|#e8d0e0|peruecke||k",
+  bauer_fr:"h1|#5a3a1a|#a08a6a|#6a5a4a|haube|#f2efe0|k", revolutionaer:"h1|#3b2a1a|#2a4c9b|#e8e0d0|jakobiner|#c4322b|",
+  soldat_nap:"h1|#7a5a3a|#2a4c9b|#f2efe0|tschako|#1a1a2a|", student19:"h1|#c0a060|#1a1a1a|#3a3a3a|kappe|#c4322b|",
+  revolutionaer48:"h1|#3b2a1a|#3a5a3a|#5a4a3a|fedora|#3a3a3a|b", soldat_pr:"h1|#7a5a3a|#2a3a5a|#1a1a1a|pickel|#1a1a1a|b",
+  lokfuehrer:"h1|#3b2a1a|#2a2a4a|#2a2a2a|kappe|#2a2a4a|b", arbeiterin:"h1|#5a3a1a|#6a7a9a|#4a4a4a|kopftuch|#c0392b|k",
+  arbeiter:"h1|#3b2a1a|#4a6a9a|#4a4a4a|kappe|#4a4a4a|", ingenieur:"h1|#5a3a1a|#3a3a3a|#2a2a2a|melone|#1a1a1a|b",
+  frauenrechtlerin:"h1|#7a5a3a|#6a2a6a|#f2efe0|haube|#6a2a6a|k", soldat14:"h1|#7a5a3a|#6b6f4e|#5a5e40|stahlhelm|#6b6f4e|",
+  frau20:"h1|#1a1a1a|#c06a8a|#2a2a2a|glocke|#5a2a4a|k", zeitungsjunge:"h1|#c0a060|#8a7a5a|#4a4a4a|kappe|#5a5a5a|",
+  mann20:"h1|#3b2a1a|#4a4a5a|#2a2a3a|fedora|#3a3a3a|", zeitzeugin:"h1|#dddddd|#7a5a8a|#4a4a5a|||kdg",
+  abgeordneter:"h1|#9a9a9a|#2a2a2a|#2a2a2a|||gb", zeitzeuge:"h1|#dddddd|#5a6a7a|#3a3a3a|||g", guide:"h1|#7a5a3a|#2a5a5a|#2a2a3a|||l",
+  truemmerfrau:"h1|#5a3a1a|#8a7a6a|#4a4a4a|kopftuch|#5a7a9a|k", pilot:"h1|#7a5a3a|#6a5030|#3a4a5a|pilot|#5a3a2a|",
+  reporter:"h1|#3b2a1a|#8a8a8a|#2a2a3a|fedora|#5a5a5a|g", gastarbeiter:"h1|#1a1a1a|#2a6a9a|#3a3a3a|||b",
+  ddr_jugend:"h1|#c0a060|#4a7aaa|#3a4a7a|||l", studentin:"h4|#1a1a1a|#e0a020|#2a5a3a|||l", eu:"h2|#5a3a1a|#2a3a8a|#2a2a3a|||l",
+  informatikerin:"h3|#1a1a1a|#5a2a7a|#2a2a3a|||lg", klimaforscherin:"h1|#c06a2a|#3a8a5a|#3a3a4a|muetze|#c4322b|l",
+  reporterin:"h2|#3b2a1a|#c0392b|#2a2a3a|||l", schuelerin:"h2|#3b2a1a|#1d5bd8|#3a3a4a|||l"
+};
+const cache = {};
+function look(k) {
+  if (typeof k === "object") return k;
+  if (cache[k]) return cache[k];
+  const s = (FIG[k] || "h1|#5a3a1a|#8a8a8a|#4a4a4a|||").split("|");
+  const hc = v => HAUT[v] || v;
+  return cache[k] = { haut:hc(s[0]), haar:hc(s[1]), oben:hc(s[2]), unten:hc(s[3]), hut:s[4], hf:s[5], m:s[6] || "" };
+}
+function figur(c, X, Y, k, dir, frame) {
+  const L = look(k), m = L.m, spiegel = dir === "l";
+  const r = (x, y, w, h, col) => R(c, X + (spiegel ? 16 - x - w : x), Y + y, w, h, col);
+  const seite = dir === "l" || dir === "r", hinten = dir === "u";
+  r(4, 15, 8, 1, "rgba(0,0,0,.25)");
+  // Beine
+  const a = frame ? 1 : 0;
+  if (m.includes("k")) { r(4, 7, 8, 8, L.oben); r(4, 10, 8, 1, L.unten); r(5, 15, 2, 1, "#2a2a2a"); r(9, 15, 2, 1, "#2a2a2a"); }
+  else if (seite) { r(6, 12, 3, 3 - a, L.unten); r(8, 12, 2, 3 - (1 - a), L.unten); r(6 - a, 15 - a, 3, 1, "#2a2a2a"); r(8 + a, 15 - (1 - a), 3, 1, "#2a2a2a"); r(5, 7, 6, 5, L.oben); }
+  else { r(5, 12, 2, 3 - a, L.unten); r(9, 12, 2, 3 - (1 - a), L.unten); r(5, 15 - a, 2, 1, "#2a2a2a"); r(9, 15 - (1 - a), 2, 1, "#2a2a2a"); r(4, 7, 8, 5, L.oben); }
+  // Arme
+  if (seite) { r(7, 8 + a, 2, 4, L.oben); r(7, 12 + a, 2, 1, L.haut); }
+  else { r(3, 7, 1, 4, L.oben); r(12, 7, 1, 4, L.oben); r(3, 11, 1, 1, L.haut); r(12, 11, 1, 1, L.haut); }
+  // Kopf
+  r(5, 1, 6, 6, L.haut);
+  if (L.haar !== L.haut) {
+    r(5, 0, 6, 2, L.haar);
+    if (hinten) r(5, 1, 6, 5, L.haar);
+    else if (seite) { r(5, 1, 3, 4, L.haar); }
+    else { r(4, 1, 1, 3, L.haar); r(11, 1, 1, 3, L.haar); }
+    if (m.includes("l")) { r(4, 1, 1, 7, L.haar); r(11, 1, 1, 7, L.haar); if (hinten) r(5, 6, 6, 2, L.haar); }
+    if (m.includes("d")) r(7, -2, 3, 3, L.haar);
+  }
+  if (!hinten) {
+    if (seite) r(9, 3, 1, 1, "#17212e"); else { r(6, 3, 1, 1, "#17212e"); r(9, 3, 1, 1, "#17212e"); }
+    if (m.includes("g")) { if (seite) r(8, 3, 3, 1, "#3a3a3a"); else r(5, 3, 6, 1, "#3a3a3a"); r(seite ? 9 : 6, 3, 1, 1, "#9fd0ff"); }
+    if (m.includes("b")) { r(seite ? 7 : 5, 5, seite ? 4 : 6, 2, L.haar === L.haut ? "#7a5a3a" : L.haar); }
+  }
+  hut(r, L.hut, L.hf, seite, hinten);
+}
+function hut(r, t, f, seite, hinten) {
+  switch (t) {
+    case "tropen": r(4, -1, 8, 2, f); r(3, 1, 10, 1, f); r(4, 0, 8, 1, "#8a6a3a"); break;
+    case "kappe": r(5, -1, 6, 2, f); if (!hinten) r(seite ? 9 : 5, 1, seite ? 4 : 6, 1, f); break;
+    case "zylinder": r(5, -4, 6, 4, f); r(4, 0, 8, 1, f); break;
+    case "melone": r(5, -2, 6, 3, f); r(4, 0, 8, 1, f); break;
+    case "fedora": r(5, -2, 6, 3, f); r(3, 0, 10, 1, f); r(5, -1, 6, 1, "#1a1a1a"); break;
+    case "kopftuch": r(4, -1, 8, 3, f); r(4, 2, 1, 4, f); r(11, 2, 1, 4, f); if (hinten) r(5, 2, 6, 4, f); break;
+    case "kapuze": r(4, -1, 8, 3, f); r(4, 2, 1, 5, f); r(11, 2, 1, 5, f); if (hinten) r(5, 2, 6, 5, f); break;
+    case "helm_rom": r(5, -1, 6, 3, f); r(5, 2, 1, 3, f); r(10, 2, 1, 3, f); r(4, 1, 8, 1, "#7a7f86"); break;
+    case "helm_gr": r(5, -1, 6, 4, f); r(5, 3, 1, 3, f); r(10, 3, 1, 3, f); r(6, -4, 4, 3, "#c4322b"); break;
+    case "helm_ritter": r(5, -1, 6, 7, f); if (!hinten) r(seite ? 8 : 6, 3, seite ? 3 : 4, 1, "#17212e"); r(7, -2, 2, 1, "#7a7f86"); break;
+    case "krone": r(5, -1, 6, 2, "#e0b400"); r(5, -3, 1, 2, "#e0b400"); r(7, -3, 2, 2, "#e0b400"); r(10, -3, 1, 2, "#e0b400"); break;
+    case "tonsur": r(6, 0, 4, 1, "#f2c9a0"); break;
+    case "strohhut": r(4, -1, 8, 2, f); r(2, 1, 12, 1, f); break;
+    case "barett": r(4, -1, 8, 2, f); r(3, 0, 3, 1, f); break;
+    case "jakobiner": r(5, -1, 6, 2, f); r(seite ? 8 : 4, -3, 4, 2, f); if (!hinten) r(10, 0, 1, 1, "#2b4c9b"); break;
+    case "tschako": r(5, -4, 6, 5, f); r(4, 0, 8, 1, "#1a1a1a"); r(7, -6, 2, 2, "#c4322b"); r(6, -2, 4, 1, "#e0b400"); break;
+    case "pickel": r(5, -2, 6, 3, f); r(7, -4, 2, 2, "#e0b400"); r(4, 0, 8, 1, f); break;
+    case "stahlhelm": r(4, -1, 8, 3, f); r(3, 2, 10, 1, f); break;
+    case "glocke": r(4, -1, 8, 4, f); r(4, 3, 1, 1, f); r(11, 3, 1, 1, f); break;
+    case "turban": r(4, -2, 8, 4, f); r(7, -1, 2, 1, "#c4322b"); break;
+    case "haube": r(4, -1, 8, 3, f); r(4, 2, 1, 3, f); r(11, 2, 1, 3, f); break;
+    case "landsknecht": r(3, -1, 10, 2, f); r(10, -4, 2, 4, "#ffffff"); break;
+    case "peruecke": r(4, -1, 8, 3, "#eeeeee"); r(3, 1, 2, 6, "#eeeeee"); r(11, 1, 2, 6, "#eeeeee"); break;
+    case "han": r(7, -3, 2, 3, "#1a1a1a"); r(6, -1, 4, 1, f); break;
+    case "pilot": r(4, -1, 8, 3, f); r(4, 2, 1, 3, f); r(11, 2, 1, 3, f); if (!hinten) r(5, 1, 6, 1, "#9fd0ff"); break;
+    case "muetze": r(4, -1, 8, 3, f); r(7, -2, 2, 1, "#ffffff"); break;
+  }
+}
+
+return { T, R, ell, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
+})();
