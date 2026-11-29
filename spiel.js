@@ -11,6 +11,7 @@ window.HM = { epochen: [], extra: [], dateien: [],
 function ladeSkript(src) { return new Promise((ok, nein) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => nein(src); document.head.appendChild(s); }); }
 (async () => {
   const fehler = [];
+  try { await ladeSkript("inhalte/einstellungen.js"); } catch (e) {}
   try { await ladeSkript("inhalte/liste.js"); } catch (e) { fehler.push(e); }
   for (const f of HM.dateien) { try { await ladeSkript("inhalte/" + f); } catch (e) { fehler.push("inhalte/" + f); } }
   let entw = []; try { entw = JSON.parse(localStorage.getItem("hm-entwuerfe") || "[]"); } catch (e) {}
@@ -35,7 +36,7 @@ const zufall = seed => () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 
 /* ---------- Speicher ---------- */
 const KEY = "zeitreise-v1";
-let S = { name:"", hut:0, haar:0, haut:0, farbe:0, xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, pos2:null, ton:true, frei:false, finale:false, intro:false, offen:{}, fokus:null, stundeOk:{} };
+let S = { name:"", hut:0, haar:0, haut:0, farbe:0, xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, pos2:null, ton:!!(HM.einstellungen && HM.einstellungen.ton), frei:false, ergebnis:{}, notizen:{}, urteile:{}, aufg:{}, funde:{}, spiele:{}, niveau:"M", gedenkInfo:{}, finale:false, intro:false, offen:{}, fokus:null, stundeOk:{} };
 try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g) S = Object.assign(S, g); } catch (e) {}
 const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -340,6 +341,7 @@ function schritt(t) {
   }
   const v = (tasten.has("shift") ? 120 : 76) * dt;
   bewegt = false;
+  const altX = px, altY = py;
   if (dx || dy) { if (dx && dy) dy = 0; schiebe(dx, dy, v); bewegt = true; dir = dx < 0 ? "l" : dx > 0 ? "r" : dy < 0 ? "u" : "d"; }
   else if (pfad && !pause) {
     const [wx, wy] = pfad[0], ex = wx - px, ey = wy - py, l = Math.hypot(ex, ey), st = Math.min(l, 100 * dt);
@@ -348,6 +350,7 @@ function schritt(t) {
     if (ziel && Math.hypot(ziel.x - px, ziel.y - py) < 24) { const n = ziel; pfad = null; ziel = null; sprich(n); }
     else if (pfad && !pfad.length) { pfad = null; if (ziel) { const n = ziel; ziel = null; sprich(n); } }
   }
+  if (bewegt) { const zz = zoneAn(px, py); if (zz >= 0 && !levelOffen(zz)) { px = altX; py = altY; pfad = null; ziel = null; if (performance.now() - gestossen > 2500) { gestossen = performance.now(); toast(`Level ${zz} ist für dich noch verschlossen.`); } } }
   if (bewegt) lauf += dt * 8;
   PASS.forEach(p => {
     p.pos = (p.pos + p.v * dt) % p.z.ring.length;
@@ -702,7 +705,8 @@ function quiz(ei, zsFehler) {
   if (e.id !== "start" && !e.ende.ereignis.startsWith("offen")) fr.push({ q:`Womit endet die Epoche „${e.kurz}“?`, a:[e.ende.ereignis, ...andere(ei, "ende", 2)], e:e.ende.grund });
   fragenRunde(fr, "Prüfung: " + e.kurz, e.farbe, 80, (richtig, ok) => {
     const neu = ok && !S.stamps[e.id];
-    if (neu) { S.stamps[e.id] = 1; S.xp += 50; aktualisiere(); }
+    const proz0 = Math.round(richtig / fr.length * 100); if (!S.ergebnis[e.id] || S.ergebnis[e.id].proz < proz0) S.ergebnis[e.id] = { proz:proz0, datum:new Date().toLocaleDateString("de-DE") };
+    if (neu) { S.stamps[e.id] = 1; S.xp += 50; } aktualisiere();
     if (ok) melodie([523, 659, 784, 1047]);
     const proz = Math.round(richtig / fr.length * 100);
     let h = `<div class="kasten ergebnis" aria-live="polite"><h3>${richtig} von ${fr.length} Fragen beim ersten Versuch richtig = ${proz} %</h3>Zeitstrahl: ${zsFehler} Fehlversuch${zsFehler === 1 ? "" : "e"}.</div>`;
@@ -795,16 +799,19 @@ function zeitpass() {
     `<div class="sprecher"><canvas data-fig="spieler" width="20" height="26"></canvas><div><b>${esc(S.name || "Zeitreisende Person")}</b>Wissenskarten: ${Object.keys(S.done).length} von ${totalSt} · XP: ${S.xp}</div></div>
     ${S.finale ? `<div class="kasten ergebnis"><b>Du hast die Zeitreise geschafft!</b> <button class="knopf" id="urk" style="margin-left:8px">Urkunde zeigen</button></div>` : ""}
     <div class="paesse">${E.map((e, i) => `<button class="pass ${S.stamps[e.id] ? "hat" : ""}" style="--epo:${e.farbe}" data-z="${i}" ${levelOffen(i) ? "" : "disabled"}><div class="rund">${S.stamps[e.id] ? "✓" : levelOffen(i) ? i : "🔒"}</div>Level ${i}<br>${esc(e.kurz)}</button>`).join("")}</div>
-    <div class="reihe" style="margin-top:24px"><button class="knopf voll" id="neu">Figur &amp; Name ändern</button><button class="knopf" id="reset">Fortschritt zurücksetzen</button></div><p id="resetfrage"></p>`);
+    <div class="reihe" style="margin-top:24px"><button class="knopf voll" id="sichern">Spielstand sichern / laden</button><button class="knopf" id="ln">Lernnachweis</button><button class="knopf" id="neu">Figur &amp; Name ändern</button><button class="knopf" id="reset">Fortschritt zurücksetzen (Lehrkraft)</button></div><p id="resetfrage"></p>`);
   inhalt.querySelectorAll(".pass").forEach(b => b.onclick = () => { schliesse(); reise(+b.dataset.z); });
   $("#neu").onclick = () => { schliesse(); startDialog(false); };
   const u = $("#urk"); if (u) u.onclick = urkunde;
-  $("#reset").onclick = () => {
+  $("#sichern").onclick = spielstandPanel; $("#ln").onclick = () => lernnachweis(S, false);
+  $("#reset").onclick = () => mitPin(() => { zeitpass(); resetFrage(); });
+  const resetFrage = () => {
     $("#resetfrage").innerHTML = `<b>Wirklich alles löschen?</b> <button class="knopf" id="resetja" style="color:var(--lo-rot)">Ja, löschen</button>`;
-    $("#resetja").onclick = () => { Object.assign(S, { xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, finale:false }); aktualisiere(); reise(0); zeitpass(); };
+    $("#resetja").onclick = () => { Object.assign(S, { xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, finale:false, offen:{}, fokus:null, stundeOk:{}, ergebnis:{}, notizen:{}, urteile:{}, aufg:{}, funde:{}, spiele:{} }); aktualisiere(); reise(0); zeitpass(); };
   };
 }
 $("#b-pass").onclick = zeitpass;
+$("#b-stand").onclick = () => spielstandPanel();
 
 function steuerungHTML() {
   return `<div class="steuer">
@@ -833,12 +840,16 @@ function lehrkraefte() {
   const basis = location.href.split("#")[0];
   zeigePanel("Für Lehrkräfte", "Unterricht planen, Stunden ergänzen", "#17212e", `
     <div class="kasten merke"><h3>Stunden-Baukasten</h3>Neue Unterrichtsstunde zusammenstellen: Lernziel, Personen, Texte, Merksätze und Quizfragen eintragen, sofort im Spiel testen und als Datei übernehmen – ohne Programmieren.<div class="reihe"><button class="knopf voll" id="bk">Baukasten öffnen</button></div></div>
+    <div class="kasten"><h3>Lernstand einer Schülerin / eines Schülers ansehen</h3>Lassen Sie sich den Spielstand-Code geben (Zeitpass → „Spielstand sichern“) und fügen Sie ihn hier ein. Es wird nur angezeigt, nichts verändert.
+      <textarea id="lk-code" rows="3" placeholder="Spielstand-Code" style="width:100%;font:13px/1.4 monospace;padding:8px;margin-top:8px;border:0;box-shadow:0 0 0 2px var(--lo-blau)"></textarea><p id="lk-fehler" class="rueck falsch"></p><div class="reihe"><button class="knopf voll" id="lk-zeig">Lernstand anzeigen</button></div></div>
     <h3>Stunden-Links für den Unterricht</h3>
     <p>Teilen Sie den Link einer Stunde (z. B. im Kursraum oder als QR-Code). Die Schülerinnen und Schüler landen direkt in diesem Level, sehen das Lernziel und genau die Aufgaben dieser Stunde. Das Level wird dafür auf ihrem Gerät freigeschaltet.</p>
     <div style="overflow-x:auto"><table><thead><tr><th>Level</th><th>Stunde</th><th>Link</th></tr></thead><tbody>
     ${E.map((e, i) => e.stunden.map((st, k) => `<tr><td>${k ? "" : `${i} ${esc(e.kurz)}`}</td><td>${st.nr}. ${esc(st.titel)}${st.entwurf ? ' <span class="tag">Entwurf</span>' : ""}<br><small>${esc(st.ziel || "")}</small><br><small>${st.stationen.length} Station${st.stationen.length === 1 ? "" : "en"}</small></td><td style="white-space:nowrap"><button class="knopf" data-link="${e.id}-${st.nr}" style="min-height:36px;padding:0 10px">Link kopieren</button> <button class="knopf" data-test="${e.id}-${st.nr}" style="min-height:36px;padding:0 10px">Testen</button></td></tr>`).join("")).join("")}
     </tbody></table></div><p id="link-info" class="rueck ok" aria-live="polite"></p>
     <div class="kasten"><h3>Alle Level freischalten</h3>Normalerweise öffnet sich ein Level erst, wenn das vorige geschafft ist. Zum Vorführen können Sie alle Level freischalten (nur auf diesem Gerät).<div class="reihe"><button class="knopf ${S.frei ? "" : "voll"}" id="frei">${S.frei ? "Sperren wieder aktivieren" : "Alle Level freischalten"}</button></div></div>
+    <div class="kasten"><h3>PIN ändern</h3>Neuen PIN eingeben – Sie erhalten eine Zeile für die Datei <b>inhalte/einstellungen.js</b>.<input id="neupin" type="password" inputmode="numeric" autocomplete="off" style="width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:0;box-shadow:0 0 0 2px var(--lo-blau);margin:8px 0"><div class="reihe"><button class="knopf" id="pinneu">Zeile erzeugen</button></div><pre id="pinzeile" hidden></pre></div>
+    <div class="kasten"><h3>Abmelden</h3>Den Lehrkräfte-Bereich wieder sperren (z. B. bevor Schüler das Gerät nutzen).<div class="reihe"><button class="knopf" id="abmelden">Abmelden</button></div></div>
     <h3>So sind die Inhalte aufgebaut</h3>
     <p>Level (Epoche) → Stunden (mit Lernziel) → Stationen (Person, Text, „Genauer hingeschaut“, Merksatz = Wissenskarte, Quizfrage). Alle Inhalte liegen im Ordner <b>inhalte/</b>: eine Datei pro Epoche, zusätzliche Stunden als eigene Dateien in <b>inhalte/stunden/</b>. Welche Dateien geladen werden, steht in <b>inhalte/liste.js</b>. Pro Level ist Platz für bis zu 34 Stationen.</p>
     <h3>Bezug zum Bildungsplan (Sek I Geschichte BW 2016)</h3>
@@ -846,11 +857,74 @@ function lehrkraefte() {
     ${LADEFEHLER.length ? `<div class="kasten" style="border-left:8px solid var(--lo-rot)"><h3>Ladefehler</h3>${LADEFEHLER.map(esc).join("<br>")}</div>` : ""}
     <p style="margin-top:12px;font-size:14px">Der Fortschritt bleibt nur im Browser des jeweiligen Geräts, es werden keine Daten verschickt.</p>`);
   $("#bk").onclick = () => baukasten();
+  $("#lk-zeig").onclick = () => { try { lernnachweis(ausCode($("#lk-code").value), true); } catch (e) { $("#lk-fehler").textContent = "Dieser Code ist ungültig."; } };
+  $("#pinneu").onclick = () => { const p = $("#neupin").value.trim(); if (p.length < 4) { toast("Der PIN braucht mindestens 4 Zeichen."); return; } const z = $("#pinzeile"); z.hidden = false; z.textContent = `  pin: "${pinHash(p)}",`; };
+  $("#abmelden").onclick = () => { try { sessionStorage.removeItem("hm-lk"); } catch (e) {} schliesse(); toast("Lehrkräfte-Bereich gesperrt."); };
   inhalt.querySelectorAll("[data-link]").forEach(b => b.onclick = async () => { const url = basis + "#" + b.dataset.link; try { await navigator.clipboard.writeText(url); $("#link-info").textContent = "Kopiert: " + url; } catch (e) { $("#link-info").textContent = "Link: " + url; } });
   inhalt.querySelectorAll("[data-test]").forEach(b => b.onclick = () => { schliesse(); location.hash = b.dataset.test; });
   $("#frei").onclick = () => { S.frei = !S.frei; aktualisiere(); lehrkraefte(); toast(S.frei ? "Alle Level sind freigeschaltet." : "Sperren sind wieder aktiv."); };
 }
-$("#b-lk").onclick = lehrkraefte;
+$("#b-lk").onclick = () => mitPin(lehrkraefte);
+
+/* ---------- Lehrkraft-PIN ---------- */
+const pinHash = p => { let h = 2166136261; for (const ch of "hm|" + p) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+const PIN = (HM.einstellungen && HM.einstellungen.pin) || pinHash("2026");
+const lkFrei = () => { try { return sessionStorage.getItem("hm-lk") === PIN; } catch (e) { return false; } };
+function mitPin(fn) {
+  if (lkFrei()) return fn();
+  zeigePanel("Bereich für Lehrkräfte", "PIN erforderlich", "#17212e", `<p>Dieser Bereich ist für Lehrkräfte geschützt.</p>
+    <label for="pin"><b>Lehrkraft-PIN</b></label><input id="pin" type="password" inputmode="numeric" autocomplete="off" style="width:100%;font:inherit;font-size:18px;min-height:48px;padding:6px 10px;border:0;box-shadow:0 0 0 3px var(--lo-blau);margin:8px 0">
+    <p id="pinfehler" class="rueck falsch" aria-live="polite"></p><div class="reihe"><button class="knopf voll" id="pinok">Öffnen</button><button class="knopf" id="zu2">Abbrechen</button></div>`);
+  const ok = () => { if (pinHash($("#pin").value.trim()) === PIN) { try { sessionStorage.setItem("hm-lk", PIN); } catch (e) {} fn(); } else { $("#pinfehler").textContent = "Der PIN stimmt nicht."; ton(160, .15, "sawtooth"); } };
+  $("#pinok").onclick = ok; $("#pin").onkeydown = ev => { if (ev.key === "Enter") ok(); }; $("#zu2").onclick = schliesse; setTimeout(() => $("#pin").focus(), 50);
+}
+
+/* ---------- Spielstand-Code und Lernnachweis ---------- */
+function spielstandCode(st = S) {
+  const d = {}; E.forEach((e, i) => { const l = e.stationen.map((s, k) => st.done[e.id + ":" + s.t] ? k : -1).filter(k => k >= 0); if (l.length) d[e.id] = l; });
+  const o = { v:1, n:st.name, a:[st.hut, st.haar, st.haut, st.farbe], x:st.xp, nv:st.niveau, d, s:Object.keys(st.stamps), c:Object.keys(st.chronik), g:Object.keys(st.gesehen), t:Object.keys(st.tore), o:Object.keys(st.offen || {}), k:Object.keys(st.stundeOk || {}), f:st.finale ? 1 : 0, fu:Object.keys(st.funde || {}), sp:st.spiele || {}, e:st.ergebnis || {}, no:st.notizen || {}, u:st.urteile || {}, au:Object.keys(st.aufg || {}) };
+  return "HM1." + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function ausCode(code) {
+  const roh = String(code).trim().replace(/^HM1\./, "").replace(/-/g, "+").replace(/_/g, "/");
+  const o = JSON.parse(decodeURIComponent(escape(atob(roh + "===".slice((roh.length + 3) % 4)))));
+  const st = { name:o.n || "", hut:o.a[0] || 0, haar:o.a[1] || 0, haut:o.a[2] || 0, farbe:o.a[3] || 0, xp:o.x || 0, niveau:o.nv || "M", done:{}, stamps:{}, chronik:{}, gesehen:{}, tore:{}, offen:{}, stundeOk:{}, finale:!!o.f, funde:{}, spiele:o.sp || {}, ergebnis:o.e || {}, notizen:o.no || {}, urteile:o.u || {}, aufg:{} };
+  Object.entries(o.d || {}).forEach(([id, l]) => { const e = E.find(x => x.id === id); if (e) l.forEach(k => { if (e.stationen[k]) st.done[id + ":" + e.stationen[k].t] = 1; }); });
+  const set = (feld, l) => (l || []).forEach(k => st[feld][k] = 1);
+  set("stamps", o.s); set("chronik", o.c); set("gesehen", o.g); set("tore", o.t); set("offen", o.o); set("stundeOk", o.k); set("funde", o.fu); set("aufg", o.au);
+  return st;
+}
+function spielstandPanel() {
+  const code = spielstandCode();
+  zeigePanel("Spielstand sichern & laden", "Weiterspielen auf einem anderen Gerät", "#1d5bd8", `
+    <div class="kasten merke"><h3>Dein Spielstand-Code</h3>Kopiere den Code und bewahre ihn auf (z. B. in einer Notiz oder per Mail an dich). Auf einem anderen Gerät fügst du ihn unten ein – dann geht es genau hier weiter. Der Code enthält auch deine Notizen.</div>
+    <textarea id="mein-code" rows="5" readonly style="width:100%;font:13px/1.4 monospace;padding:8px;border:0;box-shadow:0 0 0 2px var(--lo-tinte)">${esc(code)}</textarea>
+    <div class="reihe"><button class="knopf voll" id="cp">Code kopieren</button><button class="knopf" id="ln">Lernnachweis anzeigen</button></div>
+    <h3 style="margin-top:22px">Spielstand laden</h3>
+    <textarea id="fremd-code" rows="4" placeholder="Code hier einfügen" style="width:100%;font:13px/1.4 monospace;padding:8px;border:0;box-shadow:0 0 0 2px var(--lo-blau)"></textarea>
+    <p id="ladefehler" class="rueck falsch" aria-live="polite"></p><div class="reihe"><button class="knopf" id="laden">Spielstand laden</button></div>`);
+  $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(code); toast("Code kopiert."); } catch (e) { $("#mein-code").select(); toast("Bitte markierten Code kopieren."); } };
+  $("#ln").onclick = () => lernnachweis(S, false);
+  $("#laden").onclick = () => { try { const st = ausCode($("#fremd-code").value); Object.assign(S, st, { intro:true, pos2:null }); speichern(); location.reload(); } catch (e) { $("#ladefehler").textContent = "Dieser Code ist ungültig. Bitte vollständig einfügen."; } };
+}
+function lernnachweis(st, fremd) {
+  const d = new Date().toLocaleDateString("de-DE", { day:"numeric", month:"long", year:"numeric" });
+  const kart = (i) => E[i].stationen.filter(s => st.done[E[i].id + ":" + s.t]).length;
+  const zeilen = E.map((e, i) => {
+    const n = kart(i); if (!n && !st.chronik[e.id] && !st.stamps[e.id]) return "";
+    const stunden = e.stunden.map(x => `${x.nr}. ${esc(x.titel)} ${x.stationen.every(s => st.done[e.id + ":" + s.t]) ? "✓" : `(${x.stationen.filter(s => st.done[e.id + ":" + s.t]).length}/${x.stationen.length})`}`).join("<br>");
+    const notiz = e.stunden.map(x => st.notizen[e.id + "-" + x.nr] ? `<p style="margin:4px 0"><b>Notiz Stunde ${x.nr}:</b> ${esc(st.notizen[e.id + "-" + x.nr])}</p>` : "").join("") + (st.notizen["reflexion-" + e.id] ? `<p style="margin:4px 0"><b>Reflexion:</b> ${esc(st.notizen["reflexion-" + e.id])}</p>` : "");
+    const urt = Object.entries(st.urteile || {}).filter(([k]) => k.startsWith(e.id + ":")).map(([k, v]) => `<p style="margin:4px 0"><b>Urteil zu „${esc(k.split(":")[1])}“:</b> ${esc(v)}</p>`).join("");
+    const erg = st.ergebnis && st.ergebnis[e.id];
+    return `<tr><td>${i}</td><td><b>${esc(e.name)}</b><br><small>${stunden}</small>${notiz}${urt}</td><td>${n}/${e.stationen.length}</td><td>${st.stamps[e.id] ? "✓" : "–"}${erg ? `<br><small>${erg.proz} % (${esc(erg.datum)})</small>` : ""}</td></tr>`;
+  }).join("");
+  zeigePanel("Lernnachweis", (st.name || "ohne Namen") + " · " + d, "#1d5bd8", `
+    <div class="urkunde" style="text-align:left;margin:4px 0 16px"><h2 style="font-size:24px">Lernnachweis HistoryMap</h2><b>Name:</b> ${esc(st.name || "–")} · <b>Stand:</b> ${esc(d)}<br><b>Wissenskarten:</b> ${Object.keys(st.done).length} von ${totalSt} · <b>Level abgeschlossen:</b> ${Object.keys(st.stamps).length} von ${E.length} · <b>XP:</b> ${st.xp}${st.finale ? "<br><b>Finale bestanden ✓</b>" : ""}</div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Level</th><th>Epoche, Stunden, eigene Texte</th><th>Karten</th><th>Prüfung</th></tr></thead><tbody>${zeilen || '<tr><td colspan="4">Noch keine Einträge.</td></tr>'}</tbody></table></div>
+    <div class="reihe">${fremd ? "" : `<button class="knopf voll" id="druck">Drucken</button>`}<button class="knopf" id="zu2">${fremd ? "Zurück" : "Schließen"}</button></div>`);
+  const dr = $("#druck"); if (dr) dr.onclick = () => { try { window.print(); } catch (e) {} };
+  $("#zu2").onclick = fremd ? lehrkraefte : schliesse;
+}
 
 /* ---------- Stunden-Baukasten ---------- */
 const ENTW = "hm-entwuerfe";
