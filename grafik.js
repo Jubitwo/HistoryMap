@@ -23,47 +23,58 @@ const WELT = {
   all:        { boden:["#12143a","#0d0f2e","#1b1e4d"], weg:"stern", haus:"sternwarte", dichte:.25, deko:"sterne",
                 props:[["planet",2],["stern",4],["asteroid",2],["komet",1]], unten:{ boden:["#3d3a2c","#34311f","#4a4634"], props:[["vulkan",1],["farn",4],["dino",1],["fels",2]] }, chronist:"astronomin", passanten:[] },
   savanne:    { boden:["#c9b25a","#b49a45","#dccb7a"], weg:"erde", haus:"grabung", dichte:.18, deko:"gras",
-                props:[["akazie",3],["fels",2],["termiten",1],["grasbusch",4],["antilope",1]], chronist:"forscherin", passanten:["urmensch"] },
+                props:[["steine",2],["akazie",3],["fels",2],["termiten",1],["grasbusch",4],["antilope",1]], chronist:"forscherin", passanten:["urmensch"] },
   eiszeit:    { boden:["#e8eef5","#d6dfea","#ffffff"], weg:"schnee", haus:"zelt", dichte:.2, deko:"schnee",
-                props:[["tanne",3],["fels_s",2],["mammut",1],["feuer",1],["rentier",1],["schneehaufen",2]], chronist:"fell_frau", passanten:["fell","fell_frau"] },
+                props:[["steine",1],["holzstapel",1],["tanne",3],["fels_s",2],["mammut",1],["feuer",1],["rentier",1],["schneehaufen",2]], chronist:"fell_frau", passanten:["fell","fell_frau"] },
   dorf:       { boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", haus:"langhaus", dichte:.24, deko:"blumen",
-                props:[["laubbaum",3],["acker",5],["schaf",2],["rind",1],["zaun",1],["busch",2]], chronist:"bauer_neo", passanten:["bauer_neo","bauer_neo"] },
+                props:[["wiesenblumen",2],["holzstapel",1],["steine",1],["laubbaum",3],["acker",5],["schaf",2],["rind",1],["zaun",1],["busch",2]], chronist:"bauer_neo", passanten:["bauer_neo","bauer_neo"] },
   wald:       { boden:["#4e7a3a","#426b31","#5c8a46"], weg:"erde", haus:"rundhaus", dichte:.32, deko:"gras",
-                props:[["eiche",4],["tanne",2],["grabhuegel",1],["palisade",1],["feuer",1],["busch",2]], chronist:"kelte", passanten:["kelte","schmied"] },
+                props:[["pilze",2],["baumstumpf",2],["holzstapel",1],["eiche",4],["tanne",2],["grabhuegel",1],["palisade",1],["feuer",1],["busch",2]], chronist:"kelte", passanten:["kelte","schmied"] },
   wueste:     { boden:["#e6c98a","#d9b874","#f0d9a0"], weg:"sand", haus:"lehmhaus", dichte:.14, deko:"kiesel",
                 props:[["palme",2],["obelisk",1],["minipyramide",1],["esel",1],["fels",1],["duene",2]], ufer:[["papyrus",3],["palme",2]], chronist:"schreiber", passanten:["bauer_eg","arbeiter_eg"] },
   aegaeis:    { boden:["#c8c07a","#b5ad68","#d6cf90"], weg:"kies", haus:"griechhaus", dichte:.2, deko:"kiesel",
-                props:[["olive",4],["zypresse",2],["saeule",1],["amphore",1],["fels",2],["ziege",1]], chronist:"philosoph", passanten:["grieche","hoplit"] },
+                props:[["steine",2],["wiesenblumen",1],["olive",4],["zypresse",2],["saeule",1],["amphore",1],["fels",2],["ziege",1]], chronist:"philosoph", passanten:["grieche","hoplit"] },
   rom:        { boden:["#8ab05a","#7a9e4c","#9cc06a"], weg:"roemerstrasse", haus:"villa", dichte:.2, deko:"blumen",
-                props:[["pinie",3],["zypresse",2],["meilenstein",1],["statue",1],["saeule",1],["weinrebe",2]], chronist:"senator", passanten:["roemer","legionaer"] },
+                props:[["wiesenblumen",1],["steine",1],["pinie",3],["zypresse",2],["meilenstein",1],["statue",1],["saeule",1],["weinrebe",2]], chronist:"senator", passanten:["roemer","legionaer"] },
   mittelalter:{ boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", haus:"fachwerk", dichte:.24, deko:"blumen",
-                props:[["laubbaum",3],["acker",3],["brunnen",1],["marktstand",1],["schaf",1],["busch",2],["zaun",1]], chronist:"moench", passanten:["bauer_ma","buerger_ma"] },
+                props:[["wiesenblumen",2],["holzstapel",1],["baumstumpf",1],["laubbaum",3],["acker",3],["brunnen",1],["marktstand",1],["schaf",1],["busch",2],["zaun",1]], chronist:"moench", passanten:["bauer_ma","buerger_ma"] },
   barock:     { boden:["#6aa04a","#5c8e40","#7ab45a"], weg:"kies", haus:"stadthaus", dichte:.22, deko:"blumen",
-                props:[["hecke",4],["springbrunnen",1],["statue",1],["laubbaum",2],["blumenbeet",2]], chronist:"gelehrter", passanten:["adlige","student16"] },
+                props:[["wiesenblumen",2],["hecke",4],["springbrunnen",1],["statue",1],["laubbaum",2],["blumenbeet",2]], chronist:"gelehrter", passanten:["adlige","student16"] },
   stadt19:    { boden:["#8aa86a","#7a9a5c","#9ab87a"], weg:"pflaster", haus:"pariser", dichte:.2, deko:"gras",
-                props:[["laubbaum",3],["laterne",2],["barrikade",1],["fahne_fr",1],["bank",1],["blumenbeet",1]], chronist:"student19", passanten:["revolutionaer","bauer_fr"] },
+                props:[["wiesenblumen",1],["laubbaum",3],["laterne",2],["barrikade",1],["fahne_fr",1],["bank",1],["blumenbeet",1]], chronist:"student19", passanten:["revolutionaer","bauer_fr"] },
   industrie:  { boden:["#7a7a6a","#6a6a5c","#8a8a78"], weg:"pflaster", haus:"backstein", dichte:.2, deko:"kiesel",
                 props:[["schlot",2],["kohle",2],["fass",2],["busch",1],["laterne",1],["lore",1]], chronist:"arbeiterin", passanten:["arbeiter","ingenieur"] },
   weimar:     { boden:["#7a9a5a","#6a8a4c","#8aaa6a"], weg:"asphalt", haus:"wohnhaus20", dichte:.2, deko:"gras",
-                props:[["laterne",3],["litfass",2],["auto20",2],["laubbaum",2],["bank",1]], chronist:"frau20", passanten:["mann20","zeitungsjunge"] },
+                props:[["wiesenblumen",1],["laterne",3],["litfass",2],["auto20",2],["laubbaum",2],["bank",1]], chronist:"frau20", passanten:["mann20","zeitungsjunge"] },
   gedenken:   { boden:["#6a6a60","#5c5c52","#76766a"], weg:"pflaster", haus:"ruine", dichte:.18, deko:"kiesel",
-                props:[["truemmer",3],["kahlbaum",2],["gedenkstein",2],["kerze",2]], chronist:"guide", passanten:["zeitzeugin"] },
+                props:[["steine",2],["baumstumpf",1],["truemmer",3],["kahlbaum",2],["gedenkstein",2],["kerze",2]], chronist:"guide", passanten:["zeitzeugin"] },
   teilung:    { boden:["#7a9a5a","#6a8a4c","#8aaa6a"], weg:"asphalt", haus:"altbau", dichte:.18, deko:"gras",
                 props:[["laterne",2],["kaefer",1],["laubbaum",2],["bank",1]], ost:{ boden:["#8a8a72","#7a7a64","#96967e"], props:[["laterne",2],["trabi",2],["kahlbaum",1],["wachturm",1]] }, chronist:"reporter", passanten:["truemmerfrau","ddr_jugend"] },
   modern:     { boden:["#6ab04a","#5aa040","#7ac05a"], weg:"asphalt", haus:"glas", dichte:.2, deko:"blumen",
-                props:[["windrad",1],["solar",2],["laubbaum",3],["fahrrad",2],["eu_fahne",1],["bank",1]], chronist:"eu", passanten:["schuelerin","informatikerin"] }
+                props:[["wiesenblumen",2],["windrad",1],["solar",2],["laubbaum",3],["fahrrad",2],["eu_fahne",1],["bank",1]], chronist:"eu", passanten:["schuelerin","informatikerin"] }
 };
 
-function boden(c, x, y, b, deko, rnd) {
-  R(c, x, y, T, T, b[0]);
-  for (let i = 0; i < 4; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .5 ? b[1] : b[2]);
+const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => { const A = hx(a), B = hx(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; };
+const hash = (x, y) => { let h = x * 374761393 + y * 668265263; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) >>> 0) / 4294967295; };
+const glatt = t => t * t * (3 - 2 * t);
+function rauschen(x, y, s) { const gx = Math.floor(x / s), gy = Math.floor(y / s), fx = glatt(x / s - gx), fy = glatt(y / s - gy);
+  const a = hash(gx, gy), b = hash(gx + 1, gy), c = hash(gx, gy + 1), d = hash(gx + 1, gy + 1);
+  return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+function boden(c, x, y, b, deko, rnd, wx, wy) {
+  // großflächige, weiche Farbflächen (4x4 Pixel-Blöcke)
+  for (let yy = 0; yy < T; yy += 4) for (let xx = 0; xx < T; xx += 4) {
+    const n = rauschen((wx || 0) + xx, (wy || 0) + yy, 56);
+    R(c, x + xx, y + yy, 4, 4, n < .38 ? b[1] : n > .66 ? b[2] : b[0]);
+  }
+  for (let i = 0; i < 8; i++) R(c, x + (rnd() * 16 | 0), y + (rnd() * 16 | 0), 1, 1, rnd() < .5 ? b[1] : b[2]);
   const r = rnd();
-  if (deko === "gras" && r < .25) { const gx = x + 2 + (rnd() * 11 | 0), gy = y + 4 + (rnd() * 9 | 0); R(c, gx, gy, 1, 3, b[1]); R(c, gx + 2, gy + 1, 1, 2, b[1]); R(c, gx - 2, gy + 1, 1, 2, b[1]); }
-  if (deko === "blumen" && r < .12) { const gx = x + 3 + (rnd() * 10 | 0), gy = y + 3 + (rnd() * 10 | 0); R(c, gx, gy, 2, 2, ["#f2e14a","#e86a8a","#ffffff","#8ab0ff"][rnd() * 4 | 0]); }
-  if (deko === "kiesel" && r < .2) R(c, x + (rnd() * 13 | 0), y + (rnd() * 13 | 0), 2, 1, "#9a8f7a");
-  if (deko === "schnee" && r < .15) R(c, x + (rnd() * 14 | 0), y + (rnd() * 14 | 0), 1, 1, "#9fb3cc");
-  if (deko === "sterne" && r < .35) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .3 ? "#ffe27a" : "#ffffff");
-  if (deko === "holz") { R(c, x, y + 7, T, 1, b[1]); R(c, x + (y / 16 % 2 ? 4 : 11), y, 1, 7, b[1]); R(c, x + (y / 16 % 2 ? 9 : 2), y + 8, 1, 8, b[1]); }
+  if ((deko === "gras" || deko === "blumen") && r < .45) for (let k = 0; k < 2; k++) { const gx = x + 2 + (rnd() * 11 | 0), gy = y + 4 + (rnd() * 9 | 0); R(c, gx, gy, 1, 3, b[1]); R(c, gx + 2, gy + 1, 1, 2, b[1]); R(c, gx - 2, gy + 1, 1, 2, b[1]); R(c, gx, gy, 1, 1, b[2]); }
+  if (deko === "blumen" && r < .16) { const gx = x + 3 + (rnd() * 10 | 0), gy = y + 3 + (rnd() * 10 | 0), f = ["#f2e14a","#e86a8a","#ffffff","#8ab0ff","#c070e0"][rnd() * 5 | 0]; R(c, gx, gy, 2, 2, f); R(c, gx + 2, gy + 1, 1, 1, f); R(c, gx, gy + 2, 1, 2, b[1]); }
+  if (deko === "kiesel" && r < .35) { const gx = x + (rnd() * 13 | 0), gy = y + (rnd() * 13 | 0); R(c, gx, gy, 2, 1, "#9a8f7a"); R(c, gx, gy + 1, 2, 1, "#6e6556"); }
+  if (deko === "schnee" && r < .25) { R(c, x + (rnd() * 14 | 0), y + (rnd() * 14 | 0), 1, 1, "#9fb3cc"); R(c, x + (rnd() * 14 | 0), y + (rnd() * 14 | 0), 1, 1, "#ffffff"); }
+  if (deko === "sterne" && r < .45) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .3 ? "#ffe27a" : "#ffffff");
+  if (deko === "holz") { R(c, x, y + 7, T, 1, b[1]); R(c, x, y + 15, T, 1, b[1]); R(c, x + ((y >> 4) % 2 ? 4 : 11), y, 1, 7, b[1]); R(c, x + ((y >> 4) % 2 ? 9 : 2), y + 8, 1, 7, b[1]); if (r < .3) R(c, x + 6, y + 3, 2, 1, b[2]); }
 }
 
 const WEG = {
@@ -71,25 +82,39 @@ const WEG = {
   kies:   ["#d8d2c0","#c4bda8","#e8e2d2"], pflaster: ["#8a8a8a","#6e6e6e","#a0a0a0"], roemerstrasse: ["#7a7a82","#5c5c64","#8e8e96"],
   asphalt:["#4a4a50","#3a3a40","#5a5a60"], stern: ["#5a3fa8","#46308a","#7a5fd0"], teppich: ["#a03a3a","#802a2a","#e0b040"]
 };
-function weg(c, x, y, art, nb, rnd) { // nb: [oben, rechts, unten, links] begehbar?
+function weg(c, x, y, art, nb, rnd, b) { // nb: [oben, rechts, unten, links] begehbar?
   const w = WEG[art] || WEG.erde;
   R(c, x, y, T, T, w[0]);
   if (art === "pflaster" || art === "roemerstrasse") {
     const s = art === "pflaster" ? 4 : 8;
-    for (let yy = 0; yy < T; yy += s) for (let xx = (yy / s % 2) * (s / 2); xx < T; xx += s) { R(c, x + xx, y + yy, s - 1, s - 1, w[2]); R(c, x + xx, y + yy + s - 2, s - 1, 1, w[1]); }
+    for (let yy = 0; yy < T; yy += s) for (let xx = ((yy / s) % 2) * (s / 2) - (s / 2); xx < T; xx += s) {
+      const v = rnd(); R(c, x + Math.max(0, xx), y + yy, Math.min(s - 1, T - Math.max(0, xx)), s - 1, v < .3 ? w[0] : w[2]);
+      R(c, x + Math.max(0, xx), y + yy + s - 2, Math.min(s - 1, T - Math.max(0, xx)), 1, w[1]); }
   } else if (art === "asphalt") {
-    for (let i = 0; i < 3; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, w[2]);
+    for (let i = 0; i < 6; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .5 ? w[2] : w[1]);
   } else if (art === "stern") {
-    for (let i = 0; i < 3; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .5 ? "#c9b8ff" : "#ffffff");
+    for (let i = 0; i < 4; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), 1, 1, rnd() < .5 ? "#c9b8ff" : "#ffffff");
   } else if (art === "teppich") {
-    R(c, x, y, T, T, w[0]); for (let i = 2; i < T; i += 6) R(c, x + i, y + i % 12, 2, 2, w[1]);
+    for (let i = 2; i < T; i += 6) R(c, x + i, y + i % 12, 2, 2, w[1]);
   } else {
-    for (let i = 0; i < 5; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), rnd() < .5 ? 2 : 1, 1, rnd() < .5 ? w[1] : w[2]);
+    for (let i = 0; i < 9; i++) R(c, x + (rnd() * 15 | 0), y + (rnd() * 15 | 0), rnd() < .5 ? 2 : 1, 1, rnd() < .5 ? w[1] : w[2]);
+    if (rnd() < .25) { R(c, x + (rnd() * 12 | 0), y + (rnd() * 13 | 0), 2, 2, "#8a8580"); }
   }
   const k = art === "teppich" ? w[2] : w[1];
   if (!nb[0]) R(c, x, y, T, 1, k); if (!nb[2]) R(c, x, y + T - 1, T, 1, k);
   if (!nb[3]) R(c, x, y, 1, T, k); if (!nb[1]) R(c, x + T - 1, y, 1, T, k);
-  if (art === "asphalt") { if (!nb[0]) R(c, x, y, T, 2, "#a8a8a8"); if (!nb[2]) R(c, x, y + T - 2, T, 2, "#a8a8a8"); if (!nb[3]) R(c, x, y, 2, T, "#a8a8a8"); if (!nb[1]) R(c, x + T - 2, y, 2, T, "#a8a8a8"); }
+  if (art === "asphalt") { const bo = "#b0b0b0", bd = "#8a8a8a"; if (!nb[0]) { R(c, x, y, T, 2, bo); R(c, x, y + 2, T, 1, bd); } if (!nb[2]) { R(c, x, y + T - 3, T, 1, bd); R(c, x, y + T - 2, T, 2, bo); } if (!nb[3]) { R(c, x, y, 2, T, bo); R(c, x + 2, y, 1, T, bd); } if (!nb[1]) { R(c, x + T - 3, y, 1, T, bd); R(c, x + T - 2, y, 2, T, bo); } }
+  else if (b && art !== "teppich" && art !== "stern" && art !== "pflaster" && art !== "roemerstrasse") {
+    // ausgefranste Ränder: Bodenfarbe greift in den Weg
+    for (let i = 0; i < T; i++) {
+      if (!nb[0] && rnd() < .45) R(c, x + i, y, 1, 1 + (rnd() * 2 | 0), b[0]);
+      if (!nb[2] && rnd() < .45) R(c, x + i, y + T - 1 - (rnd() * 2 | 0), 1, 2, b[0]);
+      if (!nb[3] && rnd() < .45) R(c, x, y + i, 1 + (rnd() * 2 | 0), 1, b[0]);
+      if (!nb[1] && rnd() < .45) R(c, x + T - 1 - (rnd() * 2 | 0), y + i, 2, 1, b[0]);
+    }
+  } else if (art === "pflaster" || art === "roemerstrasse") {
+    if (!nb[0]) R(c, x, y, T, 2, "#5a5a5a"); if (!nb[2]) R(c, x, y + T - 2, T, 2, "#5a5a5a"); if (!nb[3]) R(c, x, y, 2, T, "#5a5a5a"); if (!nb[1]) R(c, x + T - 2, y, 2, T, "#5a5a5a");
+  }
 }
 function wasser(c, x, y, rnd) { R(c, x, y, T, T, "#2f7fb5"); for (let i = 0; i < 3; i++) R(c, x + (rnd() * 12 | 0), y + (rnd() * 15 | 0), 4, 1, "#4c9ad0"); }
 function bruecke(c, x, y) { R(c, x, y, T, T, "#8a5a2b"); for (let i = 0; i < T; i += 4) R(c, x, y + i, T, 1, "#6b4520"); R(c, x, y, 1, T, "#4a2f14"); R(c, x + T - 1, y, 1, T, "#4a2f14"); }
@@ -168,6 +193,11 @@ const P = {
   regal:[1,1,(c,x,y)=>{R(c,x+1,y+1,14,14,"#6b4520");for(let r=0;r<3;r++)for(let i=0;i<6;i++)R(c,x+2+i*2,y+2+r*4,2,3,["#c4322b","#2b4c9b","#16804c","#e0b400","#6a4c93"][(i+r)%5]);}],
   globus:[1,1,(c,x,y)=>{R(c,x+6,y+12,4,3,"#6b4520");ell(c,x+8,y+7,5,5,"#2f7fb5");R(c,x+5,y+5,3,3,"#5aa05a");R(c,x+9,y+8,2,2,"#5aa05a");}],
   standuhr:[1,1,(c,x,y)=>{R(c,x+4,y,8,16,"#6b4520");ell(c,x+8,y+4,3,3,"#f2efe0");R(c,x+8,y+2,1,2,"#000");R(c,x+7,y+10,2,4,"#e0b400");}],
+  wiesenblumen:[1,1,(c,x,y,r)=>{for(let i=0;i<7;i++){const fx=x+2+(r()*12|0),fy=y+5+(r()*9|0);R(c,fx,fy+2,1,3,"#3f7a2f");R(c,fx-1,fy,3,2,["#f2e14a","#e86a8a","#ffffff","#c070e0"][i%4]);R(c,fx,fy,1,1,"#e06d06");}}],
+  steine:[1,1,(c,x,y)=>{ell(c,x+5,y+11,3,2,"#8a8580");ell(c,x+11,y+12,2,2,"#a8a29c");ell(c,x+9,y+8,2,1,"#7a7570");}],
+  baumstumpf:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,5);R(c,x+4,y+8,8,6,"#6b4520");ell(c,x+8,y+8,4,2,"#c8a070");ell(c,x+8,y+8,2,1,"#a07a4a");R(c,x+3,y+13,2,1,"#6b4520");R(c,x+11,y+13,2,1,"#6b4520");}],
+  holzstapel:[1,1,(c,x,y)=>{for(let r=0;r<3;r++)for(let i=0;i<3-r;i++){ell(c,x+4+i*4+r*2,y+12-r*3,2,2,"#8a5a2b");R(c,x+4+i*4+r*2,y+12-r*3,1,1,"#c8a070");}}],
+  pilze:[1,1,(c,x,y)=>{for(const [a,b] of [[4,10],[9,12],[11,8]]){R(c,x+a+1,y+b,1,3,"#f2efe0");R(c,x+a-1,y+b-2,5,2,"#c4322b");R(c,x+a,y+b-2,1,1,"#fff");}}],
   tisch:[1,1,(c,x,y)=>{R(c,x+1,y+6,14,3,"#8a5a2b");R(c,x+2,y+9,1,6,"#6b4520");R(c,x+13,y+9,1,6,"#6b4520");R(c,x+4,y+4,4,2,"#f2efe0");R(c,x+10,y+3,2,3,"#2b4c9b");}]
 };
 
@@ -272,6 +302,10 @@ function figur(c, X, Y, k, dir, frame) {
   if (m.includes("k")) { r(4, 7, 8, 8, L.oben); r(4, 10, 8, 1, L.unten); r(5, 15, 2, 1, "#2a2a2a"); r(9, 15, 2, 1, "#2a2a2a"); }
   else if (seite) { r(6, 12, 3, 3 - a, L.unten); r(8, 12, 2, 3 - (1 - a), L.unten); r(6 - a, 15 - a, 3, 1, "#2a2a2a"); r(8 + a, 15 - (1 - a), 3, 1, "#2a2a2a"); r(5, 7, 6, 5, L.oben); }
   else { r(5, 12, 2, 3 - a, L.unten); r(9, 12, 2, 3 - (1 - a), L.unten); r(5, 15 - a, 2, 1, "#2a2a2a"); r(9, 15 - (1 - a), 2, 1, "#2a2a2a"); r(4, 7, 8, 5, L.oben); }
+  // Schattierung und Details
+  const dunkel = mix(L.oben.startsWith("#") ? L.oben : "#888888", "#000000", .28), hell2 = mix(L.oben.startsWith("#") ? L.oben : "#888888", "#ffffff", .25);
+  if (!m.includes("k")) { r(seite ? 5 : 4, 11, seite ? 6 : 8, 1, dunkel); if (!hinten && !seite) { r(7, 7, 2, 1, hell2); r(4, 10, 8, 1, mix(L.unten.startsWith("#") ? L.unten : "#555555", "#000000", .2)); } }
+  else { r(4, 14, 8, 1, dunkel); r(seite ? 5 : 4, 8, 1, 6, hell2); }
   // Arme
   if (seite) { r(7, 8 + a, 2, 4, L.oben); r(7, 12 + a, 2, 1, L.haut); }
   else { r(3, 7, 1, 4, L.oben); r(12, 7, 1, 4, L.oben); r(3, 11, 1, 1, L.haut); r(12, 11, 1, 1, L.haut); }
@@ -323,5 +357,22 @@ function hut(r, t, f, seite, hinten) {
   }
 }
 
-return { T, R, ell, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
+/* ---------- Pixel-Kontur und Figuren-Sprites ---------- */
+function kontur(cv, col) {
+  const c = cv.getContext("2d"), W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H), a = d.data;
+  const [cr, cg, cb] = hx(col || "#1a1424"), voll = i => a[i * 4 + 3] >= 128, raus = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (voll(i)) continue;
+    if ((x > 0 && voll(i - 1)) || (x < W - 1 && voll(i + 1)) || (y > 0 && voll(i - W)) || (y < H - 1 && voll(i + W))) raus.push(i); }
+  raus.forEach(i => { a[i * 4] = cr; a[i * 4 + 1] = cg; a[i * 4 + 2] = cb; a[i * 4 + 3] = 235; });
+  c.putImageData(d, 0, 0); return cv;
+}
+const SPR = new Map();
+function sprite(k, dir, frame) {
+  const L = look(k), key = L.haut + L.haar + L.oben + L.unten + L.hut + L.hf + L.m + dir + frame;
+  let s = SPR.get(key);
+  if (!s) { s = document.createElement("canvas"); s.width = 20; s.height = 26; figur(s.getContext("2d"), 2, 8, L, dir, frame); kontur(s); SPR.set(key, s); }
+  return s;
+}
+
+return { T, R, ell, kontur, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
 })();

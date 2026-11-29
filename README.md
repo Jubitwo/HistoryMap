@@ -4,13 +4,23 @@
 
 **Seite:** https://jubitwo.github.io/HistoryMap/ (nachdem GitHub Pages aktiviert wurde)
 
+## So wird gespielt und gelernt
+
+Jede Epoche ist ein **Level** (0 = Tutorial „Zeitwerkstatt“, 1–16 = Urknall bis Gegenwart).
+
+1. **Chronistin fragen** – Steckbrief: Warum beginnt und endet die Epoche?
+2. **Menschen besuchen** – Text lesen, Quizfrage lösen → **Wissenskarte**
+3. **Prüfung** – Zeitstrahl ordnen + Fragen (80 %), erst mit allen Karten möglich
+4. **Zeittor** – öffnet sich erst nach bestandener Prüfung
+
+Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg, „Weg zeigen“ läuft automatisch hin. Das **Wissensbuch** sammelt alle Kernaussagen. Nach dem letzten Level: **großes Finale** und **Urkunde**. Lehrkräfte können unter „Lehrkräfte“ alle Level freischalten.
+
 ## Steuerung
 
-- Laufen: Pfeiltasten oder W A S D (Umschalt = rennen), Steuerkreuz auf Tablets – oder ein Ziel antippen, der Avatar sucht sich den Weg
+- Computer: Pfeiltasten oder W A S D (Umschalt = rennen), E/Leertaste = sprechen, Klick auf Weg oder Person
+- Handy/Tablet: Steuerkreuz unten links, A-Knopf = sprechen, Tippen auf Weg oder Person, Menü ☰
+- Tasten: M = Karte, B = Wissensbuch, Q = Weg zeigen, H = Hilfe
 - Man kann nur auf Wegen, Straßen und Plätzen laufen
-- Sprechen: E, Leertaste oder Enter (Tablet: A) – oder Figur bzw. Gebäude antippen
-- Weltkarte und Schnellreise: Taste M, Knopf „Karte“ oder Zeitleiste unten
-- Schließen: Esc
 
 ## Aufbau
 
