@@ -114,6 +114,9 @@ details.kasten summary{cursor:pointer;min-height:32px}
 .schluessel b{font-size:22px}.schluessel.caesar span{min-width:26px}.schluessel.caesar b{font-size:15px;color:var(--lo-orange)}
 .geheim{font-size:28px;letter-spacing:4px;text-align:center;background:#17212e;color:#ffe27a;padding:14px;margin:10px 0;word-break:break-word}
 .uhr{font-size:22px;font-weight:800;color:var(--lo-orange);margin:6px 0}
+.flugkarte{position:fixed;left:0;top:0;width:160px;min-height:100px;z-index:60;pointer-events:none;background:#fffdf3;border-top:10px solid var(--epo);box-shadow:0 0 0 3px #17212e,6px 6px 0 rgba(0,0,0,.35);padding:10px;font-size:15px;line-height:1.3}
+.flugkarte small{display:block;color:var(--lo-orange);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.konfetti{position:fixed;inset:0;pointer-events:none;z-index:59;overflow:hidden}.konfetti i{position:absolute;top:0;width:9px;height:14px}
 .gedenk{background:#eef0f2;border-left:8px solid #5b6470}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .genauer{border-top:8px solid var(--epo,#6b7a90)}
@@ -222,6 +225,53 @@ textarea{resize:vertical}
 }
 @media(prefers-reduced-motion:reduce){#panel,#banner{transition:none}.wackel,.neu-karte,#d-weiter{animation:none}}
 @media print{body *{visibility:hidden}#panel,#panel *{visibility:visible}#panel{position:static;transform:none;box-shadow:none}#panel header,.reihe{display:none}html,body{overflow:visible;background:#fff}}
+
+/* ===== Spiel-Oberfläche (HUD) – Lernoptik-Farben im Pixel-Spielstil ===== */
+:root{--hud:#141c2b;--hud2:#1f2a40;--hudrand:0 0 0 2px #3c4c6c,0 0 0 5px #0b1018,6px 6px 0 5px rgba(0,0,0,.35)}
+#quest{background:linear-gradient(#1f2a40,#141c2b);color:#fff;box-shadow:var(--hudrand);border-top:4px solid var(--epo,#6b7a90)}
+#q-level{box-shadow:2px 2px 0 #0b1018;text-transform:uppercase;letter-spacing:.05em}
+#q-titel{color:#fff;text-shadow:2px 2px 0 #0b1018}
+#q-text{color:#e7ecf5}#q-text::before{color:#ffb35c}
+#q-fort{color:#aab6cc}
+#quest .balken,.xpbalken{background:#0b1018;box-shadow:0 0 0 2px #3c4c6c;height:12px}
+#quest .balken i,.xpbalken i{background:repeating-linear-gradient(-45deg,#f2a33a 0 6px,#e06d06 6px 12px);background-size:17px 17px;animation:fliess 1s linear infinite;box-shadow:0 0 8px rgba(242,163,58,.7)}
+@keyframes fliess{to{background-position:17px 0}}
+#quest .knopf:not(.voll),.hudknopf,#b-menue{background:#1f2a40;color:#fff;box-shadow:0 0 0 3px var(--lo-blau),4px 4px 0 3px #0b1018}
+#quest .knopf:not(.voll):hover,.hudknopf:hover,#b-menue:hover{background:#2b3a58}
+.knopf.voll{box-shadow:0 0 0 3px #7ea6ff,4px 4px 0 3px #0b1018}
+.hudknopf{display:flex;align-items:center;gap:6px}.hudknopf span{font-size:18px}
+#spielerkarte{display:flex;gap:10px;align-items:center;background:linear-gradient(#1f2a40,#141c2b);color:#fff;box-shadow:var(--hudrand);padding:6px 12px 6px 6px;white-space:normal}
+#hud-fig{width:40px;height:52px;image-rendering:pixelated;background:#2a3a52;box-shadow:0 0 0 2px #3c4c6c}
+.hud-kopf{display:flex;gap:8px;align-items:baseline}#hud-name{font-size:15px}#hud-rang{color:var(--lo-gelb);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+#spielerkarte .xpbalken i{display:block;height:100%;transition:width .5s}
+#spielerkarte .xpbalken{display:block;width:190px;height:8px;margin:4px 0}
+#spielerkarte .chips{display:flex;gap:10px;font-size:12px;color:#aab6cc}#spielerkarte .chips b{color:#ffb35c;font-size:14px}
+#mini{box-shadow:var(--hudrand)}
+#leiste-unten{background:linear-gradient(rgba(20,28,43,.7),rgba(11,16,24,.95));box-shadow:0 -3px 0 #3c4c6c}
+#leiste-unten button{background:#1f2a40;color:#e7ecf5;box-shadow:0 0 0 2px #3c4c6c;border-left:5px solid currentColor}
+#leiste-unten button.hier{background:var(--lo-gelb);color:var(--lo-tinte);box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,226,122,.7)}
+#leiste-unten button:not(:disabled):hover{background:#2b3a58}
+#toast{background:linear-gradient(#1f2a40,#141c2b);box-shadow:0 0 0 2px #3c4c6c,0 0 0 5px #0b1018,0 0 30px rgba(255,226,122,.35);font-size:17px;text-align:center}
+#toast.zeig{animation:hupf .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes hupf{from{transform:translate(-50%,-50%) scale(.6)}to{transform:translate(-50%,-50%) scale(1)}}
+#hinweis{background:#141c2b;box-shadow:0 0 0 2px #3c4c6c,0 0 0 4px #0b1018}
+#dialog{background:linear-gradient(#1f2a40,#141c2b);box-shadow:0 0 0 3px #3c4c6c,0 0 0 6px #0b1018,8px 8px 0 6px rgba(0,0,0,.35)}
+#portrait{box-shadow:0 0 0 3px #3c4c6c;background:radial-gradient(#3a4c70,#1f2a40)}
+/* Level-Banner wie im Kino */
+#banner{top:0;left:0;right:0;transform:none;width:100%;background:none;box-shadow:none;padding:0;transition:none;opacity:1;visibility:hidden}
+#banner.zeig{visibility:visible}
+#banner::before,#banner::after{content:"";position:fixed;left:0;right:0;height:9vh;background:#0b1018;transform:scaleY(0);transition:transform .5s}
+#banner::before{top:0;transform-origin:top}#banner::after{bottom:0;transform-origin:bottom}
+#banner.zeig::before,#banner.zeig::after{transform:scaleY(1)}
+#banner .inner{position:fixed;left:0;right:0;top:30vh;text-align:center;padding:18px 10px;background:linear-gradient(90deg,transparent,rgba(11,16,24,.85) 20%,rgba(11,16,24,.85) 80%,transparent);border-top:3px solid var(--epo,#e0b400);border-bottom:3px solid var(--epo,#e0b400);opacity:0;transform:translateX(-30px);transition:opacity .5s,transform .5s}
+#banner.zeig .inner{opacity:1;transform:none}
+#banner small{display:block;color:var(--lo-gelb);font-weight:800;letter-spacing:.3em;font-size:14px}
+#banner b{color:#fff;font-size:clamp(26px,5vw,52px);text-shadow:3px 3px 0 #0b1018,0 0 24px var(--epo,#e0b400)}
+#banner span{color:#cdd6e6;font-size:16px}
+@media(max-width:760px){#banner .inner{top:24vh}}
+.touch #spielerkarte{display:none}
+@media(max-width:900px){#spielerkarte .chips span:nth-child(3){display:none}#spielerkarte .xpbalken{width:130px}}
+@media(prefers-reduced-motion:reduce){#banner .inner,#banner::before,#banner::after{transition:none}#quest .balken i,.xpbalken i{animation:none}}
 </style>
 </head>
 <body>
@@ -236,14 +286,14 @@ textarea{resize:vertical}
 </section>
 
 <div class="leiste">
-  <span class="stat" title="Erfahrungspunkte · Wissenskarten · Stempel"><b id="xp">0</b> XP · <b id="st">0</b> Karten · <b id="sp">0</b> Stempel</span>
-  <button class="knopf" id="b-karte" title="Taste M">Karte</button>
-  <button class="knopf" id="b-buch" title="Taste B">Wissensbuch</button>
+  <div class="stat" id="spielerkarte" title="Dein Rang, Erfahrungspunkte, Wissenskarten und Stempel"><canvas id="hud-fig" width="20" height="26" aria-hidden="true"></canvas><div><span class="hud-kopf"><b id="hud-name"></b><small id="hud-rang"></small></span><span class="xpbalken"><i id="hud-xpbar"></i></span><span class="chips"><span><b id="xp">0</b> XP</span><span><b id="st">0</b> Karten</span><span><b id="sp">0</b> Stempel</span></span></div></div>
+  <button class="knopf hudknopf" id="b-karte" title="Taste M"><span aria-hidden="true">🗺️</span>Karte</button>
+  <button class="knopf hudknopf" id="b-buch" title="Taste B"><span aria-hidden="true">📖</span>Wissensbuch</button>
   <button class="knopf" id="b-menue" aria-label="Menü">☰</button>
   <span hidden><button id="b-zm"></button><button id="b-stand"></button><button id="b-pass"></button><button id="b-hilfe"></button><button id="b-ton"></button><button id="b-lk"></button></span>
 </div>
 <div id="menue"><div class="karte">
-  <div class="stats"><span class="stat"><b id="xp2">0</b> XP · <b id="st2">0</b> Karten · <b id="sp2">0</b> Stempel</span></div>
+  <div class="stats"><span class="stat">Rang: <b id="rang2"></b> · <b id="xp2">0</b> XP · <b id="st2">0</b> Karten · <b id="sp2">0</b> Stempel</span></div>
   <button class="knopf" data-m="b-aufg">Aufgaben dieses Levels</button>
   <button class="knopf" data-m="b-karte">Weltkarte &amp; Level</button>
   <button class="knopf" data-m="b-buch">Wissensbuch</button>
@@ -258,7 +308,7 @@ textarea{resize:vertical}
 
 <canvas id="mini" aria-label="Minikarte – antippen für die Weltkarte"></canvas>
 <nav id="leiste-unten" aria-label="Level: Schnellreise zu freigeschalteten Epochen"></nav>
-<div id="banner" aria-live="polite"><b></b><span></span></div>
+<div id="banner" aria-live="polite"><div class="inner"><small></small><b></b><span></span></div></div>
 <div id="toast" role="status"></div>
 <div id="hinweis" aria-live="polite"></div>
 

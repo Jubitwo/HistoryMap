@@ -55,7 +55,8 @@ const WELT = {
 };
 
 const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const mix = (a, b, t) => { const A = hx(a), B = hx(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; };
+const MIXC = new Map();
+const mix = (a, b, t) => { const k = a + b + t; let v = MIXC.get(k); if (v) return v; const A = hx(a), B = hx(b); v = "rgb(" + A.map((x, i) => Math.round(x + (B[i] - x) * t)).join(",") + ")"; MIXC.set(k, v); return v; };
 const hash = (x, y) => { let h = x * 374761393 + y * 668265263; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) >>> 0) / 4294967295; };
 const glatt = t => t * t * (3 - 2 * t);
 function rauschen(x, y, s) { const gx = Math.floor(x / s), gy = Math.floor(y / s), fx = glatt(x / s - gx), fy = glatt(y / s - gy);
@@ -65,11 +66,14 @@ function boden(c, x, y, b, deko, rnd, wx, wy) {
   // großflächige, weiche Farbflächen (4x4 Pixel-Blöcke)
   for (let yy = 0; yy < T; yy += 2) for (let xx = 0; xx < T; xx += 2) {
     const n = rauschen((wx || 0) + xx, (wy || 0) + yy, 56) + (hash(wx + xx, wy + yy) - .5) * .12;
-    R(c, x + xx, y + yy, 2, 2, n < .38 ? b[1] : n > .66 ? b[2] : b[0]);
+    const gross = rauschen((wx || 0) + xx + 5000, (wy || 0) + yy + 3000, 190);
+    let col = n < .38 ? b[1] : n > .66 ? b[2] : b[0];
+    if (gross < .34) col = mix(col, "#10142a", gross < .26 ? .16 : .08); else if (gross > .7) col = mix(col, "#fff6d0", gross > .78 ? .12 : .06);
+    R(c, x + xx, y + yy, 2, 2, col);
   }
   for (let i = 0; i < 8; i++) R(c, x + (rnd() * 16 | 0), y + (rnd() * 16 | 0), 1, 1, rnd() < .5 ? b[1] : b[2]);
   const r = rnd();
-  if ((deko === "gras" || deko === "blumen") && r < .45) for (let k = 0; k < 2; k++) { const gx = x + 2 + (rnd() * 11 | 0), gy = y + 4 + (rnd() * 9 | 0); R(c, gx, gy, 1, 3, b[1]); R(c, gx + 2, gy + 1, 1, 2, b[1]); R(c, gx - 2, gy + 1, 1, 2, b[1]); R(c, gx, gy, 1, 1, b[2]); }
+  if ((deko === "gras" || deko === "blumen") && r < .7) for (let k = 0; k < 3; k++) { const gx = x + 2 + (rnd() * 11 | 0), gy = y + 4 + (rnd() * 9 | 0); R(c, gx, gy, 1, 3, b[1]); R(c, gx + 2, gy + 1, 1, 2, b[1]); R(c, gx - 2, gy + 1, 1, 2, b[1]); R(c, gx, gy, 1, 1, b[2]); }
   if (deko === "blumen" && r < .16) { const gx = x + 3 + (rnd() * 10 | 0), gy = y + 3 + (rnd() * 10 | 0), f = ["#f2e14a","#e86a8a","#ffffff","#8ab0ff","#c070e0"][rnd() * 5 | 0]; R(c, gx, gy, 2, 2, f); R(c, gx + 2, gy + 1, 1, 1, f); R(c, gx, gy + 2, 1, 2, b[1]); }
   if (deko === "kiesel" && r < .35) { const gx = x + (rnd() * 13 | 0), gy = y + (rnd() * 13 | 0); R(c, gx, gy, 2, 1, "#9a8f7a"); R(c, gx, gy + 1, 2, 1, "#6e6556"); }
   if (deko === "schnee" && r < .25) { R(c, x + (rnd() * 14 | 0), y + (rnd() * 14 | 0), 1, 1, "#9fb3cc"); R(c, x + (rnd() * 14 | 0), y + (rnd() * 14 | 0), 1, 1, "#ffffff"); }
