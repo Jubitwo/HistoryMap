@@ -145,7 +145,7 @@ function baueZone(z) {
     const ufer = z.w.ufer && (lx === 25 || lx === 29);
     const liste = ufer ? z.w.ufer : (z.w.unten && ly >= 15) ? z.w.unten.props : (z.w.ost && lx > 27) ? z.w.ost.props : z.w.props;
     const n = G.rauschen((X + lx) * 16 + z.i * 999, (Y + ly) * 16, 110);
-    if (rnd() > (ufer ? .55 : Math.min(.85, z.w.dichte * 1.7 * (0.2 + n * n * 2.8)))) continue;
+    if (rnd() > (ufer ? .55 : Math.min(.8, z.w.dichte * 1.15 * (0.15 + n * n * 2.8)))) continue;
     let name;
     if (!ufer && n > .62 && rnd() < .75) name = liste[0][0];
     else { const summe = liste.reduce((a, p) => a + p[1], 0); let wahl = rnd() * summe; name = liste[0][0]; for (const p of liste) { wahl -= p[1]; if (wahl <= 0) { name = p[0]; break; } } }
@@ -329,10 +329,21 @@ function stimmungNachfuehren(dt) {
   for (let i = 0; i < 4; i++) { stJetzt.farbe[i] = lerp(stJetzt.farbe[i], zf[i], f); stJetzt.dunst[i] = lerp(stJetzt.dunst[i], zd[i], f); }
   stJetzt.nacht = lerp(stJetzt.nacht, ziel.nacht || 0, f); stJetzt.grau = lerp(stJetzt.grau, ziel.grau || 0, f);
 }
+function namensschild(x, y, txt, farbe) {
+  // Schild in voller Auflösung (scharfe Schrift statt Pixelschrift)
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const s = SC / DPR, X = x * SC - offX, Y = y * SC - offY, fs = Math.round(Math.max(10, 5.2 * s) * DPR);
+  ctx.font = `700 ${fs}px Lexend, system-ui, sans-serif`; const w = ctx.measureText(txt).width + fs * .9, h = fs * 1.45, r = h / 2;
+  ctx.fillStyle = "rgba(10,12,30,.35)"; ctx.beginPath(); (ctx.roundRect ? ctx.roundRect.bind(ctx) : ctx.rect.bind(ctx))(X - w / 2, Y - h + DPR * 2, w, h, r); ctx.fill();
+  ctx.fillStyle = farbe; ctx.beginPath(); (ctx.roundRect ? ctx.roundRect.bind(ctx) : ctx.rect.bind(ctx))(X - w / 2, Y - h, w, h, r); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = DPR * 1.2; ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, X, Y - h / 2 + DPR * .5); ctx.restore();
+}
 function zeichneStimmung(t) {
+  const AUS = window.__aus || {}; if (AUS.stimmung) return;
   const c = stJetzt.farbe;
-  if (c[3] > .01) { ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3] * 2.2})`; ctx.fillRect(0, 0, VW, VH); }
-  if (stJetzt.grau > .02) { ctx.globalCompositeOperation = "saturation"; ctx.fillStyle = `rgba(128,128,128,${stJetzt.grau})`; ctx.fillRect(0, 0, VW, VH); }
+  if (c[3] > .01 && !AUS.soft) { ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3] * 2.2})`; ctx.fillRect(0, 0, VW, VH); }
+  if (stJetzt.grau > .02 && !AUS.grau) { ctx.globalCompositeOperation = "saturation"; ctx.fillStyle = `rgba(128,128,128,${stJetzt.grau})`; ctx.fillRect(0, 0, VW, VH); }
   ctx.globalCompositeOperation = "source-over";
   const d = stJetzt.dunst; if (d[3] > .01) for (let i = 0; i < 5; i++) { const cx = ((i * 260 + t * (6 + i * 2)) % (VW + 300)) - 150, cy = ((i * 173) % (VH + 60)) - 30 + Math.sin(t * .2 + i) * 20; G.ell(ctx, Math.round(cx), Math.round(cy), 120, 40, `rgba(${d[0]},${d[1]},${d[2]},${d[3]})`); }
   // Licht: Dunkelheit mit Löchern um Lichtquellen, danach warmer Schein
@@ -343,12 +354,13 @@ function zeichneStimmung(t) {
     const loch = (x, y, r) => { const g = lichtC.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); lichtC.fillStyle = g; lichtC.fillRect(x - r, y - r, r * 2, r * 2); };
     sichtbar.forEach(l => loch(l.x - camX, l.y - camY, l.r * (1 + Math.sin(t * 7 + l.x) * .04)));
     loch(px - camX, py - camY - 8, 44);
-    ctx.drawImage(lichtCv, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(lichtCv, 0, 0); ctx.imageSmoothingEnabled = false;
   }
   ctx.globalCompositeOperation = "lighter";
   sichtbar.forEach(l => { const x = l.x - camX, y = l.y - camY, r = l.r * .8 * (1 + Math.sin(t * 9 + l.y) * .06), g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${l.f},${.22 + stJetzt.nacht * .5})`); g.addColorStop(1, `rgba(${l.f},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); });
   ctx.globalCompositeOperation = "source-over";
-  if (vignette) ctx.drawImage(vignette, 0, 0);
+  if (!stJetzt.nacht || stJetzt.nacht < .3) { const sg = ctx.createLinearGradient(0, 0, sichtW, sichtH); sg.addColorStop(0, "rgba(255,236,190,.10)"); sg.addColorStop(.55, "rgba(255,236,190,0)"); sg.addColorStop(1, "rgba(40,50,110,.10)"); ctx.fillStyle = sg; ctx.fillRect(0, 0, VW, VH); }
+  if (vignette && !AUS.vig) { ctx.imageSmoothingEnabled = true; ctx.drawImage(vignette, 0, 0); ctx.imageSmoothingEnabled = false; }
 }
 const wenigBewegung = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function karteFliegt(titel, farbe) {
@@ -477,25 +489,26 @@ const istTouch = matchMedia("(pointer: coarse)").matches || (navigator.maxTouchP
 if (istTouch) document.body.classList.add("touch");
 
 const cv = $("#spiel"), ctx = cv.getContext("2d");
-let SC = 2, DPR = 1, VW = 0, VH = 0, camX = 0, camY = 0;
+let RQ = 1, SC = 2, DPR = 1, VW = 0, VH = 0, camX = 0, camY = 0, camFX = null, camFY = 0, offX = 0, offY = 0, sichtW = 0, sichtH = 0;
+// Bildschirm-Canvas in voller Auflösung: Spielpixel = SC Gerätepixel, Kamera bewegt sich stufenlos (Subpixel)
 function groesse() {
   // Ein Spielpixel = ganzzahlig viele Bildschirmpunkte → scharf und fein
-  DPR = window.devicePixelRatio || 1;
+  DPR = (window.devicePixelRatio || 1) * RQ;
   const kurz = Math.min(innerWidth, innerHeight);
-  const zielCss = istTouch ? (kurz < 500 ? 2 : 2.5) : (kurz >= 1000 ? 3.5 : kurz >= 700 ? 3 : 2.5);
-  SC = Math.max(1, Math.round(DPR * zielCss));
-  VW = Math.ceil(innerWidth * DPR / SC); VH = Math.ceil(innerHeight * DPR / SC);
-  cv.width = VW; cv.height = VH; cv.style.width = (VW * SC / DPR) + "px"; cv.style.height = (VH * SC / DPR) + "px"; ctx.imageSmoothingEnabled = false;
+  const zielCss = istTouch ? (kurz < 500 ? 1.7 : 2) : (kurz >= 1000 ? 2.5 : kurz >= 700 ? 2.25 : 2);
+  SC = Math.max(RQ < 1 ? 1 : 2, Math.round(DPR * zielCss));
+  cv.width = Math.round(innerWidth * DPR); cv.height = Math.round(innerHeight * DPR); cv.classList.toggle("grob", RQ < 1); cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+  sichtW = cv.width / SC; sichtH = cv.height / SC; VW = Math.ceil(sichtW) + 2; VH = Math.ceil(sichtH) + 2; ctx.imageSmoothingEnabled = false;
   lichtCv.width = VW; lichtCv.height = VH;
   vignette = document.createElement("canvas"); vignette.width = VW; vignette.height = VH;
-  const vc = vignette.getContext("2d"), g = vc.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * .35, VW / 2, VH / 2, Math.max(VW, VH) * .75);
+  const vc = vignette.getContext("2d"), g = vc.createRadialGradient(sichtW / 2, sichtH / 2, Math.min(sichtW, sichtH) * .35, sichtW / 2, sichtH / 2, Math.max(sichtW, sichtH) * .75);
   g.addColorStop(0, "rgba(10,12,30,0)"); g.addColorStop(1, "rgba(10,12,30,.42)"); vc.fillStyle = g; vc.fillRect(0, 0, VW, VH);
 }
 addEventListener("resize", groesse);
 cv.addEventListener("pointerdown", ev => {
   if (dialogOffen()) { dialogWeiter(); return; }
   if (panelOffen()) { schliesse(); return; }
-  const wx = ev.clientX * DPR / SC + camX, wy = ev.clientY * DPR / SC + camY;
+  const wx = (ev.clientX * DPR + offX) / SC + camX, wy = (ev.clientY * DPR + offY) / SC + camY; // DPR enthält RQ
   const tx = Math.floor(wx / T), ty = Math.floor(wy / T);
   let npc = NPC.find(n => Math.abs(n.x - wx) < 10 && wy > n.y - 20 && wy < n.y + 4);
   if (!npc && tx >= 0 && ty >= 0 && tx < WT && ty < HT && besitzer[id(tx, ty)] >= 0) npc = NPC[besitzer[id(tx, ty)]];
@@ -560,10 +573,23 @@ function questAnzeigen() {
 }
 
 /* ---------- Spielschleife ---------- */
+// Leistung: Ist das Gerät zu langsam, rechnet das Spiel automatisch mit halber Auflösung bzw. ohne Farbfilter
+let lN = 0, lSum = 0, lStufe = 0, lManuell = false;
+try { lManuell = localStorage.getItem("hm-grafik-m") === "1"; } catch (e) {}
+const LSTUFE_KEY = "hm-grafik";
+try { lStufe = +(localStorage.getItem(LSTUFE_KEY) || 0); } catch (e) {}
+function grafikStufe(s) { lStufe = s; try { localStorage.setItem(LSTUFE_KEY, s); } catch (e) {} RQ = s >= 1 ? .5 : 1; window.__aus = s >= 2 ? { soft:1, grau:1 } : {}; groesse(); }
+function leistung(d) {
+  if (lManuell || document.hidden || d > .25 || lStufe >= 2 || ueberlagert()) { lN = 0; lSum = 0; return; }
+  lN++; lSum += d; if (lN < 120) return;
+  const mittel = lSum / lN; lN = 0; lSum = 0;
+  if (mittel > .026) grafikStufe(lStufe + 1);
+}
 let zoneJetzt = -1, naechster = null, tAlt = performance.now(), tSp = 0, tQ = 0;
 const zoneAn = (x, y) => { const tx = Math.floor(x / T), ty = Math.floor(y / T); return Z.findIndex(z => tx >= z.tx && tx < z.tx + ZW && ty >= z.ty && ty < z.ty + ZH); };
 function schritt(t) {
-  const dt = Math.min(.05, (t - tAlt) / 1000); tAlt = t;
+  const dtRoh = (t - tAlt) / 1000, dt = Math.min(.05, dtRoh); tAlt = t;
+  leistung(dtRoh);
   const pause = ueberlagert();
   let dx = 0, dy = 0;
   if (!pause) {
@@ -621,11 +647,15 @@ const DRAUSSEN = ["savanne", "dorf", "wald", "aegaeis", "rom", "mittelalter", "b
 const VOEGEL = ["savanne", "dorf", "wald", "aegaeis", "rom", "mittelalter", "barock", "modern", "wueste"];
 const FALTER = ["dorf", "mittelalter", "barock", "modern", "rom"];
 function zeichne(t) {
-  camX = Math.round(Math.max(0, Math.min(WT * T - VW, px - VW / 2)));
-  camY = Math.round(Math.max(0, Math.min(HT * T - VH, py - VH / 2 - 8)));
-  if (WT * T < VW) camX = Math.round((WT * T - VW) / 2);
-  if (HT * T < VH) camY = Math.round((HT * T - VH) / 2);
-  ctx.fillStyle = "#17212e"; ctx.fillRect(0, 0, VW, VH);
+  // weiche Kamera: folgt der Figur gleitend, Subpixel-Verschiebung in Gerätepixeln
+  let zx = Math.max(0, Math.min(WT * T - sichtW, px - sichtW / 2)), zy = Math.max(0, Math.min(HT * T - sichtH, py - sichtH / 2 - 8));
+  if (WT * T < sichtW) zx = (WT * T - sichtW) / 2; if (HT * T < sichtH) zy = (HT * T - sichtH) / 2;
+  const kdt = Math.min(.1, t - (zeichne.tA || t)); zeichne.tA = t;
+  if (camFX === null || Math.hypot(zx - camFX, zy - camFY) > 200) { camFX = zx; camFY = zy; }
+  else { const f = 1 - Math.exp(-kdt * 9); camFX += (zx - camFX) * f; camFY += (zy - camFY) * f; }
+  camX = Math.floor(camFX); camY = Math.floor(camFY); offX = Math.round((camFX - camX) * SC); offY = Math.round((camFY - camY) * SC);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#17212e"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(SC, 0, 0, SC, -offX, -offY); ctx.imageSmoothingEnabled = false;
   Z.forEach(z => { const x = z.tx * T - camX, y = z.ty * T - camY; if (x < VW && y < VH && x + ZW * T > 0 && y + ZH * T > 0) ctx.drawImage(z.cv, x, y); });
   const fx = Math.floor(camX / T), fy = Math.floor(camY / T);
   for (let ty = fy; ty < fy + VH / T + 2 && ty < HT; ty++) for (let tx = fx; tx < fx + VW / T + 2 && tx < WT; tx++) {
@@ -645,13 +675,14 @@ function zeichne(t) {
   zeichneFunde(t);
   const liste = [], sicht = (x, y) => x - camX > -24 && x - camX < VW + 24 && y - camY > -10 && y - camY < VH + 30;
   NPC.forEach(n => { if (sicht(n.x, n.y)) liste.push({ y:n.y, s:G.sprite(n.fig, n.typ === "chronist" ? "d" : richtung(n), 0), x:n.x, h:((t * 1.5 + n.x) | 0) % 2 }); });
-  PASS.forEach(p => { if (sicht(p.x, p.y)) liste.push({ y:p.y, s:G.sprite(p.fig, p.dir, (t * 4 | 0) % 2), x:p.x, h:0 }); });
+  PASS.forEach(p => { if (sicht(p.x, p.y)) liste.push({ y:p.y, s:G.sprite(p.fig, p.dir, (p.pos * 2 | 0) % 2), x:p.x, h:0 }); });
   liste.push({ y:py, s:G.sprite(spielerLook(), dir, bewegt ? (lauf | 0) % 2 : 0), x:px, h:0 });
-  liste.forEach(o => G.ell(ctx, Math.round(o.x - camX), Math.round(o.y - camY + 1), 6, 2, "rgba(10,12,30,.28)"));
-  liste.sort((a, b) => a.y - b.y).forEach(o => ctx.drawImage(o.s, Math.round(o.x - 10 - camX), Math.round(o.y - 24 - camY - o.h)));
+  const snap = v => Math.round(v * SC) / SC;
+  liste.forEach(o => { const sx = o.x - camX, sy = o.y - camY + 1, gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, 8); gr.addColorStop(0, "rgba(10,12,30,.42)"); gr.addColorStop(.6, "rgba(10,12,30,.22)"); gr.addColorStop(1, "rgba(10,12,30,0)");
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(1, .38); ctx.translate(-sx, -sy); ctx.fillStyle = gr; ctx.fillRect(sx - 8, sy - 8, 16, 16); ctx.restore(); });
+  liste.sort((a, b) => a.y - b.y).forEach(o => ctx.drawImage(o.s, snap(o.x - 10 - camX), snap(o.y - 24 - camY - o.h)));
   zeichnePartikel();
-  if (S.name) { const w = G.textBreite(S.name) + 4, x = Math.round(px - camX - w / 2), y = Math.round(py - camY - 33);
-    R(ctx, x - 1, y - 1, w + 2, 9, "#1a1424"); R(ctx, x, y, w, 7, FARBEN[S.farbe % 4][0]); G.text(ctx, x + 2, y + 1, S.name, "#ffffff"); }
+  if (S.name) namensschild(snap(px - camX), snap(py - camY - 27), S.name, FARBEN[S.farbe % 4][0]);
   TORE.forEach(tr => {
     const x = tr.gx - camX, y = tr.gy - camY; if (x < -60 || y < -60 || x > VW + 60 || y > VH + 60) return;
     const fb = Z[tr.i + 1].ep.farbe, offen = !zu[tr.k], gl = (Math.sin(t * 4) + 1) / 2;
@@ -686,13 +717,13 @@ function schloss(x, y) { R(ctx, x - 4, y - 1, 9, 8, "#1a1424"); R(ctx, x - 3, y,
 function zielPfeil(t) {
   const a = aktuelleAufgabe(Math.max(0, zoneJetzt)), p = zielPunkt(a); if (!p) return;
   const x = p[0] - camX, y = p[1] - camY - 42, b = Math.round(Math.sin(t * 6) * 2);
-  if (x > 8 && x < VW - 8 && y > 8 && y < VH - 8) {
+  if (x > 8 && x < sichtW - 8 && y > 8 && y < sichtH - 8) {
     if (naechster && a.npc === naechster) return;
     R(ctx, x - 6, y - 3 + b, 13, 7, "#1a1424"); R(ctx, x - 5, y - 2 + b, 11, 5, "#ffe27a");
     for (let i = 0; i < 6; i++) { R(ctx, x - 6 + i, y + 4 + i + b, 13 - i * 2, 1, "#1a1424"); R(ctx, x - 5 + i, y + 3 + i + b, 11 - i * 2, 1, "#ffe27a"); }
   } else {
-    const cx = VW / 2, cy = VH / 2, ang = Math.atan2(y + 42 - cy, x - cx);
-    const fx = Math.abs((VW / 2 - 22) / (Math.cos(ang) || 1e-6)), fy = Math.abs((VH / 2 - 22) / (Math.sin(ang) || 1e-6)), r = Math.min(fx, fy) - 4 + b;
+    const cx = sichtW / 2, cy = sichtH / 2, ang = Math.atan2(y + 42 - cy, x - cx);
+    const fx = Math.abs((sichtW / 2 - 22) / (Math.cos(ang) || 1e-6)), fy = Math.abs((sichtH / 2 - 22) / (Math.sin(ang) || 1e-6)), r = Math.min(fx, fy) - 4 + b;
     ctx.save(); ctx.translate(Math.round(cx + Math.cos(ang) * r), Math.round(cy + Math.sin(ang) * r)); ctx.rotate(ang);
     for (let i = 0; i < 9; i++) { ctx.fillStyle = "#1a1424"; ctx.fillRect(-7 + i, -10 + i, 1, 20 - i * 2); ctx.fillStyle = "#ffe27a"; ctx.fillRect(-6 + i, -8 + i, 1, Math.max(0, 16 - i * 2)); }
     ctx.restore();
@@ -1737,6 +1768,8 @@ $("#b-ton").onclick = () => { S.ton = !S.ton; tonKnopf(); speichern(); ton(660);
 const musikKnopf = () => { const t = S.musik ? "Musik aus" : "Musik an"; $("#b-musik").textContent = t; $("#m-musik").textContent = t; };
 $("#b-musik").onclick = () => { S.musik = !S.musik; musikKnopf(); speichern(); if (S.musik) musikStart(); else musikStopp(); };
 musikKnopf();
+const grafikKnopf = () => { const t = ["Grafik: fein", "Grafik: schnell", "Grafik: sehr schnell"][lStufe] || "Grafik: fein"; $("#m-grafik").textContent = t; };
+$("#b-grafik").onclick = () => { grafikStufe((lStufe + 1) % 3); lManuell = true; try { localStorage.setItem("hm-grafik-m", "1"); } catch (e) {} grafikKnopf(); toast(lStufe ? "Grafik vereinfacht – das Spiel läuft flüssiger." : "Feine Grafik eingeschaltet.", 2200); };
 /* Aufgabenkarte am Handy einklappbar */
 (() => { const q = $("#quest"), kopf = q && q.querySelector(".kopf"); if (!kopf) return;
   const kn = document.createElement("button"); kn.className = "q-klapp"; kn.type = "button"; kn.setAttribute("aria-label", "Aufgabenkarte ein- oder ausklappen"); kopf.appendChild(kn);
@@ -1841,7 +1874,8 @@ else {
   // alte Spielstände (Station = Nummer) auf neue Schlüssel (Station = Titel) umstellen
   Object.keys(S.done).forEach(k => { const m = k.match(/^([a-z]+):(\d+)$/); if (m && ALT[m[1]] && ALT[m[1]][+m[2]]) { S.done[m[1] + ":" + ALT[m[1]][+m[2]]] = 1; delete S.done[k]; } });
   S.offen = S.offen || {}; S.stundeOk = S.stundeOk || {};
-  groesse(); tonKnopf(); aktualisiere();
+  RQ = lStufe >= 1 ? .5 : 1; window.__aus = lStufe >= 2 ? { soft:1, grau:1 } : {};
+  groesse(); tonKnopf(); aktualisiere(); grafikKnopf();
   const hashStunde = () => {
     const m = decodeURIComponent(location.hash.slice(1)).match(/^([a-z0-9]+)-(\d+)$/); if (!m) return;
     const i = E.findIndex(e => e.id === m[1]); if (i < 0) return; const st = E[i].stunden.find(x => x.nr === +m[2]); if (!st) return;
