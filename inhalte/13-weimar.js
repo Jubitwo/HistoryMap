@@ -4,6 +4,8 @@
 HM.epoche({
   id:"weimar", name:"Weimarer Republik", kurz:"Weimar", zeit:"1918/19 bis 1933",
   farbe:"#c0392b", bild:"parlament", welt:"weimar", bp:"3.2.7",
+  bauteil:"Radioröhre",
+  fund:{name:"Geldschein über eine Milliarde Mark",art:"Sachquelle",text:"1923 druckte die Reichsbank Scheine mit immer höheren Zahlen. Im November 1923 kostete ein Brot mehrere hundert Milliarden Mark. Ersparnisse wurden wertlos."},
   beginn:{ ereignis:"Novemberrevolution, Ausrufung der Republik (9. November 1918)", grund:"Der Kaiser dankt ab. Philipp Scheidemann ruft die Republik aus. Deutschland wird zum ersten Mal eine Demokratie." },
   ende:{ ereignis:"Hitler wird Reichskanzler (30. Januar 1933)", grund:"Weltwirtschaftskrise, Massenarbeitslosigkeit und Feinde der Demokratie schwächen die Republik. Reichspräsident Hindenburg ernennt Hitler zum Reichskanzler." },
   zeitstrahl:[[1918, "9.11.1918", "Ausrufung der Republik"], [1919, "1919", "Weimarer Verfassung"], [1923, "1923", "Hyperinflation und Hitlerputsch"], [1929, "1929", "Börsenkrach in New York"], [1933, "30.1.1933", "Hitler wird Reichskanzler"]],

@@ -4,6 +4,8 @@
 HM.epoche({
   id:"jungsteinzeit", name:"Jungsteinzeit", kurz:"Jungsteinzeit", zeit:"ca. 10.000 bis 2200 v. Chr. (bei uns ab ca. 5500 v. Chr.)",
   farbe:"#5b8a3a", bild:"langhaus", welt:"dorf", bp:"3.1.2 (Vergleich Steinzeit)",
+  bauteil:"Mahlstein-Schwungrad",
+  fund:{name:"Scherbe der Bandkeramik",art:"Sachquelle",text:"Die ersten Bauern in Baden-Württemberg verzierten ihre Tontöpfe um 5500 v. Chr. mit Linien und Bändern. Nach diesen Mustern heißt ihre Kultur „Bandkeramik“."},
   beginn:{ ereignis:"Neolithische Revolution (ab ca. 10.000 v. Chr.)", grund:"Nach der Eiszeit wird es wärmer. Im „Fruchtbaren Halbmond“ (Vorderasien) beginnen Menschen Getreide anzubauen und Tiere zu züchten. Sie werden sesshaft. Bei uns kommt diese Lebensweise um 5500 v. Chr. an." },
   ende:{ ereignis:"Metall wird verarbeitet (bei uns ab ca. 2200 v. Chr.)", grund:"Menschen lernen, Kupfer und dann Bronze herzustellen. Metall ersetzt nach und nach den Stein – die Metallzeit beginnt." },
   zeitstrahl:[[-9500, "um 9500 v. Chr.", "Erster Ackerbau im Fruchtbaren Halbmond"], [-5500, "um 5500 v. Chr.", "Erste Bauern in Süddeutschland"], [-3500, "um 3500 v. Chr.", "Erfindung des Rades"], [-3300, "um 3300 v. Chr.", "Ötzi stirbt in den Alpen"]],

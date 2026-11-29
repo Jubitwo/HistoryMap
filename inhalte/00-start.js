@@ -4,6 +4,8 @@
 HM.epoche({
   id:"start", name:"Zeitwerkstatt", kurz:"Start", zeit:"Hier beginnt deine Reise",
   farbe:"#6b7a90", bild:"start", welt:"labor", bp:"3.1.1",
+  bauteil:"Zifferblatt",
+  fund:{name:"Zeitungsseite vom 10. November 1989",art:"Schriftquelle",text:"Am Morgen nach dem Mauerfall berichten die Zeitungen in großen Buchstaben. Eine Zeitung ist eine Quelle für den Tag, an dem sie erschien – sie zeigt, was die Menschen damals wussten und dachten."},
   beginn:{ ereignis:"Du startest hier", grund:"Bevor du durch die Zeit reist, lernst du dein Werkzeug kennen: Quellen, Zeitrechnung und Epochen." },
   ende:{ ereignis:"Das erste Zeittor öffnet sich", grund:"Ganz am Anfang aller Geschichte steht der Urknall – dorthin führt das erste Tor." },
   zeitstrahl:[[1, "1 n. Chr.", "Beginn unserer Zeitrechnung"], [-753, "753 v. Chr.", "Sagenhafte Gründung Roms"], [1492, "1492", "Kolumbus erreicht Amerika"], [1989, "1989", "Fall der Berliner Mauer"]],

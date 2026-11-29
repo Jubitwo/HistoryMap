@@ -4,6 +4,8 @@
 HM.epoche({
   id:"mittelalter", name:"Mittelalter", kurz:"Mittelalter", zeit:"ca. 500 bis 1500",
   farbe:"#6a4c93", bild:"burg", welt:"mittelalter", bp:"3.1.4 / 3.2.1",
+  bauteil:"Kloster-Sanduhr",
+  fund:{name:"Pilgerzeichen",art:"Sachquelle",text:"Pilger kauften an heiligen Orten kleine Abzeichen aus Zinn und nähten sie an Hut oder Mantel. Sie zeigten: Ich war in Santiago, Rom oder Aachen."},
   beginn:{ ereignis:"Untergang Westroms (476)", grund:"Auf dem Gebiet des Weströmischen Reiches entstehen neue germanische Reiche, vor allem das Frankenreich. Das Christentum prägt das Leben." },
   ende:{ ereignis:"Buchdruck (um 1450), Entdeckung Amerikas (1492), Reformation (1517)", grund:"Neues Wissen verbreitet sich schnell, das Weltbild verändert sich und die Einheit der Kirche zerbricht. Eine neue Zeit beginnt: die Neuzeit." },
   zeitstrahl:[[476, "476", "Ende Westroms"], [622, "622", "Mohammed zieht nach Medina"], [800, "800", "Kaiserkrönung Karls des Großen"], [1077, "1077", "Gang nach Canossa"], [1096, "1096", "Erster Kreuzzug"], [1348, "1348", "Die Pest in Europa"]],

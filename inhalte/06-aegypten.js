@@ -4,6 +4,8 @@
 HM.epoche({
   id:"aegypten", name:"Ägypten & frühe Hochkulturen", kurz:"Ägypten", zeit:"ca. 3000 bis 30 v. Chr.",
   farbe:"#c99a2e", bild:"pyramide", welt:"wueste", bp:"3.1.2",
+  bauteil:"Papyrus-Schaltplan",
+  fund:{name:"Skarabäus-Amulett",art:"Sachquelle",text:"Der Mistkäfer rollt eine Kugel vor sich her – für die Ägypter ein Bild für den Sonnengott, der die Sonne über den Himmel rollt. Skarabäen sollten Glück und Schutz bringen, auch im Jenseits."},
   beginn:{ ereignis:"Reichseinigung Ägyptens (um 3000 v. Chr.)", grund:"Ober- und Unterägypten werden zu einem Reich unter einem Pharao vereint. Für die Bewässerung am Nil braucht man Organisation, Verwaltung und Schrift – eine Hochkultur entsteht." },
   ende:{ ereignis:"Ägypten wird römische Provinz (30 v. Chr.)", grund:"Nach dem Tod Kleopatras erobert Rom Ägypten. Das Reich der Pharaonen endet nach rund 3000 Jahren." },
   zeitstrahl:[[-3300, "um 3300 v. Chr.", "Keilschrift in Mesopotamien"], [-3000, "um 3000 v. Chr.", "Reichseinigung Ägyptens"], [-2580, "um 2580 v. Chr.", "Bau der Cheops-Pyramide"], [-1750, "um 1750 v. Chr.", "Gesetze Hammurabis"], [-30, "30 v. Chr.", "Ägypten wird römisch"]],

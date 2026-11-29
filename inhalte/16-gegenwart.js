@@ -4,6 +4,8 @@
 HM.epoche({
   id:"gegenwart", name:"Gegenwart: vereintes Deutschland in einer vernetzten Welt", kurz:"Gegenwart", zeit:"1990 bis heute",
   farbe:"#2e8b57", bild:"globus", welt:"modern", bp:"3.3.2 (Europäische Integration)",
+  bauteil:"Mikrochip",
+  fund:{name:"Euro-Münze",art:"Sachquelle",text:"Seit dem 1. Januar 2002 gibt es Euro-Bargeld. Die Vorderseite ist überall gleich, die Rückseite zeigt ein Motiv des Landes – auf deutschen Münzen etwa den Bundesadler oder das Brandenburger Tor."},
   beginn:{ ereignis:"Wiedervereinigung (1990) und Ende der Sowjetunion (1991)", grund:"Der Kalte Krieg ist vorbei. Europa wächst zusammen, die Welt wird durch Handel und Internet immer stärker vernetzt." },
   ende:{ ereignis:"offen – die Geschichte geht weiter", grund:"Welche Wendepunkte unsere Zeit einmal beenden, werden Menschen erst im Rückblick sagen können. Vielleicht schreibst du mit!" },
   zeitstrahl:[[1991, "1991", "World Wide Web wird öffentlich"], [1992, "1992", "Vertrag von Maastricht (EU)"], [2002, "2002", "Euro-Bargeld"], [2007, "2007", "Erstes modernes Smartphone"], [2020, "2020", "Corona-Pandemie"], [2022, "2022", "Russischer Angriff auf die Ukraine"]],

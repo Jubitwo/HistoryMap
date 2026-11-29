@@ -192,6 +192,53 @@ function schiebe(dx, dy, st) {
   if (dx) { if (kannStehen(nx, py)) { px = nx; return; } for (let o = 1; o <= 8; o++) for (const sg of [-1, 1]) if (kannStehen(nx, py + sg * o)) { py += sg * Math.min(o, st); return; } pruefeTor(nx + dx * 4, py); }
   if (dy) { if (kannStehen(px, ny)) { py = ny; return; } for (let o = 1; o <= 8; o++) for (const sg of [-1, 1]) if (kannStehen(px + sg * o, ny)) { px += sg * Math.min(o, st); return; } pruefeTor(px, ny + dy * 4); }
 }
+/* ---------- Rahmengeschichte: Fundstücke und Zeitmaschine ---------- */
+const FUNDE = [];
+function legeFunde() {
+  Z.forEach((z, i) => {
+    const f = E[i].fund; if (!f || !z.ring) return;
+    for (let v = 0; v < z.ring.length; v++) {
+      const [lx, ly] = z.ring[(Math.floor(z.ring.length * (.3 + (i % 5) * .09)) + v * 7) % z.ring.length], tx = z.tx + lx, ty = z.ty + ly;
+      if (!walk[id(tx, ty)] || NPC.some(n => Math.hypot(n.x - (tx * T + 8), n.y - (ty * T + 8)) < 40)) continue;
+      FUNDE.push({ i, x:tx * T + 8, y:ty * T + 12, still:!!E[i].gedenken }); return;
+    }
+  });
+}
+function pruefeFunde() {
+  for (const f of FUNDE) { const e = E[f.i]; if (S.funde[e.id] || Math.hypot(f.x - px, f.y - py) > 10) continue;
+    S.funde[e.id] = 1; if (!f.still) { S.xp += 5; melodie([880, 1175, 1568]); } aktualisiere(); pfad = null; ziel = null; fundZeigen(f.i, true); return; }
+}
+function zeichneFunde(t) {
+  FUNDE.forEach(f => { if (S.funde[E[f.i].id]) return; const x = Math.round(f.x - camX), y = Math.round(f.y - camY); if (x < -20 || y < -20 || x > VW + 20 || y > VH + 20) return;
+    if (f.still) { R(ctx, x - 3, y - 2, 7, 5, "#1a1424"); R(ctx, x - 2, y - 1, 5, 3, "#8d8a85"); return; }
+    const h = (Math.sin(t * 4 + f.i) + 1) / 2, c = `rgba(255,226,122,${.4 + h * .6})`;
+    R(ctx, x - 3, y - 1, 7, 4, "#1a1424"); R(ctx, x - 2, y, 5, 2, "#b07a2a");
+    R(ctx, x, y - 6 - (h * 2 | 0), 1, 5, c); R(ctx, x - 2, y - 4 - (h * 2 | 0), 5, 1, c); R(ctx, x, y - 4 - (h * 2 | 0), 1, 1, "#fff"); });
+}
+function fundZeigen(i, neu) {
+  const e = E[i], f = e.fund, still = !!e.gedenken;
+  zeigePanel(neu ? (still ? "Ein Fundstück" : "Fundstück entdeckt!") : f.name, `Level ${i} · ${e.kurz}`, e.farbe, `
+    ${neu && !still ? `<div class="kasten ergebnis neu-karte"><b>+5 XP</b> – das Fundstück kommt in Chronas Museum.</div>` : ""}
+    <div class="kasten"><h3>${esc(f.name)}</h3><span class="tag">${esc(f.art || "Quelle")}</span><p>${esc(f.text)}</p></div>
+    <div class="kasten merke"><h3>Frag die Quelle</h3>Was ist das? Aus welcher Zeit stammt es? Was erzählt es uns über die Menschen damals?</div>
+    <div class="reihe"><button class="knopf voll" id="zu2">Weiter</button><button class="knopf" id="zm">Zeitmaschine &amp; Museum</button></div>`);
+  $("#zu2").onclick = schliesse; $("#zm").onclick = zeitmaschine;
+}
+const BAUTEILE = () => E.filter(e => e.bauteil);
+function zeitmaschine() {
+  const teile = BAUTEILE(), da = teile.filter(e => S.stamps[e.id]).length, fu = E.filter(e => e.fund), fd = fu.filter(e => S.funde[e.id]).length;
+  zeigePanel("Chronas Zeitmaschine", `${da} von ${teile.length} Bauteilen · ${fd} von ${fu.length} Fundstücken`, "#e06d06", `
+    <div class="sprecher"><canvas data-fig="lehrerin" width="20" height="26"></canvas><div><b>Professorin Chrona</b>${da === teile.length ? "Sie läuft wieder! Danke – ohne dich hätte ich es nie geschafft." : "Bei meiner letzten Reise ist die Zeitmaschine zerbrochen. Die Teile liegen in allen Epochen verstreut. Für jedes bestandene Level bekommst du ein Bauteil zurück."}</div></div>
+    <div class="balken" style="margin:10px 0"><i style="width:${da / teile.length * 100}%"></i></div>
+    <div class="zm-teile">${teile.map(e => { const i = E.indexOf(e), ok = !!S.stamps[e.id]; return `<div class="zm-teil ${ok ? "da" : ""}"><b>${ok ? "⚙️" : "?"}</b><span>${ok ? esc(e.bauteil) : "Level " + i}</span><small>${esc(e.kurz)}</small></div>`; }).join("")}</div>
+    ${da === teile.length ? `<div class="kasten merke"><h3>Die Zeitmaschine ist repariert!</h3>${S.finale ? "Du hast auch das große Finale bestanden." : "Jetzt fehlt nur noch das große Finale bei Professorin Chrona in Level 0."}</div>` : ""}
+    <h3 style="margin-top:20px">Museum der Fundstücke</h3><p style="font-size:14px;margin-top:0">In jedem Level liegt ein Fundstück auf dem Rundweg. Lauf darüber, um es aufzuheben.</p>
+    <div class="wkarten">${fu.map(e => { const i = E.indexOf(e); return S.funde[e.id] ? `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(e.fund.name)}</b><small>Level ${i} · ${esc(e.fund.art || "")}</small><br><button class="knopf" data-fund="${i}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ansehen</button></div>` : `<div class="wkarte leer"><b>Level ${i}: ???</b>Noch nicht gefunden.</div>`; }).join("")}</div>
+    <div class="reihe"><button class="knopf voll" id="zu2">Zurück ins Spiel</button></div>`);
+  inhalt.querySelectorAll("[data-fund]").forEach(b => b.onclick = () => fundZeigen(+b.dataset.fund, false));
+  $("#zu2").onclick = schliesse;
+}
+
 function pruefeTor(x, y) {
   const tx = Math.floor(x / T), ty = Math.floor(y / T); if (tx < 0 || ty < 0 || tx >= WT || ty >= HT) return;
   const k = id(tx, ty);
@@ -364,6 +411,7 @@ function schritt(t) {
     if (alt >= 0 && zn === alt + 1) { const key = E[alt].id + ">" + E[zn].id; if (!S.gesehen[key]) { S.gesehen[key] = 1; if (!E[zn].gedenken) S.xp += 5; aktualisiere(); setTimeout(() => E[zn].gedenken && !S.gedenkInfo[E[zn].id] ? gedenkEinfuehrung(zn, () => tor(alt)) : tor(alt), 300); } else if (E[zn].gedenken && !S.gedenkInfo[E[zn].id]) setTimeout(() => gedenkEinfuehrung(zn), 300); }
     else if (E[zn].gedenken && !S.gedenkInfo[E[zn].id]) setTimeout(() => gedenkEinfuehrung(zn), 300);
   }
+  if (bewegt && !panelOffen() && !dialogOffen()) pruefeFunde();
   let best = null, bd = 34;
   NPC.forEach(n => { const d = Math.hypot(n.x - px, n.y - py); if (d < bd) { bd = d; best = n; } });
   naechster = best;
@@ -407,6 +455,7 @@ function zeichne(t) {
     if (a.typ === "rauch") for (let i = 0; i < 4; i++) { const ph = (t * .8 + i / 4 + a.s) % 1; ctx.fillStyle = `rgba(180,180,180,${.7 - ph * .7})`; ctx.fillRect(Math.round(x + 6 + ph * 10 + Math.sin(ph * 6 + i) * 3), Math.round(y - ph * 30), 5 + ph * 6 | 0, 4 + ph * 4 | 0); }
     if (a.typ === "rotor") { const w = t * 3 + a.s, cx = x + 8, cy = y + 10; for (let k = 0; k < 3; k++) { const an = w + k * 2.094; for (let r = 2; r < 14; r++) R(ctx, cx + Math.cos(an) * r, cy + Math.sin(an) * r, 2, 2, "#ffffff"); } R(ctx, cx - 1, cy - 1, 3, 3, "#c8c8c8"); }
   });
+  zeichneFunde(t);
   const liste = [], sicht = (x, y) => x - camX > -24 && x - camX < VW + 24 && y - camY > -10 && y - camY < VH + 30;
   NPC.forEach(n => { if (sicht(n.x, n.y)) liste.push({ y:n.y, s:G.sprite(n.fig, n.typ === "chronist" ? "d" : richtung(n), 0), x:n.x, h:((t * 1.5 + n.x) | 0) % 2 }); });
   PASS.forEach(p => { if (sicht(p.x, p.y)) liste.push({ y:p.y, s:G.sprite(p.fig, p.dir, (t * 4 | 0) % 2), x:p.x, h:0 }); });
@@ -877,6 +926,7 @@ function quiz(ei, zsFehler) {
     let h = `<div class="kasten ergebnis" aria-live="polite"><h3>${richtig} von ${fr.length} Fragen beim ersten Versuch richtig = ${proz} %</h3>Zeitstrahl: ${zsFehler} Fehlversuch${zsFehler === 1 ? "" : "e"}.</div>`;
     if (ok) {
       h += G ? `<div class="kasten gedenk"><p style="margin:0">Du hast dich mit einem der dunkelsten Kapitel der Geschichte auseinandergesetzt. Erinnern heißt: nicht wegsehen, wenn heute Menschen ausgegrenzt werden.</p>${S.notizen["reflexion-" + e.id] ? `<p style="margin:8px 0 0"><b>Deine Gedanken:</b> ${esc(S.notizen["reflexion-" + e.id])}</p>` : ""}</div>` : `<p class="rueck ok">${neu ? `Level ${ei} geschafft! Der Stempel ist in deinem Zeitpass (+50 XP).` : "Bestanden!"}</p>`;
+      if (e.bauteil && neu) h += `<div class="kasten ergebnis neu-karte"><h3>⚙️ Bauteil für die Zeitmaschine: ${esc(e.bauteil)}</h3>Noch ${BAUTEILE().filter(x => !S.stamps[x.id]).length} Bauteile fehlen. <button class="knopf" id="zm" style="min-height:36px;margin-left:6px">Zeitmaschine ansehen</button></div>`;
       if (ei < E.length - 1) h += `<div class="kasten merke"><h3>Das Zeittor zu Level ${ei + 1} ist offen!</h3>Weiter geht es mit „${esc(E[ei + 1].name)}“ (${esc(E[ei + 1].zeit)}).</div>`;
       h += `<h3>Das hast du in Level ${ei} gelernt</h3><div class="wkarten">${e.stationen.map(s => `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div>`).join("")}</div>`;
     } else h += `<p class="rueck falsch">Du brauchst 80 %. Lies deine Wissenskarten im Wissensbuch noch einmal und versuch es erneut.</p>`;
@@ -885,6 +935,7 @@ function quiz(ei, zsFehler) {
     const wz = $("#wz"); if (wz) wz.onclick = () => { schliesse(); wegZeigen(); };
     const b = $("#buch"); if (b) b.onclick = () => wissensbuch(ei);
     const nm = $("#nochmal"); if (nm) nm.onclick = () => pruefung(ei);
+    const zmk = $("#zm"); if (zmk) zmk.onclick = zeitmaschine;
     $("#zu2").onclick = schliesse;
     if (neu && ei < E.length - 1) toast(G ? `Das Zeittor zu Level ${ei + 1} ist offen.` : `<b>Zeittor zu Level ${ei + 1} geöffnet!</b>`, 3000);
   }, G);
@@ -905,9 +956,9 @@ function finale() {
 function urkunde() {
   const d = new Date().toLocaleDateString("de-DE", { day:"numeric", month:"long", year:"numeric" });
   zeigePanel("Urkunde", "Zeitreise geschafft!", "#e06d06", `<div class="urkunde"><canvas data-fig="spieler" width="20" height="26" style="width:80px;height:104px;image-rendering:pixelated"></canvas>
-    <h2>Urkunde</h2><p>Hiermit wird bestätigt, dass</p><div class="name">${esc(S.name || "Zeitreisende Person")}</div>
+    <h2>Urkunde</h2><p><b>Die Zeitmaschine ist repariert!</b></p><p>Hiermit wird bestätigt, dass</p><div class="name">${esc(S.name || "Zeitreisende Person")}</div>
     <p>die Zeitreise der <b>HistoryMap</b> vom Urknall bis heute gemeistert hat:<br>alle ${E.length} Level, ${Object.keys(S.done).length} Wissenskarten und das große Finale.</p>
-    <p><b>${S.xp} XP</b> · ${esc(d)}</p></div>
+    <p>Fundstücke im Museum: ${Object.keys(S.funde).length} von ${E.filter(e => e.fund).length}</p><p><b>${S.xp} XP</b> · ${esc(d)}</p></div>
     <div class="reihe"><button class="knopf voll" id="druck">Drucken</button><button class="knopf" id="zu2">Zurück ins Spiel</button></div>`);
   $("#druck").onclick = () => { try { window.print(); } catch (e) {} };
   $("#zu2").onclick = schliesse;
@@ -979,6 +1030,7 @@ function zeitpass() {
 }
 $("#b-pass").onclick = zeitpass;
 $("#b-stand").onclick = () => spielstandPanel();
+$("#b-zm").onclick = () => zeitmaschine();
 
 function steuerungHTML() {
   return `<div class="steuer">
@@ -1086,7 +1138,7 @@ function lernnachweis(st, fremd) {
     return `<tr><td>${i}</td><td><b>${esc(e.name)}</b><br><small>${stunden}</small>${notiz}${urt}</td><td>${n}/${e.stationen.length}</td><td>${st.stamps[e.id] ? "✓" : "–"}${erg ? `<br><small>${erg.proz} % (${esc(erg.datum)})</small>` : ""}</td></tr>`;
   }).join("");
   zeigePanel("Lernnachweis", (st.name || "ohne Namen") + " · " + d, "#1d5bd8", `
-    <div class="urkunde" style="text-align:left;margin:4px 0 16px"><h2 style="font-size:24px">Lernnachweis HistoryMap</h2><b>Name:</b> ${esc(st.name || "–")} · <b>Stand:</b> ${esc(d)}<br><b>Wissenskarten:</b> ${Object.keys(st.done).length} von ${totalSt} · <b>Level abgeschlossen:</b> ${Object.keys(st.stamps).length} von ${E.length} · <b>XP:</b> ${st.xp}${st.finale ? "<br><b>Finale bestanden ✓</b>" : ""}</div>
+    <div class="urkunde" style="text-align:left;margin:4px 0 16px"><h2 style="font-size:24px">Lernnachweis HistoryMap</h2><b>Name:</b> ${esc(st.name || "–")} · <b>Stand:</b> ${esc(d)}<br><b>Wissenskarten:</b> ${Object.keys(st.done).length} von ${totalSt} · <b>Level abgeschlossen:</b> ${Object.keys(st.stamps).length} von ${E.length} · <b>Fundstücke:</b> ${Object.keys(st.funde || {}).length} · <b>XP:</b> ${st.xp}${st.finale ? "<br><b>Finale bestanden ✓</b>" : ""}</div>
     <div style="overflow-x:auto"><table><thead><tr><th>Level</th><th>Epoche, Stunden, eigene Texte</th><th>Karten</th><th>Prüfung</th></tr></thead><tbody>${zeilen || '<tr><td colspan="4">Noch keine Einträge.</td></tr>'}</tbody></table></div>
     <div class="reihe">${fremd ? "" : `<button class="knopf voll" id="druck">Drucken</button>`}<button class="knopf" id="zu2">${fremd ? "Zurück" : "Schließen"}</button></div>`);
   const dr = $("#druck"); if (dr) dr.onclick = () => { try { window.print(); } catch (e) {} };
@@ -1227,10 +1279,11 @@ function einfuehrung() {
     ? "So steuerst du: Tippe auf eine Stelle auf dem Weg – deine Figur läuft selbst hin. Tippe auf eine Person, um zu ihr zu laufen und mit ihr zu sprechen. Stehst du schon daneben, geht auch der blaue A-Knopf."
     : "So steuerst du: Lauf mit den Pfeiltasten oder W A S D, mit der Umschalttaste rennst du. Du kannst auch auf den Weg klicken. Stehst du neben einer Person, drückst du E oder die Leertaste, um zu sprechen.";
   dialog("Professorin Chrona", "lehrerin", [
-    `Hallo ${S.name}! Ich bin Professorin Chrona. Willkommen in meiner Zeitwerkstatt – hier beginnt deine Reise vom Urknall bis heute.`,
+    `Hallo ${S.name}! Ich bin Professorin Chrona. Willkommen in meiner Zeitwerkstatt!`,
+    "Ich habe ein Problem: Bei meiner letzten Reise ist meine Zeitmaschine zerbrochen. Ihre Bauteile sind in allen Epochen verstreut – vom Urknall bis heute. Hilfst du mir, sie zurückzuholen?",
     steuer,
     "Du kannst nur auf Wegen, Straßen und Plätzen laufen. Oben links steht immer deine nächste Aufgabe. Der gelbe Pfeil zeigt dir, wohin du musst – und mit „Weg zeigen“ läuft deine Figur von allein dorthin.",
-    "Jede Epoche ist ein Level. Dort sprichst du mit Menschen der Zeit und sammelst Wissenskarten. Hast du alle, legst du die Prüfung ab – dann öffnet sich das Zeittor zum nächsten Level.",
+    "Jede Epoche ist ein Level. Dort sprichst du mit Menschen der Zeit und sammelst Wissenskarten. Hast du alle, legst du die Prüfung ab – dann bekommst du ein Bauteil zurück und das Zeittor zum nächsten Level öffnet sich. Und halte die Augen offen: In jedem Level liegt ein funkelndes Fundstück auf dem Rundweg!",
     fst ? `Heute im Unterricht arbeitest du in Level ${fi}: „${E[fi].name}“. Los geht's!` : "Fang gleich an: Ich stehe direkt vor dir. Sprich mich an, und ich erkläre dir die erste Epoche!"
   ], [["Los geht's!", () => { S.intro = true; speichern(); if (fst) return stundenStart(fi, fst); toast(istTouch ? "Tipp: Drück <b>A</b>, um mit Professorin Chrona zu sprechen." : "Tipp: Drück <b>E</b>, um mit Professorin Chrona zu sprechen.", 3500); }]]);
 }
@@ -1238,7 +1291,7 @@ function einfuehrung() {
 /* ---------- Los ---------- */
 if (!E.length) { document.body.insertAdjacentHTML("beforeend", `<p style="position:fixed;top:40%;left:0;right:0;text-align:center;color:#fff">Die Datei epochen.js wurde nicht gefunden.</p>`); }
 else {
-  Z.forEach(baueZone); baueTore(); sperren(); Z.forEach(maleZone);
+  Z.forEach(baueZone); baueTore(); sperren(); Z.forEach(maleZone); legeFunde();
   px = (Z[0].tx + 20) * T + 8; py = (Z[0].ty + 15) * T + 12;
   if (S.pos2 && kannStehen(S.pos2[0], S.pos2[1]) && levelOffen(Math.max(0, zoneAn(S.pos2[0], S.pos2[1])))) [px, py] = S.pos2;
   // alte Spielstände (Station = Nummer) auf neue Schlüssel (Station = Titel) umstellen
@@ -1252,7 +1305,7 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
-  HM.dev = { zentrale, pruefung, station, reise, S };
+  HM.dev = { zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
   if (S.name && S.intro) $("#start").style.display = "none"; else startDialog();
   if (LADEFEHLER.length) toast("Einige Inhalte konnten nicht geladen werden:<br><b>" + LADEFEHLER.map(esc).join(", ") + "</b>", 6000);
   requestAnimationFrame(schritt);

@@ -99,6 +99,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lo-gelb);outlin
 p.einfach{font-size:19px;line-height:1.7}
 details.kasten summary{cursor:pointer;min-height:32px}
 .notiz-zeige{background:#fff;border-left:4px solid var(--lo-blau);padding:6px 10px;margin:6px 0;font-size:14px}
+.zm-teile{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.zm-teil{background:#eef0f2;padding:8px;text-align:center;font-size:13px;box-shadow:0 0 0 2px #c3ccd8}
+.zm-teil b{display:block;font-size:22px;color:#8a94a3}.zm-teil span{display:block;font-weight:700}
+.zm-teil.da{background:#fff1e3;box-shadow:0 0 0 3px var(--lo-orange)}.zm-teil.da b{color:var(--lo-orange)}
 .gedenk{background:#eef0f2;border-left:8px solid #5b6470}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .genauer{border-top:8px solid var(--epo,#6b7a90)}
@@ -225,13 +229,14 @@ textarea{resize:vertical}
   <button class="knopf" id="b-karte" title="Taste M">Karte</button>
   <button class="knopf" id="b-buch" title="Taste B">Wissensbuch</button>
   <button class="knopf" id="b-menue" aria-label="Menü">☰</button>
-  <span hidden><button id="b-stand"></button><button id="b-pass"></button><button id="b-hilfe"></button><button id="b-ton"></button><button id="b-lk"></button></span>
+  <span hidden><button id="b-zm"></button><button id="b-stand"></button><button id="b-pass"></button><button id="b-hilfe"></button><button id="b-ton"></button><button id="b-lk"></button></span>
 </div>
 <div id="menue"><div class="karte">
   <div class="stats"><span class="stat"><b id="xp2">0</b> XP · <b id="st2">0</b> Karten · <b id="sp2">0</b> Stempel</span></div>
   <button class="knopf" data-m="b-aufg">Aufgaben dieses Levels</button>
   <button class="knopf" data-m="b-karte">Weltkarte &amp; Level</button>
   <button class="knopf" data-m="b-buch">Wissensbuch</button>
+  <button class="knopf" data-m="b-zm">Zeitmaschine &amp; Museum</button>
   <button class="knopf" data-m="b-pass">Zeitpass &amp; Figur</button>
   <button class="knopf" data-m="b-stand">Spielstand sichern &amp; Lernnachweis</button>
   <button class="knopf" data-m="b-hilfe">Hilfe &amp; Steuerung</button>

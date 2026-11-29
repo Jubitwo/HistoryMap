@@ -4,6 +4,8 @@
 HM.epoche({
   id:"metallzeit", name:"Metallzeit & Kelten", kurz:"Metallzeit", zeit:"ca. 2200 bis 15 v. Chr. (Mitteleuropa)",
   farbe:"#b5762a", bild:"kelten", welt:"wald", bp:"3.1.2 (Vorgeschichte) + Landeskunde",
+  bauteil:"Bronze-Zahnrad",
+  fund:{name:"Goldene Gewandnadel aus Hochdorf",art:"Sachquelle",text:"Im Grab eines keltischen Fürsten bei Hochdorf (Kreis Ludwigsburg, um 530 v. Chr.) fand man Gold, ein Bronzesofa und einen riesigen Kessel aus Griechenland. Die Beigaben zeigen Reichtum und weiten Handel."},
   beginn:{ ereignis:"Bronze wird hergestellt (ca. 2200 v. Chr.)", grund:"Aus Kupfer und Zinn entsteht Bronze – härter als Kupfer. Werkzeuge, Waffen und Schmuck aus Metall verändern Handel und Gesellschaft." },
   ende:{ ereignis:"Die Römer erobern das Alpenvorland (15 v. Chr.)", grund:"Mit den Römern kommen Schrift und Verwaltung nach Süddeutschland. Gleichzeitig gab es am Nil schon lange Hochkulturen – dorthin geht die Reise jetzt." },
   zeitstrahl:[[-2200, "um 2200 v. Chr.", "Beginn der Bronzezeit bei uns"], [-800, "um 800 v. Chr.", "Beginn der Eisenzeit"], [-600, "um 600 v. Chr.", "Blütezeit der Heuneburg"], [-15, "15 v. Chr.", "Römer erobern das Alpenvorland"]],

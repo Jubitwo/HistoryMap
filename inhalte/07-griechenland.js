@@ -4,6 +4,8 @@
 HM.epoche({
   id:"griechenland", name:"Antikes Griechenland", kurz:"Griechenland", zeit:"ca. 800 bis 146 v. Chr.",
   farbe:"#2f7fb5", bild:"tempel", welt:"aegaeis", bp:"3.1.3",
+  bauteil:"Antikythera-Zahnrad",
+  fund:{name:"Ostrakon (Tonscherbe)",art:"Schriftquelle",text:"Beim Scherbengericht in Athen ritzten Bürger den Namen eines Politikers in eine Tonscherbe. Wer die meisten Stimmen bekam, musste die Stadt für zehn Jahre verlassen."},
   beginn:{ ereignis:"Poleis entstehen, erste Olympische Spiele (776 v. Chr.)", grund:"Nach einer schriftlosen „dunklen Zeit“ entstehen viele unabhängige Stadtstaaten (Poleis). Die Griechen übernehmen das Alphabet – es gibt wieder Schriftquellen." },
   ende:{ ereignis:"Rom erobert Griechenland (146 v. Chr.)", grund:"Die Römer zerstören Korinth und machen Griechenland zur Provinz. Die griechische Kultur lebt im Römischen Reich weiter." },
   zeitstrahl:[[-776, "776 v. Chr.", "Erste Olympische Spiele"], [-508, "508/507 v. Chr.", "Reformen des Kleisthenes"], [-490, "490 v. Chr.", "Schlacht bei Marathon"], [-334, "334 v. Chr.", "Alexanderzug beginnt"], [-146, "146 v. Chr.", "Rom erobert Griechenland"]],
