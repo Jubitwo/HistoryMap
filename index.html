@@ -320,6 +320,35 @@ textarea{resize:vertical}
 .wahl button[aria-pressed=true]{background:#3a4c70;box-shadow:0 0 0 4px var(--lo-gelb)}
 #vorschau{width:112px;height:146px;background:radial-gradient(#4a5f8a,#1f2a40);box-shadow:0 0 0 3px #3c4c6c,0 0 0 6px #0b1018}
 #start .niveau{box-shadow:0 0 0 2px #7ea6ff}#start .niveau button{background:#1f2a40;color:#fff}#start .niveau button[aria-pressed=true]{background:var(--lo-blau)}
+
+/* ---------- Szenen-Kopf, Bildquellen, Sammelkarten, Klappkarte ---------- */
+.szene{margin:-4px 0 14px}
+.szene-bild{position:relative;width:100%;aspect-ratio:2/1;max-height:300px;overflow:hidden;box-shadow:0 0 0 3px #17212e;background:#1a2236}
+.szene #szene-cv{width:100%;height:100%;image-rendering:pixelated;display:block;object-fit:cover}
+.szene-fig{position:absolute;height:auto;transform:translate(-50%,-92%);image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35));animation:atmen 2.4s ease-in-out infinite}
+@keyframes atmen{50%{transform:translate(-50%,-95%)}}
+.szene-blase{position:relative;margin-top:14px;background:#fffdf3;color:#17212e;padding:9px 13px;box-shadow:0 0 0 3px #17212e,5px 5px 0 3px var(--epo,#6b7a90);font-size:15.5px;line-height:1.4}
+.szene-blase::before{content:"";position:absolute;left:var(--zeiger,30%);top:-14px;border:9px solid transparent;border-bottom:11px solid #17212e;border-top:0}
+.szene-blase b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--epo,#2b4c9b)}
+.szene.ohne .szene-bild{display:none}
+.bildquelle .bq-rahmen{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#17212e;color:#dfe6f2;padding:10px;min-height:80px;justify-content:center}
+.bildquelle .bq-rahmen img{max-width:100%;max-height:380px;margin:auto;display:block;cursor:zoom-in;box-shadow:0 0 0 4px #c8a060}
+.bildquelle .bq-rahmen a{color:#f2c94a}.bq-immer{font-size:13px;display:flex;gap:6px;align-items:center}
+.bq-titel{margin:8px 0 0;font-size:14px}.bq-frage{margin:8px 0 0;padding:8px 10px;background:#fff6dc;border-left:6px solid var(--lo-orange,#e06d06)}
+.wkarte.sammel{position:relative;overflow:hidden;background:linear-gradient(160deg,#fffdf3 60%,color-mix(in srgb,var(--epo,#999) 18%,#fff));box-shadow:0 0 0 3px #17212e,inset 0 0 0 4px var(--epo,#999),4px 4px 0 3px rgba(0,0,0,.25)}
+.wkarte.sammel::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 45%,rgba(255,255,255,.55) 50%,transparent 55%);transform:translateX(-60%);transition:transform .8s;pointer-events:none}
+.wkarte.sammel:hover::after{transform:translateX(60%)}
+.sk-kopf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sk-kopf span+span{max-width:60%;text-align:right}
+.sk-kopf{display:flex;gap:6px;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--epo,#555);margin-bottom:6px}
+.sk-bild{display:block;width:96px;height:96px;margin:0 auto 8px;image-rendering:pixelated;box-shadow:0 0 0 3px #17212e}
+.sk-leer{display:grid;place-items:center;background:#c3ccd8;color:#fff;font-size:40px;font-weight:700;width:96px;height:96px}
+.sk-fuss{font-size:12px;margin-top:6px;color:#5a6474}
+.wkarte.leer.sammel{background:#eef2f7;box-shadow:0 0 0 3px #c3ccd8;font-size:13px}
+.wkarte.leer.sammel .sk-leer{width:56px;height:56px;font-size:26px}
+@media(max-width:600px){.wkarten{grid-template-columns:repeat(2,1fr);gap:10px}.wkarte.sammel{padding:8px;font-size:13px}.sk-bild{width:72px;height:72px}.wkarte.sammel .knopf{width:100%}}
+.q-klapp{display:none;margin-left:auto;background:none;border:0;color:inherit;font-size:20px;min-width:36px;min-height:32px;cursor:pointer}
+.touch .q-klapp{display:block}.touch #quest .kopf{cursor:pointer}
+#quest.zu #q-text,#quest.zu .balken,#quest.zu #q-fort,#quest.zu .reihe{display:none}
 </style>
 </head>
 <body>
@@ -338,7 +367,7 @@ textarea{resize:vertical}
   <button class="knopf hudknopf" id="b-karte" title="Taste M"><span aria-hidden="true">🗺️</span>Karte</button>
   <button class="knopf hudknopf" id="b-buch" title="Taste B"><span aria-hidden="true">📖</span>Wissensbuch</button>
   <button class="knopf" id="b-menue" aria-label="Menü">☰</button>
-  <span hidden><button id="b-gt"></button><button id="b-zs"></button><button id="b-zm"></button><button id="b-stand"></button><button id="b-pass"></button><button id="b-hilfe"></button><button id="b-ton"></button><button id="b-lk"></button></span>
+  <span hidden><button id="b-gt"></button><button id="b-zs"></button><button id="b-zm"></button><button id="b-stand"></button><button id="b-pass"></button><button id="b-hilfe"></button><button id="b-ton"></button><button id="b-musik"></button><button id="b-lk"></button></span>
 </div>
 <div id="menue"><div class="karte">
   <div class="stats"><span class="stat">Rang: <b id="rang2"></b> · <b id="xp2">0</b> XP · <b id="st2">0</b> Karten · <b id="sp2">0</b> Stempel</span></div>
@@ -352,6 +381,7 @@ textarea{resize:vertical}
   <button class="knopf" data-m="b-stand">Spielstand sichern &amp; Lernnachweis</button>
   <button class="knopf" data-m="b-hilfe">Hilfe &amp; Steuerung</button>
   <button class="knopf" data-m="b-ton" id="m-ton">Ton an</button>
+  <button class="knopf" data-m="b-musik" id="m-musik">Musik an</button>
   <button class="knopf" data-m="b-lk">Für Lehrkräfte &amp; Stunden-Baukasten</button>
   <button class="knopf voll" id="m-zu">Weiterspielen</button>
 </div></div>

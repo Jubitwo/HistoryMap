@@ -266,6 +266,36 @@ const HAUS = {
   glas:(c,x,y)=>{bodenschatten(c,x+6,y+44,38);R(c,x+6,y,36,44,"#5a8ac0");for(let i=6;i<42;i+=6)R(c,x+i,y,1,44,"#3a6aa0");for(let r=0;r<44;r+=5)R(c,x+6,y+r,36,1,"#3a6aa0");for(let i=0;i<9;i++)R(c,x+8+i*2,y+2+i*2,6,1,"rgba(255,255,255,.35)");R(c,x+18,y+34,12,10,"#2a3a5a");R(c,x+18,y+34,12,1,"#c8d8e8");R(c,x+4,y,40,2,"#c8d0d8");}
 };
 HAUS.labor = HAUS.campus;
+/* ---------- Schauplätze: eigene Gebäude für besondere Stationen ---------- */
+Object.assign(HAUS, {
+  kirche:(c,x,y)=>{bodenschatten(c,x+4,y+44,42);mauer(c,x+4,y+22,30,22,"#c8c0b0","#a8a090");giebel(c,x+3,y+10,32,13,"#6a5a8a","#4a3a6a");mauer(c,x+34,y+10,10,34,"#c8c0b0","#a8a090");tri(c,x+39,y,10,"#6a5a8a");R(c,x+38,y+3,2,6,"#e0b400");R(c,x+36,y+5,6,2,"#e0b400");R(c,x+15,y+30,8,14,"#4a2a1a");ell(c,x+19,y+30,4,3,"#4a2a1a");fenster(c,x+7,y+27,4,8,"#a8a090","#8ab0e8",false);fenster(c,x+27,y+27,4,8,"#a8a090","#8ab0e8",false);R(c,x+37,y+16,4,6,"#2a2a3a");ell(c,x+39,y+16,2,2,"#2a2a3a");},
+  burg:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);mauer(c,x+4,y+20,40,24,"#9a96a0","#7a7680");for(let i=0;i<5;i++)R(c,x+4+i*9,y+16,5,4,"#9a96a0");mauer(c,x+16,y+2,16,18,"#a8a4b0","#888490");for(let i=0;i<3;i++)R(c,x+16+i*6,y-1,4,3,"#a8a4b0");R(c,x+20,y+30,8,14,"#3a2a1a");ell(c,x+24,y+30,4,4,"#3a2a1a");R(c,x+22,y+8,4,6,"#1a1a2a");R(c,x+30,y-6,1,8,"#4a2f14");R(c,x+31,y-6,6,4,"#c4322b");},
+  werkstatt:(c,x,y)=>{bodenschatten(c,x+4,y+44,42);bretter(c,x+4,y+20,40,24,"#a0703a","#7a5028");giebel(c,x+2,y+6,44,15,"#7a4a2a","#5a3418");R(c,x+8,y+28,14,16,"#3a2414");R(c,x+9,y+29,12,15,"#5a3a1e");fenster(c,x+28,y+26,10,8,"#5a3a1e","#f2d890");R(c,x+36,y-2,5,10,"#6a6a6a");R(c,x+30,y+12,14,6,"#e8dcc0");R(c,x+31,y+13,12,4,"#2a2a3a");R(c,x+33,y+14,2,2,"#e8dcc0");R(c,x+37,y+14,4,1,"#e8dcc0");},
+  tempel:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);R(c,x+2,y+40,44,4,"#d8d2c0");R(c,x+4,y+37,40,3,"#e8e2d0");for(let i=0;i<5;i++){R(c,x+6+i*8,y+18,5,19,"#f2efe0");R(c,x+10+i*8,y+18,1,19,"#c8c2b0");}R(c,x+3,y+15,42,4,"#e8e2d0");tri(c,x+24,y+3,12,"#e8e2d0",2);tri(c,x+24,y+7,7,"#c8a060",2);},
+  pyramide:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);for(let i=0;i<40;i++){const b=i*1.1;R(c,x+24-b,y+4+i,b,1,"#e0c070");R(c,x+24,y+4+i,b,1,"#c09a50");}R(c,x+21,y+36,6,8,"#3a2a1a");R(c,x+23,y+3,2,2,"#f2e14a");},
+  moschee:(c,x,y)=>{bodenschatten(c,x+4,y+44,42);mauer(c,x+4,y+24,32,20,"#f0e6d0","#d8ccb0");ell(c,x+20,y+22,12,9,"#2a8a7a");R(c,x+8,y+22,24,3,"#f0e6d0");R(c,x+19,y+8,2,5,"#e0b400");R(c,x+38,y+6,6,38,"#f0e6d0");R(c,x+37,y+16,8,2,"#d8ccb0");tri(c,x+41,y,6,"#2a8a7a");R(c,x+15,y+32,10,12,"#2a5a6a");ell(c,x+20,y+32,5,4,"#2a5a6a");for(let i=0;i<3;i++)R(c,x+7+i*10,y+28,3,4,"#2a5a6a");},
+  hafen:(c,x,y)=>{R(c,x,y+30,48,18,"#3a78c8");for(let i=0;i<6;i++)R(c,x+3+i*8,y+34+(i%2)*6,5,1,"#8ab8f0");bretter(c,x+2,y+26,22,6,"#8a5a2b","#6b4520");for(let i=0;i<3;i++)R(c,x+4+i*8,y+32,2,10,"#5a3a1a");R(c,x+28,y+30,16,6,"#6b4520");R(c,x+30,y+28,12,2,"#8a5a2b");R(c,x+35,y+6,2,22,"#4a2f14");R(c,x+31,y+8,10,12,"#f2efe0");R(c,x+31,y+8,10,2,"#c4322b");},
+  schloss:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);R(c,x+2,y+16,44,28,"#f2e2b8");R(c,x+2,y+12,44,5,"#5a6a80");R(c,x+18,y+6,12,10,"#f2e2b8");ell(c,x+24,y+6,6,4,"#5a6a80");R(c,x+23,y,2,3,"#e0b400");for(let i=0;i<5;i++){fenster(c,x+5+i*8,y+20,5,8,"#fffdf3","#7aa0d0");fenster(c,x+5+i*8,y+32,5,7,"#fffdf3","#7aa0d0");}tuer(c,x+20,y+33,8,11,"#7a4a2a");},
+  parlament:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);R(c,x+2,y+18,44,26,"#d8d0c0");for(let i=0;i<6;i++)R(c,x+5+i*7,y+20,3,18,"#f2efe0");R(c,x+2,y+15,44,4,"#c8c0b0");tri(c,x+24,y+5,10,"#c8c0b0",2);R(c,x+20,y+38,8,6,"#5a3a1a");R(c,x+38,y-4,1,14,"#2a2a2a");R(c,x+39,y-4,7,2,"#1a1a1a");R(c,x+39,y-2,7,2,"#c4322b");R(c,x+39,y,7,2,"#e0b400");},
+  fabrik:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);mauer(c,x+2,y+20,40,24,"#9a4a3a","#7a3428");for(let i=0;i<4;i++){tri(c,x+7+i*10,y+12,8,"#6a6a6a");R(c,x+7+i*10,y+12,1,8,"#4a4a4a");}mauer(c,x+40,y,6,44,"#8a3a2a","#6a2a1e");for(let i=0;i<4;i++)fenster(c,x+5+i*9,y+26,6,7,"#c8b8a0","#f2d890");R(c,x+16,y+34,10,10,"#3a3a3a");},
+  graben:(c,x,y)=>{R(c,x,y+20,48,24,"#5a4a32");R(c,x,y+18,48,3,"#7a6a4a");for(let i=0;i<8;i++){ell(c,x+3+i*6,y+17,3,2,"#b8a070");ell(c,x+3+i*6,y+14,3,2,"#a89060");}R(c,x,y+28,48,10,"#3a2e1e");for(let i=0;i<12;i++)R(c,x+i*4,y+38,3,1,"#8a6a3a");for(let i=0;i<4;i++){R(c,x+4+i*12,y+4,1,10,"#3a3a3a");}for(let i=0;i<40;i+=2)R(c,x+4+i,y+6+(i%4===0?0:2),2,1,"#5a5a5a");},
+  mauer_ost:(c,x,y)=>{R(c,x,y+22,48,22,"#c8c8c0");R(c,x,y+20,48,4,"#e0e0d8");ell(c,x+24,y+21,24,2,"#d8d8d0");for(let i=0;i<48;i+=12)R(c,x+i,y+24,1,20,"#a8a8a0");R(c,x+34,y,10,22,"#d8d8d0");R(c,x+32,y,14,6,"#5a5a5a");R(c,x+33,y+2,12,3,"#9ab0c8");R(c,x+38,y+6,2,16,"#a8a8a0");R(c,x+6,y+28,10,4,"#e86a8a");R(c,x+20,y+30,12,3,"#4a8ae0");},
+  wohnhaus20:(c,x,y)=>{bodenschatten(c,x+4,y+44,42);R(c,x+4,y+10,40,34,"#f2efe0");R(c,x+2,y+8,44,3,"#4a4a4a");R(c,x+4,y+22,40,2,"#c4322b");for(let i=0;i<3;i++){fenster(c,x+8+i*12,y+13,8,6,"#2a2a2a","#9ab8d8");fenster(c,x+8+i*12,y+28,8,6,"#2a2a2a","#9ab8d8");}tuer(c,x+30,y+34,7,10,"#2b4c9b");R(c,x+4,y+44,40,1,"#8a8a8a");},
+  zelt_rot:(c,x,y)=>{bodenschatten(c,x+4,y+44,42);for(let i=0;i<30;i++){const b=i*1.4+4;R(c,x+24-b/2,y+14+i,b,1,i%5===4?"#8a2a20":"#b8402a");}R(c,x+20,y+32,8,12,"#3a1a10");R(c,x+23,y+4,2,11,"#4a2f14");R(c,x+25,y+4,8,5,"#e0b400");R(c,x+26,y+5,2,2,"#c4322b");}
+});
+HAUS.dorfhaus = HAUS.langhaus;
+/* ---------- Rand-Landschaften: jede Epoche bekommt eine eigene Kulisse ---------- */
+const RAND = {
+  mauer:(c,x,y,art)=>{ // Stadtmauer-Kachel; art: "w" waagrecht, "s" senkrecht, "t" Turm
+    if(art==="t"){mauer(c,x-2,y-10,20,26,"#9a96a0","#7a7680");for(let i=0;i<3;i++)R(c,x-2+i*7,y-14,5,4,"#9a96a0");R(c,x+6,y-2,4,6,"#1a1a2a");return;}
+    mauer(c,x,y+2,16,14,"#a8a4b0","#888490");for(let i=0;i<16;i+=6)R(c,x+i,y-1,4,3,"#a8a4b0");},
+  palisade:(c,x,y)=>{for(let i=0;i<16;i+=3){R(c,x+i,y+1,3,15,i%6?"#8a5a2b":"#6b4520");tri(c,x+i+1,y-1,2,"#8a5a2b");}},
+  gleis:(c,x,y)=>{for(let i=0;i<16;i+=4)R(c,x+i,y+4,3,9,"#5a4030");R(c,x,y+5,16,2,"#9a9aa8");R(c,x,y+10,16,2,"#9a9aa8");},
+  gletscher:(c,x,y,a,r)=>{R(c,x,y,16,16,"#dce8f8");R(c,x,y+12,16,4,"#a8c4e8");if(r<.5)R(c,x+3,y+4,6,2,"#ffffff");if(r>.7)R(c,x+9,y+8,4,3,"#8ab0e0");},
+  hecke:(c,x,y,a,r)=>{R(c,x,y+3,16,11,"#2f6a2a");R(c,x,y+3,16,2,"#4a8a3a");if(r<.3){R(c,x+6,y+6,4,4,"#e86a8a");}},
+  schienen_tram:(c,x,y)=>{R(c,x,y+5,16,2,"#7a7a88");R(c,x,y+10,16,2,"#7a7a88");R(c,x+7,y-6,1,6,"#3a3a3a");}
+};
+
 
 /* ---------- Wahrzeichen (10x7 Kacheln = 160x112) ---------- */
 const LM = {
@@ -436,5 +466,5 @@ const FONT = { A:"010101111101101",B:"110101110101110",C:"011100100100011",D:"11
 const textBreite = s => String(s).length * 4 - 1;
 function text(c, x, y, s, col) { String(s).toUpperCase().split("").forEach((ch, k) => { const g = FONT[ch] || FONT["?"]; for (let i = 0; i < 15; i++) if (g[i] === "1") R(c, x + k * 4 + i % 3, y + (i / 3 | 0), 1, 1, col); }); }
 
-return { T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
+return { RAND, T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
 })();

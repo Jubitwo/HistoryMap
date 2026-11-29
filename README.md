@@ -19,7 +19,19 @@ Jede Epoche ist ein **Level** (0 = Tutorial „Zeitwerkstatt“, 1–16 = Urknal
 
 **Gedenk-Modus:** In Level 14 (NS-Zeit) und bei der Station zum Völkermord an Herero und Nama gibt es keine Punkte und keine Jubeltöne. Vor den Abschlussfragen steht eine Reflexionsfrage; Gedenkstätten in Baden-Württemberg werden vorgestellt.
 
-Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg, „Weg zeigen“ läuft automatisch hin. Das **Wissensbuch** sammelt alle Kernaussagen und eigenen Notizen. Nach dem letzten Level: **großes Finale** und **Urkunde**.
+**Lernweg jeder Stunde:** Am Anfang steht eine **Leitfrage** mit eigener Vermutung und eigener Frage. An jeder Station gibt es eine Aufgabe und eine Quizfrage; jede falsche Antwort bekommt eine eigene Rückmeldung („Nicht ganz: …“). Am Ende beantworten die Schüler die Leitfrage in eigenen Sätzen (Mindestlänge je nach Niveau) und können eine **Heftseite** drucken.
+
+**Mein Zeitstrahl:** Jede neue Wissenskarte wird selbst auf einem durchgehenden Zeitstrahl eingeordnet (☰ → „Mein Zeitstrahl“). **Gedächtnistraining:** gemischte Fragen aus früheren Levels (☰ → „Gedächtnistraining“, außerdem „Aufwärmen“ bei der Chronistin).
+
+**Niveaus:** Einfach (G) / Normal (M) / Experte (E) wirken auf Texte und Aufgaben: weniger Paare und Antwortmöglichkeiten bei G, längere Begründungen bei E.
+
+**Schauplätze und Bildquellen:** Jede Epoche hat eigene Häuser, Ränder (Palisade, Stadtmauer, Gleise, Gletscher …) und besondere Schauplätze (Burg, Kloster, Moschee, Hafen, Schloss, Parlament, Fabrik, Schützengraben, Mauer). Jede Station öffnet mit einer Szene aus dem Spiel und der Person in Ich-Form. An 14 Stationen gibt es eine **echte Bildquelle** (z. B. Totengericht des Hunefer, Ostrakon des Themistokles, Codex Manesse, Gutenberg-Bibel, Ludwig XIV., Sturm auf die Bastille, Kinderarbeit 1908, Luftbrücke) mit der Aufgabe „Frag die Quelle“. Die Bilder werden erst nach Antippen von Wikimedia Commons geladen (dabei geht die IP-Adresse an Wikimedia); eigene Bilder: `inhalte/bilder.js`. Zur NS-Zeit werden bewusst keine Bilder eingebunden.
+
+**Sammelalbum:** Das Wissensbuch zeigt die Wissenskarten als nummerierte Sammelkarten (Nr. 1–145) mit Schauplatz-Bild und Stern für gelöste Aufgaben.
+
+**Musik:** Unter ☰ lässt sich eine leise Chiptune-Musik einschalten; jede Epoche hat ihre eigene Melodie (nicht in der NS-Zeit).
+
+Oben links steht immer die aktuelle **Aufgabe** (am Handy per Tipp auf die Kopfzeile einklappbar), ein gelber Pfeil zeigt den Weg, „Weg zeigen“ läuft automatisch hin. Das **Wissensbuch** sammelt alle Kernaussagen und eigenen Notizen. Nach dem letzten Level: **großes Finale** und **Urkunde**.
 
 ## Für Lehrkräfte
 

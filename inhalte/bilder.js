@@ -1,0 +1,20 @@
+/* Bildquellen zu einzelnen Stationen – alle Dateien liegen bei Wikimedia Commons.
+   Sie werden erst geladen, wenn die Schülerin / der Schüler auf „Bild laden“ tippt
+   (dabei wird die IP-Adresse an Wikimedia übertragen).
+   Schlüssel = Titel der Station. Eigene Einträge: { datei, titel, urheber, frage }. */
+HM.bilder = {
+  "Höhlenmalerei": { datei:"Lascaux painting.jpg", titel:"Höhlenmalerei in Lascaux (Frankreich), etwa 17 000 Jahre alt", urheber:"Foto: Wikimedia Commons", frage:"Welche Tiere erkennst du? Warum haben Menschen sie wohl an die Wand gemalt?" },
+  "Hieroglyphen und Schreiber": { datei:"Rosetta Stone at the British Museum.jpg", titel:"Der Stein von Rosette, 196 v. Chr. (British Museum, London)", urheber:"Foto: BabelStone, Wikimedia Commons", frage:"Der Stein trägt drei Schriften. Warum half das, die Hieroglyphen zu entziffern?" },
+  "Das Totengericht": { datei:"BD Hunefer.jpg", titel:"Totengericht aus dem Totenbuch des Hunefer, um 1285 v. Chr.", urheber:"Papyrus, British Museum · gemeinfrei", frage:"Finde die Waage, Anubis und das Ungeheuer Ammit. Was wird gewogen?" },
+  "Das Scherbengericht": { datei:"Ostrakon with the name of Themistokles.JPG", titel:"Ostrakon (Tonscherbe) mit dem Namen Themistokles, 482 v. Chr.", urheber:"Foto: Wikimedia Commons", frage:"Was bedeutete es für Themistokles, wenn viele Scherben seinen Namen trugen?" },
+  "Augustus und die Kaiserzeit": { datei:"Statue-Augustus.jpg", titel:"Statue des Augustus von Primaporta, um 20 v. Chr. (Vatikanische Museen)", urheber:"Foto: Till Niermann, Wikimedia Commons", frage:"Wie lässt sich Augustus darstellen? Was soll die Statue über ihn sagen?" },
+  "Frankenreich und Karl der Große": { datei:"Dürer karl der grosse.jpg", titel:"Albrecht Dürer: Kaiser Karl der Große, 1513 (gedachtes Bildnis)", urheber:"Gemälde, Germanisches Nationalmuseum · gemeinfrei", frage:"Dürer malte Karl 700 Jahre nach seinem Tod. Ist das Bild ein echtes Porträt?" },
+  "Vom Pagen zum Ritter": { datei:"Codex Manesse 052r Walther von Klingen.jpg", titel:"Ritterturnier im Codex Manesse, um 1300 (Universitätsbibliothek Heidelberg)", urheber:"Buchmalerei · gemeinfrei", frage:"Woran erkennt man, welcher Ritter zu welcher Familie gehört?" },
+  "Der Buchdruck": { datei:"Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg", titel:"Gutenberg-Bibel, gedruckt in Mainz um 1455", urheber:"Foto: Wikimedia Commons (New York Public Library)", frage:"Was ist an diesem Buch neu, obwohl es aussieht wie eine Handschrift?" },
+  "Die Reformation": { datei:"Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg).jpg", titel:"Lucas Cranach d. Ä.: Martin Luther, 1528 (Veste Coburg)", urheber:"Gemälde · gemeinfrei", frage:"Cranach malte Luther sehr oft. Warum war das für die Reformation wichtig?" },
+  "Absolutismus": { datei:"Louis XIV of France.jpg", titel:"Hyacinthe Rigaud: Ludwig XIV. im Krönungsornat, 1701 (Louvre)", urheber:"Gemälde · gemeinfrei", frage:"Suche drei Zeichen der Macht im Bild. Was will der König zeigen?" },
+  "1789 – die Revolution beginnt": { datei:"Prise de la Bastille.jpg", titel:"Jean-Pierre Houël: Der Sturm auf die Bastille, 14. Juli 1789", urheber:"Aquarell, Bibliothèque nationale de France · gemeinfrei", frage:"Wer kämpft hier gegen wen? Warum wurde die Bastille zum Symbol?" },
+  "Die soziale Frage": { datei:"Child laborer.jpg", titel:"Lewis Hine: Kleine Spinnerin in einer Baumwollfabrik, USA 1908", urheber:"Foto: Lewis Hine · gemeinfrei", frage:"Hine fotografierte Kinderarbeit, um sie zu verbieten. Was soll das Foto bewirken?" },
+  "Erfinderland Baden-Württemberg": { datei:"Benz Patent Motorwagen 1886.jpg", titel:"Benz Patent-Motorwagen Nr. 1, 1886 (Nachbau im Museum)", urheber:"Foto: Stas Kozlovskiy, Wikimedia Commons", frage:"Vergleiche mit einem heutigen Auto: Was ist gleich, was ganz anders?" },
+  "Berlin-Blockade und Luftbrücke": { datei:"C-54 landing at Tempelhof 1948.jpg", titel:"Berliner beobachten ein Flugzeug der Luftbrücke, Tempelhof 1948", urheber:"Foto: Henry Ries / US Air Force · gemeinfrei", frage:"Warum schauen die Menschen so gespannt? Was bringt das Flugzeug?" }
+};

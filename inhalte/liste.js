@@ -24,6 +24,7 @@ HM.dateien = [
   "15-teilung.js",
   "16-gegenwart.js",
   "leitfragen.js",
+  "bilder.js",
 
   /* --- Zusätzliche Stunden (inhalte/stunden/...) --- */
   /* ergänzt aus dem Unterrichtsmaterial (Ordner „Geschichte“) und dem Bildungsplan 2016 */

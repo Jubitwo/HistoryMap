@@ -21,7 +21,7 @@ function ladeSkript(src) { return new Promise((ok, nein) => { const s = document
   HM.epochen.forEach(e => {
     if (e.stationen && e.stationen.length && !(e.stunden && e.stunden.length)) e.stunden = [{ nr:1, titel:"Grundlagen", ziel:"", stationen:e.stationen }];
     e.stunden = (e.stunden || []).sort((a, b) => a.nr - b.nr); e.stationen = [];
-    e.stunden.forEach(st => { if (!st.leitfrage && HM.leitfragen) st.leitfrage = HM.leitfragen[e.id + "-" + st.nr]; (st.stationen || []).forEach(s => { s.stunde = st; e.stationen.push(s); }); });
+    e.stunden.forEach(st => { if (!st.leitfrage && HM.leitfragen) st.leitfrage = HM.leitfragen[e.id + "-" + st.nr]; (st.stationen || []).forEach(s => { s.stunde = st; if (!s.bild && HM.bilder && HM.bilder[s.t]) s.bild = HM.bilder[s.t]; e.stationen.push(s); }); });
   });
   SPIEL(HM.epochen, fehler);
 })();
@@ -48,6 +48,29 @@ function ton(f = 440, d = .06, typ = "square", v = .035) {
     const o = AC.createOscillator(), g = AC.createGain(); o.type = typ; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination); o.start();
     g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d + .02); } catch (e) {}
 }
+/* ---------- Chiptune-Musik (optional, pro Epoche eine eigene kleine Melodie) ---------- */
+const MUSIK = { // Tonleiter (Halbtöne), Grundton (Hz), Tempo (Schritte/s), Klang
+  all:[[0,3,5,7,10],110,3,"sine"], labor:[[0,2,4,7,9],131,4,"triangle"], savanne:[[0,3,5,7,10],98,3,"triangle"], eiszeit:[[0,2,3,7,8],110,2.5,"sine"],
+  dorf:[[0,2,4,7,9],131,3.5,"triangle"], wald:[[0,3,5,7,10],117,3,"triangle"], wueste:[[0,1,4,5,7,8,10],147,4,"square"], aegaeis:[[0,2,3,5,7,9,10],131,4,"triangle"],
+  rom:[[0,2,4,5,7,9,11],131,5,"square"], mittelalter:[[0,2,3,5,7,9,10],147,4,"square"], barock:[[0,2,4,5,7,9,11],165,6,"triangle"], stadt19:[[0,2,4,5,7,9,11],147,5,"square"],
+  industrie:[[0,2,3,5,7,8,10],110,5,"square"], weimar:[[0,3,5,6,7,10],131,6,"square"], gedenken:null, teilung:[[0,2,3,5,7,8,10],117,4,"triangle"], modern:[[0,2,4,7,9],165,6,"square"]
+};
+let musikTimer = null, musikWelt = null, musikSchritt = 0, musikNoten = [];
+function musikNote(f, d, typ, v) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = typ; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
+function musikStart() {
+  const z = Z && Z[Math.max(0, zoneJetzt)], welt = z ? z.welt : "labor", m = MUSIK[welt];
+  if (!S.musik || document.hidden || !m || gedenkt(z ? z.i : 0, null)) return musikStopp();
+  if (musikWelt === welt && musikTimer) return;
+  musikStopp(); musikWelt = welt; musikSchritt = 0;
+  const r = zufall((z ? z.i : 0) * 131 + 7), [leiter, grund, tempo, klang] = m, hz = st => grund * Math.pow(2, st / 12);
+  musikNoten = Array.from({ length:32 }, (_, i) => (i % 4 === 3 && r() < .5) ? -1 : leiter[Math.floor(r() * leiter.length)] + (r() < .3 ? 12 : 0));
+  musikTimer = setInterval(() => { const i = musikSchritt++ % 32, n = musikNoten[i];
+    if (n >= 0) musikNote(hz(n) * 2, .9 / tempo, klang, .018);
+    if (i % 8 === 0) musikNote(hz(leiter[(i / 8) % 2 ? 3 % leiter.length : 0]) / 2, 2.4 / tempo, "triangle", .03); }, 1000 / tempo);
+}
+function musikStopp() { if (musikTimer) clearInterval(musikTimer); musikTimer = null; musikWelt = null; }
+document.addEventListener("visibilitychange", () => setTimeout(musikStart, 50));
 const melodie = fs => fs.forEach((f, i) => setTimeout(() => ton(f, .1), i * 100));
 
 /* ---------- Welt-Raster ---------- */
@@ -181,6 +204,21 @@ const levelOffen = i => {
 };
 function sperren() { TORE.forEach(t => { zu[t.k] = levelOffen(t.i + 1) ? 0 : 1; }); }
 
+const SCHAUPLATZ = [
+  [/Pyramide/, "pyramide"], [/Götter|Olymp|Erbe der Griechen|Demokratie in Athen|Romulus/, "tempel"],
+  [/Islam|Osman/, "moschee"], [/Seidenstra|Mongol/, "zelt_rot"],
+  [/Kloster|Kirche|Christentum|Papst|Reformation|Romanik|Gotik/, "kirche"],
+  [/Burg|Ritter|Pagen|Lehnswesen|Ständegesellschaft/, "burg"],
+  [/Buchdruck|Handwerk|Zünfte|Erz zum Werkzeug|Erfinder|Bronze|Eisen$/, "werkstatt"],
+  [/Wikinger|Entdeckung|Dreieckshandel|Auswanderung|Dampfschiff|Azteken/, "hafen"],
+  [/Absolutismus|Frankreich vor|Wiener Kongress|Kaiserreich|Kaiser dankt/, "schloss"],
+  [/Demokratie|Reichsgründung|1848|Republik|Europa wächst|Élysée|Stresemann|Versailler/, "parlament"],
+  [/Industrielle Revolution|soziale Frage|Weltwirtschaftskrise|Wirtschaftswunder/, "fabrik"],
+  [/Grabenkrieg|Verdun|Erste Weltkrieg|Ursachen und Anlass/, "graben"],
+  [/DDR|Friedliche Revolution|17\. Juni/, "mauer_ost"]
+];
+function schauplatz(ep, s, stil) { if (ep.gedenken || !s) return stil; for (const [re, st] of SCHAUPLATZ) if (re.test(s.t) && G.HAUS[st]) return st; return stil; }
+const RANDART = { dorf:"palisade", wald:"palisade", rom:"palisade", mittelalter:"mauer", eiszeit:"gletscher", industrie:"gleis", barock:"hecke", stadt19:"hecke", weimar:"schienen_tram" };
 function maleZone(z) {
   const cv = document.createElement("canvas"); cv.width = ZW * T; cv.height = ZH * T;
   const c = cv.getContext("2d"), X = z.tx, Y = z.ty, rnd = zufall(z.i * 977 + 3);
@@ -197,7 +235,8 @@ function maleZone(z) {
   }
   const ob = document.createElement("canvas"); ob.width = cv.width; ob.height = cv.height; const o = ob.getContext("2d");
   for (let ly = 0; ly < ZH; ly++) { const k = id(X + 27, Y + ly); if (grenze[k] === 1) { const px = 27 * T, py = ly * T; R(o, px + 3, py, 10, T, "#c8c8c0"); R(o, px + 3, py, 10, 2, "#e8e8e0"); R(o, px + 11, py, 2, T, "#a8a8a0"); R(o, px + 5, py + 5, 2, 5, ["#c4322b", "#2b4c9b", "#e0b400", "#16804c"][(ly + z.i) % 4]); } }
-  z.slots.forEach(({ sl }) => { let stil = z.w.haus; if (z.welt === "teilung" && sl[2] > 27) stil = "plattenbau"; (G.HAUS[stil] || G.HAUS.fachwerk)(o, sl[2] * T, sl[3] * T, z.ep.farbe); });
+  const ra = G.RAND[RANDART[z.welt]]; if (ra) for (const ly of [0, ZH - 1]) for (let lx = 0; lx < ZW; lx++) { const k = id(X + lx, Y + ly); if (!walk[k] && !occ[k] && !nass[k] && !grenze[k]) ra(o, lx * T, ly * T, lx % 8 === 0 ? "t" : "w", rnd()); }
+  z.slots.forEach(({ sl, k }) => { let stil = z.w.haus; if (z.welt === "teilung" && sl[2] > 27) stil = "plattenbau"; stil = schauplatz(z.ep, z.ep.stationen[k], stil); (G.HAUS[stil] || G.HAUS.fachwerk)(o, sl[2] * T, sl[3] * T, z.ep.farbe); });
   z.props.sort((a, b) => a.ly - b.ly).forEach(p => G.P[p.name][2](o, p.lx * T, p.ly * T, rnd, z.welt));
   (G.LM[z.ep.bild] || G.LM.start)(o, 15 * T, 6 * T, z.ep.farbe);
   G.schattiere(ob); G.kontur(ob);
@@ -555,7 +594,7 @@ function schritt(t) {
   });
   const zn = zoneAn(px, py);
   if (zn >= 0 && zn !== zoneJetzt) {
-    const alt = zoneJetzt; zoneJetzt = zn; zeigeBanner(zn); leisteMarkieren(); questAnzeigen();
+    const alt = zoneJetzt; zoneJetzt = zn; zeigeBanner(zn); leisteMarkieren(); questAnzeigen(); musikStart();
     if (alt >= 0 && zn === alt + 1) { const key = E[alt].id + ">" + E[zn].id; if (!S.gesehen[key]) { S.gesehen[key] = 1; if (!E[zn].gedenken) S.xp += 5; aktualisiere(); setTimeout(() => E[zn].gedenken && !S.gedenkInfo[E[zn].id] ? gedenkEinfuehrung(zn, () => tor(alt)) : tor(alt), 300); } else if (E[zn].gedenken && !S.gedenkInfo[E[zn].id]) setTimeout(() => gedenkEinfuehrung(zn), 300); }
     else if (E[zn].gedenken && !S.gedenkInfo[E[zn].id]) setTimeout(() => gedenkEinfuehrung(zn), 300);
   }
@@ -1052,7 +1091,7 @@ function aufgabeBinden(a, key, fertig, still) {
 function station(ei, si) {
   const e = E[ei], s = e.stationen[si], k = stKey(ei, si), still = gedenkt(ei, s);
   if (s.stunde && s.stunde.leitfrage && !S.lfStart[e.id + "-" + s.stunde.nr]) return leitfrageStart(ei, s.stunde, () => station(ei, si));
-  let h = (still && !e.gedenken ? `<div class="kasten gedenk" style="padding:8px 12px"><b>Diese Station handelt von einem Völkermord.</b> Hier gibt es keine Punkte – lies in Ruhe.</div>` : "") + `<div class="sprecher"><canvas data-fig="${esc(s.figur || "default")}" width="20" height="26"></canvas><div><b>${esc(s.rolle || "")}</b>${esc(s.hallo || "")}</div></div>`;
+  let h = (still && !e.gedenken ? `<div class="kasten gedenk" style="padding:8px 12px"><b>Diese Station handelt von einem Völkermord.</b> Hier gibt es keine Punkte – lies in Ruhe.</div>` : "") + szenenKopf(ei, si, s);
   if (s.stunde) h += `<div class="kasten" style="border-left:8px solid var(--epo);padding:8px 12px"><b>Stunde ${s.stunde.nr}: ${esc(s.stunde.titel)}</b>${s.stunde.ziel ? `<br><small>Lernziel: ${esc(s.stunde.ziel)}</small>` : ""}</div>`;
   h += `<span class="tag">Level ${ei} · Station ${si + 1} von ${e.stationen.length}</span>${s.z ? `<span class="tag">${esc(s.z)}</span>` : ""}${s.bp ? `<span class="tag">Bildungsplan ${esc(s.bp)}</span>` : ""}`;
   const nv = S.niveau || "M", txtH = s.txt.map(p => `<p>${esc(p)}</p>`).join(""), mehrH = (s.mehr || []).map(p => `<p>${esc(p)}</p>`).join("");
@@ -1063,6 +1102,7 @@ function station(ei, si) {
   h += `</div>`;
   if (nv === "G" && s.einfach) h += `<details class="kasten genauer"><summary><b>Ganzen Text lesen</b></summary>${txtH}${mehrH}</details>`;
   else if (mehrH) h += nv === "E" ? `<div class="kasten genauer"><h3>Genauer hingeschaut</h3>${mehrH}</div>` : `<details class="kasten genauer"><summary><b>Genauer hingeschaut</b> (für Profis)</summary>${mehrH}</details>`;
+  if (s.bild) h += bildQuelleHTML(s.bild);
   if (s.wusst) h += `<div class="kasten wusst"><h3>Wusstest du?</h3>${esc(s.wusst)}</div>`;
   if (s.begriffe && s.begriffe.length) h += `<div class="kasten"><h3>Fachbegriffe</h3><dl>${s.begriffe.map(b => `<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join("")}</dl></div>`;
   const aufgOffen = s.aufgabe && !S.aufg[k] && !S.done[k];
@@ -1072,7 +1112,7 @@ function station(ei, si) {
   h += `<div id="belohnung">${S.done[k] ? `<p class="rueck ok" style="margin-top:12px">Diese Wissenskarte hast du schon.</p>` : ""}</div><div class="reihe" id="nach"></div>`;
   if (s.stunde) h += notizFeld(e.id + "-" + s.stunde.nr, `Meine Notizen zu Stunde ${s.stunde.nr}`);
   zeigePanel(s.t, `Level ${ei} · ${e.name}`, e.farbe, h);
-  niveauBinden("nvst", () => station(ei, si)); notizenBinden(inhalt);
+  niveauBinden("nvst", () => station(ei, si)); notizenBinden(inhalt); szeneMalen(ei, si); bildBinden();
   const vb = $("#vorl"); if (vb) vb.onclick = () => vorlesen((s.hallo ? s.hallo.replace(/[.!?]?$/, ".") + " " : "") + $("#lesetext").innerText.replace(/\n+/g, ". ").replace(/\.\s*\./g, "."), vb);
   const weiter = () => {
     const a = aktuelleAufgabe(ei);
@@ -1169,6 +1209,37 @@ function fragenRunde(fr, titel, farbe, grenze, fertig, still) {
   zeige();
 }
 /* ---------- Fragen-Pool: abwechslungsreiche Fragen zu einer Station ---------- */
+function szenenKopf(ei, si, s) {
+  return `<div class="szene"><div class="szene-bild"><canvas id="szene-cv" width="192" height="96"></canvas><canvas class="szene-fig" id="szene-fig" data-fig="${esc(s.figur || "default")}" width="20" height="26"></canvas></div><div class="szene-blase"><b>${esc(s.rolle || "")}</b>${esc(s.hallo || "")}</div></div>`;
+}
+function szeneMalen(ei, si) {
+  const z = Z[ei], cv = $("#szene-cv"); if (!z || !cv) return; if (!z.cv) maleZone(z);
+  const slot = z.slots.find(o => o.k === si), c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
+  if (!slot || !z.cv) { cv.parentNode.classList.add("ohne"); return; }
+  const W = cv.width, H = cv.height, sl = slot.sl;
+  const x0 = Math.min(sl[0], sl[2]) * T, x1 = (Math.max(sl[0] + 1, sl[2] + 3)) * T, y0 = Math.min(sl[1] - 1, sl[3]) * T, y1 = Math.max(sl[1] + 1, sl[3] + 3) * T;
+  const sx = Math.max(0, Math.min(ZW * T - W, (x0 + x1) / 2 - W / 2)), sy = Math.max(0, Math.min(ZH * T - H, (y0 + y1) / 2 - H / 2));
+  c.drawImage(z.cv, sx, sy, W, H, 0, 0, W, H);
+  const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .62); g.addColorStop(0, "rgba(10,14,26,0)"); g.addColorStop(1, "rgba(10,14,26,.55)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const f = $("#szene-fig"); if (f) { f.style.left = ((sl[0] * T + 8 - sx) / W * 100) + "%"; f.style.top = ((sl[1] * T + 12 - sy) / H * 100) + "%"; f.style.width = (20 / W * 100 * 1.15) + "%"; const bl = f.closest(".szene").querySelector(".szene-blase"); if (bl) bl.style.setProperty("--zeiger", Math.max(4, Math.min(90, (sl[0] * T + 8 - sx) / W * 100 - 2)) + "%"); }
+}
+const bildURL = (d, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(d.replace(/ /g, "_")) + "?width=" + w;
+const bildSeite = d => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(d.replace(/ /g, "_"));
+function bildQuelleHTML(b) {
+  return `<div class="kasten bildquelle" data-datei="${esc(b.datei)}"><h3>Bildquelle untersuchen</h3>
+    <div class="bq-rahmen">${S.bilderOk ? `<img alt="${esc(b.titel)}" loading="lazy">` : `<button class="knopf" data-bq="laden">🖼️ Bild laden</button><small>Das Bild kommt von Wikimedia Commons. Beim Laden wird deine IP-Adresse an Wikimedia übertragen.</small><label class="bq-immer"><input type="checkbox" data-bq="immer"> Bilder immer laden</label>`}</div>
+    <p class="bq-titel"><b>${esc(b.titel)}</b><br><small>${esc(b.urheber || "Wikimedia Commons")} · <a href="${bildSeite(b.datei)}" target="_blank" rel="noopener">Datei, Urheber und Lizenz</a></small></p>
+    ${b.frage ? `<p class="bq-frage"><b>Frag die Quelle:</b> ${esc(b.frage)}</p>` : ""}</div>`;
+}
+function bildBinden() {
+  inhalt.querySelectorAll(".bildquelle").forEach(box => {
+    const d = box.dataset.datei, rahmen = box.querySelector(".bq-rahmen");
+    const lade = () => { rahmen.innerHTML = `<img alt="${esc(box.querySelector(".bq-titel b").textContent)}">`; setzeBild(); };
+    const setzeBild = () => { const im = rahmen.querySelector("img"); if (!im) return; im.onerror = () => { rahmen.innerHTML = `<small>Das Bild ließ sich gerade nicht laden. <a href="${bildSeite(d)}" target="_blank" rel="noopener">Bei Wikimedia ansehen</a></small>`; }; im.src = bildURL(d, 640); im.onclick = () => window.open(bildSeite(d), "_blank", "noopener"); };
+    setzeBild();
+    const kn = rahmen.querySelector("[data-bq=laden]"); if (kn) kn.onclick = () => { const im = rahmen.querySelector("[data-bq=immer]"); if (im && im.checked) { S.bilderOk = 1; speichern(); } lade(); };
+  });
+}
 function stationsFragen(ei, s) {
   const e = E[ei], fr = [], j = jahrVon(s.z);
   if (s.f) fr.push(Object.assign({ typ:"quiz" }, s.f));
@@ -1375,6 +1446,7 @@ function heftseite(i, st) {
 }
 $("#b-aufg").onclick = aufgabenPanel;
 
+const nrVon = (i, k) => { let n = 0; for (let j = 0; j < i; j++) n += E[j].stationen.length; return n + k + 1; };
 function wissensbuch(nur) {
   const einzeln = typeof nur === "number", liste = E.map((e, i) => ({ e, i })).filter(o => !einzeln || o.i === nur);
   zeigePanel("Wissensbuch", `${Object.keys(S.done).length} von ${totalSt} Wissenskarten`, "#16804c",
@@ -1386,8 +1458,10 @@ function wissensbuch(nur) {
       return `<h3 style="margin-top:22px">Level ${i}: ${esc(e.name)} <small style="font-weight:400">(${n}/${e.stationen.length}${S.stamps[e.id] ? " · Stempel ✓" : ""})</small></h3>
         ${S.chronik[e.id] ? `<p style="font-size:14px"><b>Beginn:</b> ${esc(e.beginn.ereignis)} · <b>Ende:</b> ${esc(e.ende.ereignis)}</p>` : ""}
         ${e.stunden.map(st => `<p style="margin:12px 0 0"><b>Stunde ${st.nr}: ${esc(st.titel)}</b>${st.ziel ? `<br><small>Lernziel: ${esc(st.ziel)}</small>` : ""}</p>
-        ${st.leitfrage ? `<p class="notiz-zeige" style="border-color:var(--lo-orange)"><b>Leitfrage:</b> ${esc(st.leitfrage)}${S.notizen["antwort-" + e.id + "-" + st.nr] ? `<br><b>Meine Antwort:</b> ${esc(S.notizen["antwort-" + e.id + "-" + st.nr])}` : ""}</p>` : ""}${S.notizen[e.id + "-" + st.nr] ? `<p class="notiz-zeige"><b>Meine Notiz:</b> ${esc(S.notizen[e.id + "-" + st.nr])}</p>` : ""}<div class="wkarten">${st.stationen.map(s => { const k = e.stationen.indexOf(s); return S.done[stKey(i, k)] ? `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}<br><button class="knopf" data-l="${i}:${k}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ganz lesen</button></div>` : `<div class="wkarte leer"><b>Station ${k + 1}: ???</b>Sprich mit ${esc(s.rolle || "der Person")}, um diese Karte zu bekommen.</div>`; }).join("")}</div>`).join("")}`;
+        ${st.leitfrage ? `<p class="notiz-zeige" style="border-color:var(--lo-orange)"><b>Leitfrage:</b> ${esc(st.leitfrage)}${S.notizen["antwort-" + e.id + "-" + st.nr] ? `<br><b>Meine Antwort:</b> ${esc(S.notizen["antwort-" + e.id + "-" + st.nr])}` : ""}</p>` : ""}${S.notizen[e.id + "-" + st.nr] ? `<p class="notiz-zeige"><b>Meine Notiz:</b> ${esc(S.notizen[e.id + "-" + st.nr])}</p>` : ""}<div class="wkarten">${st.stationen.map(s => { const k = e.stationen.indexOf(s); return S.done[stKey(i, k)] ? `<div class="wkarte sammel" style="--epo:${e.farbe}"><div class="sk-kopf"><span>Nr. ${nrVon(i, k)}</span><span>${esc(s.z || e.zeit || "")}</span></div><canvas class="sk-bild" data-sp="${i}:${k}" width="48" height="48"></canvas><b>${esc(s.t)}</b>${esc(wissen(s))}<div class="sk-fuss">${S.aufg[stKey(i, k)] ? "★" : "☆"} Aufgabe${s.bild ? " · 🖼️ Bildquelle" : ""}</div><button class="knopf" data-l="${i}:${k}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ganz lesen</button></div>` : `<div class="wkarte leer sammel"><div class="sk-kopf"><span>Nr. ${nrVon(i, k)}</span><span>?</span></div><div class="sk-bild sk-leer">?</div><b>Station ${k + 1}: ???</b>Sprich mit ${esc(s.rolle || "der Person")}, um diese Karte zu bekommen.</div>`; }).join("")}</div>`).join("")}`;
     }).join("")}`);
+  inhalt.querySelectorAll("canvas[data-sp]").forEach(cv => { const [i, k] = cv.dataset.sp.split(":").map(Number), ep = E[i], z = Z[i], c = cv.getContext("2d");
+    c.fillStyle = "#1a2236"; c.fillRect(0, 0, 48, 48); let stil = schauplatz(ep, ep.stationen[k], z ? z.w.haus : "fachwerk"); try { (G.HAUS[stil] || G.HAUS.fachwerk)(c, 0, 2, ep.farbe); } catch (er) {} });
   inhalt.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const [i, k] = b.dataset.l.split(":").map(Number); station(i, k); });
   const a = $("#alle"); if (a) a.onclick = () => wissensbuch();
 }
@@ -1660,6 +1734,16 @@ function baukasten(B) {
 
 const tonKnopf = () => { const t = S.ton ? "Ton an" : "Ton aus"; $("#b-ton").textContent = t; $("#m-ton").textContent = t; $("#b-ton").setAttribute("aria-pressed", S.ton); };
 $("#b-ton").onclick = () => { S.ton = !S.ton; tonKnopf(); speichern(); ton(660); };
+const musikKnopf = () => { const t = S.musik ? "Musik aus" : "Musik an"; $("#b-musik").textContent = t; $("#m-musik").textContent = t; };
+$("#b-musik").onclick = () => { S.musik = !S.musik; musikKnopf(); speichern(); if (S.musik) musikStart(); else musikStopp(); };
+musikKnopf();
+/* Aufgabenkarte am Handy einklappbar */
+(() => { const q = $("#quest"), kopf = q && q.querySelector(".kopf"); if (!kopf) return;
+  const kn = document.createElement("button"); kn.className = "q-klapp"; kn.type = "button"; kn.setAttribute("aria-label", "Aufgabenkarte ein- oder ausklappen"); kopf.appendChild(kn);
+  const setze = zu => { q.classList.toggle("zu", zu); kn.textContent = zu ? "▾" : "▴"; kn.setAttribute("aria-expanded", !zu); try { sessionStorage.setItem("hm-qzu", zu ? "1" : ""); } catch (e) {} };
+  let start = false; try { start = sessionStorage.getItem("hm-qzu") === "1"; } catch (e) {}
+  setze(start); kn.onclick = ev => { ev.stopPropagation(); setze(!q.classList.contains("zu")); };
+  kopf.addEventListener("click", ev => { if (document.body.classList.contains("touch") && ev.target !== kn) setze(!q.classList.contains("zu")); }); })();
 
 /* ---------- Titelbild: Panorama durch alle Epochen ---------- */
 function titelbild(danach) {
@@ -1765,7 +1849,7 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
-  HM.dev = { gedaechtnis, stationsFragen, zeitstrahlAnsicht, jahrVon, NPC, titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
+  HM.dev = { Z, musikStart, musikStopp, gedaechtnis, stationsFragen, zeitstrahlAnsicht, jahrVon, NPC, titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
   $("#start").style.display = "none";
   let titelGesehen = false; try { titelGesehen = sessionStorage.getItem("hm-titel") === "1"; } catch (e) {}
   const weiterNachTitel = () => { if (S.name && S.intro) { questAnzeigen(); if (zoneJetzt >= 0) zeigeBanner(zoneJetzt); } else startDialog(); };
