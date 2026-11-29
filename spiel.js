@@ -21,7 +21,7 @@ function ladeSkript(src) { return new Promise((ok, nein) => { const s = document
   HM.epochen.forEach(e => {
     if (e.stationen && e.stationen.length && !(e.stunden && e.stunden.length)) e.stunden = [{ nr:1, titel:"Grundlagen", ziel:"", stationen:e.stationen }];
     e.stunden = (e.stunden || []).sort((a, b) => a.nr - b.nr); e.stationen = [];
-    e.stunden.forEach(st => (st.stationen || []).forEach(s => { s.stunde = st; e.stationen.push(s); }));
+    e.stunden.forEach(st => { if (!st.leitfrage && HM.leitfragen) st.leitfrage = HM.leitfragen[e.id + "-" + st.nr]; (st.stationen || []).forEach(s => { s.stunde = st; e.stationen.push(s); }); });
   });
   SPIEL(HM.epochen, fehler);
 })();
@@ -36,7 +36,7 @@ const zufall = seed => () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 
 /* ---------- Speicher ---------- */
 const KEY = "zeitreise-v1";
-let S = { name:"", hut:0, haar:0, haut:0, farbe:0, xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, pos2:null, ton:!!(HM.einstellungen && HM.einstellungen.ton), frei:false, ergebnis:{}, notizen:{}, urteile:{}, aufg:{}, funde:{}, spiele:{}, niveau:"M", gedenkInfo:{}, finale:false, intro:false, offen:{}, fokus:null, stundeOk:{} };
+let S = { name:"", hut:0, haar:0, haut:0, farbe:0, xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, pos2:null, ton:!!(HM.einstellungen && HM.einstellungen.ton), frei:false, ergebnis:{}, notizen:{}, urteile:{}, aufg:{}, funde:{}, spiele:{}, niveau:"M", gedenkInfo:{}, lfStart:{}, zs:[], abschluss:{}, finale:false, intro:false, offen:{}, fokus:null, stundeOk:{} };
 try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g) S = Object.assign(S, g); } catch (e) {}
 const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -1038,6 +1038,7 @@ function aufgabeBinden(a, key, fertig, still) {
 }
 function station(ei, si) {
   const e = E[ei], s = e.stationen[si], k = stKey(ei, si), still = gedenkt(ei, s);
+  if (s.stunde && s.stunde.leitfrage && !S.lfStart[e.id + "-" + s.stunde.nr]) return leitfrageStart(ei, s.stunde, () => station(ei, si));
   let h = (still && !e.gedenken ? `<div class="kasten gedenk" style="padding:8px 12px"><b>Diese Station handelt von einem Völkermord.</b> Hier gibt es keine Punkte – lies in Ruhe.</div>` : "") + `<div class="sprecher"><canvas data-fig="${esc(s.figur || "default")}" width="20" height="26"></canvas><div><b>${esc(s.rolle || "")}</b>${esc(s.hallo || "")}</div></div>`;
   if (s.stunde) h += `<div class="kasten" style="border-left:8px solid var(--epo);padding:8px 12px"><b>Stunde ${s.stunde.nr}: ${esc(s.stunde.titel)}</b>${s.stunde.ziel ? `<br><small>Lernziel: ${esc(s.stunde.ziel)}</small>` : ""}</div>`;
   h += `<span class="tag">Level ${ei} · Station ${si + 1} von ${e.stationen.length}</span>${s.z ? `<span class="tag">${esc(s.z)}</span>` : ""}${s.bp ? `<span class="tag">Bildungsplan ${esc(s.bp)}</span>` : ""}`;
@@ -1071,7 +1072,7 @@ function station(ei, si) {
       $("#belohnung").innerHTML = `<div class="kasten ${still ? "gedenk" : "ergebnis neu-karte"}"><h3>${still ? "Wissenskarte gespeichert" : `Neue Wissenskarte! (+${plus} XP${ersterVersuch ? ", beim ersten Versuch" : ""})`}</h3><div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div><p style="margin:8px 0 0;font-size:14px">Alle Karten findest du im Wissensbuch. Noch ${e.stationen.length - karten(ei)} in diesem Level.</p></div>`;
       const st = s.stunde, skey = e.id + "-" + (st && st.nr);
       if (st && stundeFertig(ei, st) && !S.stundeOk[skey]) { S.stundeOk[skey] = 1; if (!e.gedenken) { S.xp += 20; melodie([523, 659, 784, 1047]); } aktualisiere();
-        $("#belohnung").insertAdjacentHTML("beforeend", `<div class="kasten merke ${e.gedenken ? "" : "neu-karte"}"><h3>${e.gedenken ? `Stunde ${st.nr} abgeschlossen` : `Stunde ${st.nr} geschafft! (+20 XP)`}</h3>${st.ziel ? `<b>Dein Lernziel:</b> ${esc(st.ziel)}` : ""}<div class="reihe"><button class="knopf voll" id="stz">Zusammenfassung der Stunde</button></div></div>`);
+        $("#belohnung").insertAdjacentHTML("beforeend", `<div class="kasten merke ${e.gedenken ? "" : "neu-karte"}"><h3>${e.gedenken ? `Stunde ${st.nr} abgeschlossen` : `Stunde ${st.nr} geschafft! (+20 XP)`}</h3>${st.ziel ? `<b>Dein Lernziel:</b> ${esc(st.ziel)}` : ""}<div class="reihe"><button class="knopf voll" id="stz">${st.leitfrage ? "Leitfrage beantworten" : "Zusammenfassung der Stunde"}</button></div></div>`);
         $("#stz").onclick = () => stundeGeschafft(ei, st);
         if (S.fokus && S.fokus.id === e.id && S.fokus.nr === st.nr) toast(`<b>Stunde ${st.nr} ${e.gedenken ? "abgeschlossen" : "geschafft!"}</b>`, 3000); }
       else if (karten(ei) === e.stationen.length) toast(e.gedenken ? `Alle Stationen gelesen.<br>Die Abschlussfragen findest du bei der Chronistin.` : `<b>Alle Wissenskarten in Level ${ei}!</b><br>Jetzt zur Prüfung bei der Chronistin.`, 3500); }
@@ -1223,17 +1224,64 @@ function aufgabenPanel() {
 }
 function stundenStart(i, st) {
   const n = chronistVon(i), fehlt = st.stationen.filter(s => !S.done[stKey(i, E[i].stationen.indexOf(s))]).length;
-  dialog(i === 0 ? "Professorin Chrona" : "Chronistin · Level " + i, n ? n.fig : "lehrerin", [`Heute im Unterricht: Stunde ${st.nr} – „${st.titel}“.`, st.ziel ? `Dein Lernziel: ${st.ziel}` : "Sprich mit allen Menschen dieser Stunde.", `Besuche ${st.stationen.length} Person${st.stationen.length === 1 ? "" : "en"} und hol dir ihre Wissenskarten. ${fehlt < st.stationen.length ? `Dir fehlen noch ${fehlt}.` : ""} Der gelbe Pfeil zeigt dir den Weg!`],
+  dialog(i === 0 ? "Professorin Chrona" : "Chronistin · Level " + i, n ? n.fig : "lehrerin", [`Heute im Unterricht: Stunde ${st.nr} – „${st.titel}“.`, ...(st.leitfrage ? [`Unsere Leitfrage: ${st.leitfrage}`] : []), st.ziel ? `Dein Lernziel: ${st.ziel}` : "Sprich mit allen Menschen dieser Stunde.", `Besuche ${st.stationen.length} Person${st.stationen.length === 1 ? "" : "en"} und hol dir ihre Wissenskarten. ${fehlt < st.stationen.length ? `Dir fehlen noch ${fehlt}.` : ""} Der gelbe Pfeil zeigt dir den Weg!`],
     [["Los geht's", () => { if (!S.chronik[E[i].id]) zentrale(i); else wegZeigen(); }], ["Später", null]]);
 }
+/* ---------- Leitfrage: Vermutung am Anfang, Antwort am Ende, Heftseite ---------- */
+const lfKey = (i, st) => E[i].id + "-" + st.nr;
+function leitfrageStart(i, st, danach) {
+  const e = E[i], key = lfKey(i, st);
+  zeigePanel(`Stunde ${st.nr}: ${st.titel}`, `Level ${i} · ${e.name}`, e.farbe, `
+    <div class="leitfrage"><small>Leitfrage der Stunde</small><b>${esc(st.leitfrage)}</b></div>
+    ${st.ziel ? `<p><b>Dein Lernziel:</b> ${esc(st.ziel)}</p>` : ""}
+    <label for="lf-verm"><b>Was vermutest du?</b> <small>(Schreib kurz deine Idee auf – es gibt kein Falsch. Am Ende prüfst du, ob du recht hattest.)</small></label>
+    <textarea id="lf-verm" rows="3" class="feld">${esc(S.notizen["vermutung-" + key] || "")}</textarea>
+    <label for="lf-frage" style="display:block;margin-top:12px"><b>Welche Frage hast du selbst zu diesem Thema?</b> <small>(freiwillig)</small></label>
+    <input id="lf-frage" class="feld" value="${esc(S.notizen["frage-" + key] || "")}" placeholder="Ich möchte wissen, …">
+    <div class="reihe"><button class="knopf voll" id="lf-los">Los geht's</button></div>`);
+  $("#lf-los").onclick = () => {
+    const v = $("#lf-verm").value.trim(), f = $("#lf-frage").value.trim();
+    if (v) S.notizen["vermutung-" + key] = v.slice(0, 800); if (f) S.notizen["frage-" + key] = f.slice(0, 300);
+    S.lfStart[key] = 1; speichern(); danach ? danach() : schliesse();
+  };
+}
 function stundeGeschafft(i, st) {
-  const e = E[i];
+  const e = E[i], key = lfKey(i, st), verm = S.notizen["vermutung-" + key], frage = S.notizen["frage-" + key], antw = S.notizen["antwort-" + key];
   zeigePanel(`Stunde ${st.nr} geschafft!`, `Level ${i} · ${e.name}`, e.farbe, `
-    <div class="kasten merke"><h3>Lernziel</h3>${esc(st.ziel || st.titel)}<p style="margin:8px 0 0">Kannst du das jetzt? Lies die Karten noch einmal und erkläre es einer Mitschülerin oder einem Mitschüler mit eigenen Worten.</p></div>
+    ${st.leitfrage ? `<div class="leitfrage"><small>Leitfrage der Stunde</small><b>${esc(st.leitfrage)}</b></div>
+    ${verm ? `<div class="kasten"><h3>Deine Vermutung am Anfang</h3>${esc(verm)}</div>` : ""}
+    <label for="lf-antw"><b>Beantworte jetzt die Leitfrage in eigenen Worten.</b> <small>(mindestens ${S.niveau === "G" ? "zwei Sätze" : S.niveau === "E" ? "vier Sätze mit Begründung" : "drei Sätze"}; nutze deine Wissenskarten unten)</small></label>
+    <textarea id="lf-antw" rows="6" class="feld">${esc(antw || "")}</textarea>
+    ${verm ? `<p style="margin:6px 0"><b>Vergleiche:</b> Was hattest du richtig vermutet? Was hat dich überrascht?</p>` : ""}
+    <p id="lf-r" class="rueck" aria-live="polite"></p>
+    <div class="reihe"><button class="knopf voll" id="lf-ok">Antwort speichern</button><button class="knopf" id="heft">Heftseite drucken</button></div>` : `<div class="kasten merke"><h3>Lernziel</h3>${esc(st.ziel || st.titel)}</div>`}
+    ${frage ? `<div class="kasten"><h3>Deine eigene Frage</h3>${esc(frage)}<p style="margin:6px 0 0;font-size:14px">Wurde sie beantwortet? Wenn nicht: Frag in der Klasse nach oder recherchiere.</p></div>` : ""}
     <h3>Deine Wissenskarten aus dieser Stunde</h3><div class="wkarten">${st.stationen.map(s => `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}</div>`).join("")}</div>
-    <div class="reihe"><button class="knopf voll" id="wz">Weiter</button><button class="knopf" id="buch">Wissensbuch</button></div>`);
-  $("#wz").onclick = () => { if (S.fokus && S.fokus.id === e.id && S.fokus.nr === st.nr) { S.fokus = null; history.replaceState(null, "", location.pathname + location.search); aktualisiere(); } schliesse(); wegZeigen(); };
-  $("#buch").onclick = () => wissensbuch(i);
+    <div class="reihe"><button class="knopf ${st.leitfrage ? "" : "voll"}" id="wz">Weiter</button><button class="knopf" id="buch">Wissensbuch</button></div>`);
+  const weiter = () => { if (S.fokus && S.fokus.id === e.id && S.fokus.nr === st.nr) { S.fokus = null; history.replaceState(null, "", location.pathname + location.search); aktualisiere(); } schliesse(); wegZeigen(); };
+  $("#wz").onclick = weiter; $("#buch").onclick = () => wissensbuch(i);
+  const h = $("#heft"); if (h) h.onclick = () => { const v = $("#lf-antw").value.trim(); if (v) { S.notizen["antwort-" + key] = v.slice(0, 2000); speichern(); } heftseite(i, st); };
+  const ok = $("#lf-ok"); if (ok) ok.onclick = () => {
+    const v = $("#lf-antw").value.trim(), n = v.split(/[.!?]+/).filter(x => x.trim().length > 4).length, min = S.niveau === "G" ? 2 : S.niveau === "E" ? 4 : 3;
+    if (n < min || v.length < min * 25) { $("#lf-r").className = "rueck falsch"; $("#lf-r").textContent = `Schreibe bitte mindestens ${min} ganze Sätze.`; return; }
+    const neu = !S.notizen["antwort-" + key]; S.notizen["antwort-" + key] = v.slice(0, 2000); if (neu && !e.gedenken) S.xp += 10; aktualisiere();
+    $("#lf-r").className = "rueck ok"; $("#lf-r").textContent = neu && !e.gedenken ? "Gespeichert! (+10 XP) Deine Antwort steht im Wissensbuch und im Lernnachweis." : "Gespeichert.";
+  };
+}
+function heftseite(i, st) {
+  const e = E[i], key = lfKey(i, st), d = new Date().toLocaleDateString("de-DE"), begr = [];
+  st.stationen.forEach(s => (s.begriffe || []).forEach(b => begr.push(b)));
+  zeigePanel("Heftseite", `Stunde ${st.nr} · ${e.kurz}`, e.farbe, `<div class="heftseite">
+    <div class="hs-kopf"><span>${esc(S.name || "Name: ______________")}</span><span>${esc(d)}</span></div>
+    <h2>${esc(st.titel)}</h2><p class="hs-epoche">${esc(e.name)} · ${esc(e.zeit)}</p>
+    ${st.leitfrage ? `<p class="hs-lf"><b>Leitfrage:</b> ${esc(st.leitfrage)}</p>` : ""}
+    ${S.notizen["vermutung-" + key] ? `<p><b>Meine Vermutung:</b> ${esc(S.notizen["vermutung-" + key])}</p>` : ""}
+    <h3>Das Wichtigste</h3><ul>${st.stationen.map(s => `<li><b>${esc(s.t)}${s.z ? ` (${esc(s.z)})` : ""}:</b> ${esc(wissen(s))}</li>`).join("")}</ul>
+    ${begr.length ? `<h3>Fachbegriffe</h3><dl>${begr.map(b => `<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join("")}</dl>` : ""}
+    <h3>Meine Antwort auf die Leitfrage</h3><p class="hs-antwort">${esc(S.notizen["antwort-" + key] || "") || "<span class='linien'></span>"}</p>
+    ${S.notizen[e.id + "-" + st.nr] ? `<h3>Meine Notizen</h3><p>${esc(S.notizen[e.id + "-" + st.nr])}</p>` : ""}
+  </div><div class="reihe"><button class="knopf voll" id="druck">Drucken</button><button class="knopf" id="zu2">Zurück</button></div>`);
+  $("#druck").onclick = () => { try { window.print(); } catch (err) {} }; $("#zu2").onclick = () => stundeGeschafft(i, st);
 }
 $("#b-aufg").onclick = aufgabenPanel;
 
@@ -1248,7 +1296,7 @@ function wissensbuch(nur) {
       return `<h3 style="margin-top:22px">Level ${i}: ${esc(e.name)} <small style="font-weight:400">(${n}/${e.stationen.length}${S.stamps[e.id] ? " · Stempel ✓" : ""})</small></h3>
         ${S.chronik[e.id] ? `<p style="font-size:14px"><b>Beginn:</b> ${esc(e.beginn.ereignis)} · <b>Ende:</b> ${esc(e.ende.ereignis)}</p>` : ""}
         ${e.stunden.map(st => `<p style="margin:12px 0 0"><b>Stunde ${st.nr}: ${esc(st.titel)}</b>${st.ziel ? `<br><small>Lernziel: ${esc(st.ziel)}</small>` : ""}</p>
-        ${S.notizen[e.id + "-" + st.nr] ? `<p class="notiz-zeige"><b>Meine Notiz:</b> ${esc(S.notizen[e.id + "-" + st.nr])}</p>` : ""}<div class="wkarten">${st.stationen.map(s => { const k = e.stationen.indexOf(s); return S.done[stKey(i, k)] ? `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}<br><button class="knopf" data-l="${i}:${k}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ganz lesen</button></div>` : `<div class="wkarte leer"><b>Station ${k + 1}: ???</b>Sprich mit ${esc(s.rolle || "der Person")}, um diese Karte zu bekommen.</div>`; }).join("")}</div>`).join("")}`;
+        ${st.leitfrage ? `<p class="notiz-zeige" style="border-color:var(--lo-orange)"><b>Leitfrage:</b> ${esc(st.leitfrage)}${S.notizen["antwort-" + e.id + "-" + st.nr] ? `<br><b>Meine Antwort:</b> ${esc(S.notizen["antwort-" + e.id + "-" + st.nr])}` : ""}</p>` : ""}${S.notizen[e.id + "-" + st.nr] ? `<p class="notiz-zeige"><b>Meine Notiz:</b> ${esc(S.notizen[e.id + "-" + st.nr])}</p>` : ""}<div class="wkarten">${st.stationen.map(s => { const k = e.stationen.indexOf(s); return S.done[stKey(i, k)] ? `<div class="wkarte" style="--epo:${e.farbe}"><b>${esc(s.t)}</b>${esc(wissen(s))}<br><button class="knopf" data-l="${i}:${k}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ganz lesen</button></div>` : `<div class="wkarte leer"><b>Station ${k + 1}: ???</b>Sprich mit ${esc(s.rolle || "der Person")}, um diese Karte zu bekommen.</div>`; }).join("")}</div>`).join("")}`;
     }).join("")}`);
   inhalt.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const [i, k] = b.dataset.l.split(":").map(Number); station(i, k); });
   const a = $("#alle"); if (a) a.onclick = () => wissensbuch();
@@ -1271,7 +1319,7 @@ function zeitpass() {
   $("#reset").onclick = () => mitPin(() => { zeitpass(); resetFrage(); });
   const resetFrage = () => {
     $("#resetfrage").innerHTML = `<b>Wirklich alles löschen?</b> <button class="knopf" id="resetja" style="color:var(--lo-rot)">Ja, löschen</button>`;
-    $("#resetja").onclick = () => { Object.assign(S, { xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, finale:false, offen:{}, fokus:null, stundeOk:{}, ergebnis:{}, notizen:{}, urteile:{}, aufg:{}, funde:{}, spiele:{} }); aktualisiere(); reise(0); zeitpass(); };
+    $("#resetja").onclick = () => { Object.assign(S, { xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, finale:false, offen:{}, fokus:null, stundeOk:{}, ergebnis:{}, notizen:{}, urteile:{}, aufg:{}, funde:{}, spiele:{}, lfStart:{}, zs:[], abschluss:{} }); aktualisiere(); reise(0); zeitpass(); };
   };
 }
 $("#b-pass").onclick = zeitpass;
@@ -1372,16 +1420,16 @@ function mitPin(fn) {
 /* ---------- Spielstand-Code und Lernnachweis ---------- */
 function spielstandCode(st = S) {
   const d = {}; E.forEach((e, i) => { const l = e.stationen.map((s, k) => st.done[e.id + ":" + s.t] ? k : -1).filter(k => k >= 0); if (l.length) d[e.id] = l; });
-  const o = { v:1, n:st.name, a:[st.hut, st.haar, st.haut, st.farbe], x:st.xp, nv:st.niveau, d, s:Object.keys(st.stamps), c:Object.keys(st.chronik), g:Object.keys(st.gesehen), t:Object.keys(st.tore), o:Object.keys(st.offen || {}), k:Object.keys(st.stundeOk || {}), f:st.finale ? 1 : 0, fu:Object.keys(st.funde || {}), sp:st.spiele || {}, e:st.ergebnis || {}, no:st.notizen || {}, u:st.urteile || {}, au:Object.keys(st.aufg || {}) };
+  const o = { v:1, n:st.name, a:[st.hut, st.haar, st.haut, st.farbe], x:st.xp, nv:st.niveau, d, s:Object.keys(st.stamps), c:Object.keys(st.chronik), g:Object.keys(st.gesehen), t:Object.keys(st.tore), o:Object.keys(st.offen || {}), k:Object.keys(st.stundeOk || {}), f:st.finale ? 1 : 0, fu:Object.keys(st.funde || {}), sp:st.spiele || {}, e:st.ergebnis || {}, no:st.notizen || {}, u:st.urteile || {}, au:Object.keys(st.aufg || {}), lf:Object.keys(st.lfStart || {}), zs:st.zs || [] };
   return "HM1." + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 function ausCode(code) {
   const roh = String(code).trim().replace(/^HM1\./, "").replace(/-/g, "+").replace(/_/g, "/");
   const o = JSON.parse(decodeURIComponent(escape(atob(roh + "===".slice((roh.length + 3) % 4)))));
-  const st = { name:o.n || "", hut:o.a[0] || 0, haar:o.a[1] || 0, haut:o.a[2] || 0, farbe:o.a[3] || 0, xp:o.x || 0, niveau:o.nv || "M", done:{}, stamps:{}, chronik:{}, gesehen:{}, tore:{}, offen:{}, stundeOk:{}, finale:!!o.f, funde:{}, spiele:o.sp || {}, ergebnis:o.e || {}, notizen:o.no || {}, urteile:o.u || {}, aufg:{} };
+  const st = { name:o.n || "", hut:o.a[0] || 0, haar:o.a[1] || 0, haut:o.a[2] || 0, farbe:o.a[3] || 0, xp:o.x || 0, niveau:o.nv || "M", done:{}, stamps:{}, chronik:{}, gesehen:{}, tore:{}, offen:{}, stundeOk:{}, finale:!!o.f, funde:{}, spiele:o.sp || {}, ergebnis:o.e || {}, notizen:o.no || {}, urteile:o.u || {}, aufg:{}, lfStart:{}, zs:o.zs || [] };
   Object.entries(o.d || {}).forEach(([id, l]) => { const e = E.find(x => x.id === id); if (e) l.forEach(k => { if (e.stationen[k]) st.done[id + ":" + e.stationen[k].t] = 1; }); });
   const set = (feld, l) => (l || []).forEach(k => st[feld][k] = 1);
-  set("stamps", o.s); set("chronik", o.c); set("gesehen", o.g); set("tore", o.t); set("offen", o.o); set("stundeOk", o.k); set("funde", o.fu); set("aufg", o.au);
+  set("stamps", o.s); set("chronik", o.c); set("gesehen", o.g); set("tore", o.t); set("offen", o.o); set("stundeOk", o.k); set("funde", o.fu); set("aufg", o.au); set("lfStart", o.lf);
   return st;
 }
 function spielstandPanel() {
@@ -1403,7 +1451,7 @@ function lernnachweis(st, fremd) {
   const zeilen = E.map((e, i) => {
     const n = kart(i); if (!n && !st.chronik[e.id] && !st.stamps[e.id]) return "";
     const stunden = e.stunden.map(x => `${x.nr}. ${esc(x.titel)} ${x.stationen.every(s => st.done[e.id + ":" + s.t]) ? "✓" : `(${x.stationen.filter(s => st.done[e.id + ":" + s.t]).length}/${x.stationen.length})`}`).join("<br>");
-    const notiz = e.stunden.map(x => st.notizen[e.id + "-" + x.nr] ? `<p style="margin:4px 0"><b>Notiz Stunde ${x.nr}:</b> ${esc(st.notizen[e.id + "-" + x.nr])}</p>` : "").join("") + (st.notizen["reflexion-" + e.id] ? `<p style="margin:4px 0"><b>Reflexion:</b> ${esc(st.notizen["reflexion-" + e.id])}</p>` : "");
+    const notiz = e.stunden.map(x => (st.notizen["antwort-" + e.id + "-" + x.nr] ? `<p style="margin:4px 0"><b>Leitfrage Stunde ${x.nr}:</b> ${esc(x.leitfrage || "")}<br><b>Antwort:</b> ${esc(st.notizen["antwort-" + e.id + "-" + x.nr])}</p>` : "") + (st.notizen[e.id + "-" + x.nr] ? `<p style="margin:4px 0"><b>Notiz Stunde ${x.nr}:</b> ${esc(st.notizen[e.id + "-" + x.nr])}</p>` : "")).join("") + (st.notizen["reflexion-" + e.id] ? `<p style="margin:4px 0"><b>Reflexion:</b> ${esc(st.notizen["reflexion-" + e.id])}</p>` : "");
     const urt = Object.entries(st.urteile || {}).filter(([k]) => k.startsWith(e.id + ":")).map(([k, v]) => `<p style="margin:4px 0"><b>Urteil zu „${esc(k.split(":")[1])}“:</b> ${esc(v)}</p>`).join("");
     const erg = st.ergebnis && st.ergebnis[e.id];
     return `<tr><td>${i}</td><td><b>${esc(e.name)}</b><br><small>${stunden}</small>${notiz}${urt}</td><td>${n}/${e.stationen.length}</td><td>${st.stamps[e.id] ? "✓" : "–"}${erg ? `<br><small>${erg.proz} % (${esc(erg.datum)})</small>` : ""}</td></tr>`;
@@ -1470,6 +1518,7 @@ function baukasten(B) {
     ${feld("Nummer der Stunde", "nr", B.nr, "input", "(gibt es die Nummer schon, wird diese Stunde ersetzt)")}
     ${feld("Titel der Stunde", "titel", B.titel)}
     ${feld("Lernziel", "ziel", B.ziel, "input", "(„Ich kann …“)")}
+    ${feld("Leitfrage", "leitfrage", B.leitfrage || "", "input", "(problemorientierte Frage, die am Ende beantwortet wird)")}
     ${B.stationen.map((s, k) => `<div class="kasten genauer" style="--epo:#1d5bd8" data-st="${k}"><h3>Station ${k + 1}</h3>
       ${feld("Titel", "t", s.t)}${feld("Zeitangabe", "z", s.z, "input", "(z. B. 1517)")}
       <label style="display:block;margin:8px 0 2px"><b>Figur</b></label><div style="display:flex;gap:10px;align-items:center"><select data-n="figur" style="flex:1;font:inherit;font-size:16px;min-height:44px;border:0;box-shadow:0 0 0 2px var(--lo-blau)">${figs.map(f => `<option ${f === s.figur ? "selected" : ""}>${f}</option>`).join("")}</select><canvas data-fig="${esc(s.figur)}" width="20" height="26" style="width:40px;height:52px;image-rendering:pixelated;background:#2a3a52"></canvas></div>
@@ -1492,7 +1541,7 @@ function baukasten(B) {
     ${entw.length ? `<h3 style="margin-top:20px">Entwürfe auf diesem Gerät</h3><ul class="aufgaben">${entw.map((x, k) => `<li><div style="flex:1">${esc(x.epoche)} · Stunde ${x.stunde.nr}: ${esc(x.stunde.titel)}</div><button class="knopf" data-bearb="${k}" style="min-height:36px;padding:0 10px">Bearbeiten</button><button class="knopf" data-loesch="${k}" style="min-height:36px;padding:0 10px">Löschen</button></li>`).join("")}</ul>` : ""}`);
   const lies = () => {
     const g = n => inhalt.querySelector(`[data-n="${n}"]`).value.trim();
-    const R2 = { epoche:g("epoche"), nr:parseInt(g("nr"), 10) || 1, titel:g("titel"), ziel:g("ziel"), stationen:[] };
+    const R2 = { epoche:g("epoche"), nr:parseInt(g("nr"), 10) || 1, titel:g("titel"), ziel:g("ziel"), leitfrage:g("leitfrage"), stationen:[] };
     inhalt.querySelectorAll("[data-st]").forEach(d => { const v = n => d.querySelector(`[data-n="${n}"]`).value.trim(), abs = t => t.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
       const st = { t:v("t"), z:v("z"), figur:v("figur"), rolle:v("rolle"), hallo:v("hallo"), einfach:v("einfach"), txt:abs(v("txt")), mehr:abs(v("mehr")), merke:v("merke"), wusst:v("wusst"), aufgabe:textZuAufgabe(v("atyp"), v("aauftrag"), d.querySelector('[data-n="ainhalt"]').value), f:{ q:v("q"), a:[v("a0"), v("a1"), v("a2")].filter(Boolean), e:v("e") } };
       R2.stationen.push(st); });
@@ -1501,7 +1550,7 @@ function baukasten(B) {
   const pruefe = b => { const f = []; if (!b.titel) f.push("Titel der Stunde fehlt."); b.stationen.forEach((s, k) => { if (!s.t) f.push(`Station ${k + 1}: Titel fehlt.`); if (!s.txt.length) f.push(`Station ${k + 1}: Grundwissen fehlt.`); if (!s.f.q || s.f.a.length < 2) f.push(`Station ${k + 1}: Quizfrage mit richtiger und mindestens einer falschen Antwort fehlt.`); const af = aufgabeFehler(s.aufgabe); if (af) f.push(`Station ${k + 1}: Die Aufgabe braucht ${af}.`); });
     const e = E.find(x => x.id === b.epoche), andere = e.stationen.filter(s => !(s.stunde && s.stunde.nr === b.nr)).length; if (andere + b.stationen.length > 34) f.push("In diesem Level ist nur Platz für 34 Stationen.");
     $("#bk-fehler").innerHTML = f.map(esc).join("<br>"); return !f.length; };
-  const sauber = b => ({ nr:b.nr, titel:b.titel, ziel:b.ziel, stationen:b.stationen.map(s => { const o = { t:s.t }; if (s.z) o.z = s.z; Object.assign(o, { figur:s.figur, rolle:s.rolle, hallo:s.hallo }); if (s.einfach) o.einfach = s.einfach; o.txt = s.txt; if (s.mehr.length) o.mehr = s.mehr; if (s.merke) o.merke = s.merke; if (s.wusst) o.wusst = s.wusst; if (s.aufgabe) o.aufgabe = s.aufgabe; o.f = { q:s.f.q, a:s.f.a, e:s.f.e }; return o; }) });
+  const sauber = b => ({ nr:b.nr, titel:b.titel, ziel:b.ziel, ...(b.leitfrage ? { leitfrage:b.leitfrage } : {}), stationen:b.stationen.map(s => { const o = { t:s.t }; if (s.z) o.z = s.z; Object.assign(o, { figur:s.figur, rolle:s.rolle, hallo:s.hallo }); if (s.einfach) o.einfach = s.einfach; o.txt = s.txt; if (s.mehr.length) o.mehr = s.mehr; if (s.merke) o.merke = s.merke; if (s.wusst) o.wusst = s.wusst; if (s.aufgabe) o.aufgabe = s.aufgabe; o.f = { q:s.f.q, a:s.f.a, e:s.f.e }; return o; }) });
   inhalt.querySelectorAll('[data-st] select[data-n="figur"]').forEach(sel => sel.onchange = () => portrait(sel.parentNode.querySelector("canvas"), sel.value));
   inhalt.querySelectorAll('[data-st] select[data-n="atyp"]').forEach(sel => sel.onchange = () => { sel.closest("[data-st]").querySelector("[data-ahilfe]").textContent = AUFG_HILFE[sel.value] || "Keine Aufgabe – nach dem Text folgt direkt die Quizfrage."; });
   $("#plus").onclick = () => { const b = lies(); b.stationen.push(leereStation()); baukasten(b); setTimeout(() => inhalt.scrollTop = inhalt.scrollHeight, 50); };
@@ -1513,7 +1562,7 @@ function baukasten(B) {
     $("#bk-code").innerHTML = `<div class="kasten ergebnis"><h3>So übernehmen Sie die Stunde</h3>1. Im Repository die Datei <b>inhalte/stunden/${esc(datei)}</b> anlegen und den Code einfügen.<br>2. In <b>inhalte/liste.js</b> die Zeile <code>"stunden/${esc(datei)}",</code> ergänzen.<br>3. Fertig – nach dem Hochladen sehen alle die neue Stunde.</div><pre id="bk-pre">${esc(code)}</pre><div class="reihe"><button class="knopf voll" id="kopier">Code kopieren</button></div>`;
     $("#kopier").onclick = async () => { try { await navigator.clipboard.writeText(code); toast("Code kopiert."); } catch (e) { toast("Bitte den Code markieren und kopieren."); } };
     $("#bk-code").scrollIntoView({ block:"start", behavior:"smooth" }); };
-  inhalt.querySelectorAll("[data-bearb]").forEach(btn => btn.onclick = () => { const x = leseEntwuerfe()[+btn.dataset.bearb]; baukasten({ epoche:x.epoche, nr:x.stunde.nr, titel:x.stunde.titel, ziel:x.stunde.ziel || "", stationen:x.stunde.stationen.map(s => Object.assign(leereStation(), s, { mehr:s.mehr || [], merke:s.merke || "", wusst:s.wusst || "", z:s.z || "", einfach:s.einfach || "", aufgabe:s.aufgabe || null, f:{ q:s.f.q, a:[s.f.a[0] || "", s.f.a[1] || "", s.f.a[2] || ""], e:s.f.e || "" } })) }); });
+  inhalt.querySelectorAll("[data-bearb]").forEach(btn => btn.onclick = () => { const x = leseEntwuerfe()[+btn.dataset.bearb]; baukasten({ epoche:x.epoche, nr:x.stunde.nr, titel:x.stunde.titel, ziel:x.stunde.ziel || "", leitfrage:x.stunde.leitfrage || "", stationen:x.stunde.stationen.map(s => Object.assign(leereStation(), s, { mehr:s.mehr || [], merke:s.merke || "", wusst:s.wusst || "", z:s.z || "", einfach:s.einfach || "", aufgabe:s.aufgabe || null, f:{ q:s.f.q, a:[s.f.a[0] || "", s.f.a[1] || "", s.f.a[2] || ""], e:s.f.e || "" } })) }); });
   inhalt.querySelectorAll("[data-loesch]").forEach(btn => btn.onclick = () => { const l = leseEntwuerfe(); l.splice(+btn.dataset.loesch, 1); try { localStorage.setItem(ENTW, JSON.stringify(l)); } catch (e) {} toast("Entwurf gelöscht – wird nach dem Neuladen entfernt."); baukasten(); });
 }
 
