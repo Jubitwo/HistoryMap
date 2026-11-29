@@ -40,16 +40,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lo-gelb);outlin
 #q-klein{display:none;border:0;background:none;font-size:13px;color:#3c4a5e;padding:0 2px;text-decoration:underline}
 /* Leiste rechts */
 .leiste .knopf{padding:6px 10px;font-size:15px}
-.leiste{position:fixed;top:var(--ob);right:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 400px);z-index:5}
+.leiste{position:fixed;top:var(--ob);right:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 400px);z-index:5}
 .stat{font-size:14px;padding:6px 10px;background:var(--papier);box-shadow:var(--px);white-space:nowrap}
 .stat b{color:var(--lo-orange)}
-#b-menue{display:none;width:48px;height:48px;font-size:24px;padding:0}
+#b-menue{width:48px;height:44px;font-size:22px;padding:0}
 #menue{position:fixed;inset:0;z-index:12;background:rgba(23,33,46,.7);display:none;align-items:flex-start;justify-content:flex-end;padding:var(--ob) 10px}
 #menue.offen{display:flex}
 #menue .karte{background:var(--papier);box-shadow:var(--px);padding:16px;display:grid;gap:12px;width:min(320px,100%);max-height:calc(100vh - 20px);overflow-y:auto}
-.touch .leiste .stat,.touch .leiste .knopf{display:none}.touch #b-menue{display:block}
+.touch .leiste .stat,.touch #b-karte,.touch #b-buch{display:none}
 #menue .stats{display:flex;gap:8px;flex-wrap:wrap}
-#mini{position:fixed;right:14px;bottom:84px;width:150px;z-index:4;cursor:pointer;image-rendering:pixelated;box-shadow:var(--px);background:#17212e}
+#mini{position:fixed;right:14px;bottom:84px;width:160px;z-index:4;cursor:pointer;image-rendering:pixelated;box-shadow:var(--px);background:#17212e}
 #leiste-unten{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(12px,2vw) var(--un);background:rgba(23,33,46,.88);z-index:5}
 #leiste-unten button{flex:none;scroll-snap-align:start;min-height:40px;padding:4px 10px;border:0;background:var(--papier);color:var(--lo-tinte);font-size:14px;display:flex;align-items:center;gap:6px;box-shadow:0 0 0 2px #000}
 #leiste-unten button.hier{background:var(--lo-gelb);font-weight:700}
@@ -154,6 +154,7 @@ pre{background:#17212e;color:#e8eef5;padding:12px;font-size:13px;overflow-x:auto
 #karte p{color:#fff;margin:0;text-align:center}
 #start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(23,33,46,.8);padding:16px;overflow:auto}
 #start .karte{background:var(--papier);max-width:540px;width:100%;padding:22px;box-shadow:var(--px)}
+textarea{resize:vertical}
 #start h2{font-size:28px;line-height:1.05;margin:0 0 8px}
 #start input{font:inherit;font-size:18px;width:100%;min-height:48px;padding:8px 12px;border:0;box-shadow:0 0 0 3px var(--lo-blau);margin:8px 0 4px}
 #name-fehler{color:var(--lo-rot);font-weight:600;min-height:1.4em;font-size:14px}
@@ -163,7 +164,7 @@ pre{background:#17212e;color:#e8eef5;padding:12px;font-size:13px;overflow-x:auto
 .wahl canvas{width:40px;height:52px;image-rendering:pixelated;display:block}
 #vorschau{width:80px;height:104px;image-rendering:pixelated;float:right;background:#2a3a52;box-shadow:0 0 0 3px var(--lo-tinte);margin-left:10px}
 @media(max-width:760px){
-  .leiste .stat,.leiste .knopf{display:none}#b-menue{display:block}.leiste{max-width:none}
+  .leiste .stat,#b-karte,#b-buch{display:none}.leiste{max-width:none}
   #quest{width:calc(100vw - 80px);padding:8px 10px}
   #q-text{font-size:14px}#quest .reihe{margin-top:6px}
   #panel{width:100%;box-shadow:none}
@@ -192,26 +193,21 @@ pre{background:#17212e;color:#e8eef5;padding:12px;font-size:13px;overflow-x:auto
 </section>
 
 <div class="leiste">
-  <span class="stat">XP <b id="xp">0</b></span>
-  <span class="stat">Karten <b id="st">0</b></span>
-  <span class="stat">Stempel <b id="sp">0</b></span>
+  <span class="stat" title="Erfahrungspunkte · Wissenskarten · Stempel"><b id="xp">0</b> XP · <b id="st">0</b> Karten · <b id="sp">0</b> Stempel</span>
   <button class="knopf" id="b-karte" title="Taste M">Karte</button>
   <button class="knopf" id="b-buch" title="Taste B">Wissensbuch</button>
-  <button class="knopf" id="b-pass">Zeitpass</button>
-  <button class="knopf" id="b-hilfe" title="Taste H">Hilfe</button>
-  <button class="knopf" id="b-ton" aria-pressed="true">Ton an</button>
-  <button class="knopf" id="b-lk">Lehrkräfte</button>
   <button class="knopf" id="b-menue" aria-label="Menü">☰</button>
+  <span hidden><button id="b-pass"></button><button id="b-hilfe"></button><button id="b-ton"></button><button id="b-lk"></button></span>
 </div>
 <div id="menue"><div class="karte">
-  <div class="stats"><span class="stat">XP <b id="xp2">0</b></span><span class="stat">Karten <b id="st2">0</b></span><span class="stat">Stempel <b id="sp2">0</b></span></div>
+  <div class="stats"><span class="stat"><b id="xp2">0</b> XP · <b id="st2">0</b> Karten · <b id="sp2">0</b> Stempel</span></div>
+  <button class="knopf" data-m="b-aufg">Aufgaben dieses Levels</button>
   <button class="knopf" data-m="b-karte">Weltkarte &amp; Level</button>
   <button class="knopf" data-m="b-buch">Wissensbuch</button>
-  <button class="knopf" data-m="b-aufg">Aufgaben</button>
   <button class="knopf" data-m="b-pass">Zeitpass &amp; Figur</button>
   <button class="knopf" data-m="b-hilfe">Hilfe &amp; Steuerung</button>
   <button class="knopf" data-m="b-ton" id="m-ton">Ton an</button>
-  <button class="knopf" data-m="b-lk">Für Lehrkräfte</button>
+  <button class="knopf" data-m="b-lk">Für Lehrkräfte &amp; Stunden-Baukasten</button>
   <button class="knopf voll" id="m-zu">Weiterspielen</button>
 </div></div>
 
@@ -253,7 +249,6 @@ pre{background:#17212e;color:#e8eef5;padding:12px;font-size:13px;overflow-x:auto
   </div>
 </div>
 
-<script src="epochen.js"></script>
 <script src="grafik.js"></script>
 <script src="spiel.js"></script>
 </body>

@@ -24,34 +24,28 @@ Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg,
 
 ## Aufbau
 
-| Datei | Inhalt |
+| Datei / Ordner | Inhalt |
 |---|---|
 | `index.html` | Seite, Gestaltung, Bedienelemente |
-| `epochen.js` | **alle Inhalte**: Epochen, Beginn und Ende, Stationen mit Figur, Begrüßung, Grundwissen, „Genauer hingeschaut“, Fragen, Zeitstrahl |
-| `grafik.js` | Pixelgrafik: Landschaften, Wege, Gebäude, Deko, Wahrzeichen, Figuren |
-| `spiel.js` | Spiel: Welt-Aufbau, Wege-Kollision, Wegfindung, Dialoge, Infoseiten, Prüfungen |
+| `inhalte/liste.js` | **Ladeliste**: welche Inhaltsdateien das Spiel lädt |
+| `inhalte/00-start.js` … `16-gegenwart.js` | je Epoche: Beginn/Ende, Zeitstrahl und **Stunden** mit Lernziel und Stationen |
+| `inhalte/stunden/` | zusätzliche Stunden als eigene Dateien (`VORLAGE.js` zum Kopieren) |
+| `grafik.js` | Pixelgrafik: Landschaften, Gebäude, Deko, Wahrzeichen, Figuren, Pixelschrift |
+| `spiel.js` | Spiel: Laden, Welt, Steuerung, Aufgaben, Stunden-Links, Baukasten, Prüfungen |
 | `lernoptik/` | Schrift Lexend und Kurzanleitung zur Lernoptik „Karoheft“ |
 
-## Weiterentwickeln
+## Inhalte stundenweise ergänzen
 
-Neue Inhalte werden nur in `epochen.js` eingetragen, die Karte baut sich daraus automatisch auf.
+Aufbau: **Level** (Epoche) → **Stunden** (Titel + Lernziel „Ich kann …“) → **Stationen** (Person, Text, „Genauer hingeschaut“, Merksatz = Wissenskarte, Quizfrage). Pro Level ist Platz für bis zu 34 Stationen.
 
-- **Neue Station:** In der passenden Epoche bei `stationen` einen Block kopieren und anpassen. Bei der Frage steht die richtige Antwort immer an erster Stelle, die Seite mischt die Antworten selbst.
-- **Neue Epoche:** Einen ganzen Epochen-Block kopieren, eine neue `id` vergeben und an der richtigen Stelle einfügen. Bezirk, Zeittore und Zeitleiste entstehen automatisch.
-- **Landschaft** (`welt`): labor, all, savanne, eiszeit, dorf, wald, wueste, aegaeis, rom, mittelalter, barock, stadt19, industrie, weimar, gedenken, teilung, modern
-- **Figur** (`figur`): alle verfügbaren Figuren zeigt das Spiel unter „Für Lehrkräfte“. Pro Bezirk passen bis zu 14 Stationen auf die Karte.
-- **Wahrzeichen** (`bild`): start, galaxie, spuren, hoehle, langhaus, kelten, pyramide, tempel, kolosseum, burg, schiff, revolution, fabrik, parlament, gedenken, mauer, globus
-- **Zeitstrahl:** `[Sortierjahr, "Anzeige", "Ereignis"]`, Jahre v. Chr. als negative Zahl.
+**Am einfachsten – Stunden-Baukasten im Spiel:** Menü ☰ → „Für Lehrkräfte“ → „Baukasten öffnen“. Formular ausfüllen, „Im Spiel testen“ (Entwurf nur auf diesem Gerät), dann „Code erzeugen“:
+1. Datei `inhalte/stunden/<epoche>-<nr>.js` im Repository anlegen und den Code einfügen.
+2. In `inhalte/liste.js` die Zeile `"stunden/<epoche>-<nr>.js",` ergänzen.
 
-```js
-{ t:"Titel", z:"Zeitangabe", bp:"3.2.1",
-  figur:"moench", rolle:"Mönch im Skriptorium",
-  hallo:"Begrüßung der Figur",
-  txt:["Grundwissen 1", "Grundwissen 2"],
-  mehr:["Genauer hingeschaut 1", "…"],
-  merke:"…", wusst:"…",
-  begriffe:[["Begriff","Erklärung"]],
-  f:{ q:"Frage?", a:["richtig","falsch","falsch"], e:"Erklärung" } }
-```
+**Von Hand:** `inhalte/stunden/VORLAGE.js` kopieren und ausfüllen – oder in der Epochen-Datei bei `stunden` einen Block anhängen.
+
+## Stunden-Links für den Unterricht
+
+Jede Stunde hat einen eigenen Link, z. B. `https://jubitwo.github.io/HistoryMap/#mittelalter-2`. Schülerinnen und Schüler landen damit direkt im Level, sehen das Lernziel und bearbeiten genau die Stationen dieser Stunde. Alle Links stehen im Spiel unter „Für Lehrkräfte“ (mit Kopier-Knopf).
 
 Der Fortschritt wird nur im Browser des jeweiligen Geräts gespeichert, es werden keine Daten verschickt.

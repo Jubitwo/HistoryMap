@@ -1,0 +1,91 @@
+/* Level 3: Altsteinzeit
+   Neue Stunde? Unten bei "stunden" einen Block anhängen ODER eine eigene
+   Datei in inhalte/stunden/ anlegen (Vorlage: inhalte/stunden/VORLAGE.js). */
+HM.epoche({
+  id:"altsteinzeit", name:"Altsteinzeit", kurz:"Altsteinzeit", zeit:"vor ca. 2,6 Mio. Jahren bis ca. 10.000 v. Chr.",
+  farbe:"#8a6d3b", bild:"hoehle", welt:"eiszeit", bp:"3.1.0 / 3.1.2 (Vergleich Steinzeit)",
+  beginn:{ ereignis:"Erste Steinwerkzeuge (vor ca. 2,6 Mio. Jahren)", grund:"Frühmenschen schlagen Steine gezielt zu scharfen Werkzeugen. Stein ist das wichtigste Material – daher der Name." },
+  ende:{ ereignis:"Ende der letzten Eiszeit (um 10.000 v. Chr.)", grund:"Das Klima wird wärmer. Menschen beginnen, Pflanzen anzubauen und Tiere zu halten – sie werden sesshaft. Das ist der Beginn der Jungsteinzeit." },
+  zeitstrahl:[[-2600000, "vor ca. 2,6 Mio. J.", "Erste Steinwerkzeuge"], [-300000, "vor ca. 300.000 J.", "Homo sapiens entsteht in Afrika"], [-40000, "vor ca. 40.000 J.", "Löwenmensch und Knochenflöten"], [-10000, "um 10.000 v. Chr.", "Ende der letzten Eiszeit"]],
+  stunden:[
+  { nr:1, titel:"Leben als Jäger und Sammler",
+    ziel:"Ich kann beschreiben, wie Menschen in der Altsteinzeit lebten, jagten und mit Werkzeug und Feuer umgingen.",
+    stationen:[
+      { t:"Werkzeuge und Feuer",
+        z:"ab ca. 2,6 Mio. Jahren",
+        bp:"3.1.2",
+        figur:"fell",
+        rolle:"Werkzeugmacher",
+        hallo:"Siehst du, wie ich den Feuerstein schlage? Ein falscher Schlag – und alles ist kaputt.",
+        txt:[
+          "Die ersten Werkzeuge waren einfache, scharfkantige Steine. Später entstand der Faustkeil – ein Allzweckwerkzeug zum Schneiden, Schaben und Hacken.",
+          "Der Homo erectus („aufgerichteter Mensch“) nutzte Feuer. Feuer gab Wärme und Licht, schützte vor Tieren und machte Fleisch durch Garen bekömmlicher."],
+        mehr:[
+          "Die ältesten Werkzeuge waren Geröllsteine mit abgeschlagenen Kanten. Der Faustkeil kam vor etwa 1,7 Millionen Jahren auf und wurde über eine Million Jahre benutzt. Besonders gut eignete sich Feuerstein (Silex), weil er beim Schlagen messerscharfe Kanten bildet.",
+          "Sichere Spuren von Feuernutzung sind etwa eine Million Jahre alt. Feuer entzünden konnte man später, indem man Feuerstein auf Schwefelkies (Pyrit) schlug und die Funken mit Zunder auffing."],
+        merke:"Feuer veränderte alles: Wärme, Schutz, gekochtes Essen und Gemeinschaft am Lagerfeuer.",
+        begriffe:[["Faustkeil", "handlicher, zugeschlagener Stein für viele Arbeiten"]],
+        f:{ q:"Wofür nutzten Menschen das Feuer NICHT?", a:["Zum Schmieden von Eisen", "Zum Wärmen", "Zum Schutz vor Tieren"], e:"Eisen konnten Menschen erst viel später verarbeiten." } },
+      { t:"Jäger und Sammler",
+        bp:"3.1.2",
+        figur:"fell_frau",
+        rolle:"Sammlerin",
+        hallo:"Heute haben wir Beeren, Wurzeln und Pilze gefunden. Die Jäger sind seit drei Tagen unterwegs.",
+        txt:[
+          "Die Menschen lebten in kleinen Gruppen von etwa 20 bis 30 Personen. Sie jagten Tiere und sammelten Beeren, Nüsse, Wurzeln und Pilze.",
+          "Weil sie den Tierherden folgten, zogen sie umher. Sie waren Nomaden und wohnten in Zelten aus Fellen oder in Höhleneingängen."],
+        mehr:[
+          "Lagerplätze lagen dort, wo es Wasser, Holz und Tiere gab – oft kehrte die Gruppe je nach Jahreszeit an dieselben Plätze zurück. Die Beute wurde geteilt. Wissen über Pflanzen, Tiere und Wege gab man mündlich weiter.",
+          "Lange hieß es: Männer jagen, Frauen sammeln. Neuere Forschungen zeigen, dass die Arbeitsteilung vielfältiger war – auch Frauen konnten jagen."],
+        merke:"Altsteinzeit = Jäger und Sammler, die als Nomaden umherziehen.",
+        begriffe:[["Nomade", "Mensch ohne festen Wohnort"]],
+        f:{ q:"Warum zogen die Menschen umher?", a:["Sie folgten den Tierherden und der Nahrung", "Sie wollten neue Länder entdecken", "Ihre Häuser waren zu klein"], e:"Die Nahrung bestimmte den Lagerplatz." } },
+      { t:"Leben in der Eiszeit",
+        z:"bis ca. 10.000 v. Chr.",
+        bp:"3.1.2",
+        figur:"fell",
+        rolle:"Jäger",
+        hallo:"Ein Mammut versorgt unsere ganze Gruppe wochenlang mit Fleisch, Fett, Fell und Knochen.",
+        txt:[
+          "In der letzten Kaltzeit war es in Mitteleuropa viel kälter als heute. Gletscher reichten von den Alpen bis weit ins Vorland.",
+          "Es lebten Mammuts, Wollnashörner, Rentiere und Höhlenbären. Die Menschen nutzten alles vom Tier: Fleisch, Fell für Kleidung, Knochen und Geweih für Nadeln und Speerspitzen."],
+        mehr:[
+          "Auf dem Höhepunkt der letzten Kaltzeit vor rund 20.000 Jahren war es weltweit im Schnitt etwa 5 bis 6 Grad kälter als heute. Der Meeresspiegel lag rund 120 Meter tiefer, weil viel Wasser im Eis gebunden war – man konnte von Frankreich nach England laufen.",
+          "Jäger nutzten Speere und Speerschleudern, gegen Ende der Altsteinzeit auch Pfeil und Bogen. In den Höhlen der Alb fand man Knochen von Mammuts, Wildpferden und Rentieren, die die Menschen gejagt hatten."],
+        wusst:"Mit Nadeln aus Knochen nähten Menschen schon vor über 30.000 Jahren passgenaue Fellkleidung.",
+        f:{ q:"Welches Tier lebte in der Eiszeit in Europa?", a:["Mammut", "Dinosaurier", "Kamel"], e:"Mammuts lebten in der Eiszeit." } }
+    ] },
+  { nr:2, titel:"Neandertaler, Homo sapiens und Eiszeitkunst",
+    ziel:"Ich kann Neandertaler und Homo sapiens vergleichen und die Eiszeitkunst der Schwäbischen Alb einordnen.",
+    stationen:[
+      { t:"Neandertaler und Homo sapiens",
+        bp:"3.1.2",
+        figur:"fell",
+        rolle:"Neandertaler (so könnte er gewesen sein)",
+        hallo:"Ich bin keine Keule schwingende Witzfigur! Ich mache Werkzeuge, Feuer und kümmere mich um Verletzte.",
+        txt:[
+          "Der Neandertaler lebte vor etwa 400.000 bis 40.000 Jahren in Europa. Benannt ist er nach dem Neandertal bei Düsseldorf, wo man 1856 Knochen fand. Er war gut an die Kälte angepasst.",
+          "Der moderne Mensch, Homo sapiens („weiser Mensch“), entstand vor etwa 300.000 Jahren in Afrika und kam vor rund 45.000 Jahren nach Europa. Beide begegneten sich – viele Menschen haben heute noch ein wenig Neandertaler-Erbgut."],
+        mehr:[
+          "Neandertaler waren kräftig gebaut und hatten ein ebenso großes Gehirn wie wir. Sie bestatteten manchmal ihre Toten, stellten Birkenpech als Klebstoff her und pflegten Kranke – das zeigen verheilte Knochenbrüche.",
+          "Warum sie vor etwa 40.000 Jahren ausstarben, ist nicht ganz geklärt: Wahrscheinlich wirkten Klimaschwankungen, kleine Gruppen und die Konkurrenz mit dem Homo sapiens zusammen. Für die Entschlüsselung des Neandertaler-Erbguts erhielt Svante Pääbo 2022 den Nobelpreis."],
+        merke:"Wir alle sind Homo sapiens.",
+        f:{ q:"Woher kam der Homo sapiens?", a:["Aus Afrika", "Aus dem Neandertal", "Aus Asien"], e:"Homo sapiens entstand in Afrika." } },
+      { t:"Eiszeitkunst auf der Schwäbischen Alb",
+        z:"vor ca. 40.000 Jahren",
+        bp:"3.1.2 + Landeskunde",
+        figur:"forscherin",
+        rolle:"Archäologin auf der Alb",
+        hallo:"Den Löwenmenschen haben wir aus Hunderten Bruchstücken wieder zusammengesetzt – ein Riesenpuzzle!",
+        txt:[
+          "In Höhlen der Schwäbischen Alb wurden einige der ältesten Kunstwerke der Welt gefunden: der Löwenmensch aus dem Hohlenstein-Stadel (aus Mammut-Elfenbein), die Venus vom Hohle Fels und Flöten aus Vogelknochen aus dem Geißenklösterle.",
+          "Seit 2017 sind die „Höhlen und Eiszeitkunst der Schwäbischen Alb“ UNESCO-Welterbe. Auch in Frankreich gibt es berühmte Höhlenmalereien, z. B. in Lascaux."],
+        mehr:[
+          "Der Löwenmensch wurde 1939 im Hohlenstein-Stadel im Lonetal entdeckt; viele Teile fand man erst Jahrzehnte später bei neuen Grabungen. Heute steht er im Museum Ulm. Die Venus vom Hohle Fels bei Schelklingen ist nur 6 Zentimeter groß und eine der ältesten Menschendarstellungen der Welt.",
+          "Die Flöten aus dem Geißenklösterle und dem Hohle Fels sind aus Vogelknochen und Mammut-Elfenbein geschnitzt. Viele Originale zeigt das Urgeschichtliche Museum in Blaubeuren."],
+        merke:"Die ältesten Musikinstrumente der Welt stammen von der Schwäbischen Alb!",
+        wusst:"Der Löwenmensch ist etwa 31 cm groß und halb Mensch, halb Löwe – vielleicht ein Wesen aus dem Glauben der Menschen.",
+        f:{ q:"Was wurde auf der Schwäbischen Alb gefunden?", a:["Der Löwenmensch und Flöten aus Knochen", "Die Pyramiden von Gizeh", "Die ersten Fahrräder"], e:"Die Alb-Höhlen sind UNESCO-Welterbe." } }
+    ] }
+  ]
+});

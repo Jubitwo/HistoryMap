@@ -1,0 +1,104 @@
+/* Level 7: Antikes Griechenland
+   Neue Stunde? Unten bei "stunden" einen Block anhängen ODER eine eigene
+   Datei in inhalte/stunden/ anlegen (Vorlage: inhalte/stunden/VORLAGE.js). */
+HM.epoche({
+  id:"griechenland", name:"Antikes Griechenland", kurz:"Griechenland", zeit:"ca. 800 bis 146 v. Chr.",
+  farbe:"#2f7fb5", bild:"tempel", welt:"aegaeis", bp:"3.1.3",
+  beginn:{ ereignis:"Poleis entstehen, erste Olympische Spiele (776 v. Chr.)", grund:"Nach einer schriftlosen „dunklen Zeit“ entstehen viele unabhängige Stadtstaaten (Poleis). Die Griechen übernehmen das Alphabet – es gibt wieder Schriftquellen." },
+  ende:{ ereignis:"Rom erobert Griechenland (146 v. Chr.)", grund:"Die Römer zerstören Korinth und machen Griechenland zur Provinz. Die griechische Kultur lebt im Römischen Reich weiter." },
+  zeitstrahl:[[-776, "776 v. Chr.", "Erste Olympische Spiele"], [-508, "508/507 v. Chr.", "Reformen des Kleisthenes"], [-490, "490 v. Chr.", "Schlacht bei Marathon"], [-334, "334 v. Chr.", "Alexanderzug beginnt"], [-146, "146 v. Chr.", "Rom erobert Griechenland"]],
+  stunden:[
+  { nr:1, titel:"Poleis, Götter und Olympia",
+    ziel:"Ich kann erklären, was eine Polis ist und was die Griechen trotz vieler Stadtstaaten verband.",
+    stationen:[
+      { t:"Land der Poleis",
+        z:"ab ca. 800 v. Chr.",
+        bp:"3.1.3",
+        figur:"grieche",
+        rolle:"Kolonist aus Korinth",
+        hallo:"Unser Land ist steinig und knapp. Darum ziehen wir mit dem Schiff los und gründen an einer fremden Küste eine neue Stadt.",
+        txt:[
+          "Griechenland ist gebirgig und von Meer umgeben. Deshalb entstand kein großer Staat, sondern viele kleine Stadtstaaten, die Poleis (Einzahl: Polis), z. B. Athen, Sparta, Korinth.",
+          "Weil das Land knapp war, gründeten Griechen Kolonien rund um das Mittelmeer – sogar Marseille in Frankreich."],
+        mehr:[
+          "Zwischen etwa 750 und 550 v. Chr. gründeten Griechen über hundert Kolonien – in Süditalien, auf Sizilien (z. B. Syrakus, gegründet von Korinth), am Schwarzen Meer und in Südfrankreich (Massalia, heute Marseille).",
+          "Jede Polis hatte meist eine Burg auf einem Hügel (Akropolis), einen Marktplatz (Agora), Tempel, eigene Gesetze, Münzen und Feste. Für die Bürger war die Polis Heimat und Staat zugleich."],
+        merke:"Polis = Stadtstaat: eine Stadt mit ihrem Umland, unabhängig und mit eigenen Gesetzen.",
+        f:{ q:"Warum entstanden in Griechenland viele kleine Stadtstaaten?", a:["Gebirge und Meer trennten die Landschaften", "Ein Kaiser hat es befohlen", "Die Römer teilten das Land auf"], e:"Die Geografie trennte die Siedlungen." } },
+      { t:"Götter und Olympische Spiele",
+        z:"ab 776 v. Chr.",
+        bp:"3.1.3",
+        figur:"grieche",
+        rolle:"Teilnehmer in Olympia",
+        hallo:"Ich trainiere seit Monaten für den Stadionlauf. Der Sieger bekommt keinen Pokal – sondern einen Kranz aus Olivenzweigen.",
+        txt:[
+          "Obwohl die Poleis oft verfeindet waren, fühlten sich alle als Griechen: gleiche Sprache, gleiche Götter. Die Götter wohnten nach dem Glauben auf dem Olymp, Göttervater war Zeus.",
+          "Zu Ehren des Zeus fanden in Olympia alle vier Jahre Spiele statt. Währenddessen herrschte Waffenruhe. Teilnehmen durften nur freie griechische Männer."],
+        mehr:[
+          "In klassischer Zeit dauerten die Spiele fünf Tage. Disziplinen waren unter anderem Laufen, Ringen, Faustkampf, Wagenrennen und der Fünfkampf. Die Sportler traten nackt an. Verheiratete Frauen durften nicht zuschauen – für junge Frauen gab es eigene Wettläufe zu Ehren der Göttin Hera.",
+          "Sieger wurden in ihrer Heimat wie Helden gefeiert. Um 393 n. Chr. endeten die antiken Spiele; 1896 wurden die Olympischen Spiele in Athen neu begründet."],
+        f:{ q:"Zu Ehren welches Gottes fanden die Olympischen Spiele statt?", a:["Zeus", "Jupiter", "Osiris"], e:"Jupiter ist der römische Name, Osiris ein ägyptischer Gott." } }
+    ] },
+  { nr:2, titel:"Athen und Sparta",
+    ziel:"Ich kann die Demokratie in Athen beschreiben, sie mit heute vergleichen und Sparta gegenüberstellen.",
+    stationen:[
+      { t:"Demokratie in Athen",
+        z:"ab 508/507 v. Chr.",
+        bp:"3.1.3",
+        figur:"grieche",
+        rolle:"Athener Bürger",
+        hallo:"Heute ist Volksversammlung auf dem Pnyx-Hügel. Jeder Bürger darf reden – wenn er sich traut!",
+        txt:[
+          "In Athen entwickelte sich die Demokratie („Herrschaft des Volkes“). Durch die Reformen des Kleisthenes entschied die Volksversammlung über Gesetze, Krieg und Frieden. Ämter wurden oft ausgelost. Mit dem Scherbengericht konnte man gefährliche Politiker verbannen.",
+          "Aber: Mitbestimmen durften nur freie Männer mit athenischen Eltern. Frauen, Sklaven und Zugezogene (Metöken) waren ausgeschlossen – das waren die meisten Einwohner."],
+        mehr:[
+          "Die Volksversammlung tagte etwa 40-mal im Jahr, oft mit mehreren Tausend Bürgern. Der Rat der 500 bereitete die Beschlüsse vor; seine Mitglieder wurden ausgelost, ebenso die Richter. Damit auch Arme mitmachen konnten, gab es unter Perikles Tagegelder.",
+          "Beim Scherbengericht ritzten die Bürger einen Namen in eine Tonscherbe (Ostrakon). Wer die meisten Stimmen bekam, musste für zehn Jahre die Stadt verlassen. Nur etwa jeder zehnte Einwohner Attikas besaß das volle Bürgerrecht."],
+        merke:"Athens Demokratie war eine direkte Demokratie – aber nur für einen kleinen Teil der Menschen.",
+        begriffe:[["Demokratie", "Herrschaft des Volkes"], ["Metöke", "zugezogener Einwohner ohne Bürgerrecht"]],
+        f:{ q:"Wer durfte in Athen in der Volksversammlung abstimmen?", a:["Nur freie Männer mit Bürgerrecht", "Alle Einwohner", "Frauen und Sklaven"], e:"Frauen, Sklaven und Metöken waren ausgeschlossen." } },
+      { t:"Sparta – ein Kriegerstaat",
+        bp:"3.1.3",
+        figur:"hoplit",
+        rolle:"Spartanischer Krieger",
+        hallo:"Mit sieben Jahren kam ich in die Agoge, die harte Ausbildung. Wir lernten kämpfen, Hunger ertragen und gehorchen.",
+        txt:[
+          "In Sparta bestimmte das Militär das Leben. Jungen kamen mit sieben Jahren in eine harte Ausbildung. Die Arbeit auf den Feldern machten unterworfene Menschen, die Heloten.",
+          "Spartas Frauen hatten mehr Rechte als in Athen: Sie trieben Sport und durften Besitz haben."],
+        mehr:[
+          "Die Spartiaten, die Vollbürger, waren eine kleine Minderheit. Sie lebten von der Arbeit der Heloten, die sie unterworfen hatten und oft gewaltsam unterdrückten. Daneben gab es die Periöken: freie Bewohner ohne politische Rechte, die Handel und Handwerk trieben.",
+          "Sparta wurde von zwei Königen und einem Ältestenrat regiert. Im Peloponnesischen Krieg (431–404 v. Chr.) besiegte Sparta schließlich Athen."],
+        f:{ q:"Wodurch war Sparta geprägt?", a:["Durch das Militär", "Durch die Demokratie", "Durch den Seehandel"], e:"Sparta war ein Kriegerstaat." } }
+    ] },
+  { nr:3, titel:"Kriege und Erbe der Griechen",
+    ziel:"Ich kann die Perserkriege und Alexander einordnen und Beispiele für das Erbe der Griechen nennen.",
+    stationen:[
+      { t:"Perserkriege und Alexander",
+        z:"490 v. Chr. / 336–323 v. Chr.",
+        bp:"3.1.3",
+        figur:"hoplit",
+        rolle:"Hoplit aus Athen",
+        hallo:"Bei Marathon standen wir in einer engen Reihe, Schild an Schild – das nennt man Phalanx.",
+        txt:[
+          "Das riesige Perserreich griff Griechenland an. 490 v. Chr. siegten die Athener bei Marathon, 480 v. Chr. siegte die griechische Flotte bei Salamis.",
+          "Später eroberte Alexander der Große aus Makedonien ein Reich bis nach Indien. Griechische Sprache und Kultur verbreiteten sich weit (Hellenismus)."],
+        mehr:[
+          "480 v. Chr. hielten die Spartaner unter König Leonidas die Perser an den Thermopylen auf, kurz darauf siegte die athenische Flotte bei Salamis. Danach wurde Athen zur führenden Seemacht.",
+          "Alexander der Große wurde mit 20 Jahren König von Makedonien. In nur elf Jahren eroberte er das Perserreich und Ägypten, wo er Alexandria gründete. Er starb 323 v. Chr. mit 32 Jahren in Babylon; danach zerfiel sein Reich in mehrere Königreiche."],
+        wusst:"Der Marathonlauf (42 km) erinnert an einen Boten, der die Siegesnachricht nach Athen gebracht haben soll.",
+        f:{ q:"Wer eroberte ein Reich bis nach Indien?", a:["Alexander der Große", "Kleisthenes", "Zeus"], e:"Alexander der Große, König von Makedonien." } },
+      { t:"Das Erbe der Griechen",
+        bp:"3.1.3",
+        figur:"philosoph",
+        rolle:"Philosoph",
+        hallo:"„Ich weiß, dass ich nichts weiß“ – so soll es mein Lehrer Sokrates gesagt haben. Darum stellen wir Fragen!",
+        txt:[
+          "Vieles stammt von den Griechen: Theater, Philosophie (Sokrates, Platon, Aristoteles), Mathematik (Satz des Pythagoras), die Idee der Demokratie und die Olympischen Spiele.",
+          "Auch viele Wörter: Demokratie, Politik, Theater, Mathematik, Geografie."],
+        mehr:[
+          "Griechische Gelehrte suchten natürliche Erklärungen statt göttlicher: Eratosthenes berechnete um 240 v. Chr. den Erdumfang erstaunlich genau. Hippokrates gilt als Vater der Medizin; am „Eid des Hippokrates“ orientieren sich Ärzte bis heute.",
+          "Im Dionysostheater in Athen sahen Tausende Zuschauer Tragödien und Komödien. Auch unser Alphabet geht über das lateinische auf das griechische zurück."],
+        f:{ q:"Welches Wort kommt aus dem Griechischen?", a:["Politik", "Fenster", "Keller"], e:"„Polis“ → Politik. Fenster und Keller kommen aus dem Lateinischen." } }
+    ] }
+  ]
+});

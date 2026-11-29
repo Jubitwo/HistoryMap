@@ -1,0 +1,119 @@
+/* Level 11: Zeitalter der Revolutionen
+   Neue Stunde? Unten bei "stunden" einen Block anhängen ODER eine eigene
+   Datei in inhalte/stunden/ anlegen (Vorlage: inhalte/stunden/VORLAGE.js). */
+HM.epoche({
+  id:"revolutionen", name:"Zeitalter der Revolutionen", kurz:"Revolutionen", zeit:"1789 bis 1871",
+  farbe:"#2b4c9b", bild:"revolution", welt:"stadt19", bp:"3.2.3 / 3.2.4",
+  beginn:{ ereignis:"Sturm auf die Bastille (14. Juli 1789)", grund:"Frankreich ist pleite, der Dritte Stand zahlt alle Steuern, hat aber kaum Rechte. Die Bürger erheben sich gegen König und Ständegesellschaft." },
+  ende:{ ereignis:"Gründung des Deutschen Kaiserreichs (18. Januar 1871)", grund:"Nach drei Kriegen wird Deutschland unter Preußens Führung zu einem Nationalstaat vereint – „von oben“ durch die Fürsten, nicht durch das Volk." },
+  zeitstrahl:[[1789, "1789", "Sturm auf die Bastille"], [1804, "1804", "Napoleon wird Kaiser"], [1815, "1815", "Wiener Kongress"], [1832, "1832", "Hambacher Fest"], [1848, "1848", "Paulskirchen-Parlament"], [1871, "1871", "Gründung des Kaiserreichs"]],
+  stunden:[
+  { nr:1, titel:"Die Französische Revolution",
+    ziel:"Ich kann Ursachen, Verlauf und Ergebnisse der Französischen Revolution erklären.",
+    stationen:[
+      { t:"Frankreich vor der Revolution",
+        z:"bis 1789",
+        bp:"3.2.3",
+        figur:"bauer_fr",
+        rolle:"Bäuerin",
+        hallo:"Wir zahlen Steuern an den König, den Zehnten an die Kirche und Abgaben an den Grundherrn. Und das Brot wird immer teurer!",
+        txt:[
+          "Im Ancien Régime („alte Herrschaft“) gab es drei Stände: Klerus, Adel und den Dritten Stand (Bürger und Bauern). Der Dritte Stand machte etwa 98 % der Bevölkerung aus und zahlte fast alle Steuern.",
+          "Der Staat hatte riesige Schulden, nach Missernten stieg der Brotpreis. Um Geld zu bekommen, rief König Ludwig XVI. 1789 die Generalstände ein."],
+        mehr:[
+          "Frankreich hatte rund 28 Millionen Einwohner. Der Staat war hoch verschuldet, auch weil er den amerikanischen Unabhängigkeitskrieg unterstützt hatte. Nach einer Missernte 1788 stieg der Brotpreis so stark, dass arme Familien den Großteil ihres Lohns für Brot ausgaben.",
+          "1789 schrieben die Menschen ihre Klagen in Beschwerdehefte (Cahiers de doléances) – eine wichtige Quelle für Historiker."],
+        f:{ q:"Wer zahlte im Ancien Régime fast alle Steuern?", a:["Der Dritte Stand", "Der Adel", "Der Klerus"], e:"Adel und Klerus waren weitgehend befreit." } },
+      { t:"1789 – die Revolution beginnt",
+        z:"1789",
+        bp:"3.2.3",
+        figur:"revolutionaer",
+        rolle:"Pariser Handwerker",
+        hallo:"Wir waren in der Bastille, um Pulver für unsere Gewehre zu holen. Jetzt reißen wir das Gefängnis Stein für Stein ab!",
+        txt:[
+          "Die Vertreter des Dritten Standes erklärten sich zur Nationalversammlung und schworen im Ballhaus, nicht auseinanderzugehen, bis Frankreich eine Verfassung hat.",
+          "Am 14. Juli 1789 stürmten Pariser die Bastille, ein Gefängnis und Symbol der Königsmacht. Im August wurden die Vorrechte des Adels abgeschafft und die „Erklärung der Menschen- und Bürgerrechte“ verkündet: Alle Menschen sind frei und gleich an Rechten. Olympe de Gouges forderte 1791 dieselben Rechte auch für Frauen."],
+        mehr:[
+          "Am 14. Juli 1789 saßen in der Bastille nur sieben Gefangene. Wichtig war ihr Symbol: Sie stand für die Willkür des Königs, der Menschen ohne Urteil einsperren lassen konnte.",
+          "Am 5. Oktober 1789 zogen Tausende Frauen nach Versailles, forderten Brot und brachten die Königsfamilie nach Paris. Olympe de Gouges wurde 1793 hingerichtet – auch, weil sie die Revolutionsführer kritisierte."],
+        merke:"Freiheit, Gleichheit, Brüderlichkeit – die Menschenrechte von 1789 gelten als Grundlage moderner Verfassungen.",
+        f:{ q:"Welches Ereignis gilt als Beginn der Revolution?", a:["Sturm auf die Bastille am 14. Juli 1789", "Krönung Napoleons", "Die Kaiserkrönung Karls des Großen"], e:"Der 14. Juli ist heute Frankreichs Nationalfeiertag." } },
+      { t:"Republik und Terror",
+        z:"1791–1794",
+        bp:"3.2.3",
+        figur:"revolutionaer",
+        rolle:"Jakobiner",
+        hallo:"Die Revolution ist in Gefahr! Feinde im Ausland und Verräter im Inneren – sagt Robespierre.",
+        txt:[
+          "1791 bekam Frankreich eine Verfassung mit einem König, dessen Macht begrenzt war. 1792 wurde die Republik ausgerufen, 1793 wurde der König hingerichtet.",
+          "Unter Robespierre begann eine Schreckensherrschaft: Tausende angebliche Feinde der Revolution wurden mit der Guillotine hingerichtet. 1794 wurde Robespierre selbst gestürzt."],
+        mehr:[
+          "Ab 1792 führte Frankreich Krieg gegen Österreich und Preußen. Der Wohlfahrtsausschuss ließ Verdächtige ohne faire Verfahren verurteilen; 1793/94 wurden rund 17.000 Menschen offiziell zum Tode verurteilt.",
+          "Die Revolution brachte aber auch dauerhafte Neuerungen: das metrische System (Meter, Kilogramm), die Zivilehe und 1794 die Abschaffung der Sklaverei in den Kolonien – die Napoleon 1802 wieder einführte."],
+        f:{ q:"Was geschah 1793 mit König Ludwig XVI.?", a:["Er wurde hingerichtet", "Er wurde Kaiser", "Er floh nach Amerika und blieb dort König"], e:"Er wurde mit der Guillotine hingerichtet." } }
+    ] },
+  { nr:2, titel:"Napoleon und Restauration",
+    ziel:"Ich kann erklären, wie Napoleon Südwestdeutschland veränderte und was nach 1815 geschah.",
+    stationen:[
+      { t:"Napoleon – und Baden-Württemberg",
+        z:"1799–1815",
+        bp:"3.2.4 + Landeskunde",
+        figur:"soldat_nap",
+        rolle:"Soldat aus Württemberg",
+        hallo:"Unser König stellt Napoleon Soldaten – auch für den Feldzug nach Russland. Ob ich zurückkomme?",
+        txt:[
+          "Der General Napoleon Bonaparte übernahm 1799 die Macht und krönte sich 1804 zum Kaiser. Sein Gesetzbuch (Code civil) sicherte die Gleichheit vor dem Gesetz. Er eroberte große Teile Europas.",
+          "Napoleon ordnete Deutschland neu: 1806 endete das Heilige Römische Reich. Württemberg wurde Königreich, Baden Großherzogtum – beide viel größer als vorher. 1815 wurde Napoleon bei Waterloo endgültig besiegt."],
+        mehr:[
+          "Napoleon ordnete den Südwesten neu: Kleine Herrschaften, Reichsstädte und Klöster wurden aufgelöst und Baden oder Württemberg zugeschlagen. Baden wurde etwa viermal so groß wie vorher.",
+          "Dafür mussten die Länder Soldaten stellen: Von rund 15.000 Württembergern, die 1812 nach Russland zogen, kehrten nur wenige Hundert zurück. Der Code civil galt in Baden als „Badisches Landrecht“ bis 1900."],
+        wusst:"Ohne Napoleon gäbe es die Länder Baden und Württemberg in dieser Form nicht.",
+        f:{ q:"Was wurde Württemberg 1806 durch Napoleon?", a:["Ein Königreich", "Eine römische Provinz", "Eine Republik"], e:"Herzog Friedrich wurde König von Württemberg." } },
+      { t:"Wiener Kongress und Vormärz",
+        z:"1815–1848",
+        bp:"3.2.4",
+        figur:"student19",
+        rolle:"Burschenschaftler",
+        hallo:"Wir Studenten tragen Schwarz-Rot-Gold. Wir wollen ein einiges Deutschland mit Verfassung – aber die Fürsten verbieten uns den Mund.",
+        txt:[
+          "Auf dem Wiener Kongress 1815 ordneten die Fürsten Europa neu. Sie wollten die alte Ordnung wiederherstellen (Restauration). Statt eines Nationalstaats gab es den Deutschen Bund mit 39 Einzelstaaten.",
+          "Viele Bürger wollten aber Einheit und Freiheit. Es herrschte Zensur. Beim Hambacher Fest 1832 forderten Tausende ein geeintes, freies Deutschland – mit den Farben Schwarz-Rot-Gold."],
+        mehr:[
+          "Österreichs Staatskanzler Metternich wollte Revolutionen verhindern. Mit den Karlsbader Beschlüssen (1819) wurden Zeitungen zensiert, Universitäten überwacht und Burschenschaften verboten.",
+          "Baden (1818) und Württemberg (1819) bekamen aber schon früh Verfassungen mit gewählten Landtagen. Viele Bürger zogen sich ins Private zurück – diese Zeit nennt man auch Biedermeier."],
+        begriffe:[["Restauration", "Wiederherstellung der alten Ordnung"], ["Zensur", "staatliche Kontrolle von Zeitungen und Büchern"]],
+        f:{ q:"Was forderten die Menschen beim Hambacher Fest?", a:["Einheit und Freiheit für Deutschland", "Die Rückkehr Napoleons", "Mehr Macht für die Fürsten"], e:"Schwarz-Rot-Gold als Zeichen für Einheit und Freiheit." } }
+    ] },
+  { nr:3, titel:"1848 und die Reichsgründung",
+    ziel:"Ich kann die Revolution von 1848/49 und die Reichsgründung 1871 vergleichen.",
+    stationen:[
+      { t:"Revolution 1848/49",
+        z:"1848/49",
+        bp:"3.2.4 + Landeskunde",
+        figur:"revolutionaer48",
+        rolle:"Freischärler aus Baden",
+        hallo:"Hecker hoch! Wir ziehen vom Bodensee los, um die Republik auszurufen!",
+        txt:[
+          "Im März 1848 kam es in vielen deutschen Staaten zu Aufständen. In der Frankfurter Paulskirche tagte das erste gewählte deutsche Parlament. Es beschloss Grundrechte und eine Verfassung. Der preußische König lehnte die angebotene Kaiserkrone aber ab.",
+          "In Baden kämpften Revolutionäre wie Friedrich Hecker und Gustav Struve sogar für eine Republik. 1849 endete die Revolution mit der Kapitulation der Festung Rastatt."],
+        mehr:[
+          "Schon im Februar 1848 forderten die Badener in Mannheim Pressefreiheit, Schwurgerichte und ein deutsches Parlament. Der Heckerzug im April 1848 scheiterte schnell. 1849 lehnten die Fürsten die Reichsverfassung der Paulskirche ab.",
+          "In Baden floh daraufhin der Großherzog, Revolutionäre übernahmen die Regierung. Preußische Truppen schlugen den Aufstand nieder; nach dem Fall von Rastatt im Juli 1849 wurden Revolutionäre hingerichtet. Zehntausende wanderten aus, viele nach Amerika."],
+        merke:"1848: Die Revolution scheiterte – aber die Grundrechte der Paulskirche wurden Vorbild für das Grundgesetz.",
+        f:{ q:"Wo tagte 1848 das erste deutsche Parlament?", a:["In der Paulskirche in Frankfurt", "Im Schloss Versailles", "In Rastatt"], e:"Frankfurter Nationalversammlung in der Paulskirche." } },
+      { t:"Reichsgründung 1871",
+        z:"1864–1871",
+        bp:"3.2.5",
+        figur:"soldat_pr",
+        rolle:"Preußischer Offizier",
+        hallo:"Im Spiegelsaal von Versailles waren fast nur Fürsten und Offiziere. Abgeordnete aus den Parlamenten? Fehlanzeige.",
+        txt:[
+          "Der preußische Ministerpräsident Otto von Bismarck wollte die Einheit „mit Eisen und Blut“. Nach Kriegen gegen Dänemark (1864), Österreich (1866) und Frankreich (1870/71) wurde 1871 im Spiegelsaal von Versailles der preußische König Wilhelm I. zum Deutschen Kaiser ausgerufen.",
+          "Die Einheit kam „von oben“ – von Fürsten und Militär, nicht vom Volk. Auch Baden und Württemberg traten bei."],
+        mehr:[
+          "1866 siegte Preußen über Österreich, das danach aus Deutschland ausschied („kleindeutsche Lösung“). 1870 provozierte Bismarck mit der Emser Depesche Frankreich zur Kriegserklärung.",
+          "Baden, Württemberg und Bayern kämpften an Preußens Seite. Frankreich musste Elsass-Lothringen abtreten – das belastete das Verhältnis beider Länder über Jahrzehnte."],
+        f:{ q:"Wo wurde das Deutsche Kaiserreich 1871 ausgerufen?", a:["Im Spiegelsaal von Versailles", "In der Paulskirche", "Auf der Wartburg"], e:"Eine Demütigung für Frankreich." } }
+    ] }
+  ]
+});

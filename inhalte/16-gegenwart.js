@@ -1,0 +1,88 @@
+/* Level 16: Gegenwart: vereintes Deutschland in einer vernetzten Welt
+   Neue Stunde? Unten bei "stunden" einen Block anhängen ODER eine eigene
+   Datei in inhalte/stunden/ anlegen (Vorlage: inhalte/stunden/VORLAGE.js). */
+HM.epoche({
+  id:"gegenwart", name:"Gegenwart: vereintes Deutschland in einer vernetzten Welt", kurz:"Gegenwart", zeit:"1990 bis heute",
+  farbe:"#2e8b57", bild:"globus", welt:"modern", bp:"3.3.2 (Europäische Integration)",
+  beginn:{ ereignis:"Wiedervereinigung (1990) und Ende der Sowjetunion (1991)", grund:"Der Kalte Krieg ist vorbei. Europa wächst zusammen, die Welt wird durch Handel und Internet immer stärker vernetzt." },
+  ende:{ ereignis:"offen – die Geschichte geht weiter", grund:"Welche Wendepunkte unsere Zeit einmal beenden, werden Menschen erst im Rückblick sagen können. Vielleicht schreibst du mit!" },
+  zeitstrahl:[[1991, "1991", "World Wide Web wird öffentlich"], [1992, "1992", "Vertrag von Maastricht (EU)"], [2002, "2002", "Euro-Bargeld"], [2007, "2007", "Erstes modernes Smartphone"], [2020, "2020", "Corona-Pandemie"], [2022, "2022", "Russischer Angriff auf die Ukraine"]],
+  stunden:[
+  { nr:1, titel:"Europa und digitale Welt",
+    ziel:"Ich kann erklären, wie und warum Europa zusammengewachsen ist und wie die Digitalisierung unser Leben verändert.",
+    stationen:[
+      { t:"Europa wächst zusammen",
+        z:"1951 bis heute",
+        bp:"3.3.2",
+        figur:"eu",
+        rolle:"Europaabgeordnete",
+        hallo:"Im Europäischen Parlament sitzen 720 Abgeordnete aus 27 Ländern. Wir tagen in Straßburg – direkt an der Grenze zu Baden-Württemberg.",
+        txt:[
+          "Nach zwei Weltkriegen wollten europäische Staaten Frieden durch Zusammenarbeit: 1951 gründeten sechs Staaten die Montanunion (Kohle und Stahl), 1957 mit den Römischen Verträgen die Europäische Wirtschaftsgemeinschaft.",
+          "1992 entstand mit dem Vertrag von Maastricht die Europäische Union (EU). Seit 2002 bezahlen wir mit Euro-Bargeld. 2004 traten viele Staaten aus Osteuropa bei, 2020 verließ Großbritannien die EU. Heute hat die EU 27 Mitglieder."],
+        mehr:[
+          "Die Idee stammte unter anderem vom französischen Außenminister Robert Schuman (1950): Wer Kohle und Stahl gemeinsam verwaltet, kann keinen Krieg mehr gegeneinander führen. Gründerstaaten waren Frankreich, die Bundesrepublik, Italien, Belgien, die Niederlande und Luxemburg.",
+          "Wichtige Organe der EU sind das Parlament, die Kommission und der Rat. Mit dem Schengener Abkommen fielen an vielen Grenzen die Kontrollen weg. 2012 erhielt die EU den Friedensnobelpreis."],
+        merke:"Die EU ist ein Friedensprojekt: Reisen ohne Grenzkontrollen, gemeinsamer Markt, gemeinsame Regeln.",
+        wusst:"Dank EU kannst du in vielen Ländern ohne Pass-Kontrolle reisen und mit dem Euro bezahlen.",
+        f:{ q:"Was war der Grundgedanke der europäischen Einigung?", a:["Frieden durch Zusammenarbeit", "Ein gemeinsamer Kaiser", "Krieg gegen Amerika"], e:"Nach zwei Weltkriegen sollte Krieg in Europa unmöglich werden." } },
+      { t:"Die digitale Revolution",
+        z:"ab 1991",
+        bp:"Ergänzung",
+        figur:"informatikerin",
+        rolle:"Informatikerin",
+        hallo:"In deiner Hosentasche steckt heute mehr Rechenleistung, als die NASA für die erste Mondlandung hatte.",
+        txt:[
+          "1991 machte Tim Berners-Lee das World Wide Web öffentlich. Ab 2007 brachten Smartphones das Internet in die Hosentasche. Soziale Netzwerke veränderten, wie Menschen kommunizieren und sich informieren.",
+          "Heute verändert Künstliche Intelligenz Arbeit und Schule. Wie bei Buchdruck und Dampfmaschine gilt: Neue Technik bringt Chancen und Risiken."],
+        mehr:[
+          "Das World Wide Web entstand am Forschungszentrum CERN bei Genf; 1991 ging die erste Website online. Suchmaschinen, Online-Handel und soziale Netzwerke veränderten Wirtschaft, Politik und Alltag.",
+          "Digitale Medien liefern blitzschnell Informationen, verbreiten aber auch Falschmeldungen. Darum ist Quellenkritik heute wichtiger denn je – mit denselben Fragen wie in der Geschichte: Wer hat das gemacht? Wann? Mit welchem Ziel?"],
+        f:{ q:"Welche frühere Erfindung veränderte die Verbreitung von Wissen ähnlich stark wie das Internet?", a:["Der Buchdruck", "Das Rad", "Die Bronze"], e:"Beides sind Medienrevolutionen." } }
+    ] },
+  { nr:2, titel:"Herausforderungen unserer Zeit",
+    ziel:"Ich kann aktuelle Herausforderungen nennen und erklären, wie heutige Ereignisse zu Geschichte werden.",
+    stationen:[
+      { t:"Globalisierung und Klimawandel",
+        bp:"Ergänzung",
+        figur:"klimaforscherin",
+        rolle:"Klimaforscherin",
+        hallo:"Seit Beginn der Industrialisierung ist es auf der Erde im Schnitt schon um mehr als 1 Grad wärmer geworden.",
+        txt:[
+          "Waren werden heute weltweit hergestellt und gehandelt – dein Handy besteht aus Teilen aus vielen Ländern. Das nennt man Globalisierung.",
+          "Der Ausstoß von Treibhausgasen seit der Industrialisierung erwärmt die Erde. Im Pariser Klimaabkommen (2015) vereinbarten fast alle Staaten, die Erwärmung zu begrenzen."],
+        mehr:[
+          "Containerschiffe transportieren heute den größten Teil des Welthandels. Globalisierung bringt Austausch und Wohlstand, aber auch Abhängigkeiten – das zeigte sich, als während der Corona-Pandemie Lieferketten unterbrochen waren.",
+          "Im Pariser Abkommen (2015) einigten sich fast alle Staaten darauf, die Erwärmung deutlich unter 2 Grad zu halten, möglichst bei 1,5 Grad."],
+        begriffe:[["Globalisierung", "weltweite Vernetzung von Wirtschaft und Kultur"]],
+        f:{ q:"Seit wann steigt der Ausstoß von Treibhausgasen stark an?", a:["Seit der Industrialisierung", "Seit der Steinzeit", "Seit dem Jahr 2020"], e:"Kohle, Öl und Gas seit dem 19. Jahrhundert." } },
+      { t:"Krisen unserer Zeit",
+        z:"2001 bis heute",
+        bp:"Ergänzung",
+        figur:"reporterin",
+        rolle:"Reporterin",
+        hallo:"Ich erlebe Geschichte live. Später werden Historiker meine Berichte als Quellen nutzen.",
+        txt:[
+          "Am 11. September 2001 verübten Terroristen Anschläge in den USA. 2008 erschütterte eine weltweite Finanzkrise die Wirtschaft. 2015 suchten viele Menschen, die vor Krieg flohen, Schutz in Europa.",
+          "2020 veränderte die Corona-Pandemie den Alltag weltweit – auch Schulen wurden geschlossen. Am 24. Februar 2022 begann Russland einen Angriffskrieg gegen die Ukraine – Krieg kehrte nach Europa zurück."],
+        mehr:[
+          "Nach den Anschlägen vom 11. September 2001 mit fast 3.000 Toten führten die USA und Verbündete Krieg in Afghanistan; auch die Bundeswehr war dort bis 2021 im Einsatz. 2015 suchten fast 900.000 Geflüchtete, viele aus Syrien, Schutz in Deutschland.",
+          "Die Corona-Pandemie führte 2020/21 zu Schulschließungen und zu schnell entwickelten Impfstoffen – einer davon kam vom Mainzer Unternehmen Biontech. Seit dem russischen Angriff auf die Ukraine 2022 sind Millionen Menschen aus der Ukraine geflohen, viele nach Deutschland."],
+        merke:"Geschichte ist nicht vorbei – auch heute erleben wir Ereignisse, die später im Geschichtsbuch stehen.",
+        f:{ q:"Welches Ereignis veränderte 2020 den Schulalltag weltweit?", a:["Die Corona-Pandemie", "Der Mauerfall", "Die Pest"], e:"Schulschließungen und Fernunterricht." } },
+      { t:"Du schreibst Geschichte",
+        z:"heute",
+        bp:"3.1.1",
+        figur:"schuelerin",
+        rolle:"Schülerin",
+        hallo:"Wir machen ein Projekt: Wir interviewen Zeitzeugen aus unserem Ort. Machst du mit?",
+        txt:[
+          "Frag deine Großeltern oder Eltern: Wie war es, als die Mauer fiel? Wie war die Schule früher? Damit sammelst du mündliche Quellen.",
+          "Überlege: Welches Ereignis aus deinem Leben würdest du in 100 Jahren ins Geschichtsbuch schreiben? Welche Quelle würde davon erzählen?"],
+        mehr:[
+          "So gelingt ein Zeitzeugen-Interview: Fragen vorher aufschreiben, offene Fragen stellen („Wie war es, als …?“), das Gespräch nur mit Erlaubnis aufnehmen und danach aufschreiben.",
+          "Erinnerungen sind persönlich und können sich mit der Zeit verändern. Vergleiche sie deshalb mit anderen Quellen, etwa alten Zeitungen im Stadtarchiv. Viele Gemeinden haben Heimatmuseen und Archive, die gerne helfen."],
+        f:{ q:"Was ist ein Gespräch mit deinen Großeltern über früher?", a:["Eine mündliche Quelle (Zeitzeugenbericht)", "Eine Sachquelle", "Eine Darstellung aus dem Schulbuch"], e:"Zeitzeugen liefern mündliche Quellen." } }
+    ] }
+  ]
+});

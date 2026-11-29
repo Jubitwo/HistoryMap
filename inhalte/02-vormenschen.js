@@ -1,0 +1,70 @@
+/* Level 2: Die ersten Menschen
+   Neue Stunde? Unten bei "stunden" einen Block anhängen ODER eine eigene
+   Datei in inhalte/stunden/ anlegen (Vorlage: inhalte/stunden/VORLAGE.js). */
+HM.epoche({
+  id:"vormenschen", name:"Die ersten Menschen", kurz:"Erste Menschen", zeit:"vor ca. 7 Mio. bis 2,6 Mio. Jahren",
+  farbe:"#a5652d", bild:"spuren", welt:"savanne", bp:"3.1.0 / 3.1.2 (Vorgeschichte)",
+  beginn:{ ereignis:"Vormenschen in Afrika (vor ca. 7 Mio. Jahren)", grund:"In Afrika entwickeln sich aus affenähnlichen Vorfahren die ersten Vormenschen. Sie beginnen, auf zwei Beinen zu gehen." },
+  ende:{ ereignis:"Die ersten Steinwerkzeuge (vor ca. 2,6 Mio. Jahren)", grund:"Frühmenschen stellen gezielt Werkzeuge aus Stein her. Damit beginnt die Altsteinzeit – benannt nach dem Material Stein." },
+  zeitstrahl:[[-7000000, "vor ca. 7 Mio. J.", "Erste Vormenschen"], [-3600000, "vor ca. 3,6 Mio. J.", "Fußspuren von Laetoli"], [-3200000, "vor ca. 3,2 Mio. J.", "Lucy lebt"], [-2600000, "vor ca. 2,6 Mio. J.", "Erste Steinwerkzeuge"]],
+  stunden:[
+  { nr:1, titel:"Die Wiege der Menschheit",
+    ziel:"Ich kann erklären, wo und wie sich die ersten Vormenschen entwickelten und woher wir das wissen.",
+    stationen:[
+      { t:"Afrika – Wiege der Menschheit",
+        z:"vor ca. 7 Mio. Jahren",
+        bp:"3.1.2",
+        figur:"forscherin",
+        rolle:"Paläoanthropologin",
+        hallo:"Ich suche nach Knochen unserer Vorfahren – am liebsten im Ostafrikanischen Grabenbruch.",
+        txt:[
+          "Die ältesten Spuren von Vormenschen hat man in Afrika gefunden. Dort wurde das Klima trockener, Wälder wichen offenen Graslandschaften (Savanne).",
+          "Menschen stammen nicht vom Schimpansen ab – aber Menschen und Schimpansen haben gemeinsame Vorfahren."],
+        mehr:[
+          "Der älteste bekannte Kandidat für einen Vormenschen ist Sahelanthropus („Toumaï“) aus dem Tschad, rund 7 Millionen Jahre alt. Viele Funde stammen aus Ostafrika: Dort hat Vulkanasche Knochen gut erhalten, und Erosion legt alte Erdschichten frei.",
+          "Die Entwicklung des Menschen verlief nicht wie eine gerade Leiter, sondern wie ein verzweigter Busch: Oft lebten mehrere Menschenarten gleichzeitig, viele Zweige starben aus."],
+        merke:"Alle Menschen haben ihre Wurzeln in Afrika.",
+        f:{ q:"Wo lebten die ersten Vormenschen?", a:["In Afrika", "In Europa", "In Amerika"], e:"Alle frühen Funde stammen aus Afrika." } },
+      { t:"Lucy",
+        z:"vor ca. 3,2 Mio. Jahren",
+        bp:"3.1.2",
+        figur:"forscher",
+        rolle:"Mitglied des Grabungsteams",
+        hallo:"Am 24. November 1974 entdeckten wir in Hadar in Äthiopien einen kleinen Armknochen – und dann immer mehr Teile eines Skeletts!",
+        txt:[
+          "1974 fanden Forscher in Äthiopien das Skelett einer jungen Vormenschen-Frau. Sie nannten sie „Lucy“ – nach einem Beatles-Lied, das im Lager lief.",
+          "Lucy war etwa 1,10 m groß. Ihr Becken und ihre Beine zeigen: Sie ging aufrecht. Ihr Gehirn war aber noch so klein wie das eines Schimpansen."],
+        mehr:[
+          "Lucy gehört zur Art Australopithecus afarensis („Südaffe aus der Afar-Region“). Etwa 40 Prozent ihres Skeletts sind erhalten – für einen so alten Fund sehr viel. Sie war ausgewachsen, wog vermutlich um die 30 Kilogramm und konnte aufrecht gehen und gut klettern.",
+          "In Äthiopien heißt sie „Dinkinesh“ – das bedeutet „du bist wunderbar“. Das Original liegt im Nationalmuseum in Addis Abeba."],
+        begriffe:[["Fossil", "versteinerter Rest eines Lebewesens"]],
+        f:{ q:"Was verrät Lucys Skelett?", a:["Sie ging schon aufrecht", "Sie konnte schreiben", "Sie benutzte Feuer"], e:"Becken und Beine zeigen den aufrechten Gang." } },
+      { t:"Warum aufrecht gehen?",
+        bp:"3.1.2",
+        figur:"urmensch",
+        rolle:"Ein Vormensch (so könnte er gewesen sein)",
+        hallo:"Hmm … auf zwei Beinen sehe ich die Raubkatzen im hohen Gras schon von Weitem!",
+        txt:[
+          "Auf zwei Beinen konnte man in der Savanne über das hohe Gras schauen und Feinde früher sehen.",
+          "Vor allem wurden die Hände frei: zum Tragen von Nahrung, für Kinder – und später zum Herstellen von Werkzeugen."],
+        mehr:[
+          "Der aufrechte Gang hatte auch Nachteile: Er belastet Rücken und Knie – Rückenschmerzen sind gewissermaßen ein Erbe dieser Entwicklung. Forschende vermuten, dass aufrechtes Gehen auf langen Strecken Energie spart und der Körper weniger Sonne abbekommt.",
+          "Wichtig ist die Reihenfolge: Zuerst kam der aufrechte Gang, viel später erst das große Gehirn."],
+        merke:"Freie Hände waren der Schlüssel für Werkzeuge.",
+        f:{ q:"Welcher Vorteil des aufrechten Gangs war am wichtigsten?", a:["Die Hände wurden frei", "Man konnte schneller schwimmen", "Man brauchte weniger Schlaf"], e:"Freie Hände ermöglichten Tragen und Werkzeuge." } },
+      { t:"Wie wissen wir das?",
+        bp:"3.1.1",
+        figur:"geologe",
+        rolle:"Datierungs-Experte",
+        hallo:"Ohne Altersbestimmung wüssten wir nicht, ob ein Knochen tausend oder drei Millionen Jahre alt ist.",
+        txt:[
+          "Aus dieser Zeit gibt es keine Schrift. Forscher arbeiten mit Fossilien, Fußspuren (z. B. in Laetoli, Tansania, ca. 3,6 Mio. Jahre alt) und Steinwerkzeugen.",
+          "Mit naturwissenschaftlichen Methoden bestimmen sie das Alter der Funde. Jeder neue Fund kann unser Bild verändern."],
+        mehr:[
+          "Die Fußspuren von Laetoli entstanden, als Vormenschen über feuchte Vulkanasche liefen, die danach hart wurde. Das Alter solcher Ascheschichten lässt sich über den Zerfall radioaktiver Stoffe bestimmen, z. B. mit der Kalium-Argon-Methode.",
+          "Die bekannte C14-Methode reicht nur etwa 50.000 Jahre zurück – für Vormenschen ist sie zu „kurz“. Heute helfen außerdem Untersuchungen des Erbguts (DNA), Verwandtschaften zu verstehen."],
+        merke:"Die Zeit ohne Schrift heißt Vorgeschichte.",
+        f:{ q:"Warum spricht man von „Vorgeschichte“?", a:["Es gibt noch keine schriftlichen Quellen", "Es war vor dem Urknall", "Damals gab es noch keine Menschen"], e:"Vorgeschichte = Zeit vor der Schrift." } }
+    ] }
+  ]
+});
