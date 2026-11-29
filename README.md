@@ -1,6 +1,6 @@
 # HistoryMap – Zeitreise durch die Geschichte
 
-8-Bit-Lernspiel durch die Geschichte vom Urknall bis heute. Schülerinnen und Schüler laufen mit ihrem Avatar über Wege, Straßen und Plätze durch 17 Epochen-Bezirke, sprechen mit Menschen der jeweiligen Zeit (103 Stationen), lesen an Zeittoren, warum Epochen beginnen und enden, und sammeln bei den Epochen-Prüfungen Stempel im Zeitpass. Die Inhalte orientieren sich am Bildungsplan 2016 Geschichte Sek I Baden-Württemberg.
+8-Bit-Lernspiel durch die Geschichte vom Urknall bis heute. Schülerinnen und Schüler laufen mit ihrem Avatar über Wege, Straßen und Plätze durch 17 Epochen-Bezirke, sprechen mit Menschen der jeweiligen Zeit (145 Stationen in 55 Stunden), lesen an Zeittoren, warum Epochen beginnen und enden, und sammeln bei den Epochen-Prüfungen Stempel im Zeitpass. Die Inhalte orientieren sich am Bildungsplan 2016 Geschichte Sek I Baden-Württemberg.
 
 **Seite:** https://jubitwo.github.io/HistoryMap/ (nachdem GitHub Pages aktiviert wurde)
 
@@ -23,6 +23,8 @@ Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg,
 
 ## Für Lehrkräfte
 
+- **Level freigeben (Klassen-Link):** Im Lehrkräfte-Bereich Level ankreuzen (oder Vorschlag „Klasse 7/8/9/10“ wählen), Reihenfolge festlegen („nacheinander“ oder „alle sofort spielbar“) und „Link erzeugen“. Beispiel: `…/HistoryMap/?level=9,10,11&modus=reihe`. Schüler sehen dann nur diese Level; das Gerät merkt sich die Freigabe. `?level=alle` hebt sie auf. Am Ende der freigegebenen Level gibt es eine eigene Abschlussprüfung mit Urkunde. Für alle Geräte gleichzeitig: `freigabe` in `inhalte/einstellungen.js`.
+
 - **PIN:** Lehrkräfte-Bereich, Baukasten und „Fortschritt zurücksetzen“ sind mit einem PIN geschützt. Standard-PIN: **2026**. Neuer PIN: im Lehrkräfte-Bereich „PIN ändern“ → die erzeugte Zeile in `inhalte/einstellungen.js` eintragen. (Hinweis: Der Schutz verhindert Herumspielen, ist aber kein Datenschutz-Sicherheitssystem.)
 - **Spielstand-Code:** Schülerinnen und Schüler sichern ihren Stand unter ☰ → „Spielstand sichern & Lernnachweis“ als Code und laden ihn auf einem anderen Gerät wieder.
 - **Lernnachweis:** druckbar, mit Wissenskarten, Prüfungsergebnissen, Notizen, Urteilen und Reflexion. Im Lehrkräfte-Bereich kann ein Spielstand-Code eingefügt werden, um den Lernstand anzusehen.
@@ -43,7 +45,7 @@ Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg,
 | `inhalte/einstellungen.js` | Lehrkraft-PIN (verschlüsselt) und Ton-Voreinstellung |
 | `inhalte/liste.js` | **Ladeliste**: welche Inhaltsdateien das Spiel lädt |
 | `inhalte/00-start.js` … `16-gegenwart.js` | je Epoche: Beginn/Ende, Zeitstrahl, Bauteil, Fundstück, Minispiel und **Stunden** mit Lernziel und Stationen |
-| `inhalte/stunden/` | zusätzliche Stunden als eigene Dateien (`VORLAGE.js` zum Kopieren) |
+| `inhalte/stunden/` | zusätzliche Stunden als eigene Dateien (`VORLAGE.js` zum Kopieren) – u. a. 18 Stunden mit 42 Stationen, ergänzt aus dem eigenen Unterrichtsmaterial (z. B. Totengericht, Legionäre, Wikinger, Bad Saulgau, Azteken, Verdun, Novemberrevolution, Grafeneck, Flucht und Vertreibung) |
 | `grafik.js` | Pixelgrafik: Landschaften, Gebäude, Deko, Wahrzeichen, Figuren, Pixelschrift |
 | `spiel.js` | Spiel: Laden, Welt, Steuerung, Aufgaben, Stunden-Links, Baukasten, Prüfungen |
 | `lernoptik/` | Schrift Lexend und Kurzanleitung zur Lernoptik „Karoheft“ |

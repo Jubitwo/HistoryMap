@@ -25,5 +25,23 @@ HM.dateien = [
   "16-gegenwart.js",
 
   /* --- Zusätzliche Stunden (inhalte/stunden/...) --- */
-  // "stunden/mittelalter-4.js",
+  /* ergänzt aus dem Unterrichtsmaterial (Ordner „Geschichte“) und dem Bildungsplan 2016 */
+  "stunden/start-2.js",
+  "stunden/vormenschen-2.js",
+  "stunden/altsteinzeit-3.js",
+  "stunden/jungsteinzeit-3.js",
+  "stunden/metallzeit-2.js",
+  "stunden/aegypten-4.js",
+  "stunden/griechenland-4.js",
+  "stunden/rom-4.js",
+  "stunden/mittelalter-4.js",
+  "stunden/mittelalter-5.js",
+  "stunden/neuzeit-4.js",
+  "stunden/revolutionen-4.js",
+  "stunden/industrie-3.js",
+  "stunden/industrie-4.js",
+  "stunden/weimar-3.js",
+  "stunden/ns-3.js",
+  "stunden/teilung-4.js",
+  "stunden/gegenwart-3.js",
 ];

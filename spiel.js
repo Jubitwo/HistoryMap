@@ -149,7 +149,36 @@ function baueTore() {
     TORE.push({ i, k, gx, gy, quer, ziel: quer ? [gx + 8, gy + 20] : [s === "R" ? gx + 20 : gx - 20, gy + 12] });
   }
 }
-const levelOffen = i => i <= 0 || S.frei || !!S.stamps[E[i - 1].id] || !!(S.offen && S.offen[E[i].id]);
+/* ---------- Level-Freigabe durch die Lehrkraft ----------
+   Klassen-Link:  index.html?level=9,10,11&modus=reihe   (modus=offen: alle sofort spielbar)
+   Wird auf dem Gerät gemerkt, bis ein neuer Link kommt oder die Lehrkraft sie aufhebt.
+   Voreinstellung für alle: inhalte/einstellungen.js → freigabe */
+const FR_KEY = "hm-freigabe";
+function leseFreigabe() {
+  const norm = f => { if (!f || !Array.isArray(f.level)) return null; const l = [...new Set(f.level.map(Number).filter(n => n >= 0 && n < E.length))].sort((a, b) => a - b); return l.length ? { liste:l, modus:f.modus === "offen" ? "offen" : "reihe" } : null; };
+  try {
+    const q = new URLSearchParams(location.search), lv = q.get("level");
+    if (lv !== null) {
+      if (lv === "alle" || lv === "") { localStorage.removeItem(FR_KEY); }
+      else { const f = norm({ level:lv.split(/[,; ]+/), modus:q.get("modus") }); if (f) localStorage.setItem(FR_KEY, JSON.stringify({ level:f.liste, modus:f.modus })); }
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+    const g = localStorage.getItem(FR_KEY); if (g) return norm(JSON.parse(g));
+  } catch (e) {}
+  const ei = HM.einstellungen && HM.einstellungen.freigabe; return ei ? norm(ei) : null;
+}
+let FREI = leseFreigabe();
+const freigegeben = i => !FREI || FREI.liste.includes(i);
+const finaleKey = () => FREI ? "f" + FREI.liste.join("-") : "";
+const finaleGeschafft = () => FREI ? !!(S.abschluss && S.abschluss[finaleKey()]) : !!S.finale;
+const ersterLevel = () => FREI ? FREI.liste[0] : 0;
+const letzterLevel = () => FREI ? FREI.liste[FREI.liste.length - 1] : E.length - 1;
+const naechsterLevel = i => { if (!FREI) return i < E.length - 1 ? i + 1 : -1; const k = FREI.liste.indexOf(i); return k >= 0 && k < FREI.liste.length - 1 ? FREI.liste[k + 1] : -1; };
+const freigabeText = () => { if (!FREI) return ""; const l = FREI.liste; const zus = l.every((v, k) => !k || v === l[k - 1] + 1); return zus && l.length > 1 ? `Level ${l[0]} bis ${l[l.length - 1]}` : "Level " + l.join(", "); };
+const levelOffen = i => {
+  if (FREI) { const k = FREI.liste.indexOf(i); if (k < 0) return false; if (k === 0 || S.frei || FREI.modus === "offen") return true; return !!S.stamps[E[FREI.liste[k - 1]].id] || !!(S.offen && S.offen[E[i].id]); }
+  return i <= 0 || S.frei || !!S.stamps[E[i - 1].id] || !!(S.offen && S.offen[E[i].id]);
+};
 function sperren() { TORE.forEach(t => { zu[t.k] = levelOffen(t.i + 1) ? 0 : 1; }); }
 
 function maleZone(z) {
@@ -440,7 +469,7 @@ const stKey = (ei, si) => E[ei].id + ":" + E[ei].stationen[si].t;
 const totalSt = E.reduce((a, e) => a + e.stationen.length, 0);
 const karten = i => E[i].stationen.filter((s, k) => S.done[stKey(i, k)]).length;
 const stundeFertig = (i, st) => st.stationen.every(s => S.done[stKey(i, E[i].stationen.indexOf(s))]);
-const alleStempel = () => E.every(e => S.stamps[e.id]);
+const alleStempel = () => E.filter((e, i) => freigegeben(i)).every(e => S.stamps[e.id]);
 const chronistVon = i => NPC.find(n => n.typ === "chronist" && n.ei === i);
 const npcVon = (i, k) => NPC.find(n => n.typ === "station" && n.ei === i && n.si === k);
 const fokusIn = i => S.fokus && E[i] && S.fokus.id === E[i].id ? E[i].stunden.find(st => st.nr === S.fokus.nr) : null;
@@ -454,8 +483,10 @@ function aufgaben(i) {
   const bereit = karten(i) === e.stationen.length && S.chronik[e.id];
   L.push({ txt:e.gedenken ? `Beantworte bei der Chronistin die Frage zum Nachdenken und die Abschlussfragen${bereit ? "" : " (erst nach allen Stationen)"}` : `Lege bei ${i === 0 ? "Professorin Chrona" : "der Chronistin"} die Level-Prüfung ab${bereit ? "" : " (erst mit allen Wissenskarten)"}`, ok:!!S.stamps[e.id], npc:chronistVon(i), gesperrt:!bereit });
   if (e.minispiel) L.push({ txt:`Bonus: Spiel „${e.minispiel.titel}“ beim Spielmeister`, ok:!!S.spiele[e.id], npc:NPC.find(n => n.typ === "spiel" && n.ei === i), bonus:true });
-  if (i < E.length - 1) { const key = e.id + ">" + E[i + 1].id; L.push({ txt:`Geh durch das Zeittor zu Level ${i + 1}: ${E[i + 1].kurz}`, ok:!!S.gesehen[key], tor:TORE[i], gesperrt:!levelOffen(i + 1) }); }
-  else L.push({ txt:"Großes Finale: Hast du alle Level geschafft, wartet bei der Chronistin die Abschlussprüfung!", ok:!!S.finale, npc:chronistVon(i), gesperrt:!alleStempel() });
+  const nx = naechsterLevel(i);
+  if (nx === i + 1) { const key = e.id + ">" + E[i + 1].id; L.push({ txt:`Geh durch das Zeittor zu Level ${i + 1}: ${E[i + 1].kurz}`, ok:!!S.gesehen[key], tor:TORE[i], gesperrt:!levelOffen(i + 1) }); }
+  else if (nx > 0) L.push({ txt:`Reise über die Levelleiste unten zu Level ${nx}: ${E[nx].kurz}`, ok:zoneJetzt === nx || !!S.chronik[E[nx].id], gesperrt:!levelOffen(nx) });
+  else L.push({ txt:FREI ? "Abschluss: Hast du alle freigegebenen Level geschafft, wartet bei der Chronistin die Abschlussprüfung!" : "Großes Finale: Hast du alle Level geschafft, wartet bei der Chronistin die Abschlussprüfung!", ok:finaleGeschafft(), npc:chronistVon(i), gesperrt:!alleStempel() });
   return L;
 }
 function aktuelleAufgabe(i) {
@@ -513,7 +544,7 @@ function schritt(t) {
     if (ziel && Math.hypot(ziel.x - px, ziel.y - py) < 24) { const n = ziel; pfad = null; ziel = null; sprich(n); }
     else if (pfad && !pfad.length) { pfad = null; if (ziel) { const n = ziel; ziel = null; sprich(n); } }
   }
-  if (bewegt) { const zz = zoneAn(px, py); if (zz >= 0 && !levelOffen(zz)) { px = altX; py = altY; pfad = null; ziel = null; if (performance.now() - gestossen > 2500) { gestossen = performance.now(); toast(`Level ${zz} ist für dich noch verschlossen.`); } } }
+  if (bewegt) { const zz = zoneAn(px, py); if (zz >= 0 && !levelOffen(zz)) { px = altX; py = altY; pfad = null; ziel = null; if (performance.now() - gestossen > 2500) { gestossen = performance.now(); toast(freigegeben(zz) ? `Level ${zz} ist für dich noch verschlossen.` : `Level ${zz} ist nicht freigegeben.`); } } }
   if (bewegt) lauf += dt * 8;
   stimmungNachfuehren(dt); partikelSchritt(dt);
   PASS.forEach(p => {
@@ -651,7 +682,7 @@ function zeichneMini(t = 0) {
 setInterval(() => zeichneMini(performance.now()), 400);
 mini.addEventListener("click", () => karte(true));
 function zeichneLeiste() {
-  $("#leiste-unten").innerHTML = E.map((e, i) => `<button data-z="${i}" ${levelOffen(i) ? "" : "disabled"}><i class="${S.stamps[e.id] ? "stempel" : ""}" style="color:${e.farbe}"></i>${i} ${esc(e.kurz)}${levelOffen(i) ? "" : " 🔒"}</button>`).join("");
+  $("#leiste-unten").innerHTML = E.map((e, i) => !freigegeben(i) ? "" : `<button data-z="${i}" ${levelOffen(i) ? "" : "disabled"}><i class="${S.stamps[e.id] ? "stempel" : ""}" style="color:${e.farbe}"></i>${i} ${esc(e.kurz)}${levelOffen(i) ? "" : " 🔒"}</button>`).join("");
   leisteMarkieren();
 }
 function leisteMarkieren() {
@@ -660,7 +691,7 @@ function leisteMarkieren() {
 }
 $("#leiste-unten").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b && !b.disabled) reise(+b.dataset.z); });
 function reise(i) {
-  if (!levelOffen(i)) { toast(`Level ${i} ist noch verschlossen.`); return; }
+  if (!levelOffen(i)) { toast(freigegeben(i) ? `Level ${i} ist noch verschlossen.` : `Level ${i} ist von deiner Lehrkraft nicht freigegeben.`); return; }
   px = (Z[i].tx + 20) * T + 8; py = (Z[i].ty + 15) * T + 12; pfad = null; ziel = null; zoneJetzt = i; zeigeBanner(i); leisteMarkieren(); questAnzeigen(); karte(false);
   if (E[i].gedenken && !S.gedenkInfo[E[i].id]) setTimeout(() => gedenkEinfuehrung(i), 300);
 }
@@ -781,15 +812,15 @@ function sprich(n) {
 }
 function sprichChronistin(n) {
   const i = n.ei, e = E[i], name = i === 0 ? "Professorin Chrona" : "Chronistin · Level " + i;
-  const fehlt = e.stationen.length - karten(i), letzt = i === E.length - 1;
+  const fehlt = e.stationen.length - karten(i), letzt = i === letzterLevel(), nx = naechsterLevel(i);
   if (!S.chronik[e.id]) return dialog(name, n.fig, [`Willkommen in Level ${i}: „${e.name}“ (${e.zeit})!`, "Bevor du losziehst, erkläre ich dir, warum diese Epoche beginnt und warum sie endet. Das ist der Rahmen für alles, was du hier lernst."], [["Steckbrief lesen", () => zentrale(i)], ["Später", null]]);
   const f = fokusIn(i);
   if (f && !stundeFertig(i, f)) return stundenStart(i, f);
   if (fehlt > 0) return dialog(name, n.fig, `Sprich mit allen Menschen in diesem Level und löse ihre Fragen. Dir fehlen noch ${fehlt} Wissenskarte${fehlt === 1 ? "" : "n"}. Der gelbe Pfeil zeigt dir den Weg!`, [["Weg zur nächsten Person", wegZeigen], ["Steckbrief", () => zentrale(i)], ["Tschüss", null]]);
   if (!S.stamps[e.id]) return dialog(name, n.fig, "Du hast alle Wissenskarten gesammelt – stark! Bist du bereit für die Prüfung? Erst ordnest du Ereignisse auf dem Zeitstrahl, dann beantwortest du Fragen. Mit 80 % öffnet sich das Zeittor.", [["Prüfung starten", () => pruefung(i)], ["Erst nochmal lernen", () => wissensbuch(i)], ["Später", null]]);
-  if (letzt && alleStempel() && !S.finale) return dialog(name, n.fig, ["Unglaublich – du hast alle Level geschafft!", "Jetzt wartet das große Finale: Bring alle Epochen in die richtige Reihenfolge und beantworte Fragen aus der ganzen Zeitreise. Danach bekommst du deine Urkunde."], [["Großes Finale starten", finale], ["Später", null]]);
-  if (letzt && S.finale) return dialog(name, n.fig, "Du bist ein echter Profi der Zeitreise! Deine Urkunde findest du im Zeitpass.", [["Urkunde zeigen", urkunde], ["Tschüss", null]]);
-  return dialog(name, n.fig, letzt ? "Level geschafft! Für das große Finale brauchst du die Stempel aller Level – schau in deinen Zeitpass, welche noch fehlen." : `Level geschafft! Das Zeittor zu Level ${i + 1} („${E[i + 1].kurz}“) ist offen. Gute Reise!`, [[letzt ? "Zeitpass" : "Zum Zeittor laufen", letzt ? zeitpass : wegZeigen], ["Prüfung wiederholen", () => pruefung(i)], ["Tschüss", null]]);
+  if (letzt && alleStempel() && !finaleGeschafft()) return dialog(name, n.fig, FREI ? ["Stark – du hast alle freigegebenen Level geschafft!", "Jetzt wartet die Abschlussprüfung: Fragen aus allen Leveln, die du gespielt hast. Danach bekommst du deine Urkunde."] : ["Unglaublich – du hast alle Level geschafft!", "Jetzt wartet das große Finale: Bring alle Epochen in die richtige Reihenfolge und beantworte Fragen aus der ganzen Zeitreise. Danach bekommst du deine Urkunde."], [[FREI ? "Abschlussprüfung starten" : "Großes Finale starten", finale], ["Später", null]]);
+  if (letzt && finaleGeschafft()) return dialog(name, n.fig, "Du bist ein echter Profi der Zeitreise! Deine Urkunde findest du im Zeitpass.", [["Urkunde zeigen", urkunde], ["Tschüss", null]]);
+  return dialog(name, n.fig, letzt ? `Level geschafft! Für ${FREI ? "den Abschluss" : "das große Finale"} brauchst du die Stempel aller ${FREI ? "freigegebenen " : ""}Level – schau in deinen Zeitpass, welche noch fehlen.` : nx === i + 1 ? `Level geschafft! Das Zeittor zu Level ${i + 1} („${E[i + 1].kurz}“) ist offen. Gute Reise!` : `Level geschafft! Weiter geht es in Level ${nx} („${E[nx].kurz}“) – reise über die Levelleiste dorthin.`, [[letzt ? "Zeitpass" : nx === i + 1 ? "Zum Zeittor laufen" : `Zu Level ${nx} reisen`, letzt ? zeitpass : nx === i + 1 ? wegZeigen : () => reise(nx)], ["Prüfung wiederholen", () => pruefung(i)], ["Tschüss", null]]);
 }
 
 /* ---------- Fortschritt ---------- */
@@ -1155,12 +1186,12 @@ function quiz(ei, zsFehler) {
   }, G);
 }
 function finale() {
-  const ep = E.slice(1), sortiert = ep.slice(), ev = mische(ep);
-  zeitstrahlSpiel(ev, sortiert, e => e.name, e => e.zeit, "Großes Finale", "Teil 1: Alle Epochen in die richtige Reihenfolge", "#e06d06", () => {
-    const alle = []; E.forEach(e => e.stationen.forEach(s => s.f && alle.push(s.f)));
-    const fr = mische(alle).slice(0, 10).concat(mische(E.slice(1, -1)).slice(0, 2).map(e => ({ q:`Womit endet „${e.kurz}“?`, a:[e.ende.ereignis, ...andere(E.indexOf(e), "ende", 2)], e:e.ende.grund })));
+  const EF = E.filter((e, i) => freigegeben(i)), ep = EF.filter(e => e.id !== "start"), sortiert = ep.slice(), ev = mische(ep);
+  zeitstrahlSpiel(ep.length >= 3 ? ev : [], ep.length >= 3 ? sortiert : [], e => e.name, e => e.zeit, FREI ? "Abschlussprüfung" : "Großes Finale", "Teil 1: Die Epochen in die richtige Reihenfolge", "#e06d06", () => {
+    const alle = []; EF.forEach(e => e.stationen.forEach(s => s.f && alle.push(s.f)));
+    const fr = mische(alle).slice(0, 10).concat(mische(ep.filter(e => !e.ende.ereignis.startsWith("offen"))).slice(0, 2).map(e => ({ q:`Womit endet „${e.kurz}“?`, a:[e.ende.ereignis, ...andere(E.indexOf(e), "ende", 2)], e:e.ende.grund })));
     fragenRunde(fr, "Großes Finale", "#e06d06", 70, (richtig, ok) => {
-      if (ok && !S.finale) { S.finale = true; S.xp += 100; aktualisiere(); melodie([523, 659, 784, 1047, 1319]); }
+      if (ok && !finaleGeschafft()) { if (FREI) { S.abschluss = S.abschluss || {}; S.abschluss[finaleKey()] = 1; S.xp += 50; } else { S.finale = true; S.xp += 100; } aktualisiere(); melodie([523, 659, 784, 1047, 1319]); konfetti(); }
       if (ok) return urkunde();
       zeigePanel("Großes Finale", "Noch nicht ganz", "#e06d06", `<p class="rueck falsch">${richtig} von ${fr.length} richtig. Du brauchst 70 % – blättere im Wissensbuch und versuch es nochmal!</p><div class="reihe"><button class="knopf voll" id="buch">Wissensbuch</button><button class="knopf" id="nochmal">Nochmal</button></div>`);
       $("#buch").onclick = () => wissensbuch(); $("#nochmal").onclick = finale;
@@ -1171,7 +1202,7 @@ function urkunde() {
   const d = new Date().toLocaleDateString("de-DE", { day:"numeric", month:"long", year:"numeric" });
   zeigePanel("Urkunde", "Zeitreise geschafft!", "#e06d06", `<div class="urkunde"><canvas data-fig="spieler" width="20" height="26" style="width:80px;height:104px;image-rendering:pixelated"></canvas>
     <h2>Urkunde</h2><p><b>Die Zeitmaschine ist repariert!</b></p><p>Hiermit wird bestätigt, dass</p><div class="name">${esc(S.name || "Zeitreisende Person")}</div>
-    <p>die Zeitreise der <b>HistoryMap</b> vom Urknall bis heute gemeistert hat:<br>alle ${E.length} Level, ${Object.keys(S.done).length} Wissenskarten und das große Finale.</p>
+    <p>${FREI ? `die Level „${esc(E.filter((e, i) => freigegeben(i)).map(e => e.kurz).join(", "))}“ der <b>HistoryMap</b> gemeistert hat – mit allen Wissenskarten und der Abschlussprüfung.` : `die Zeitreise der <b>HistoryMap</b> vom Urknall bis heute gemeistert hat:<br>alle ${E.length} Level, ${Object.keys(S.done).length} Wissenskarten und das große Finale.`}</p>
     <p>Fundstücke im Museum: ${Object.keys(S.funde).length} von ${E.filter(e => e.fund).length}</p><p><b>${S.xp} XP</b> · ${esc(d)}</p></div>
     <div class="reihe"><button class="knopf voll" id="druck">Drucken</button><button class="knopf" id="zu2">Zurück ins Spiel</button></div>`);
   $("#druck").onclick = () => { try { window.print(); } catch (e) {} };
@@ -1227,8 +1258,9 @@ $("#b-buch").onclick = () => wissensbuch();
 function zeitpass() {
   zeigePanel("Zeitpass" + (S.name ? " von " + S.name : ""), Object.keys(S.stamps).length + " von " + E.length + " Stempeln", "#1d5bd8",
     `<div class="sprecher"><canvas data-fig="spieler" width="20" height="26"></canvas><div><b>${esc(S.name || "Zeitreisende Person")}</b>Wissenskarten: ${Object.keys(S.done).length} von ${totalSt} · XP: ${S.xp}</div></div>
-    ${S.finale ? `<div class="kasten ergebnis"><b>Du hast die Zeitreise geschafft!</b> <button class="knopf" id="urk" style="margin-left:8px">Urkunde zeigen</button></div>` : ""}
-    <div class="paesse">${E.map((e, i) => `<button class="pass ${S.stamps[e.id] ? "hat" : ""}" style="--epo:${e.farbe}" data-z="${i}" ${levelOffen(i) ? "" : "disabled"}><div class="rund">${S.stamps[e.id] ? "✓" : levelOffen(i) ? i : "🔒"}</div>Level ${i}<br>${esc(e.kurz)}</button>`).join("")}</div>
+    ${FREI ? `<div class="kasten"><b>Von deiner Lehrkraft freigegeben:</b> ${esc(freigabeText())}${FREI.modus === "offen" ? " (alle sofort spielbar)" : " (nacheinander)"}</div>` : ""}
+    ${finaleGeschafft() ? `<div class="kasten ergebnis"><b>Du hast die Zeitreise geschafft!</b> <button class="knopf" id="urk" style="margin-left:8px">Urkunde zeigen</button></div>` : ""}
+    <div class="paesse">${E.map((e, i) => !freigegeben(i) ? "" : `<button class="pass ${S.stamps[e.id] ? "hat" : ""}" style="--epo:${e.farbe}" data-z="${i}" ${levelOffen(i) ? "" : "disabled"}><div class="rund">${S.stamps[e.id] ? "✓" : levelOffen(i) ? i : "🔒"}</div>Level ${i}<br>${esc(e.kurz)}</button>`).join("")}</div>
     <h3 style="margin-top:20px">Lesestufe</h3><p style="margin:4px 0 8px;font-size:14px">Einfach: kurze Texte in einfacher Sprache · Normal: ganzer Text · Experte: alles mit Vertiefung offen.</p>${niveauKnoepfe("nvpass")}
     <div class="reihe" style="margin-top:24px"><button class="knopf voll" id="sichern">Spielstand sichern / laden</button><button class="knopf" id="ln">Lernnachweis</button><button class="knopf" id="neu">Figur &amp; Name ändern</button><button class="knopf" id="reset">Fortschritt zurücksetzen (Lehrkraft)</button></div><p id="resetfrage"></p>`);
   inhalt.querySelectorAll(".pass").forEach(b => b.onclick = () => { schliesse(); reise(+b.dataset.z); });
@@ -1280,6 +1312,17 @@ function lehrkraefte() {
     <div style="overflow-x:auto"><table><thead><tr><th>Level</th><th>Stunde</th><th>Link</th></tr></thead><tbody>
     ${E.map((e, i) => e.stunden.map((st, k) => `<tr><td>${k ? "" : `${i} ${esc(e.kurz)}`}</td><td>${st.nr}. ${esc(st.titel)}${st.entwurf ? ' <span class="tag">Entwurf</span>' : ""}<br><small>${esc(st.ziel || "")}</small><br><small>${st.stationen.length} Station${st.stationen.length === 1 ? "" : "en"}</small></td><td style="white-space:nowrap"><button class="knopf" data-link="${e.id}-${st.nr}" style="min-height:36px;padding:0 10px">Link kopieren</button> <button class="knopf" data-test="${e.id}-${st.nr}" style="min-height:36px;padding:0 10px">Testen</button></td></tr>`).join("")).join("")}
     </tbody></table></div><p id="link-info" class="rueck ok" aria-live="polite"></p>
+    <div class="kasten" id="fg-box"><h3>Level freigeben (Klassen-Link)</h3>
+      <p style="margin-top:0">Wählen Sie, welche Level Ihre Klasse spielen darf. Alle anderen Level sind dann ausgeblendet. Schüler öffnen einmal den erzeugten Link – das Gerät merkt sich die Freigabe.</p>
+      <p style="margin:4px 0"><b>Aktuell auf diesem Gerät:</b> ${FREI ? esc(freigabeText()) + (FREI.modus === "offen" ? " · alle sofort offen" : " · nacheinander") : "alle Level (keine Einschränkung)"}</p>
+      <div class="reihe" style="margin:8px 0">${[["Klasse 7", [0, 1, 2, 3, 4, 5, 6, 7, 8]], ["Klasse 8", [9, 10, 11]], ["Klasse 9", [12, 13, 14]], ["Klasse 10", [15, 16]], ["Alle", E.map((e, i) => i)]].map(([n, l]) => `<button class="knopf" data-fgv="${l.join(",")}" style="min-height:38px;padding:2px 12px">${n}</button>`).join("")}</div>
+      <div class="fg-liste">${E.map((e, i) => `<label><input type="checkbox" data-fg="${i}" ${freigegeben(i) && FREI ? "checked" : ""}> <b>${i}</b> ${esc(e.kurz)} <small>(${esc(e.zeit)})</small></label>`).join("")}</div>
+      <p style="margin:10px 0 4px"><b>Reihenfolge</b></p>
+      <label style="display:block"><input type="radio" name="fgm" value="reihe" ${!FREI || FREI.modus !== "offen" ? "checked" : ""}> nacheinander – die Prüfung eines Levels öffnet das nächste</label>
+      <label style="display:block"><input type="radio" name="fgm" value="offen" ${FREI && FREI.modus === "offen" ? "checked" : ""}> alle freigegebenen Level sofort spielbar</label>
+      <div class="reihe"><button class="knopf voll" id="fg-link">Link erzeugen</button><button class="knopf" id="fg-hier">Auf diesem Gerät anwenden</button>${FREI ? `<button class="knopf" id="fg-weg">Freigabe aufheben</button>` : ""}</div>
+      <div id="fg-aus"></div>
+      <p style="font-size:13px;margin:8px 0 0">Klassen-Vorschläge nach der Gliederung Ihrer Unterrichtsordner (Kl. 7: Steinzeit bis Rom, Kl. 8: Mittelalter bis Revolutionen …) – jederzeit anpassbar. Für alle Geräte gleichzeitig: <code>freigabe</code> in <b>inhalte/einstellungen.js</b>.</p></div>
     <div class="kasten"><h3>Alle Level freischalten</h3>Normalerweise öffnet sich ein Level erst, wenn das vorige geschafft ist. Zum Vorführen können Sie alle Level freischalten (nur auf diesem Gerät).<div class="reihe"><button class="knopf ${S.frei ? "" : "voll"}" id="frei">${S.frei ? "Sperren wieder aktivieren" : "Alle Level freischalten"}</button></div></div>
     <div class="kasten"><h3>PIN ändern</h3>Neuen PIN eingeben – Sie erhalten eine Zeile für die Datei <b>inhalte/einstellungen.js</b>.<input id="neupin" type="password" inputmode="numeric" autocomplete="off" style="width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:0;box-shadow:0 0 0 2px var(--lo-blau);margin:8px 0"><div class="reihe"><button class="knopf" id="pinneu">Zeile erzeugen</button></div><pre id="pinzeile" hidden></pre></div>
     <div class="kasten"><h3>Abmelden</h3>Den Lehrkräfte-Bereich wieder sperren (z. B. bevor Schüler das Gerät nutzen).<div class="reihe"><button class="knopf" id="abmelden">Abmelden</button></div></div>
@@ -1301,6 +1344,14 @@ function lehrkraefte() {
   $("#abmelden").onclick = () => { try { sessionStorage.removeItem("hm-lk"); } catch (e) {} schliesse(); toast("Lehrkräfte-Bereich gesperrt."); };
   inhalt.querySelectorAll("[data-link]").forEach(b => b.onclick = async () => { const url = basis + "#" + b.dataset.link; try { await navigator.clipboard.writeText(url); $("#link-info").textContent = "Kopiert: " + url; } catch (e) { $("#link-info").textContent = "Link: " + url; } });
   inhalt.querySelectorAll("[data-test]").forEach(b => b.onclick = () => { schliesse(); location.hash = b.dataset.test; });
+  const fgWahl = () => { const l = [...inhalt.querySelectorAll("[data-fg]:checked")].map(x => +x.dataset.fg), m = (inhalt.querySelector('[name="fgm"]:checked') || {}).value || "reihe"; return { l, m }; };
+  inhalt.querySelectorAll("[data-fgv]").forEach(b => b.onclick = () => { const l = b.dataset.fgv.split(",").map(Number); inhalt.querySelectorAll("[data-fg]").forEach(x => x.checked = l.includes(+x.dataset.fg)); });
+  $("#fg-link").onclick = () => { const { l, m } = fgWahl(); if (!l.length) { toast("Bitte mindestens ein Level auswählen."); return; }
+    const alle = l.length === E.length, url = location.origin + location.pathname + (alle ? "?level=alle" : `?level=${l.join(",")}&modus=${m}`);
+    $("#fg-aus").innerHTML = `<pre id="fg-url" style="white-space:pre-wrap;word-break:break-all">${esc(url)}</pre><div class="reihe"><button class="knopf voll" id="fg-kopie">Link kopieren</button></div><p style="font-size:13px">${alle ? "Dieser Link hebt eine Freigabe wieder auf." : "Tipp: Link in Moodle, Teams oder als QR-Code an die Klasse geben."}</p>`;
+    $("#fg-kopie").onclick = async () => { try { await navigator.clipboard.writeText(url); toast("Link kopiert."); } catch (e) { toast("Bitte den Link markieren und kopieren."); } }; };
+  $("#fg-hier").onclick = () => { const { l, m } = fgWahl(); try { if (!l.length || l.length === E.length) localStorage.removeItem(FR_KEY); else localStorage.setItem(FR_KEY, JSON.stringify({ level:l, modus:m })); } catch (e) {} location.reload(); };
+  const fw = $("#fg-weg"); if (fw) fw.onclick = () => { try { localStorage.removeItem(FR_KEY); } catch (e) {} location.reload(); };
   $("#frei").onclick = () => { S.frei = !S.frei; aktualisiere(); lehrkraefte(); toast(S.frei ? "Alle Level sind freigeschaltet." : "Sperren sind wieder aktiv."); };
 }
 $("#b-lk").onclick = () => mitPin(lehrkraefte);
@@ -1505,6 +1556,7 @@ function titelbild(danach) {
     requestAnimationFrame(male);
   };
   requestAnimationFrame(male);
+  $(".titel-vor").textContent = FREI ? "Freigegeben: " + freigabeText() : `Eine Zeitreise in ${E.length} Leveln`;
   const kn = $("#titel-knoepfe");
   kn.innerHTML = S.name && S.intro ? `<button class="knopf voll" id="t-weiter">▶ Weiterspielen als ${esc(S.name)}</button><button class="knopf" id="t-figur">Figur ändern</button>` : `<button class="knopf voll" id="t-los">▶ Zeitreise starten</button>`;
   $("#titel-tipp").textContent = istTouch ? "Tipp: Mit dem Handy quer siehst du mehr von der Welt." : "Drücke Enter zum Starten";
@@ -1540,7 +1592,7 @@ function startDialog() {
 }
 function einfuehrung() {
   const fi = S.fokus ? E.findIndex(e => e.id === S.fokus.id) : -1, fst = fi >= 0 ? fokusIn(fi) : null;
-  if (!fst) reise(0);
+  if (!fst) reise(ersterLevel());
   const steuer = istTouch
     ? "So steuerst du: Tippe auf eine Stelle auf dem Weg – deine Figur läuft selbst hin. Tippe auf eine Person, um zu ihr zu laufen und mit ihr zu sprechen. Stehst du schon daneben, geht auch der blaue A-Knopf."
     : "So steuerst du: Lauf mit den Pfeiltasten oder W A S D, mit der Umschalttaste rennst du. Du kannst auch auf den Weg klicken. Stehst du neben einer Person, drückst du E oder die Leertaste, um zu sprechen.";
@@ -1560,6 +1612,7 @@ else {
   Z.forEach(baueZone); baueTore(); sperren(); Z.forEach(maleZone); legeFunde();
   px = (Z[0].tx + 20) * T + 8; py = (Z[0].ty + 15) * T + 12;
   if (S.pos2 && kannStehen(S.pos2[0], S.pos2[1]) && levelOffen(Math.max(0, zoneAn(S.pos2[0], S.pos2[1])))) [px, py] = S.pos2;
+  else if (!levelOffen(0)) { const z0 = Z[ersterLevel()]; px = (z0.tx + 20) * T + 8; py = (z0.ty + 15) * T + 12; }
   // alte Spielstände (Station = Nummer) auf neue Schlüssel (Station = Titel) umstellen
   Object.keys(S.done).forEach(k => { const m = k.match(/^([a-z]+):(\d+)$/); if (m && ALT[m[1]] && ALT[m[1]][+m[2]]) { S.done[m[1] + ":" + ALT[m[1]][+m[2]]] = 1; delete S.done[k]; } });
   S.offen = S.offen || {}; S.stundeOk = S.stundeOk || {};
@@ -1571,7 +1624,7 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
-  HM.dev = { titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
+  HM.dev = { NPC, titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
   $("#start").style.display = "none";
   let titelGesehen = false; try { titelGesehen = sessionStorage.getItem("hm-titel") === "1"; } catch (e) {}
   const weiterNachTitel = () => { if (S.name && S.intro) { questAnzeigen(); if (zoneJetzt >= 0) zeigeBanner(zoneJetzt); } else startDialog(); };
