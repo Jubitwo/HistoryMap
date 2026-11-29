@@ -31,6 +31,7 @@ HM.epoche({
         begriffe:[["Faustkeil", "handlicher, zugeschlagener Stein für viele Arbeiten"]],
         f:{ q:"Wofür nutzten Menschen das Feuer NICHT?", a:["Zum Schmieden von Eisen", "Zum Wärmen", "Zum Schutz vor Tieren"], e:"Eisen konnten Menschen erst viel später verarbeiten." } },
       { t:"Jäger und Sammler",
+        z:"ca. 2,6 Mio. Jahre bis 10.000 v. Chr.",
         bp:"3.1.2",
         figur:"fell_frau",
         rolle:"Sammlerin",
@@ -66,6 +67,7 @@ HM.epoche({
     ziel:"Ich kann Neandertaler und Homo sapiens vergleichen und die Eiszeitkunst der Schwäbischen Alb einordnen.",
     stationen:[
       { t:"Neandertaler und Homo sapiens",
+        z:"vor ca. 300.000 bis 40.000 Jahren",
         bp:"3.1.2",
         figur:"fell",
         rolle:"Neandertaler (so könnte er gewesen sein)",

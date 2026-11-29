@@ -51,6 +51,7 @@ HM.epoche({
     ziel:"Ich kann aktuelle Herausforderungen nennen und erklären, wie heutige Ereignisse zu Geschichte werden.",
     stationen:[
       { t:"Globalisierung und Klimawandel",
+        z:"seit ca. 1990",
         bp:"Ergänzung",
         figur:"klimaforscherin",
         rolle:"Klimaforscherin",

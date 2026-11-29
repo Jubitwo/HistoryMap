@@ -15,6 +15,7 @@ HM.epoche({
     ziel:"Ich kann erklären, warum am Nil eine Hochkultur entstand, und ihre Merkmale nennen.",
     stationen:[
       { t:"Ägypten – Geschenk des Nils",
+        z:"ab ca. 5000 v. Chr.",
         bp:"3.1.2",
         figur:"bauer_eg",
         rolle:"Bauer am Nil",
@@ -30,6 +31,7 @@ HM.epoche({
         begriffe:[["Nilschwemme", "jährliche Überschwemmung des Nils"]],
         f:{ q:"Warum war die Nilschwemme wichtig?", a:["Sie brachte fruchtbaren Schlamm für die Felder", "Sie vertrieb die Feinde", "Sie lieferte Gold"], e:"Der Schlamm düngte die Felder." } },
       { t:"Merkmale einer Hochkultur",
+        z:"ab ca. 3000 v. Chr.",
         bp:"3.1.2",
         figur:"schreiber",
         rolle:"Beamter",
@@ -64,6 +66,7 @@ HM.epoche({
     ziel:"Ich kann den Aufbau der ägyptischen Gesellschaft beschreiben und erklären, wie und wofür Pyramiden gebaut wurden.",
     stationen:[
       { t:"Pharao und Gesellschaft",
+        z:"ca. 3000–30 v. Chr.",
         bp:"3.1.2",
         figur:"priester",
         rolle:"Priester",
@@ -112,6 +115,7 @@ HM.epoche({
           "Der Stein von Rosette (196 v. Chr.) enthält denselben Text in Hieroglyphen, in demotischer Schrift und auf Griechisch. Durch den Vergleich konnte Champollion die Hieroglyphen entschlüsseln."],
         f:{ q:"Warum waren Schreiber wichtig?", a:["Sie verwalteten Steuern, Ernten und Befehle", "Sie bauten die Pyramiden allein", "Sie waren die Könige"], e:"Ohne Schreiber keine Verwaltung." } },
       { t:"Totenkult und Götter",
+        z:"ca. 3000–30 v. Chr.",
         bp:"3.1.2",
         figur:"priester",
         rolle:"Balsamierer",

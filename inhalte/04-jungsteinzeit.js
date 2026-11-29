@@ -46,6 +46,7 @@ HM.epoche({
           "Die Häuser waren 6 bis 7 Meter breit. Für Felder rodeten die Menschen Wald mit Steinbeilen. Ihren Namen hat die Kultur von den bandförmigen Mustern auf ihren Tongefäßen."],
         f:{ q:"Woraus bestanden die Langhäuser?", a:["Holz, Lehm und Stroh", "Stein und Beton", "Eis und Fell"], e:"Holzpfosten, Wände aus Flechtwerk und Lehm, Dach aus Stroh oder Schilf." } },
       { t:"Neue Erfindungen",
+        z:"ab ca. 5500 v. Chr.",
         bp:"3.1.2",
         figur:"bauer_neo",
         rolle:"Töpferin",
@@ -63,6 +64,7 @@ HM.epoche({
     ziel:"Ich kann Vor- und Nachteile der Sesshaftigkeit nennen und Funde wie Pfahlbauten und Ötzi einordnen.",
     stationen:[
       { t:"Folgen der Sesshaftigkeit",
+        z:"ab ca. 9000 v. Chr.",
         bp:"3.1.2",
         figur:"bauer_neo",
         rolle:"Dorfältester",

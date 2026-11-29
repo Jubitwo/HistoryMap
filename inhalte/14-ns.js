@@ -14,6 +14,7 @@ HM.epoche({
     ziel:"Ich kann erklären, wie die Nationalsozialisten die Demokratie zerstörten und den Alltag kontrollierten.",
     stationen:[
       { t:"Die Ideologie der Nationalsozialisten",
+        z:"ab 1920",
         bp:"3.2.8",
         figur:"zeitzeugin",
         rolle:"Zeitzeugin (heute)",
@@ -44,6 +45,7 @@ HM.epoche({
         aufgabe:{typ:"quelle",auftrag:"Lies den ersten Artikel des „Ermächtigungsgesetzes“.",quelle:"Reichsgesetze können außer in dem in der Reichsverfassung vorgesehenen Verfahren auch durch die Reichsregierung beschlossen werden.",herkunft:"Gesetz zur Behebung der Not von Volk und Reich, Artikel 1, 24. März 1933",fragen:[{q:"Was bedeutet dieser Artikel?",a:["Die Regierung kann Gesetze ohne den Reichstag beschließen","Der Reichstag bekommt mehr Rechte","Nur das Volk darf Gesetze beschließen"],e:"Hitlers Regierung konnte nun allein Gesetze erlassen."},{q:"Warum bedeutete das Gesetz das Ende der Gewaltenteilung?",a:["Gesetze machen und ausführen lag nun in einer Hand","Weil die Gerichte abgeschafft wurden","Weil es keine Regierung mehr gab"],e:"Legislative und Exekutive waren nicht mehr getrennt – die Demokratie war beseitigt."}]},
         f:{ q:"Was ermöglichte das Ermächtigungsgesetz?", a:["Gesetze ohne das Parlament zu erlassen", "Freie Wahlen", "Die Gründung von Parteien"], e:"Damit schaltete sich der Reichstag selbst aus." } },
       { t:"Jugend und Propaganda",
+        z:"1933–1945",
         bp:"3.2.8",
         figur:"zeitzeuge",
         rolle:"Zeitzeuge, damals 12 Jahre alt",

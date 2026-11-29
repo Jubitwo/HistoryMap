@@ -64,6 +64,7 @@ HM.epoche({
     ziel:"Ich kann den Alltag in Rom beschreiben und erklären, wie die Römer in Südwestdeutschland lebten.",
     stationen:[
       { t:"Alltag in Rom",
+        z:"um 100 n. Chr.",
         bp:"3.1.3",
         figur:"roemerin",
         rolle:"Römische Mutter",

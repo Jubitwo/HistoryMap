@@ -1077,6 +1077,7 @@ function station(ei, si) {
         if (S.fokus && S.fokus.id === e.id && S.fokus.nr === st.nr) toast(`<b>Stunde ${st.nr} ${e.gedenken ? "abgeschlossen" : "geschafft!"}</b>`, 3000); }
       else if (karten(ei) === e.stationen.length) toast(e.gedenken ? `Alle Stationen gelesen.<br>Die Abschlussfragen findest du bei der Chronistin.` : `<b>Alle Wissenskarten in Level ${ei}!</b><br>Jetzt zur Prüfung bei der Chronistin.`, 3500); }
     weiter(); $("#belohnung").scrollIntoView({ block:"nearest", behavior:"smooth" });
+    if (jahrVon(s.z) !== null && !S.zs.includes(k)) { const zb = document.createElement("div"); $("#belohnung").prepend(zb); zsEinordnen(k, zb); }
   };
   if (s.aufgabe) aufgabeBinden(s.aufgabe, k, () => {
     if (!S.aufg[k]) { S.aufg[k] = 1; if (!still) S.xp += 5; aktualisiere(); }
@@ -1227,6 +1228,57 @@ function stundenStart(i, st) {
   dialog(i === 0 ? "Professorin Chrona" : "Chronistin · Level " + i, n ? n.fig : "lehrerin", [`Heute im Unterricht: Stunde ${st.nr} – „${st.titel}“.`, ...(st.leitfrage ? [`Unsere Leitfrage: ${st.leitfrage}`] : []), st.ziel ? `Dein Lernziel: ${st.ziel}` : "Sprich mit allen Menschen dieser Stunde.", `Besuche ${st.stationen.length} Person${st.stationen.length === 1 ? "" : "en"} und hol dir ihre Wissenskarten. ${fehlt < st.stationen.length ? `Dir fehlen noch ${fehlt}.` : ""} Der gelbe Pfeil zeigt dir den Weg!`],
     [["Los geht's", () => { if (!S.chronik[E[i].id]) zentrale(i); else wegZeigen(); }], ["Später", null]]);
 }
+/* ---------- Mein Zeitstrahl: jede Wissenskarte selbst einordnen ---------- */
+function jahrVon(z) {
+  if (!z) return null; z = String(z);
+  if (/^\s*(heute|seit heute)/i.test(z)) return 2025;
+  let m = z.match(/(\d+(?:,\d+)?)\s*Mrd/); if (m) return -parseFloat(m[1].replace(",", ".")) * 1e9;
+  m = z.match(/(\d+(?:,\d+)?)\s*Mio/); if (m) return -parseFloat(m[1].replace(",", ".")) * 1e6;
+  m = z.match(/vor\s+(?:ca\.\s*)?(\d{1,3}(?:\.\d{3})+|\d+)/); if (m) return 2000 - parseInt(m[1].replace(/\./g, ""), 10);
+  m = z.match(/(\d+)\.\s*(Jh|Jahrhundert)/); if (m) { const c = parseInt(m[1], 10), v = /v\.\s*Chr/.test(z); return v ? -c * 100 + 50 : (c - 1) * 100 + 50; }
+  const iV = z.search(/v\.\s*Chr/), iN = z.search(/n\.\s*Chr/), re = /(\d{1,3}(?:\.\d{3})+|\d+)(\.)?/g; let r;
+  while ((r = re.exec(z))) { const roh = r[1], tag = r[2] && !/\d/.test(z[r.index + r[0].length] || "") && roh.length <= 2;
+    if (tag) continue; const zahl = parseInt(roh.replace(/\./g, ""), 10), chr = /^\s*(v|n)\.\s*Chr/.test(z.slice(r.index + roh.length));
+    if (roh.length < 3 && !chr && iV < 0 && iN < 0) continue;
+    const neg = iV >= 0 && (iN < 0 || r.index < iV); return neg ? -zahl : zahl; }
+  if (/heute/i.test(z)) return 2025; return null;
+}
+const zsJahr = k => { const [id, ...t] = k.split(":"), e = E.find(x => x.id === id), s = e && e.stationen.find(x => x.t === t.join(":")); return s ? jahrVon(s.z) : null; };
+const zsInfo = k => { const [id, ...t] = k.split(":"), ei = E.findIndex(x => x.id === id), s = ei >= 0 && E[ei].stationen.find(x => x.t === t.join(":")); return s ? { ei, s, e:E[ei], j:jahrVon(s.z) } : null; };
+const zsOffen = () => Object.keys(S.done).filter(k => !S.zs.includes(k) && zsJahr(k) !== null);
+function zsEinordnen(k, box, danach) {
+  const inf = zsInfo(k); if (!inf || inf.j === null || S.zs.includes(k)) { danach && danach(); return; }
+  const liste = S.zs.map(x => ({ k:x, i:zsInfo(x) })).filter(x => x.i).sort((a, b) => a.i.j - b.i.j);
+  let versuch = 0;
+  const male = () => {
+    box.innerHTML = `<div class="kasten zs-einordnen"><h3>📍 In deinen Zeitstrahl einordnen</h3><p style="margin:0 0 8px">Wohin gehört <b>„${esc(inf.s.t)}“</b>? Tippe auf die richtige Lücke.${liste.length ? "" : " (Es ist deine erste Karte.)"}</p>
+      <div class="zs-mini">${liste.length ? "" : `<button class="zs-luecke" data-p="0">hier einordnen</button>`}${liste.map((x, p) => `${p === 0 ? `<button class="zs-luecke" data-p="0">⬆ früher als alles hier</button>` : ""}<div class="zs-eintrag" style="--epo:${x.i.e.farbe}"><span>${esc(x.i.s.z)}</span>${esc(x.i.s.t)}</div><button class="zs-luecke" data-p="${p + 1}">${p === liste.length - 1 ? "⬇ später als alles hier" : "⬌ hier dazwischen"}</button>`).join("")}</div>
+      <p class="rueck" id="zs-r" aria-live="polite"></p><div class="reihe"><button class="knopf" id="zs-spaeter" style="min-height:38px">Später einordnen</button></div></div>`;
+    const mini = box.querySelector(".zs-mini"); if (liste.length > 6) { const gl = liste.findIndex(x => x.i.ei === inf.ei); const el = gl >= 0 ? mini.querySelectorAll(".zs-eintrag")[gl] : null; if (el) mini.scrollTop = Math.max(0, el.offsetTop - mini.offsetTop - 60); }
+    box.querySelectorAll(".zs-luecke").forEach(b => b.onclick = () => {
+      const p = +b.dataset.p, vor = liste[p - 1], nach = liste[p], ok = (!vor || vor.i.j <= inf.j) && (!nach || inf.j <= nach.i.j);
+      if (ok) { S.zs.push(k); if (!versuch && !gedenkt(inf.ei, inf.s)) S.xp += 3; aktualisiere(); ton(880, .06);
+        box.innerHTML = `<div class="kasten ergebnis"><b>Richtig eingeordnet!</b> ${!versuch && !gedenkt(inf.ei, inf.s) ? "(+3 XP)" : ""} „${esc(inf.s.t)}“ (${esc(inf.s.z)}) steht jetzt in deinem Zeitstrahl. <button class="knopf" id="zs-zeig" style="min-height:34px;margin-left:6px">Zeitstrahl ansehen</button></div>`;
+        $("#zs-zeig").onclick = () => zeitstrahlAnsicht(); danach && danach(); }
+      else { versuch++; ton(160, .15, "sawtooth"); b.classList.add("falsch", "wackel"); setTimeout(() => b.classList.remove("falsch", "wackel"), 500);
+        const r = $("#zs-r"); r.className = "rueck falsch"; r.textContent = vor && vor.i.j > inf.j ? `Zu spät – „${inf.s.t}“ (${inf.s.z}) liegt vor „${vor.i.s.t}“.` : `Zu früh – „${inf.s.t}“ (${inf.s.z}) liegt nach „${nach.i.s.t}“.`; }
+    });
+    $("#zs-spaeter").onclick = () => { box.innerHTML = `<p class="hilfe-klein">Du kannst die Karte später unter ☰ → „Mein Zeitstrahl“ einordnen.</p>`; danach && danach(); };
+  };
+  male();
+}
+function zeitstrahlAnsicht() {
+  const liste = S.zs.map(k => ({ k, i:zsInfo(k) })).filter(x => x.i).sort((a, b) => a.i.j - b.i.j), offen = zsOffen();
+  let alt = -1;
+  zeigePanel("Mein Zeitstrahl", `${liste.length} Karten eingeordnet${offen.length ? ` · ${offen.length} warten` : ""}`, "#e06d06", `
+    <p>Hier steht alles, was du gelernt hast – in der richtigen zeitlichen Reihenfolge. Achtung: Der Zeitstrahl ist nicht maßstabsgetreu, sonst wäre die Menschheitsgeschichte nur ein Strich am Ende!</p>
+    ${offen.length ? `<div class="kasten merke"><h3>Noch einzuordnen (${offen.length})</h3><div class="reihe" style="margin-top:4px">${offen.slice(0, 12).map(k => `<button class="knopf" data-zsk="${esc(k)}" style="min-height:36px;padding:2px 10px;font-size:14px">${esc(zsInfo(k).s.t)}</button>`).join("")}</div><div id="zs-box"></div></div>` : ""}
+    <div class="zs-gross">${liste.length ? liste.map(x => { const kopf = x.i.ei !== alt ? `<div class="zs-epoche" style="--epo:${x.i.e.farbe}">Level ${x.i.ei}: ${esc(x.i.e.name)}</div>` : ""; alt = x.i.ei; return kopf + `<div class="zs-punkt" style="--epo:${x.i.e.farbe}"><span>${esc(x.i.s.z)}</span><b>${esc(x.i.s.t)}</b><small>${esc(wissen(x.i.s))}</small></div>`; }).join("") : "<p>Noch leer – sammle Wissenskarten und ordne sie ein!</p>"}</div>
+    <div class="reihe"><button class="knopf voll" id="zu2">Zurück ins Spiel</button></div>`);
+  inhalt.querySelectorAll("[data-zsk]").forEach(b => b.onclick = () => zsEinordnen(b.dataset.zsk, $("#zs-box"), () => setTimeout(zeitstrahlAnsicht, 1400)));
+  $("#zu2").onclick = schliesse;
+}
+
 /* ---------- Leitfrage: Vermutung am Anfang, Antwort am Ende, Heftseite ---------- */
 const lfKey = (i, st) => E[i].id + "-" + st.nr;
 function leitfrageStart(i, st, danach) {
@@ -1325,6 +1377,7 @@ function zeitpass() {
 $("#b-pass").onclick = zeitpass;
 $("#b-stand").onclick = () => spielstandPanel();
 $("#b-zm").onclick = () => zeitmaschine();
+$("#b-zs").onclick = () => zeitstrahlAnsicht();
 
 function steuerungHTML() {
   return `<div class="steuer">
@@ -1673,7 +1726,7 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
-  HM.dev = { NPC, titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
+  HM.dev = { zeitstrahlAnsicht, jahrVon, NPC, titelbild, feier, konfetti, minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
   $("#start").style.display = "none";
   let titelGesehen = false; try { titelGesehen = sessionStorage.getItem("hm-titel") === "1"; } catch (e) {}
   const weiterNachTitel = () => { if (S.name && S.intro) { questAnzeigen(); if (zoneJetzt >= 0) zeigeBanner(zoneJetzt); } else startDialog(); };

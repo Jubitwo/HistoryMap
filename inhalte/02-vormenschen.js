@@ -45,6 +45,7 @@ HM.epoche({
         begriffe:[["Fossil", "versteinerter Rest eines Lebewesens"]],
         f:{ q:"Was verrät Lucys Skelett?", a:["Sie ging schon aufrecht", "Sie konnte schreiben", "Sie benutzte Feuer"], e:"Becken und Beine zeigen den aufrechten Gang." } },
       { t:"Warum aufrecht gehen?",
+        z:"vor ca. 4 Mio. Jahren",
         bp:"3.1.2",
         figur:"urmensch",
         rolle:"Ein Vormensch (so könnte er gewesen sein)",
