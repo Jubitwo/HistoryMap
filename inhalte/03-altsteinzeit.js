@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#8a6d3b", bild:"hoehle", welt:"eiszeit", bp:"3.1.0 / 3.1.2 (Vergleich Steinzeit)",
   bauteil:"Feuerstein-Zünder",
   fund:{name:"Faustkeil",art:"Sachquelle",text:"Ein Faustkeil ist ein Allzweck-Werkzeug aus Stein: zum Schneiden, Schaben und Hacken. Die Kanten wurden mit Schlagsteinen geformt. Faustkeile wurden über eine Million Jahre lang benutzt."},
+  minispiel:{typ:"sortieren",titel:"Stein-Sortierer",text:"Altsteinzeit oder Jungsteinzeit?",kategorien:["Altsteinzeit","Jungsteinzeit"],items:[["Mammutjagd",0],["Ackerbau",1],["Zelt aus Fellen",0],["Tontopf",1],["Faustkeil",0],["Langhaus im Dorf",1],["Höhlenmalerei",0],["Kuh im Stall",1],["Sammeln von Beeren und Wurzeln",0],["Webstuhl",1]]},
   beginn:{ ereignis:"Erste Steinwerkzeuge (vor ca. 2,6 Mio. Jahren)", grund:"Frühmenschen schlagen Steine gezielt zu scharfen Werkzeugen. Stein ist das wichtigste Material – daher der Name." },
   ende:{ ereignis:"Ende der letzten Eiszeit (um 10.000 v. Chr.)", grund:"Das Klima wird wärmer. Menschen beginnen, Pflanzen anzubauen und Tiere zu halten – sie werden sesshaft. Das ist der Beginn der Jungsteinzeit." },
   zeitstrahl:[[-2600000, "vor ca. 2,6 Mio. J.", "Erste Steinwerkzeuge"], [-300000, "vor ca. 300.000 J.", "Homo sapiens entsteht in Afrika"], [-40000, "vor ca. 40.000 J.", "Löwenmensch und Knochenflöten"], [-10000, "um 10.000 v. Chr.", "Ende der letzten Eiszeit"]],

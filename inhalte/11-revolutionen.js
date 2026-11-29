@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#2b4c9b", bild:"revolution", welt:"stadt19", bp:"3.2.3 / 3.2.4",
   bauteil:"Laufrad von Karl Drais",
   fund:{name:"Kokarde in Blau-Weiß-Rot",art:"Sachquelle",text:"Mit dieser Anstecknadel am Hut zeigten Menschen 1789, dass sie die Revolution unterstützen. Die Farben Blau-Weiß-Rot sind bis heute die Farben Frankreichs."},
+  minispiel:{typ:"zeitrennen",titel:"Revolutions-Rennen",text:"Ordne die Ereignisse – das früheste zuerst!",sekunden:60,items:[["1789","Sturm auf die Bastille"],["1804","Napoleon krönt sich zum Kaiser"],["1806","Württemberg wird Königreich"],["1815","Wiener Kongress"],["1848","Nationalversammlung in der Paulskirche"],["1871","Gründung des Deutschen Kaiserreichs"]]},
   beginn:{ ereignis:"Sturm auf die Bastille (14. Juli 1789)", grund:"Frankreich ist pleite, der Dritte Stand zahlt alle Steuern, hat aber kaum Rechte. Die Bürger erheben sich gegen König und Ständegesellschaft." },
   ende:{ ereignis:"Gründung des Deutschen Kaiserreichs (18. Januar 1871)", grund:"Nach drei Kriegen wird Deutschland unter Preußens Führung zu einem Nationalstaat vereint – „von oben“ durch die Fürsten, nicht durch das Volk." },
   zeitstrahl:[[1789, "1789", "Sturm auf die Bastille"], [1804, "1804", "Napoleon wird Kaiser"], [1815, "1815", "Wiener Kongress"], [1832, "1832", "Hambacher Fest"], [1848, "1848", "Paulskirchen-Parlament"], [1871, "1871", "Gründung des Kaiserreichs"]],

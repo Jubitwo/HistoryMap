@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#4a6fa5", bild:"mauer", welt:"teilung", bp:"3.2.9 / 3.3.1",
   bauteil:"Satellitenantenne",
   fund:{name:"Stück der Berliner Mauer",art:"Sachquelle",text:"Nach dem 9. November 1989 schlugen Menschen mit Hammer und Meißel Stücke aus der Mauer – „Mauerspechte“ nannte man sie. Die bunte Seite war die Westseite; im Osten durfte niemand an die Mauer."},
+  minispiel:{typ:"sortieren",titel:"BRD oder DDR?",text:"Wohin gehört das?",kategorien:["Bundesrepublik","DDR"],items:[["Soziale Marktwirtschaft",0],["Planwirtschaft",1],["Stasi",1],["Freie Wahlen",0],["Hauptstadt Bonn",0],["SED",1],["Mitglied der NATO",0],["Mitglied im Warschauer Pakt",1],["Trabant",1],["VW Käfer",0]]},
   beginn:{ ereignis:"Kriegsende und Besatzung (1945)", grund:"Die Siegermächte teilen Deutschland in vier Besatzungszonen. Die USA und die Sowjetunion werden zu Gegnern – die Welt teilt sich in Ost und West." },
   ende:{ ereignis:"Deutsche Wiedervereinigung (3. Oktober 1990)", grund:"Eine friedliche Revolution in der DDR bringt die Mauer zu Fall. Die DDR tritt der Bundesrepublik bei, der Kalte Krieg endet." },
   zeitstrahl:[[1945, "1945", "Vier Besatzungszonen"], [1948, "1948/49", "Berliner Luftbrücke"], [1949, "1949", "Gründung von BRD und DDR"], [1952, "1952", "Gründung Baden-Württembergs"], [1961, "1961", "Bau der Berliner Mauer"], [1989, "1989", "Mauerfall"], [1990, "1990", "Wiedervereinigung"]],

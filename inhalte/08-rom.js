@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#b03a2e", bild:"kolosseum", welt:"rom", bp:"3.1.3 / 3.1.4",
   bauteil:"Aquädukt-Kühlrohr",
   fund:{name:"Silberner Denar",art:"Sachquelle",text:"Auf römischen Münzen ist meist der Kaiser abgebildet. So wussten Menschen im ganzen Reich, wer regierte. Denare findet man auch am Limes in Baden-Württemberg."},
+  minispiel:{typ:"geheimschrift",titel:"Caesars Geheimschrift",text:"Caesar verschob jeden Buchstaben um drei Stellen im Alphabet: A wurde zu D, B zu E … Entschlüssele die Botschaften!",art:"caesar",verschiebung:3,woerter:[["VENI VIDI VICI","Caesar: Ich kam, sah und siegte"],["LIMES","Grenze in Germanien"],["SENAT","Rat der erfahrenen Männer"],["ROMA","die Hauptstadt"]]},
   beginn:{ ereignis:"Gründung Roms (der Sage nach 753 v. Chr.)", grund:"Laut Sage gründeten die Zwillinge Romulus und Remus die Stadt. Archäologen fanden dort Dörfer aus dieser Zeit, die zu einer Stadt zusammenwuchsen." },
   ende:{ ereignis:"Ende des Weströmischen Reiches (476 n. Chr.)", grund:"Krisen, Angriffe in der Völkerwanderung und die Teilung des Reiches (395) schwächten Rom. 476 setzte der Germane Odoaker den letzten weströmischen Kaiser ab. Oströmisches Reich bestand bis 1453 weiter." },
   zeitstrahl:[[-753, "753 v. Chr.", "Sagenhafte Gründung Roms"], [-509, "509 v. Chr.", "Beginn der Republik"], [-27, "27 v. Chr.", "Augustus wird erster Kaiser"], [9, "9 n. Chr.", "Varusschlacht"], [380, "380 n. Chr.", "Christentum wird Staatsreligion"], [476, "476 n. Chr.", "Ende Westroms"]],

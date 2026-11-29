@@ -9,11 +9,24 @@
 Jede Epoche ist ein **Level** (0 = Tutorial „Zeitwerkstatt“, 1–16 = Urknall bis Gegenwart).
 
 1. **Chronistin fragen** – Steckbrief: Warum beginnt und endet die Epoche?
-2. **Menschen besuchen** – Text lesen, Quizfrage lösen → **Wissenskarte**
-3. **Prüfung** – Zeitstrahl ordnen + Fragen (80 %), erst mit allen Karten möglich
-4. **Zeittor** – öffnet sich erst nach bestandener Prüfung
+2. **Menschen besuchen** – Text lesen (Lesestufe Einfach / Normal / Experte, Vorlesefunktion), **Aufgabe** lösen, Quizfrage beantworten → **Wissenskarte**
+3. **Prüfung** – Zeitstrahl ordnen + Fragen zu Stationen, Merksätzen, Fachbegriffen, Beginn und Ende (80 %)
+4. **Bauteil und Zeittor** – nach bestandener Prüfung gibt es ein Bauteil für Chronas Zeitmaschine, das Zeittor öffnet sich
 
-Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg, „Weg zeigen“ läuft automatisch hin. Das **Wissensbuch** sammelt alle Kernaussagen. Nach dem letzten Level: **großes Finale** und **Urkunde**. Lehrkräfte können unter „Lehrkräfte“ alle Level freischalten.
+**Rahmengeschichte:** Professorin Chronas Zeitmaschine ist zerbrochen. Jedes Level bringt ein Bauteil zurück; in jedem Level liegt außerdem ein **Fundstück** (Sachquelle) auf dem Rundweg, das ins Museum kommt. **Spielmeister** auf dem Platz jedes Levels bieten Bonus-Minispiele (Wahr/Falsch, Sortieren, Memory, Geheimschrift, Zeitrennen).
+
+**Aufgabenformate:** Zuordnen, Ursache und Folge, Reihenfolge, Lückentext, Quellenarbeit (u. a. Codex Hammurabi, Kant, Menschenrechte 1789, Weimarer Verfassung, Ermächtigungsgesetz), Perspektiven mit eigenem Urteil, Nachdenken. Gegen Raten: Nach einer falschen Antwort sind die anderen Antworten 4 Sekunden gesperrt; beim ersten Versuch gibt es mehr XP.
+
+**Gedenk-Modus:** In Level 14 (NS-Zeit) und bei der Station zum Völkermord an Herero und Nama gibt es keine Punkte und keine Jubeltöne. Vor den Abschlussfragen steht eine Reflexionsfrage; Gedenkstätten in Baden-Württemberg werden vorgestellt.
+
+Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg, „Weg zeigen“ läuft automatisch hin. Das **Wissensbuch** sammelt alle Kernaussagen und eigenen Notizen. Nach dem letzten Level: **großes Finale** und **Urkunde**.
+
+## Für Lehrkräfte
+
+- **PIN:** Lehrkräfte-Bereich, Baukasten und „Fortschritt zurücksetzen“ sind mit einem PIN geschützt. Standard-PIN: **2026**. Neuer PIN: im Lehrkräfte-Bereich „PIN ändern“ → die erzeugte Zeile in `inhalte/einstellungen.js` eintragen. (Hinweis: Der Schutz verhindert Herumspielen, ist aber kein Datenschutz-Sicherheitssystem.)
+- **Spielstand-Code:** Schülerinnen und Schüler sichern ihren Stand unter ☰ → „Spielstand sichern & Lernnachweis“ als Code und laden ihn auf einem anderen Gerät wieder.
+- **Lernnachweis:** druckbar, mit Wissenskarten, Prüfungsergebnissen, Notizen, Urteilen und Reflexion. Im Lehrkräfte-Bereich kann ein Spielstand-Code eingefügt werden, um den Lernstand anzusehen.
+- **Ton** ist beim ersten Start aus (`ton` in `inhalte/einstellungen.js`).
 
 ## Steuerung
 
@@ -27,8 +40,9 @@ Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg,
 | Datei / Ordner | Inhalt |
 |---|---|
 | `index.html` | Seite, Gestaltung, Bedienelemente |
+| `inhalte/einstellungen.js` | Lehrkraft-PIN (verschlüsselt) und Ton-Voreinstellung |
 | `inhalte/liste.js` | **Ladeliste**: welche Inhaltsdateien das Spiel lädt |
-| `inhalte/00-start.js` … `16-gegenwart.js` | je Epoche: Beginn/Ende, Zeitstrahl und **Stunden** mit Lernziel und Stationen |
+| `inhalte/00-start.js` … `16-gegenwart.js` | je Epoche: Beginn/Ende, Zeitstrahl, Bauteil, Fundstück, Minispiel und **Stunden** mit Lernziel und Stationen |
 | `inhalte/stunden/` | zusätzliche Stunden als eigene Dateien (`VORLAGE.js` zum Kopieren) |
 | `grafik.js` | Pixelgrafik: Landschaften, Gebäude, Deko, Wahrzeichen, Figuren, Pixelschrift |
 | `spiel.js` | Spiel: Laden, Welt, Steuerung, Aufgaben, Stunden-Links, Baukasten, Prüfungen |
@@ -36,7 +50,7 @@ Oben links steht immer die aktuelle **Aufgabe**, ein gelber Pfeil zeigt den Weg,
 
 ## Inhalte stundenweise ergänzen
 
-Aufbau: **Level** (Epoche) → **Stunden** (Titel + Lernziel „Ich kann …“) → **Stationen** (Person, Text, „Genauer hingeschaut“, Merksatz = Wissenskarte, Quizfrage). Pro Level ist Platz für bis zu 34 Stationen.
+Aufbau: **Level** (Epoche) → **Stunden** (Titel + Lernziel „Ich kann …“) → **Stationen** (Person, Text, Text in einfacher Sprache, „Genauer hingeschaut“, Merksatz = Wissenskarte, optional eine Aufgabe, Quizfrage). Pro Level ist Platz für bis zu 34 Stationen.
 
 **Am einfachsten – Stunden-Baukasten im Spiel:** Menü ☰ → „Für Lehrkräfte“ → „Baukasten öffnen“. Formular ausfüllen, „Im Spiel testen“ (Entwurf nur auf diesem Gerät), dann „Code erzeugen“:
 1. Datei `inhalte/stunden/<epoche>-<nr>.js` im Repository anlegen und den Code einfügen.
@@ -48,4 +62,4 @@ Aufbau: **Level** (Epoche) → **Stunden** (Titel + Lernziel „Ich kann …“)
 
 Jede Stunde hat einen eigenen Link, z. B. `https://jubitwo.github.io/HistoryMap/#mittelalter-2`. Schülerinnen und Schüler landen damit direkt im Level, sehen das Lernziel und bearbeiten genau die Stationen dieser Stunde. Alle Links stehen im Spiel unter „Für Lehrkräfte“ (mit Kopier-Knopf).
 
-Der Fortschritt wird nur im Browser des jeweiligen Geräts gespeichert, es werden keine Daten verschickt.
+Der Fortschritt wird nur im Browser des jeweiligen Geräts gespeichert, es werden keine Daten verschickt. Zum Gerätewechsel dient der Spielstand-Code.

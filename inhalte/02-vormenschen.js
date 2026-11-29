@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#a5652d", bild:"spuren", welt:"savanne", bp:"3.1.0 / 3.1.2 (Vorgeschichte)",
   bauteil:"Gelenkhebel",
   fund:{name:"Abguss der Fußspuren von Laetoli",art:"Sachquelle",text:"In Tansania blieben vor etwa 3,6 Millionen Jahren Fußspuren in Vulkanasche erhalten. Sie beweisen: Vormenschen gingen schon damals aufrecht auf zwei Beinen."},
+  minispiel:{typ:"memory",titel:"Forscher-Memory",text:"Finde die Paare: Begriff und Erklärung.",paare:[["Fossil","versteinerter Rest eines Lebewesens"],["Archäologie","Wissenschaft von Funden aus dem Boden"],["Vorgeschichte","Zeit ohne Schrift"],["Lucy","Vormensch aus Äthiopien"],["aufrechter Gang","Gehen auf zwei Beinen"],["Afrika","Wiege der Menschheit"]]},
   beginn:{ ereignis:"Vormenschen in Afrika (vor ca. 7 Mio. Jahren)", grund:"In Afrika entwickeln sich aus affenähnlichen Vorfahren die ersten Vormenschen. Sie beginnen, auf zwei Beinen zu gehen." },
   ende:{ ereignis:"Die ersten Steinwerkzeuge (vor ca. 2,6 Mio. Jahren)", grund:"Frühmenschen stellen gezielt Werkzeuge aus Stein her. Damit beginnt die Altsteinzeit – benannt nach dem Material Stein." },
   zeitstrahl:[[-7000000, "vor ca. 7 Mio. J.", "Erste Vormenschen"], [-3600000, "vor ca. 3,6 Mio. J.", "Fußspuren von Laetoli"], [-3200000, "vor ca. 3,2 Mio. J.", "Lucy lebt"], [-2600000, "vor ca. 2,6 Mio. J.", "Erste Steinwerkzeuge"]],

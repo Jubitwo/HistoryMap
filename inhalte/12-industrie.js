@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#5c5c5c", bild:"fabrik", welt:"industrie", bp:"3.2.5 / 3.2.6",
   bauteil:"Zündkerze",
   fund:{name:"Fabrikordnung",art:"Schriftquelle",text:"In Fabrikordnungen standen strenge Regeln: Wer zu spät kam, verlor einen Teil seines Lohns. Wer redete oder sang, wurde bestraft. Sie zeigen, wie stark Arbeitende kontrolliert wurden."},
+  minispiel:{typ:"memory",titel:"Erfinder-Memory",text:"Wer erfand was?",paare:[["Karl Drais","Laufmaschine (1817)"],["Carl Benz","Motorwagen (1886)"],["Gottlieb Daimler","schnelllaufender Motor"],["Robert Bosch","Zündung für Motoren"],["Ferdinand von Zeppelin","Luftschiff"],["James Watt","verbesserte Dampfmaschine"]]},
   beginn:{ ereignis:"Reichsgründung (1871) – mitten in der Industrialisierung", grund:"Das neue Kaiserreich wird schnell zu einer der größten Industriemächte. Die Industrialisierung begann in England um 1770, in Deutschland um 1835 mit der ersten Eisenbahn." },
   ende:{ ereignis:"Niederlage im Ersten Weltkrieg, Kaiser dankt ab (November 1918)", grund:"Nach vier Jahren Krieg ist Deutschland erschöpft. Matrosen und Arbeiter erheben sich, Kaiser Wilhelm II. flieht. Die Monarchie endet." },
   zeitstrahl:[[1769, "1769", "Watts Dampfmaschine"], [1835, "1835", "Erste deutsche Eisenbahn"], [1883, "1883", "Krankenversicherung"], [1886, "1886", "Benz-Motorwagen"], [1914, "1914", "Beginn Erster Weltkrieg"], [1918, "1918", "Ende Erster Weltkrieg"]],

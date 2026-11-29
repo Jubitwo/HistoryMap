@@ -96,6 +96,7 @@ function baueZone(z) {
   if (z.welt === "teilung") for (let ly = 0; ly < ZH; ly++) { const k = id(X + 27, Y + ly); grenze[k] = walk[k] ? 2 : 1; if (!walk[k]) occ[k] = 1; }
   const ch = { typ:"chronist", ei:z.i, x:(X + 20) * T + 8, y:(Y + 13) * T + 12, fig:z.i === 0 ? "lehrerin" : (z.w.chronist || "lehrerin") };
   NPC.push(ch); const cn = NPC.length - 1;
+  if (z.ep.minispiel) NPC.push({ typ:"spiel", ei:z.i, x:(X + 23) * T + 8, y:(Y + 17) * T + 12, fig:"spielmeister" });
   for (let lx = 15; lx <= 24; lx++) for (let ly = 6; ly <= 12; ly++) O(lx, ly, cn);
   z.slots = [];
   const platzFrei = sl => { for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { const k = id(X + sl[2] + a, Y + sl[3] + b); if (walk[k] || occ[k] || nass[k] || grenze[k]) return false; } const k = id(X + sl[0], Y + sl[1]); return !occ[k] && !nass[k] && !grenze[k]; };
@@ -338,12 +339,13 @@ function aufgaben(i) {
   });
   const bereit = karten(i) === e.stationen.length && S.chronik[e.id];
   L.push({ txt:e.gedenken ? `Beantworte bei der Chronistin die Frage zum Nachdenken und die Abschlussfragen${bereit ? "" : " (erst nach allen Stationen)"}` : `Lege bei ${i === 0 ? "Professorin Chrona" : "der Chronistin"} die Level-Prüfung ab${bereit ? "" : " (erst mit allen Wissenskarten)"}`, ok:!!S.stamps[e.id], npc:chronistVon(i), gesperrt:!bereit });
+  if (e.minispiel) L.push({ txt:`Bonus: Spiel „${e.minispiel.titel}“ beim Spielmeister`, ok:!!S.spiele[e.id], npc:NPC.find(n => n.typ === "spiel" && n.ei === i), bonus:true });
   if (i < E.length - 1) { const key = e.id + ">" + E[i + 1].id; L.push({ txt:`Geh durch das Zeittor zu Level ${i + 1}: ${E[i + 1].kurz}`, ok:!!S.gesehen[key], tor:TORE[i], gesperrt:!levelOffen(i + 1) }); }
   else L.push({ txt:"Großes Finale: Hast du alle Level geschafft, wartet bei der Chronistin die Abschlussprüfung!", ok:!!S.finale, npc:chronistVon(i), gesperrt:!alleStempel() });
   return L;
 }
 function aktuelleAufgabe(i) {
-  const L = aufgaben(i).filter(a => !a.kopf), f = fokusIn(i);
+  const L = aufgaben(i).filter(a => !a.kopf && !a.bonus), f = fokusIn(i);
   if (f) {
     const a = L.find(x => !x.ok && (x.npc === chronistVon(i) && !x.gesperrt && !S.chronik[E[i].id] || x.stunde === f));
     if (a) return a;
@@ -424,7 +426,7 @@ function hinweis() {
   const h = $("#hinweis");
   if (!naechster || ueberlagert()) { h.style.display = "none"; return; }
   const n = naechster;
-  const was = n.typ === "chronist" ? (n.ei === 0 ? "Professorin Chrona" : `Chronistin von „${E[n.ei].kurz}“`) : `${E[n.ei].stationen[n.si].rolle || "Person"} (Station ${n.si + 1})`;
+  const was = n.typ === "spiel" ? `Spielmeister („${E[n.ei].minispiel.titel}“)` : n.typ === "chronist" ? (n.ei === 0 ? "Professorin Chrona" : `Chronistin von „${E[n.ei].kurz}“`) : `${E[n.ei].stationen[n.si].rolle || "Person"} (Station ${n.si + 1})`;
   h.innerHTML = istTouch ? `Tippe auf die Person oder <kbd>A</kbd>: sprechen mit ${esc(was)}` : `<kbd>E</kbd> sprechen mit ${esc(was)}`; h.style.display = "block";
 }
 $("#hinweis").onclick = () => naechster && sprich(naechster);
@@ -652,6 +654,8 @@ dlg.addEventListener("click", ev => { if (!ev.target.closest("button")) dialogWe
 function sprich(n) {
   pfad = null; ziel = null; ton(880, .05);
   if (n.typ === "chronist") return sprichChronistin(n);
+  if (n.typ === "spiel") { const m = E[n.ei].minispiel, rek = S.spiele[E[n.ei].id];
+    return dialog("Spielmeister · Level " + n.ei, n.fig, [`Willkommen beim Spielmeister! Hier kannst du dein Wissen in einem Spiel testen: „${m.titel}“.`, rek ? `Dein bester Wert bisher: ${rek} Punkte. Schaffst du mehr?` : "Beim ersten Mal gibt es 15 Bonus-XP, wenn du mindestens die Hälfte schaffst."], [["Spielen!", () => minispiel(n.ei)], ["Später", null]]); }
   const s = E[n.ei].stationen[n.si], fertig = S.done[stKey(n.ei, n.si)];
   dialog((s.rolle || "Zeitzeuge") + " · Station " + (n.si + 1), n.fig, [s.hallo || s.txt[0], fertig ? "Schön, dich wiederzusehen! Willst du noch einmal nachlesen?" : "Hör mir gut zu und beantworte danach meine Frage – dann bekommst du eine Wissenskarte."],
     [[fertig ? "Nochmal lesen" : "Zuhören & Wissenskarte holen", () => station(n.ei, n.si)], ["Tschüss", null]]);
@@ -729,6 +733,87 @@ function frageBinden(idd, f, beiRichtig, still) {
       const frei = [...box.querySelectorAll(".antw:not(.falsch)")]; frei.forEach(x => x.disabled = true); box.classList.add("gesperrt");
       let n = 4; const tick = () => { if (n <= 0) { frei.forEach(x => x.disabled = false); box.classList.remove("gesperrt"); r.textContent = "Noch nicht richtig – lies oben nach und versuch es erneut."; return; } r.textContent = `Noch nicht richtig. Lies oben noch einmal nach … (${n})`; n--; setTimeout(tick, 1000); }; tick(); }
   });
+}
+
+/* ---------- Mini-Spiele ---------- */
+const SPIEL_ART = { wahrfalsch:"Wahr oder falsch?", sortieren:"Sortieren", memory:"Memory", geheimschrift:"Geheimschrift", zeitrennen:"Zeitrennen" };
+function minispiel(ei) {
+  const e = E[ei], m = e.minispiel; let timer = null;
+  const ende = (punkte, max, txt) => {
+    clearInterval(timer); const proz = Math.round(punkte / max * 100), alt = S.spiele[e.id] || 0, erst = !alt && proz >= 50;
+    if (proz > alt) S.spiele[e.id] = proz; if (erst) S.xp += 15; aktualisiere(); if (proz >= 50) melodie([523, 659, 784]);
+    zeigePanel(m.titel, "Ergebnis · " + SPIEL_ART[m.typ], e.farbe, `<div class="kasten ergebnis"><h3>${proz} Punkte${proz > alt && alt ? " – neuer Rekord!" : ""}</h3>${txt}${erst ? "<br><b>+15 Bonus-XP!</b>" : proz < 50 ? "<br>Mit mindestens 50 Punkten gibt es Bonus-XP." : ""}</div><div class="reihe"><button class="knopf voll" id="nochmal">Noch einmal</button><button class="knopf" id="zu2">Zurück ins Spiel</button></div>`);
+    $("#nochmal").onclick = () => minispiel(ei); $("#zu2").onclick = schliesse;
+  };
+  const kopf = (zus = "") => `<p>${esc(m.text || "")}</p>${zus}`;
+  if (m.typ === "wahrfalsch") {
+    const l = mische(m.aussagen.slice()); let n = 0, ok = 0;
+    const zeige = () => {
+      if (n >= l.length) return ende(ok, l.length, `${ok} von ${l.length} Aussagen richtig eingeschätzt.`);
+      const a = l[n];
+      zeigePanel(m.titel, `Aussage ${n + 1} von ${l.length}`, e.farbe, kopf() + `<div class="kasten" style="font-size:19px"><b>${esc(a[0])}</b></div><div class="wf"><button class="knopf" data-w="1">✔ wahr</button><button class="knopf" data-w="0">✘ falsch</button></div><p class="rueck" id="wfr"></p><div class="reihe"><button class="knopf voll" id="weiter" hidden>Weiter</button></div>`);
+      inhalt.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
+        const richtig = (b.dataset.w === "1") === a[1]; if (richtig) { ok++; ton(880, .06); } else ton(160, .15, "sawtooth");
+        inhalt.querySelectorAll("[data-w]").forEach(x => x.disabled = true); b.classList.add(richtig ? "ok" : "falsch");
+        const r = $("#wfr"); r.className = "rueck " + (richtig ? "ok" : "falsch"); r.textContent = (richtig ? "Richtig! " : `Leider nicht – die Aussage ist ${a[1] ? "wahr" : "falsch"}. `) + (a[2] || "");
+        $("#weiter").hidden = false; $("#weiter").focus(); $("#weiter").onclick = () => { n++; zeige(); };
+      });
+    };
+    zeige();
+  } else if (m.typ === "sortieren") {
+    const l = mische(m.items.slice()); let n = 0, ok = 0;
+    const zeige = () => {
+      if (n >= l.length) return ende(ok, l.length, `${ok} von ${l.length} richtig einsortiert.`);
+      const a = l[n];
+      zeigePanel(m.titel, `${n + 1} von ${l.length}`, e.farbe, kopf() + `<div class="kasten sortkarte"><b>${esc(a[0])}</b></div><div class="wf">${m.kategorien.map((k, i) => `<button class="knopf" data-k="${i}">${esc(k)}</button>`).join("")}</div><p class="rueck" id="sr"></p>`);
+      inhalt.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+        const richtig = +b.dataset.k === a[1]; if (richtig) { ok++; ton(880, .06); } else ton(160, .15, "sawtooth");
+        inhalt.querySelectorAll("[data-k]").forEach(x => x.disabled = true); b.classList.add(richtig ? "ok" : "falsch");
+        const r = $("#sr"); r.className = "rueck " + (richtig ? "ok" : "falsch"); r.textContent = richtig ? "Richtig!" : `Das gehört zu: ${m.kategorien[a[1]]}`;
+        setTimeout(() => { n++; zeige(); }, richtig ? 700 : 1600);
+      });
+    };
+    zeige();
+  } else if (m.typ === "memory") {
+    const karten = mische(m.paare.flatMap((p, i) => [{ t:p[0], i, art:"a" }, { t:p[1], i, art:"b" }]));
+    let offen = [], gefunden = 0, zuege = 0, sperre = false;
+    zeigePanel(m.titel, "Memory", e.farbe, kopf() + `<p id="mz" class="hilfe-klein">Züge: 0</p><div class="memory">${karten.map((k, j) => `<button class="mkarte ${k.art}" data-j="${j}" aria-label="verdeckte Karte"><span>${esc(k.t)}</span></button>`).join("")}</div>`);
+    inhalt.querySelectorAll(".mkarte").forEach(b => b.onclick = () => {
+      if (sperre || b.classList.contains("auf")) return;
+      b.classList.add("auf"); b.setAttribute("aria-label", b.textContent); offen.push(b); ton(600, .03);
+      if (offen.length < 2) return;
+      zuege++; $("#mz").textContent = "Züge: " + zuege;
+      const [x, y] = offen, kx = karten[+x.dataset.j], ky = karten[+y.dataset.j];
+      if (kx.i === ky.i && kx.art !== ky.art) { x.classList.add("paar"); y.classList.add("paar"); offen = []; ton(880, .06); if (++gefunden === m.paare.length) setTimeout(() => ende(Math.max(0, m.paare.length - Math.floor((zuege - m.paare.length) / 2)), m.paare.length, `Alle Paare in ${zuege} Zügen gefunden (bestmöglich: ${m.paare.length}).`), 700); }
+      else { sperre = true; setTimeout(() => { x.classList.remove("auf"); y.classList.remove("auf"); x.setAttribute("aria-label", "verdeckte Karte"); y.setAttribute("aria-label", "verdeckte Karte"); offen = []; sperre = false; }, 1100); }
+    });
+  } else if (m.typ === "geheimschrift") {
+    const AL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", tab = m.art === "tabelle" ? Object.fromEntries(m.tabelle.map(x => [x[1], x[0]])) : null;
+    const kod = w => [...w].map(c => c === " " ? " " : tab ? (tab[c] || "?") : AL[(AL.indexOf(c) + m.verschiebung) % 26]).join(tab ? " " : "");
+    const l = m.woerter.slice(); let n = 0, ok = 0;
+    const hilfe = tab ? `<div class="schluessel">${m.tabelle.map(x => `<span><b>${x[0]}</b>${x[1]}</span>`).join("")}</div>` : `<div class="schluessel caesar">${[...AL].map(c => `<span><b>${AL[(AL.indexOf(c) + m.verschiebung) % 26]}</b>${c}</span>`).join("")}</div><p class="hilfe-klein">Oben: Geheimschrift · unten: Klartext</p>`;
+    const zeige = () => {
+      if (n >= l.length) return ende(ok, l.length, `${ok} von ${l.length} Botschaften entschlüsselt.`);
+      const [w, tipp] = l[n]; let versuche = 0;
+      zeigePanel(m.titel, `Botschaft ${n + 1} von ${l.length}`, e.farbe, kopf(hilfe) + `<div class="geheim">${esc(kod(w))}</div><p class="hilfe-klein">Hinweis: ${esc(tipp)}</p><input id="gs" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;font:inherit;font-size:20px;letter-spacing:2px;min-height:48px;padding:6px 10px;border:0;box-shadow:0 0 0 3px var(--lo-blau);text-transform:uppercase"><p class="rueck" id="gsr"></p><div class="reihe"><button class="knopf voll" id="gsok">Prüfen</button><button class="knopf" id="gsweg">Aufgeben</button></div>`);
+      const pr = () => { const v = $("#gs").value.toUpperCase().replace(/\s+/g, " ").trim(); versuche++;
+        if (v === w) { ok++; ton(880, .06); $("#gsr").className = "rueck ok"; $("#gsr").textContent = "Richtig entschlüsselt!"; setTimeout(() => { n++; zeige(); }, 900); }
+        else { ton(160, .15, "sawtooth"); $("#gsr").className = "rueck falsch"; $("#gsr").textContent = versuche >= 3 ? `Die Lösung war: ${w}` : "Noch nicht – prüf jeden Buchstaben mit der Tabelle."; if (versuche >= 3) setTimeout(() => { n++; zeige(); }, 1800); } };
+      $("#gsok").onclick = pr; $("#gs").onkeydown = ev => { if (ev.key === "Enter") pr(); }; $("#gsweg").onclick = () => { $("#gsr").className = "rueck falsch"; $("#gsr").textContent = `Die Lösung war: ${w}`; setTimeout(() => { n++; zeige(); }, 1600); };
+      if (!istTouch) setTimeout(() => $("#gs").focus(), 50);
+    };
+    zeige();
+  } else if (m.typ === "zeitrennen") {
+    const sortiert = m.items.slice(), pool = mische(m.items.slice()); let gesetzt = 0, fehler = 0, rest = m.sekunden || 60;
+    const male = () => {
+      zeigePanel(m.titel, "Zeitrennen", e.farbe, kopf() + `<div class="uhr" id="uhr">⏱ ${rest} s</div><div class="zs-ziel">${sortiert.slice(0, gesetzt).map(z => `<div><b>${esc(z[0])}</b>${esc(z[1])}</div>`).join("") || "<div>noch leer</div>"}</div><div>${pool.filter(z => sortiert.indexOf(z) >= gesetzt).map(z => `<button class="antw" data-i="${pool.indexOf(z)}">${esc(z[1])}</button>`).join("")}</div>`);
+      inhalt.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const z = pool[+b.dataset.i];
+        if (z === sortiert[gesetzt]) { gesetzt++; ton(700 + gesetzt * 40, .06); if (gesetzt === sortiert.length) return ende(Math.max(0, rest - fehler * 5), m.sekunden || 60, `Geschafft mit ${rest} Sekunden Rest und ${fehler} Fehler${fehler === 1 ? "" : "n"} (je 5 Sekunden Abzug).`); male(); }
+        else { fehler++; ton(160, .15, "sawtooth"); b.classList.add("falsch", "wackel"); setTimeout(() => b.classList.remove("falsch", "wackel"), 500); } });
+    };
+    male();
+    timer = setInterval(() => { if (!panelOffen()) { clearInterval(timer); return; } rest--; const u = $("#uhr"); if (u) u.textContent = `⏱ ${rest} s`; if (rest <= 0) ende(0, m.sekunden || 60, `Die Zeit ist abgelaufen – ${gesetzt} von ${sortiert.length} Ereignissen geordnet.`); }, 1000);
+  }
 }
 
 /* ---------- Aufgabenformate ---------- */
@@ -1070,11 +1155,17 @@ function lehrkraefte() {
     <div class="kasten"><h3>PIN ändern</h3>Neuen PIN eingeben – Sie erhalten eine Zeile für die Datei <b>inhalte/einstellungen.js</b>.<input id="neupin" type="password" inputmode="numeric" autocomplete="off" style="width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:0;box-shadow:0 0 0 2px var(--lo-blau);margin:8px 0"><div class="reihe"><button class="knopf" id="pinneu">Zeile erzeugen</button></div><pre id="pinzeile" hidden></pre></div>
     <div class="kasten"><h3>Abmelden</h3>Den Lehrkräfte-Bereich wieder sperren (z. B. bevor Schüler das Gerät nutzen).<div class="reihe"><button class="knopf" id="abmelden">Abmelden</button></div></div>
     <h3>So sind die Inhalte aufgebaut</h3>
-    <p>Level (Epoche) → Stunden (mit Lernziel) → Stationen (Person, Text, „Genauer hingeschaut“, Merksatz = Wissenskarte, Quizfrage). Alle Inhalte liegen im Ordner <b>inhalte/</b>: eine Datei pro Epoche, zusätzliche Stunden als eigene Dateien in <b>inhalte/stunden/</b>. Welche Dateien geladen werden, steht in <b>inhalte/liste.js</b>. Pro Level ist Platz für bis zu 34 Stationen.</p>
+    <div class="kasten"><h3>Didaktische Bausteine</h3><ul style="margin:0;padding-left:20px">
+      <li><b>Lesestufen</b> Einfach / Normal / Experte (G/M/E) und <b>Vorlesen</b> – Schüler wählen selbst, auch im Zeitpass.</li>
+      <li><b>Aufgabenformate</b> vor der Quizfrage: Zuordnen, Ursache-Folge, Reihenfolge, Lückentext, Quellenarbeit, Perspektive mit Urteil, Nachdenken. Urteile und Notizen erscheinen im Lernnachweis – gut als Gesprächsanlass im Plenum.</li>
+      <li><b>Gegen Raten:</b> 4 Sekunden Sperre nach Fehlversuch, mehr XP beim ersten Versuch.</li>
+      <li><b>Gedenk-Modus</b> in Level 14 und bei „Imperialismus“: keine Punkte, Reflexionsfrage, Gedenkorte in BW.</li>
+      <li><b>Rahmengeschichte</b> (Zeitmaschine, Fundstücke als Sachquellen) und <b>Bonus-Minispiele</b> beim Spielmeister.</li></ul></div>
+    <p>Level (Epoche) → Stunden (mit Lernziel) → Stationen (Person, Text, einfache Sprache, „Genauer hingeschaut“, Merksatz = Wissenskarte, Aufgabe, Quizfrage). Alle Inhalte liegen im Ordner <b>inhalte/</b>: eine Datei pro Epoche, zusätzliche Stunden als eigene Dateien in <b>inhalte/stunden/</b>. Welche Dateien geladen werden, steht in <b>inhalte/liste.js</b>. Pro Level ist Platz für bis zu 34 Stationen.</p>
     <h3>Bezug zum Bildungsplan (Sek I Geschichte BW 2016)</h3>
     <div style="overflow-x:auto"><table><thead><tr><th>Level</th><th>Epoche</th><th>BP</th><th>Stunden</th><th>Stationen</th></tr></thead><tbody>${E.map((e, i) => `<tr><td>${i}</td><td>${esc(e.name)}</td><td>${esc(e.bp)}</td><td>${e.stunden.length}</td><td>${e.stationen.length}</td></tr>`).join("")}</tbody></table></div>
     ${LADEFEHLER.length ? `<div class="kasten" style="border-left:8px solid var(--lo-rot)"><h3>Ladefehler</h3>${LADEFEHLER.map(esc).join("<br>")}</div>` : ""}
-    <p style="margin-top:12px;font-size:14px">Der Fortschritt bleibt nur im Browser des jeweiligen Geräts, es werden keine Daten verschickt.</p>`);
+    <p style="margin-top:12px;font-size:14px">Der Fortschritt bleibt nur im Browser des jeweiligen Geräts, es werden keine Daten verschickt. Zum Gerätewechsel oder zur Abgabe dient der Spielstand-Code.</p>`);
   $("#bk").onclick = () => baukasten();
   $("#lk-zeig").onclick = () => { try { lernnachweis(ausCode($("#lk-code").value), true); } catch (e) { $("#lk-fehler").textContent = "Dieser Code ist ungültig."; } };
   $("#pinneu").onclick = () => { const p = $("#neupin").value.trim(); if (p.length < 4) { toast("Der PIN braucht mindestens 4 Zeichen."); return; } const z = $("#pinzeile"); z.hidden = false; z.textContent = `  pin: "${pinHash(p)}",`; };
@@ -1305,7 +1396,7 @@ else {
     if (S.name && S.intro) setTimeout(() => stundenStart(i, st), 300);
   };
   addEventListener("hashchange", hashStunde); hashStunde();
-  HM.dev = { zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
+  HM.dev = { minispiel, zentrale, pruefung, station, reise, S, FUNDE, zeitmaschine, setzePos:(x, y) => { px = x; py = y; }, pos:() => [px, py, bewegt], geh:(x, y) => kannStehen(x, y) };
   if (S.name && S.intro) $("#start").style.display = "none"; else startDialog();
   if (LADEFEHLER.length) toast("Einige Inhalte konnten nicht geladen werden:<br><b>" + LADEFEHLER.map(esc).join(", ") + "</b>", 6000);
   requestAnimationFrame(schritt);

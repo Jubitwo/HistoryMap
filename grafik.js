@@ -292,7 +292,7 @@ const FIG = {
   forscherin:"h1|#8a5a2b|#c9b27a|#6b5a3a|tropen|#c9b27a|l", forscher:"h2|#3b2a1a|#c9b27a|#6b5a3a|tropen|#c9b27a|b",
   archivar:"h1|#9a9a9a|#5a4a3a|#3a3a3a|||g", moench:"h1|#6b4a2b|#6b4a2b|#3e2a16|tonsur||k", lehrerin:"h1|#c0392b|#2f7fb5|#3a3a4a|||lg",
   astronomin:"h2|#2a1a0a|#ffffff|#3a3a5a|||lg", geologe:"h1|#7a5a3a|#b5762a|#4a4a4a|kappe|#3a5a3a|b", biologin:"h3|#1a1a1a|#ffffff|#2f7f5a|||dg",
-  uhrmacherin:"h1|#a05a2a|#5a3a6a|#3a2a2a|||l", urmensch:"h3|#2a1a0a|#7a5030|#7a5030|||b",
+  uhrmacherin:"h1|#a05a2a|#5a3a6a|#3a2a2a|||l", spielmeister:"h2|#3a2a1a|#c4322b|#f2c14a|muetze|#6a4c93|g", urmensch:"h3|#2a1a0a|#7a5030|#7a5030|||b",
   fell:"h2|#3b2a1a|#8a6d3b|#6b5230|kapuze|#a08050|b", fell_frau:"h2|#3b2a1a|#8a6d3b|#6b5230|||l",
   bauer_neo:"h2|#5a3a1a|#d8c9a0|#8a7a5a|||", schmied:"h1|#3b2a1a|#7a4a2a|#3a3a3a|||b", kelte:"h1|#c06a2a|#3a7a3a|#a03a2a|||b",
   bauer_eg:"h3|#1a1a1a|h3|#f2efe0|||", schreiber:"h3|#1a1a1a|#f2efe0|#f2efe0|||k", priester:"h3|h3|#f2efe0|#e0c070|||k",

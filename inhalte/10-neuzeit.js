@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#1f7a6d", bild:"schiff", welt:"barock", bp:"3.2.2 / 3.2.3",
   bauteil:"Seefahrer-Kompass",
   fund:{name:"Ablassbrief",art:"Schriftquelle",text:"Gegen Geld versprach die Kirche den Nachlass von Sündenstrafen. Gedruckte Ablassbriefe wurden massenhaft verkauft. Martin Luther kritisierte das 1517 in seinen 95 Thesen."},
+  minispiel:{typ:"memory",titel:"Köpfe der Neuzeit",text:"Wer hat was getan?",paare:[["Gutenberg","Buchdruck mit beweglichen Lettern"],["Luther","95 Thesen gegen den Ablass"],["Kolumbus","1492 Ankunft in Amerika"],["Kopernikus","Die Sonne steht im Mittelpunkt"],["Leonardo da Vinci","Mona Lisa und Erfindungen"],["Montesquieu","Gewaltenteilung"]]},
   beginn:{ ereignis:"Buchdruck (um 1450), Amerika (1492), Reformation (1517)", grund:"Wissen verbreitet sich durch den Buchdruck schnell, Europäer erreichen neue Kontinente, der Mensch rückt in den Mittelpunkt. Das mittelalterliche Weltbild bricht auf." },
   ende:{ ereignis:"Französische Revolution (1789)", grund:"Ideen der Aufklärung stellen die Macht der Könige und die Ständegesellschaft in Frage. In Frankreich erheben sich die Bürger – das Zeitalter der Revolutionen beginnt." },
   zeitstrahl:[[1450, "um 1450", "Gutenbergs Buchdruck"], [1453, "1453", "Osmanen erobern Konstantinopel"], [1492, "1492", "Kolumbus erreicht Amerika"], [1517, "1517", "Luthers 95 Thesen"], [1525, "1525", "Bauernkrieg"], [1648, "1648", "Westfälischer Frieden"], [1776, "1776", "Unabhängigkeitserklärung der USA"]],

@@ -6,6 +6,7 @@ HM.epoche({
   farbe:"#3a3f8f", bild:"galaxie", welt:"all", bp:"Ergänzung (Vorgeschichte, BNT)",
   bauteil:"Energiekristall aus Sternenstaub",
   fund:{name:"Steinmeteorit",art:"Sachquelle der Natur",text:"Manche Meteoriten sind etwa 4,6 Milliarden Jahre alt – so alt wie unser Sonnensystem. Sie verraten, aus welchem Material die Planeten entstanden sind."},
+  minispiel:{typ:"zeitrennen",titel:"Kosmos-Rennen",text:"Ordne so schnell wie möglich – das früheste zuerst!",sekunden:60,items:[["vor 13,8 Mrd. Jahren","Urknall"],["vor 4,6 Mrd. Jahren","Sonne und Erde entstehen"],["vor ca. 3,8 Mrd. Jahren","Erstes Leben im Meer"],["vor ca. 230 Mio. Jahren","Erste Dinosaurier"],["vor 66 Mio. Jahren","Ein Asteroid trifft die Erde"],["vor ca. 300.000 Jahren","Homo sapiens tritt auf"]]},
   beginn:{ ereignis:"Der Urknall vor etwa 13,8 Milliarden Jahren", grund:"Mit dem Urknall entstehen Raum, Zeit und Materie – davor gibt es nach heutigem Wissen kein „Davor“." },
   ende:{ ereignis:"Erste Vormenschen in Afrika (vor ca. 7 Mio. Jahren)", grund:"Eine neue Linie trennt sich von den Vorfahren der Schimpansen. Die Geschichte der Menschheit beginnt." },
   zeitstrahl:[[-13800000000, "vor 13,8 Mrd. J.", "Urknall"], [-4600000000, "vor 4,6 Mrd. J.", "Die Erde entsteht"], [-3800000000, "vor 3,8 Mrd. J.", "Erste Einzeller"], [-66000000, "vor 66 Mio. J.", "Ende der Dinosaurier"]],
