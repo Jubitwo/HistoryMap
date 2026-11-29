@@ -1,5 +1,5 @@
 /* =====================================================================
-   HISTORYMAP – Pixelgrafik (8 Bit)
+   HISTORYMAP – Pixelgrafik (16-Bit-Stil: gezeichnet in 8 Bit, verfeinert in doppelter Auflösung)
    Alles wird mit Rechtecken auf eine kleine Leinwand gezeichnet und
    dann vergrößert. Hier stehen: Landschaften, Wege, Gebäude, Deko,
    Wahrzeichen und Figuren.
@@ -439,11 +439,90 @@ function kontur(cv, col) {
   raus.forEach(i => { a[i * 4] = cr; a[i * 4 + 1] = cg; a[i * 4 + 2] = cb; a[i * 4 + 3] = 235; });
   c.putImageData(d, 0, 0); return cv;
 }
+/* ---------- 16-Bit-Stufe: doppelte Auflösung ----------
+   Alles wird zuerst wie bisher gezeichnet, dann mit „Scale2x“ (rundet Treppenkanten ab)
+   auf doppelte Größe gebracht und in der feinen Auflösung nachbearbeitet:
+   dünne Konturen, Lichtkanten, Stoff- und Gesichtsdetails. */
+function scale2x(src) {
+  const W = src.width, H = src.height, s = src.getContext("2d").getImageData(0, 0, W, H), a = new Uint32Array(s.data.buffer);
+  const out = document.createElement("canvas"); out.width = W * 2; out.height = H * 2;
+  const oc = out.getContext("2d"), od = oc.createImageData(W * 2, H * 2), o = new Uint32Array(od.data.buffer), W2 = W * 2;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const E = a[y * W + x], B = y > 0 ? a[(y - 1) * W + x] : E, Hh = y < H - 1 ? a[(y + 1) * W + x] : E, D = x > 0 ? a[y * W + x - 1] : E, F = x < W - 1 ? a[y * W + x + 1] : E;
+    let e0 = E, e1 = E, e2 = E, e3 = E;
+    if (B !== Hh && D !== F) { if (D === B) e0 = D; if (B === F) e1 = F; if (D === Hh) e2 = D; if (Hh === F) e3 = F; }
+    const i = y * 2 * W2 + x * 2; o[i] = e0; o[i + 1] = e1; o[i + W2] = e2; o[i + W2 + 1] = e3;
+  }
+  oc.putImageData(od, 0, 0); return out;
+}
+// Feine Grashalme, Steinchen und Licht auf dem Boden (nur in der doppelten Auflösung sichtbar)
+function bodenDetail(cv, seed) {
+  const c = cv.getContext("2d"), W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H), a = d.data;
+  for (let y = 2; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, h = ((x * 374761393 + y * 668265263 + seed * 2246822519) >>> 0) % 1000;
+    if (h > 70) continue;
+    const r = a[i], g = a[i + 1], b = a[i + 2], gruen = g > r + 8 && g > b + 8, sand = r > 150 && g > 120 && b < r - 30;
+    if (gruen) { const f = h < 35 ? .78 : 1.14; for (let k = 0; k < 3; k++) { a[i + k] = Math.min(255, a[i + k] * f); if (h < 20) a[i - W * 4 + k] = Math.min(255, a[i - W * 4 + k] * (f < 1 ? .86 : 1.08)); } }
+    else if (sand && h < 30) for (let k = 0; k < 3; k++) a[i + k] = Math.min(255, a[i + k] * (h < 15 ? .85 : 1.1));
+    else if (h < 18) for (let k = 0; k < 3; k++) a[i + k] = Math.min(255, a[i + k] * (h < 9 ? .9 : 1.07));
+  }
+  c.putImageData(d, 0, 0); return cv;
+}
+// Licht von oben links in feiner Auflösung: 1 Pixel helle Kante, dunkle Unterkante, leichte Struktur
+function schattiere2(cv) {
+  const c = cv.getContext("2d"), W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H), a = d.data, o = new Uint8ClampedArray(a);
+  const voll = i => o[i * 4 + 3] >= 200;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * W + x; if (!voll(i)) continue;
+    let f = 0;
+    if (!voll(i - W) || !voll(i - 1)) f = 30; else if (!voll(i - 2 * W > 0 ? i - 2 * W : i)) f = 10;
+    else if (!voll(i + W) || !voll(i + 1)) f = -34; else if (y < H - 2 && !voll(i + 2 * W)) f = -14;
+    // Farbkanten innerhalb eines Objekts weich betonen (Ziegel, Fenster, Holz)
+    const j = i * 4, ju = (i - W) * 4; if (!f && Math.abs(o[j] - o[ju]) + Math.abs(o[j + 1] - o[ju + 1]) + Math.abs(o[j + 2] - o[ju + 2]) > 60) f = 14;
+    const hs = ((x * 73856093 ^ y * 19349663) >>> 0), r0 = o[j], g0 = o[j + 1], b0 = o[j + 2];
+    f += hs % 7 - 3;
+    // Materialstruktur: Laub in Büscheln, Holzmaserung, Steinsprenkel
+    if (g0 > r0 + 14 && g0 > b0 + 6) { const q = (((x >> 1) * 2654435761 ^ (y >> 1) * 40503) >>> 0) % 100; f += q < 14 ? -24 : q < 24 ? 16 : 0; }
+    else if (r0 > g0 + 18 && g0 > b0 + 8 && r0 < 200) { if ((y + (hs % 3 === 0 ? 1 : 0)) % 3 === 0) f -= 12; }
+    else if (Math.abs(r0 - g0) < 14 && Math.abs(g0 - b0) < 18 && r0 > 90) { const q = hs % 100; f += q < 8 ? -18 : q < 14 ? 12 : 0; }
+    if (f) for (let k = 0; k < 3; k++) a[j + k] = Math.max(0, Math.min(255, o[j + k] + f));
+  }
+  c.putImageData(d, 0, 0); return cv;
+}
+function hochaufloesen(src, opt = {}) { const up = scale2x(src); if (opt.licht !== false) schattiere2(up); if (opt.kontur !== false) kontur(up, opt.kontur || "#1a1424"); return up; }
+
 const SPR = new Map();
+// Figuren in doppelter Auflösung (40 x 52): Augen mit Glanzpunkt, Mund, Wangen, Haarsträhnen, Stofffalten
 function sprite(k, dir, frame) {
   const L = look(k), key = L.haut + L.haar + L.oben + L.unten + L.hut + L.hf + L.m + dir + frame;
   let s = SPR.get(key);
-  if (!s) { s = document.createElement("canvas"); s.width = 20; s.height = 26; figur(s.getContext("2d"), 2, 8, L, dir, frame); kontur(s); SPR.set(key, s); }
+  if (!s) {
+    const b = document.createElement("canvas"); b.width = 20; b.height = 26; figur(b.getContext("2d"), 2, 8, L, dir, frame);
+    s = scale2x(b); const c = s.getContext("2d"), m = L.m, seite = dir === "l" || dir === "r", hinten = dir === "u", sp = dir === "l";
+    const p = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(sp ? 40 - x - w : x, y, w, h); }; // Koordinaten in feinen Pixeln, Figur-Ursprung (4,16)
+    const haut = L.haut, wange = mix(haut, "#e86a6a", .35), hautD = mix(haut, "#000000", .18), hautH = mix(haut, "#ffffff", .25);
+    // Gesicht: Lichtkante links, Schatten unter dem Kinn
+    if (!hinten) { p(seite ? 15 : 14, 19, 2, 6, hautH); p(14, 28, 12, 1, hautD); }
+    const mitHelm = L.hut === "helm_ritter";
+    if (!hinten && !mitHelm) {
+      if (seite) { p(22, 22, 2, 3, "#17212e"); p(22, 22, 1, 1, "#ffffff"); p(21, 26, 3, 1, mix(haut, "#7a2a2a", .5)); p(19, 25, 2, 1, wange); }
+      else { p(16, 22, 2, 3, "#17212e"); p(22, 22, 2, 3, "#17212e"); p(16, 22, 1, 1, "#ffffff"); p(22, 22, 1, 1, "#ffffff");
+        p(19, 27, 2, 1, mix(haut, "#7a2a2a", .5)); p(15, 25, 2, 1, wange); p(23, 25, 2, 1, wange);
+        if (m.includes("g")) { c.fillStyle = "rgba(159,208,255,.55)"; c.fillRect(15, 22, 4, 3); c.fillRect(21, 22, 4, 3); } }
+    }
+    // Haare: Glanzsträhne
+    if (L.haar !== L.haut && !L.hut) { const hh = mix(L.haar.startsWith("#") ? L.haar : "#5a3a1a", "#ffffff", .3); p(seite ? 13 : 15, 17, 4, 1, hh); p(seite ? 12 : 14, 18, 2, 1, hh); }
+    // Kleidung: Falten, Knopfleiste oder Gürtel, Licht am Ärmel
+    const ob = L.oben.startsWith("#") ? L.oben : "#888888", obD = mix(ob, "#000000", .3), obH = mix(ob, "#ffffff", .28);
+    if (!m.includes("k")) { if (!hinten && !seite) { p(19, 31, 2, 7, obD); p(20, 32, 1, 1, obH); p(20, 35, 1, 1, obH); } p(seite ? 11 : 9, 31, 2, 1, obH); p(seite ? 12 : 10, 32, 1, 5, obH); }
+    else { for (let i = 0; i < 3; i++) p(13 + i * 5, 35, 1, 10, obD); p(10, 31, 1, 10, obH); }
+    if (L.hut) { const hf = L.hf && L.hf.startsWith("#") ? L.hf : "#888888"; p(seite ? 12 : 11, 15, 6, 1, mix(hf, "#ffffff", .35)); }
+    // Hände mit Kontur-Andeutung, Schuhe mit Glanz
+    p(14, 46, 2, 1, "#5a5a5a"); p(22, 46, 2, 1, "#5a5a5a");
+    // Laufen: im zweiten Schritt sinkt der Körper um einen feinen Pixel
+    if (frame) { const t = document.createElement("canvas"); t.width = 40; t.height = 52; const tc = t.getContext("2d"); tc.drawImage(s, 0, 0, 40, 30, 0, 1, 40, 30); tc.drawImage(s, 0, 30, 40, 22, 0, 30, 40, 22); s = t; }
+    schattiere2(s); kontur(s, "#1a1424"); SPR.set(key, s);
+  }
   return s;
 }
 
@@ -466,5 +545,5 @@ const FONT = { A:"010101111101101",B:"110101110101110",C:"011100100100011",D:"11
 const textBreite = s => String(s).length * 4 - 1;
 function text(c, x, y, s, col) { String(s).toUpperCase().split("").forEach((ch, k) => { const g = FONT[ch] || FONT["?"]; for (let i = 0; i < 15; i++) if (g[i] === "1") R(c, x + k * 4 + i % 3, y + (i / 3 | 0), 1, 1, col); }); }
 
-return { RAND, T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
+return { RAND, scale2x, hochaufloesen, bodenDetail, schattiere2, T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
 })();

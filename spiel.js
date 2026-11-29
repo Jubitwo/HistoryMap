@@ -219,6 +219,27 @@ const SCHAUPLATZ = [
 ];
 function schauplatz(ep, s, stil) { if (ep.gedenken || !s) return stil; for (const [re, st] of SCHAUPLATZ) if (re.test(s.t) && G.HAUS[st]) return st; return stil; }
 const RANDART = { dorf:"palisade", wald:"palisade", rom:"palisade", mittelalter:"mauer", eiszeit:"gletscher", industrie:"gleis", barock:"hecke", stadt19:"hecke", weimar:"schienen_tram" };
+/* ---------- Tiere: laufen umher statt fest im Bild zu stehen ---------- */
+const TIERART = { dino:{ v:7, weit:26, laut:["ROOOAR!", "Mampf.", "Ich bin ein Pflanzenfresser. Meistens."] }, mammut:{ v:5, weit:20, laut:["Töröö!", "Mir ist nicht kalt. Ich hab Fell."] },
+  rentier:{ v:9, weit:28, laut:["Schnauf.", "Wo ist hier Moos?"] }, antilope:{ v:14, weit:34, laut:["Hüpf!", "Bloß weg hier!"] }, schaf:{ v:5, weit:18, laut:["Mäh!", "Määäh.", "Wolle kostet extra."] },
+  rind:{ v:4, weit:16, laut:["Muuh.", "Ich bin hier nur zum Grasen."] }, ziege:{ v:7, weit:22, laut:["Meck!", "Ich esse alles. Auch Hausaufgaben."] }, esel:{ v:4, weit:16, laut:["I-aah!", "Nein. Heute nicht."] } };
+const TIERE = [];
+function tierAnlegen(z, p, rnd) {
+  const def = G.P[p.name], w = def[0] * T + 10, h = def[1] * T + 10, b = document.createElement("canvas"); b.width = w; b.height = h;
+  def[2](b.getContext("2d"), 5, 5, rnd, z.welt);
+  const r = G.hochaufloesen(b), l = document.createElement("canvas"); l.width = r.width; l.height = r.height; const lc = l.getContext("2d"); lc.translate(r.width, 0); lc.scale(-1, 1); lc.drawImage(r, 0, 0);
+  const bx = (z.tx + p.lx) * T + w / 2 - 5, by = (z.ty + p.ly) * T + h - 5;
+  TIERE.push({ art:p.name, ...TIERART[p.name], bilder:[r, l], w, h, bx, by, x:bx, y:by, zx:bx, zy:by, pause:rnd() * 4, rechts:rnd() < .5, schritt:0, z });
+}
+function tiereSchritt(dt) {
+  TIERE.forEach(a => {
+    if (Math.abs(a.x - px) > 420 || Math.abs(a.y - py) > 320) return; // nur in der Nähe rechnen
+    if (a.pause > 0) { a.pause -= dt; if (a.pause <= 0) { const w = Math.random() * Math.PI * 2, r = Math.random() * a.weit; a.zx = a.bx + Math.cos(w) * r; a.zy = a.by + Math.sin(w) * r * .5; } return; }
+    const dx = a.zx - a.x, dy = a.zy - a.y, l = Math.hypot(dx, dy);
+    if (l < 1) { a.pause = 1.5 + Math.random() * 4; return; }
+    const st = Math.min(l, a.v * dt); a.x += dx / l * st; a.y += dy / l * st; a.schritt += st; if (Math.abs(dx) > .5) a.rechts = dx > 0;
+  });
+}
 function maleZone(z) {
   const cv = document.createElement("canvas"); cv.width = ZW * T; cv.height = ZH * T;
   const c = cv.getContext("2d"), X = z.tx, Y = z.ty, rnd = zufall(z.i * 977 + 3);
@@ -237,15 +258,16 @@ function maleZone(z) {
   for (let ly = 0; ly < ZH; ly++) { const k = id(X + 27, Y + ly); if (grenze[k] === 1) { const px = 27 * T, py = ly * T; R(o, px + 3, py, 10, T, "#c8c8c0"); R(o, px + 3, py, 10, 2, "#e8e8e0"); R(o, px + 11, py, 2, T, "#a8a8a0"); R(o, px + 5, py + 5, 2, 5, ["#c4322b", "#2b4c9b", "#e0b400", "#16804c"][(ly + z.i) % 4]); } }
   const ra = G.RAND[RANDART[z.welt]]; if (ra) for (const ly of [0, ZH - 1]) for (let lx = 0; lx < ZW; lx++) { const k = id(X + lx, Y + ly); if (!walk[k] && !occ[k] && !nass[k] && !grenze[k]) ra(o, lx * T, ly * T, lx % 8 === 0 ? "t" : "w", rnd()); }
   z.slots.forEach(({ sl, k }) => { let stil = z.w.haus; if (z.welt === "teilung" && sl[2] > 27) stil = "plattenbau"; stil = schauplatz(z.ep, z.ep.stationen[k], stil); (G.HAUS[stil] || G.HAUS.fachwerk)(o, sl[2] * T, sl[3] * T, z.ep.farbe); });
-  z.props.sort((a, b) => a.ly - b.ly).forEach(p => G.P[p.name][2](o, p.lx * T, p.ly * T, rnd, z.welt));
+  z.props.sort((a, b) => a.ly - b.ly).forEach(p => { if (TIERART[p.name]) return tierAnlegen(z, p, rnd); G.P[p.name][2](o, p.lx * T, p.ly * T, rnd, z.welt); });
   (G.LM[z.ep.bild] || G.LM.start)(o, 15 * T, 6 * T, z.ep.farbe);
-  G.schattiere(ob); G.kontur(ob);
-  c.drawImage(ob, 0, 0);
   z.slots.forEach(({ sl, k }) => {
     const sx = sl[0] * T + (sl[0] < sl[2] ? -3 : sl[0] > sl[2] + 2 ? 9 : 10), sy = sl[1] * T + (sl[1] > sl[3] + 2 ? -2 : sl[1] < sl[3] ? 0 : -4), w2 = k + 1 > 9 ? 13 : 9;
-    R(c, sx + 2, sy + 4, 1, 6, "#4a2f14"); R(c, sx - 2, sy - 3, w2, 9, "#1a1424"); R(c, sx - 1, sy - 2, w2 - 2, 7, "#fffdf3"); G.zahl(c, sx, sy - 1, k + 1, "#17212e");
+    R(o, sx + 2, sy + 4, 1, 6, "#4a2f14"); R(o, sx - 1, sy - 2, w2 - 2, 7, "#fffdf3"); G.zahl(o, sx, sy - 1, k + 1, "#17212e");
   });
-  z.cv = cv;
+  // 16-Bit-Stufe: Boden und Objekte in doppelter Auflösung verfeinern
+  const fein = G.bodenDetail(G.scale2x(cv), z.i), fc = fein.getContext("2d");
+  fc.drawImage(G.hochaufloesen(ob), 0, 0);
+  z.cv = fein; z.K = 2;
 }
 
 /* ---------- Spieler ---------- */
@@ -345,7 +367,7 @@ function zeichneStimmung(t) {
   if (c[3] > .01 && !AUS.soft) { ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3] * 2.2})`; ctx.fillRect(0, 0, VW, VH); }
   if (stJetzt.grau > .02 && !AUS.grau) { ctx.globalCompositeOperation = "saturation"; ctx.fillStyle = `rgba(128,128,128,${stJetzt.grau})`; ctx.fillRect(0, 0, VW, VH); }
   ctx.globalCompositeOperation = "source-over";
-  const d = stJetzt.dunst; if (d[3] > .01) for (let i = 0; i < 5; i++) { const cx = ((i * 260 + t * (6 + i * 2)) % (VW + 300)) - 150, cy = ((i * 173) % (VH + 60)) - 30 + Math.sin(t * .2 + i) * 20; G.ell(ctx, Math.round(cx), Math.round(cy), 120, 40, `rgba(${d[0]},${d[1]},${d[2]},${d[3]})`); }
+  const d = stJetzt.dunst; if (d[3] > .01) for (let i = 0; i < 5; i++) { const cx = ((((i * 260 + t * (6 + i * 2) - camX * .5) % (VW + 300)) + VW + 300) % (VW + 300)) - 150, cy = ((((i * 173 - camY * .5) % (VH + 60)) + VH + 60) % (VH + 60)) - 30 + Math.sin(t * .2 + i) * 20; G.ell(ctx, Math.round(cx), Math.round(cy), 120, 40, `rgba(${d[0]},${d[1]},${d[2]},${d[3]})`); }
   // Licht: Dunkelheit mit Löchern um Lichtquellen, danach warmer Schein
   const sichtbar = LICHTER.filter(l => l.x - camX > -60 && l.x - camX < VW + 60 && l.y - camY > -60 && l.y - camY < VH + 60);
   if (stJetzt.nacht > .02) {
@@ -406,8 +428,8 @@ function zeichnePartikel() {
   ctx.globalAlpha = 1;
 }
 // Markierungen über Figuren: ! = neue Station, ? = Chronistin hat etwas, ★ = Spielmeister
-function blase(x, y, zeichen, farbe, t, gross) {
-  const b = Math.round(Math.sin(t * 5 + x) * 1.5); y += b;
+function blase(x, y, zeichen, farbe, t, gross, phase = 0) {
+  const b = Math.round(Math.sin(t * 2.6 + phase) * 1.2); y += b; // Phase an die Welt gebunden – kein Springen beim Laufen
   R(ctx, x - 4, y - 1, 9, 11, "#1a1424"); R(ctx, x - 3, y, 7, 9, farbe); R(ctx, x - 1, y + 10, 3, 2, "#1a1424"); R(ctx, x, y + 9, 1, 2, farbe);
   const w = "#ffffff";
   if (zeichen === "!") { R(ctx, x, y + 1, 1, 5, w); R(ctx, x, y + 7, 1, 1, w); if (gross) { R(ctx, x - 1, y + 1, 1, 4, w); R(ctx, x + 1, y + 1, 1, 4, w); } }
@@ -421,9 +443,9 @@ function zeichneMarken(t) {
     const x = Math.round(n.x - camX), y = Math.round(n.y - camY - 40); if (x < -10 || y < -14 || x > VW + 10 || y > VH + 10 || n === naechster) return;
     if (!levelOffen(n.ei)) return;
     const ziel = a && a.npc === n;
-    if (n.typ === "station" && !S.done[stKey(n.ei, n.si)]) blase(x, y, "!", ziel ? "#e06d06" : "#1d5bd8", t, ziel);
-    else if (n.typ === "chronist") { const e = E[n.ei]; if (!S.chronik[e.id] || (!S.stamps[e.id] && karten(n.ei) === e.stationen.length)) blase(x, y, "?", ziel ? "#e06d06" : "#6a4c93", t, ziel); }
-    else if (n.typ === "spiel" && !S.spiele[E[n.ei].id]) blase(x, y, "*", "#e0b400", t);
+    if (n.typ === "station" && !S.done[stKey(n.ei, n.si)]) blase(x, y, "!", ziel ? "#e06d06" : "#1d5bd8", t, ziel, n.x * .13);
+    else if (n.typ === "chronist") { const e = E[n.ei]; if (!S.chronik[e.id] || (!S.stamps[e.id] && karten(n.ei) === e.stationen.length)) blase(x, y, "?", ziel ? "#e06d06" : "#6a4c93", t, ziel, n.x * .13); }
+    else if (n.typ === "spiel" && !S.spiele[E[n.ei].id]) blase(x, y, "*", "#e0b400", t, false, n.x * .13);
     if (ziel) { const r = 6 + (t * 10 % 8); ctx.strokeStyle = `rgba(224,109,6,${1 - (r - 6) / 8})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(n.x - camX, n.y - camY + 1, r * 1.4, r * .6, 0, 0, 7); ctx.stroke(); }
   });
 }
@@ -510,6 +532,8 @@ cv.addEventListener("pointerdown", ev => {
   if (panelOffen()) { schliesse(); return; }
   const wx = (ev.clientX * DPR + offX) / SC + camX, wy = (ev.clientY * DPR + offY) / SC + camY; // DPR enthält RQ
   const tx = Math.floor(wx / T), ty = Math.floor(wy / T);
+  const tier = TIERE.find(a => Math.abs(a.x - wx) < a.w / 2 && wy > a.y - a.h + 4 && wy < a.y + 2);
+  if (tier) { sagt(tier, tier.laut[Math.random() * tier.laut.length | 0], 2.6); tier.pause = 0; tier.zx = tier.x + (tier.x < px ? -16 : 16); tier.zy = tier.y; if (S.ton) ton(tier.art === "dino" ? 110 : 330, .2, "sawtooth"); return; }
   let npc = NPC.find(n => Math.abs(n.x - wx) < 10 && wy > n.y - 20 && wy < n.y + 4);
   if (!npc && tx >= 0 && ty >= 0 && tx < WT && ty < HT && besitzer[id(tx, ty)] >= 0) npc = NPC[besitzer[id(tx, ty)]];
   if (npc) { if (Math.hypot(npc.x - px, npc.y - py) < 34) sprich(npc); else laufeZu(npc.x, npc.y, npc); }
@@ -572,6 +596,65 @@ function questAnzeigen() {
     $("#q-fort").textContent = (st && e.stunden.length > 1 ? `Stunde ${st.nr}/${e.stunden.length} · ` : "") + `Wissenskarten ${n}/${m}` + (S.stamps[e.id] ? " · Stempel ✓" : ""); }
 }
 
+/* ---------- Witz: kleine Sprechblasen in der Spielwelt ---------- */
+const SPRUECHE = {
+  labor:["Wer hat meine Zeitmaschine gesehen?", "Achtung, frisch gewischte Jahrhunderte!", "Ich hatte heute schon dreimal Mittwoch.", "Hast du an deine Notizen gedacht?"],
+  all:["Peng! … Ach so, der Urknall war ja schon.", "Hier ist es ziemlich leer.", "Noch 13,8 Milliarden Jahre bis zur Pause.", "Wer hat das Licht angemacht?"],
+  savanne:["Aufrecht gehen ist anstrengend!", "Werkzeug? Nennen wir es Stein 1.0.", "Lucy war hier. Ehrlich!", "Heute gibt es Beeren. Wie gestern."],
+  eiszeit:["Brrr! Wer hat die Heizung ausgemacht?", "Feuer gemacht! Punkt für mich.", "Mammut zum Abendessen? Erst fangen!", "Meine Höhle, mein Kunstwerk."],
+  dorf:["Sesshaft sein ist toll. Man findet seine Sachen wieder.", "Das Rad? Erfindet bestimmt bald jemand.", "Heute ernten wir. Morgen auch.", "Mein Haus ist aus Lehm. Hochmodern!"],
+  wald:["Bronze oder Eisen? Ich nehm beides.", "Unser Fürst trägt einen Goldring. Angeber.", "Der Schmied hat wieder alles verbogen."],
+  wueste:["Der Nil tritt über – zum Glück!", "Hieroglyphen sind wie Emojis. Nur schwerer.", "Noch ein Stein, dann ist die Pyramide fertig. Vielleicht.", "Der Pharao will mehr Sand."],
+  aegaeis:["Abstimmung! Aber nur Männer … ungerecht, oder?", "Ich trainiere für Olympia.", "Ein Philosoph fragt immer: Warum?", "Wer hat meine Amphore gesehen?"],
+  rom:["Alle Wege führen nach Rom. Ich hab mich trotzdem verlaufen.", "Brot und Spiele! Heute bitte mehr Brot.", "Mein Helm drückt.", "Veni, vidi … äh, vergessen."],
+  mittelalter:["Du kannst lesen? Wow!", "Die Burg ist ganz schön zugig.", "Der Zehnt ist fällig? Schon wieder?", "Ritter sein ist schwer. Die Rüstung auch."],
+  barock:["Gedruckt! Nicht abgeschrieben!", "Die Erde dreht sich um die Sonne. Psst!", "Meine Perücke juckt.", "Der König tanzt schon wieder Ballett."],
+  stadt19:["Freiheit! Gleichheit! Brüderlichkeit!", "Ich hab Flugblätter gedruckt.", "Napoleon war gar nicht so klein.", "Erst mal die Zollgrenzen weg!"],
+  industrie:["Die Dampfmaschine pfeift wieder.", "14 Stunden Arbeit? Das muss sich ändern!", "Mein Laufrad hat keine Pedale. Noch nicht.", "Erfindung des Tages: das Auto!"],
+  weimar:["Wählen gehen! Frauen auch – endlich!", "Ein Brot kostet heute Milliarden Mark.", "Charleston? Ich übe noch.", "Radio! Musik aus einem Kasten!"],
+  teilung:["Wiederaufbau: Stein auf Stein.", "Ein Trabi! Nur zwölf Jahre Wartezeit.", "Rock 'n' Roll! Meine Eltern finden das furchtbar.", "Die Mauer muss weg!"],
+  modern:["Hast du den Akku geladen?", "Gelber Sack oder Biotonne?", "Grenzen in Europa? Welche Grenzen?", "Ein Selfie mit dir? Gern!"]
+};
+const SPIELER_SPRUECHE = ["Zeitreisen ist anstrengend.", "Wo war nochmal die Chronistin?", "Ich warte … und warte …", "Hmm, ob es hier WLAN gibt?", "Gleich geht's weiter!"];
+const BLASEN = [];
+let blasenT = 4, stillT = 0;
+function sagt(wer, text, dauer = 3.6) { if (BLASEN.some(b => b.wer === wer)) return; BLASEN.push({ wer, text, t0:performance.now() / 1000, dauer }); if (BLASEN.length > 3) BLASEN.shift(); }
+function blasenSchritt(dt) {
+  const z = Z[Math.max(0, zoneJetzt)]; if (!z) return;
+  stillT = bewegt ? 0 : stillT + dt; if (stillT > 14 && !ueberlagert()) { stillT = -20; sagt(SPIELER, SPIELER_SPRUECHE[Math.random() * SPIELER_SPRUECHE.length | 0]); }
+  blasenT -= dt; if (blasenT > 0 || ueberlagert() || E[z.i].gedenken) return;
+  blasenT = 5 + Math.random() * 5;
+  const nah = o => Math.abs(o.x - px) < sichtW * .45 && Math.abs(o.y - py) < sichtH * .42 && Math.hypot(o.x - px, o.y - py) > 30;
+  const kand = [...PASS.filter(nah).map(p => ["mensch", p]), ...TIERE.filter(nah).map(a => ["tier", a]), ...NPC.filter(n => n.typ === "station" && nah(n) && !(E[n.ei].stationen[n.si] || {}).ernst).map(n => ["mensch", n])];
+  if (!kand.length) return; const [art, o] = kand[Math.random() * kand.length | 0];
+  const liste = art === "tier" ? o.laut : (SPRUECHE[z.welt] || SPRUECHE.labor);
+  sagt(o, liste[Math.random() * liste.length | 0]);
+}
+const SPIELER = { get x() { return px; }, get y() { return py; } };
+function zeichneBlasen() {
+  const jetzt = performance.now() / 1000;
+  for (let i = BLASEN.length - 1; i >= 0; i--) if (jetzt - BLASEN[i].t0 > BLASEN[i].dauer) BLASEN.splice(i, 1);
+  if (!BLASEN.length) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const s = SC / DPR, fs = Math.round(Math.max(11, 5 * s) * DPR), pad = fs * .55, maxW = fs * 13;
+  ctx.font = `600 ${fs}px Lexend, system-ui, sans-serif`; ctx.textBaseline = "top"; ctx.textAlign = "left";
+  BLASEN.forEach(b => {
+    const alter = jetzt - b.t0, auf = Math.min(1, alter / .18), ab = Math.min(1, (b.dauer - alter) / .25), sk = .6 + .4 * auf;
+    const kopf = b.wer.art ? b.wer.h - 6 : 21, X = (b.wer.x - camX) * SC - offX, Y = (b.wer.y - kopf - camY) * SC - offY - 6 * DPR;
+    const woerter = b.text.split(" "), zeilen = []; let z = "";
+    woerter.forEach(w => { const t = z ? z + " " + w : w; if (ctx.measureText(t).width > maxW && z) { zeilen.push(z); z = w; } else z = t; }); zeilen.push(z);
+    const w = Math.max(...zeilen.map(l => ctx.measureText(l).width)) + pad * 2, h = zeilen.length * fs * 1.25 + pad * 1.4;
+    ctx.globalAlpha = Math.max(0, ab); ctx.save(); ctx.translate(X, Y); ctx.scale(sk, sk);
+    const bx = Math.max(-X / sk + 8, Math.min(-w / 2, (cv.width - X) / sk - w - 8)), by = -h - 8 * DPR;
+    ctx.fillStyle = "rgba(10,12,30,.28)"; ctx.beginPath(); (ctx.roundRect ? ctx.roundRect.bind(ctx) : ctx.rect.bind(ctx))(bx + 3 * DPR, by + 3 * DPR, w, h, 9 * DPR); ctx.fill();
+    ctx.fillStyle = "#fffdf3"; ctx.strokeStyle = "#17212e"; ctx.lineWidth = 2 * DPR; ctx.beginPath(); (ctx.roundRect ? ctx.roundRect.bind(ctx) : ctx.rect.bind(ctx))(bx, by, w, h, 9 * DPR); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-6 * DPR, by + h - 1); ctx.lineTo(0, 0); ctx.lineTo(6 * DPR, by + h - 1); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(-6 * DPR, by + h); ctx.lineTo(0, 0); ctx.lineTo(6 * DPR, by + h); ctx.stroke();
+    ctx.fillStyle = "#17212e"; zeilen.forEach((l, k) => ctx.fillText(l, bx + pad, by + pad * .7 + k * fs * 1.25));
+    ctx.restore();
+  });
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+
 /* ---------- Spielschleife ---------- */
 // Leistung: Ist das Gerät zu langsam, rechnet das Spiel automatisch mit halber Auflösung bzw. ohne Farbfilter
 let lN = 0, lSum = 0, lStufe = 0, lManuell = false;
@@ -611,7 +694,7 @@ function schritt(t) {
   }
   if (bewegt) { const zz = zoneAn(px, py); if (zz >= 0 && !levelOffen(zz)) { px = altX; py = altY; pfad = null; ziel = null; if (performance.now() - gestossen > 2500) { gestossen = performance.now(); toast(freigegeben(zz) ? `Level ${zz} ist für dich noch verschlossen.` : `Level ${zz} ist nicht freigegeben.`); } } }
   if (bewegt) lauf += dt * 8;
-  stimmungNachfuehren(dt); partikelSchritt(dt);
+  stimmungNachfuehren(dt); partikelSchritt(dt); tiereSchritt(dt); blasenSchritt(dt);
   PASS.forEach(p => {
     p.pos = (p.pos + p.v * dt) % p.z.ring.length;
     const a = p.z.ring[p.pos | 0], b = p.z.ring[((p.pos | 0) + 1) % p.z.ring.length], f = p.pos % 1;
@@ -656,7 +739,7 @@ function zeichne(t) {
   camX = Math.floor(camFX); camY = Math.floor(camFY); offX = Math.round((camFX - camX) * SC); offY = Math.round((camFY - camY) * SC);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#17212e"; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(SC, 0, 0, SC, -offX, -offY); ctx.imageSmoothingEnabled = false;
-  Z.forEach(z => { const x = z.tx * T - camX, y = z.ty * T - camY; if (x < VW && y < VH && x + ZW * T > 0 && y + ZH * T > 0) ctx.drawImage(z.cv, x, y); });
+  Z.forEach(z => { const x = z.tx * T - camX, y = z.ty * T - camY; if (x < VW && y < VH && x + ZW * T > 0 && y + ZH * T > 0) ctx.drawImage(z.cv, x, y, ZW * T, ZH * T); });
   const fx = Math.floor(camX / T), fy = Math.floor(camY / T);
   for (let ty = fy; ty < fy + VH / T + 2 && ty < HT; ty++) for (let tx = fx; tx < fx + VW / T + 2 && tx < WT; tx++) {
     if (!nass[id(tx, ty)] || walk[id(tx, ty)]) continue;
@@ -675,14 +758,15 @@ function zeichne(t) {
   zeichneFunde(t);
   const liste = [], sicht = (x, y) => x - camX > -24 && x - camX < VW + 24 && y - camY > -10 && y - camY < VH + 30;
   NPC.forEach(n => { if (sicht(n.x, n.y)) liste.push({ y:n.y, s:G.sprite(n.fig, n.typ === "chronist" ? "d" : richtung(n), 0), x:n.x, h:((t * 1.5 + n.x) | 0) % 2 }); });
+  TIERE.forEach(a => { if (sicht(a.x, a.y)) liste.push({ y:a.y, s:a.bilder[a.rechts ? 0 : 1], x:a.x, w:a.w, hh:a.h, h:a.pause > 0 ? 0 : ((a.schritt / 3) | 0) % 2 * .5 }); });
   PASS.forEach(p => { if (sicht(p.x, p.y)) liste.push({ y:p.y, s:G.sprite(p.fig, p.dir, (p.pos * 2 | 0) % 2), x:p.x, h:0 }); });
   liste.push({ y:py, s:G.sprite(spielerLook(), dir, bewegt ? (lauf | 0) % 2 : 0), x:px, h:0 });
   const snap = v => Math.round(v * SC) / SC;
   liste.forEach(o => { const sx = o.x - camX, sy = o.y - camY + 1, gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, 8); gr.addColorStop(0, "rgba(10,12,30,.42)"); gr.addColorStop(.6, "rgba(10,12,30,.22)"); gr.addColorStop(1, "rgba(10,12,30,0)");
     ctx.save(); ctx.translate(sx, sy); ctx.scale(1, .38); ctx.translate(-sx, -sy); ctx.fillStyle = gr; ctx.fillRect(sx - 8, sy - 8, 16, 16); ctx.restore(); });
-  liste.sort((a, b) => a.y - b.y).forEach(o => ctx.drawImage(o.s, snap(o.x - 10 - camX), snap(o.y - 24 - camY - o.h)));
+  liste.sort((a, b) => a.y - b.y).forEach(o => o.w ? ctx.drawImage(o.s, snap(o.x - o.w / 2 - camX), snap(o.y - o.hh - camY - o.h), o.w, o.hh) : ctx.drawImage(o.s, snap(o.x - 10 - camX), snap(o.y - 24 - camY - o.h), 20, 26));
   zeichnePartikel();
-  if (S.name) namensschild(snap(px - camX), snap(py - camY - 27), S.name, FARBEN[S.farbe % 4][0]);
+  if (S.name) namensschild(snap(px - camX), snap(py - camY - 19), S.name, FARBEN[S.farbe % 4][0]);
   TORE.forEach(tr => {
     const x = tr.gx - camX, y = tr.gy - camY; if (x < -60 || y < -60 || x > VW + 60 || y > VH + 60) return;
     const fb = Z[tr.i + 1].ep.farbe, offen = !zu[tr.k], gl = (Math.sin(t * 4) + 1) / 2;
@@ -698,14 +782,16 @@ function zeichne(t) {
     }
   });
   const z = Z[Math.max(0, zoneJetzt)];
-  if (z && DRAUSSEN.includes(z.welt)) for (let i = 0; i < 3; i++) { const cx = ((i * 700 + t * 9) % (VW + 500)) - 250, cy = ((i * 311 + Math.sin(t * .05 + i) * 40) % (VH + 100)) - 20; G.ell(ctx, Math.round(cx), Math.round(cy), 90, 34, "rgba(23,33,46,.07)"); }
-  if (z && z.welt === "eiszeit") for (let i = 0; i < 60; i++) { const sx = (i * 53 + Math.sin(t + i) * 8 + t * 6) % VW, sy = (i * 97 + t * (18 + i % 5 * 4)) % VH; R(ctx, sx, sy, i % 3 ? 1 : 2, i % 3 ? 1 : 2, "#ffffff"); }
-  if (z && z.welt === "wueste") for (let i = 0; i < 20; i++) { const sx = (i * 71 + t * (30 + i % 4 * 10)) % VW, sy = (i * 53 + Math.sin(t * 2 + i) * 4) % VH; R(ctx, sx, sy, 2, 1, "rgba(240,217,160,.8)"); }
-  if (z && z.welt === "all") for (let i = 0; i < 4; i++) { const ph = (t * .3 + i * .27) % 1, sx = (i * 137) % VW + ph * 120, sy = (i * 89) % VH + ph * 40; R(ctx, sx, sy, 2, 1, `rgba(255,255,255,${1 - ph})`); }
-  if (z && VOEGEL.includes(z.welt)) for (let i = 0; i < 3; i++) { const bx = ((t * (22 + i * 6) + i * 260) % (VW + 80)) - 40, by = 40 + i * 47 + Math.sin(t * 1.3 + i) * 10, fl = ((t * 6 + i) | 0) % 2; R(ctx, bx, by, 2, 1, "#1a1424"); R(ctx, bx - 2, by - fl, 2, 1, "#1a1424"); R(ctx, bx + 2, by - fl, 2, 1, "#1a1424"); }
-  if (z && FALTER.includes(z.welt)) for (let i = 0; i < 5; i++) { const bx = (i * 173 + Math.sin(t * .7 + i) * 60 + 400) % VW, by = (i * 131 + Math.cos(t * .9 + i * 2) * 30 + 300) % VH, fl = ((t * 10 + i) | 0) % 2, f = ["#f2e14a", "#ffffff", "#e86a8a", "#8ab0ff", "#e06d06"][i]; R(ctx, bx - 2, by, 2, fl ? 2 : 1, f); R(ctx, bx + 1, by, 2, fl ? 2 : 1, f); R(ctx, bx, by, 1, 2, "#1a1424"); }
+  const wrap = (v, s) => ((v % s) + s) % s; // an der Welt verankert: wandert beim Laufen mit, statt am Bildschirm zu kleben
+  if (z && DRAUSSEN.includes(z.welt)) for (let i = 0; i < 3; i++) { const cx = wrap(i * 700 + t * 9 - camX, VW + 500) - 250, cy = wrap(i * 311 + Math.sin(t * .05 + i) * 40 - camY, VH + 100) - 20; G.ell(ctx, Math.round(cx), Math.round(cy), 90, 34, "rgba(23,33,46,.07)"); }
+  if (z && z.welt === "eiszeit") for (let i = 0; i < 60; i++) { const sx = wrap(i * 53 + Math.sin(t + i) * 8 + t * 6 - camX, VW), sy = wrap(i * 97 + t * (18 + i % 5 * 4) - camY, VH); R(ctx, sx, sy, i % 3 ? 1 : 2, i % 3 ? 1 : 2, "#ffffff"); }
+  if (z && z.welt === "wueste") for (let i = 0; i < 20; i++) { const sx = wrap(i * 71 + t * (30 + i % 4 * 10) - camX, VW), sy = wrap(i * 53 + Math.sin(t * 2 + i) * 4 - camY, VH); R(ctx, sx, sy, 2, 1, "rgba(240,217,160,.8)"); }
+  if (z && z.welt === "all") for (let i = 0; i < 4; i++) { const ph = (t * .3 + i * .27) % 1, sx = wrap((i * 137) + ph * 120 - camX * .6, VW), sy = wrap((i * 89) + ph * 40 - camY * .6, VH); R(ctx, sx, sy, 2, 1, `rgba(255,255,255,${1 - ph})`); }
+  if (z && VOEGEL.includes(z.welt)) for (let i = 0; i < 3; i++) { const bx = wrap(t * (22 + i * 6) + i * 260 - camX, VW + 80) - 40, by = wrap(40 + i * 47 - camY, VH) + Math.sin(t * 1.3 + i) * 10, fl = ((t * 6 + i) | 0) % 2; R(ctx, bx, by, 2, 1, "#1a1424"); R(ctx, bx - 2, by - fl, 2, 1, "#1a1424"); R(ctx, bx + 2, by - fl, 2, 1, "#1a1424"); }
+  if (z && FALTER.includes(z.welt)) for (let i = 0; i < 5; i++) { const bx = wrap(i * 173 + Math.sin(t * .7 + i) * 60 + 400 - camX, VW), by = wrap(i * 131 + Math.cos(t * .9 + i * 2) * 30 + 300 - camY, VH), fl = ((t * 10 + i) | 0) % 2, f = ["#f2e14a", "#ffffff", "#e86a8a", "#8ab0ff", "#e06d06"][i]; R(ctx, bx - 2, by, 2, fl ? 2 : 1, f); R(ctx, bx + 1, by, 2, fl ? 2 : 1, f); R(ctx, bx, by, 1, 2, "#1a1424"); }
   zeichneStimmung(t);
   zeichneMarken(t);
+  zeichneBlasen();
   if (!ueberlagert()) zielPfeil(t);
   if (naechster && !dialogOffen()) {
     const x = Math.round(naechster.x - camX), y = Math.round(naechster.y - camY - 34 - ((t * 3 | 0) % 2));
@@ -716,7 +802,7 @@ function zeichne(t) {
 function schloss(x, y) { R(ctx, x - 4, y - 1, 9, 8, "#1a1424"); R(ctx, x - 3, y, 7, 6, "#e0b400"); R(ctx, x - 2, y - 4, 5, 4, "#1a1424"); R(ctx, x - 1, y - 3, 3, 3, "#e0b400"); R(ctx, x, y - 2, 1, 2, "#1a1424"); R(ctx, x, y + 2, 1, 2, "#1a1424"); }
 function zielPfeil(t) {
   const a = aktuelleAufgabe(Math.max(0, zoneJetzt)), p = zielPunkt(a); if (!p) return;
-  const x = p[0] - camX, y = p[1] - camY - 42, b = Math.round(Math.sin(t * 6) * 2);
+  const x = p[0] - camX, y = p[1] - camY - 42, b = Math.round(Math.sin(t * 3.2) * 2);
   if (x > 8 && x < sichtW - 8 && y > 8 && y < sichtH - 8) {
     if (naechster && a.npc === naechster) return;
     R(ctx, x - 6, y - 3 + b, 13, 7, "#1a1424"); R(ctx, x - 5, y - 2 + b, 11, 5, "#ffe27a");
@@ -729,7 +815,7 @@ function zielPfeil(t) {
     ctx.restore();
   }
 }
-function richtung(n) { const ex = px - n.x, ey = py - n.y; if (Math.hypot(ex, ey) > 60) return "d"; return Math.abs(ex) > Math.abs(ey) ? (ex < 0 ? "l" : "r") : (ey < 0 ? "u" : "d"); }
+function richtung(n) { const ex = px - n.x, ey = py - n.y; if (Math.hypot(ex, ey) > 60) return "dddldddr"[((performance.now() / 1000 * .45 + n.x * .037 + n.y * .011) | 0) % 8]; return Math.abs(ex) > Math.abs(ey) ? (ex < 0 ? "l" : "r") : (ey < 0 ? "u" : "d"); }
 
 /* ---------- Banner, Toast, Minikarte, Leiste ---------- */
 let bannerT, toastT;
@@ -838,7 +924,7 @@ function notizenBinden(root) { root.querySelectorAll("[data-notiz]").forEach(t =
 const dlg = $("#dialog");
 const dialogOffen = () => dlg.classList.contains("offen");
 let tippen = null, seiten = [], seiteNr = 0, knoepfe = [];
-function portrait(cvs, fig) { const c = cvs.getContext("2d"); c.clearRect(0, 0, cvs.width, cvs.height); c.drawImage(G.sprite(fig, "d", 0), 0, 0); }
+function portrait(cvs, fig) { if (cvs.width === 20) { const cw = getComputedStyle(cvs).width; if (!cvs.style.width && (cw === "auto" || cw === "20px")) { cvs.style.width = "20px"; cvs.style.height = "26px"; } cvs.width = 40; cvs.height = 52; } const c = cvs.getContext("2d"); c.imageSmoothingEnabled = false; c.clearRect(0, 0, cvs.width, cvs.height); c.drawImage(G.sprite(fig, "d", 0), 0, 0, cvs.width, cvs.height); }
 function dialog(name, fig, text, kn) {
   dlg.classList.add("offen"); document.body.classList.add("dlg-offen"); $("#d-name").textContent = name; portrait($("#portrait"), fig);
   seiten = Array.isArray(text) ? text : [text]; seiteNr = 0; knoepfe = kn || [["Weiter", null]]; tippeSeite();
@@ -1250,7 +1336,7 @@ function szeneMalen(ei, si) {
   const W = cv.width, H = cv.height, sl = slot.sl;
   const x0 = Math.min(sl[0], sl[2]) * T, x1 = (Math.max(sl[0] + 1, sl[2] + 3)) * T, y0 = Math.min(sl[1] - 1, sl[3]) * T, y1 = Math.max(sl[1] + 1, sl[3] + 3) * T;
   const sx = Math.max(0, Math.min(ZW * T - W, (x0 + x1) / 2 - W / 2)), sy = Math.max(0, Math.min(ZH * T - H, (y0 + y1) / 2 - H / 2));
-  c.drawImage(z.cv, sx, sy, W, H, 0, 0, W, H);
+  const K = z.K || 1; c.drawImage(z.cv, sx * K, sy * K, W * K, H * K, 0, 0, W, H);
   const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .62); g.addColorStop(0, "rgba(10,14,26,0)"); g.addColorStop(1, "rgba(10,14,26,.55)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const f = $("#szene-fig"); if (f) { f.style.left = ((sl[0] * T + 8 - sx) / W * 100) + "%"; f.style.top = ((sl[1] * T + 12 - sy) / H * 100) + "%"; f.style.width = (20 / W * 100 * 1.15) + "%"; const bl = f.closest(".szene").querySelector(".szene-blase"); if (bl) bl.style.setProperty("--zeiger", Math.max(4, Math.min(90, (sl[0] * T + 8 - sx) / W * 100 - 2)) + "%"); }
 }
@@ -1809,7 +1895,7 @@ function titelbild(danach) {
     for (let k = 0; k < 4; k++) { const cx = ((k * 190 - t * (4 + k)) % (vw + 200) + vw + 200) % (vw + 200) - 100; G.ell(c, Math.round(cx), Math.round(oben - 20 + k * 14), 34, 8, "rgba(255,255,255,.18)"); }
     for (let k = -1; k < Math.ceil(vw / pan.width) + 1; k++) c.drawImage(pan, Math.round(k * pan.width - off), oben);
     R(c, 0, boden + 38, vw, vh, "#0b1018");
-    const sp = G.sprite(spielerLook(), "r", Math.floor(t * 6) % 2); G.ell(c, Math.round(vw / 2), boden + 27, 7, 2, "rgba(0,0,0,.3)"); c.drawImage(sp, Math.round(vw / 2 - 10), boden + 2 - (Math.floor(t * 6) % 2));
+    const sp = G.sprite(spielerLook(), "r", Math.floor(t * 6) % 2); G.ell(c, Math.round(vw / 2), boden + 27, 7, 2, "rgba(0,0,0,.3)"); c.drawImage(sp, Math.round(vw / 2 - 10), boden + 2 - (Math.floor(t * 6) % 2), 20, 26);
     const v = c.createRadialGradient(vw / 2, vh / 2, vh * .3, vw / 2, vh / 2, vw * .8); v.addColorStop(0, "rgba(11,16,24,0)"); v.addColorStop(1, "rgba(11,16,24,.6)"); c.fillStyle = v; c.fillRect(0, 0, vw, vh);
     requestAnimationFrame(male);
   };
