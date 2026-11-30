@@ -291,6 +291,38 @@ LM2.mauer = () => { const [cv, c] = neu();
   P(c, 296, 96, 18, 82, "#c8c8c0"); P(c, 292, 84, 26, 14, "#6a6a6a"); P(c, 294, 88, 22, 6, "#9ab0c8"); P(c, 298, 80, 14, 4, "#5a5a5a");
   return fertig(cv); };
 
+/* ---------- Erste Menschen: Ausgrabung in Laetoli (Tansania) mit Fußspuren und Forscherzelt ---------- */
+LM2.spuren = () => { const [cv, c] = neu();
+  // Grabungsfläche, etwas eingetieft, mit Schnurraster
+  schatten(c, 110, 200, 110, 8);
+  for (let y = 70; y < 200; y++) for (let x = 6; x < 214; x++) { const v = hs(x >> 1, y >> 1); P(c, x, y, 1, 1, v < .12 ? "#8a6a3a" : v > .9 ? "#c9a46a" : "#a8834e"); }
+  P(c, 6, 70, 208, 4, "#6b4f2a"); P(c, 6, 70, 3, 130, "#6b4f2a"); P(c, 6, 196, 208, 4, "#c9a46a"); P(c, 210, 70, 4, 130, "#c9a46a");
+  // Fußspuren: zwei Spuren nebeneinander, mit Ferse, Ballen und Zehen
+  const fuss = (x, y, links) => { const d = links ? -1 : 1; ellF(c, x, y + 6, 4, 5, "#6b4a28"); ellF(c, x + d, y - 2, 5, 6, "#6b4a28"); ellF(c, x, y + 6, 2, 3, "#7a5a32");
+    for (let k = 0; k < 5; k++) P(c, x - 5 + k * 2.4 + (links ? 0 : 1), y - 10 - (k === 0 || k === 4 ? 0 : 1), 2, 2, "#5a3a1e"); };
+  for (let i = 0; i < 7; i++) { fuss(30 + i * 25, 176 - i * 14, i % 2 === 0); fuss(44 + i * 25, 186 - i * 14 + (i % 2 ? 4 : 0), i % 2 === 1); }
+  for (let x = 6; x < 214; x += 26) P(c, x, 70, 1, 130, "#f2efe0"); for (let y = 70; y < 200; y += 26) P(c, 6, y, 208, 1, "#f2efe0");
+  for (let x = 6; x <= 214; x += 26) for (const y of [66, 200]) { P(c, x - 1, y - 2, 3, 6, "#8a5a2b"); }
+  // Schild
+  P(c, 150, 30, 2, 40, "#5a3a1a"); P(c, 92, 30, 2, 40, "#5a3a1a"); P(c, 86, 20, 72, 22, "#f2efe0"); P(c, 86, 20, 72, 2, "#ffffff"); P(c, 86, 40, 72, 2, "#c8c0a8");
+  G.text(c, 98, 24, "LAETOLI", "#5a3a1a"); G.text(c, 90, 32, "3,7 MIO. J.", "#a0402a");
+  // Forscherzelt (Firstzelt, schräg von vorn): Dachfläche, Giebel mit offener Klappe, Spannschnüre
+  const zf = "#b8b07a", zt = TON(zf);
+  for (let y = 0; y < 60; y++) { P(c, 236 + y * .55, 60 + y, 70, 1, y % 10 === 9 ? zt[1] : zt[2]); P(c, 236 + y * .55, 60 + y, 3, 1, zt[3]); }
+  for (let y = 0; y < 62; y++) { const b = Math.round(y * .62); P(c, 236 - b, 60 + y, b * 2 + 1, 1, zt[3]); }
+  for (let y = 18; y < 62; y++) { const b = Math.round((y - 18) * .45); P(c, 236 - b, 60 + y, b * 2 + 1, 1, "#3a3020"); }
+  for (let y = 18; y < 62; y++) { const b = Math.round((y - 18) * .62); P(c, 236 - b - 4, 60 + y, 5, 1, zt[1]); }
+  P(c, 236, 52, 2, 70, "#5a4a3a"); P(c, 236 + 70 * .0 + 70, 52, 2, 10, "#5a4a3a");
+  c.strokeStyle = "rgba(90,70,40,.9)"; c.lineWidth = 1; c.beginPath(); c.moveTo(237, 60); c.lineTo(214, 112); c.moveTo(306, 60); c.lineTo(318, 104); c.moveTo(270, 118); c.lineTo(282, 126); c.stroke();
+  for (const [px2, py2] of [[212, 112], [316, 104]]) P(c, px2, py2, 3, 4, "#6b4520");
+  // Tisch mit Funden: Schädel, Knochen, Pinsel; Sieb und Schaufel
+  P(c, 214, 150, 80, 6, "#8a5a2b"); P(c, 214, 150, 80, 1, "#a8743a"); P(c, 218, 156, 3, 30, "#6b4520"); P(c, 288, 156, 3, 30, "#6b4520");
+  ellF(c, 236, 142, 9, 8, "#e8dcc0"); P(c, 230, 140, 3, 3, "#5a4a3a"); P(c, 238, 140, 3, 3, "#5a4a3a"); P(c, 233, 148, 8, 2, "#d0c4a8");
+  P(c, 252, 146, 22, 3, "#efe6d0"); ellF(c, 252, 147, 2, 2, "#efe6d0"); ellF(c, 274, 147, 2, 2, "#efe6d0"); P(c, 278, 144, 10, 2, "#c4322b"); P(c, 286, 143, 4, 4, "#e0c070");
+  ellF(c, 254, 190, 14, 5, "#7a6a5a"); for (let i = -12; i < 14; i += 3) P(c, 254 + i, 188, 1, 5, "#3a3a3a"); P(c, 240, 186, 28, 2, "#8a5a2b");
+  for (let i = 0; i < 34; i++) P(c, 296 + i * .3, 162 + i, 2, 1, "#6b4520"); P(c, 302, 194, 8, 8, "#9a9aa8");
+  return fertig(cv); };
+
 /* ---------- Gegenwart: Globus mit Europasternen ---------- */
 LM2.globus = () => { const [cv, c] = neu();
   schatten(c, 160, 214, 70, 8);
