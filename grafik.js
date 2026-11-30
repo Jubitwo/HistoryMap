@@ -209,35 +209,36 @@ const P = {
 };
 
 /* ---------- Bau-Helfer für detailreiche Gebäude ---------- */
-function dach(c, x, y, w, h, col, dunkel) { for (let i = 0; i < h; i++) R(c, x + h - i - 1, y + i, w - 2 * (h - i - 1), 1, i % 3 ? col : dunkel); }
-function fenster(c, x, y, w, h, rahmen, glas, sprossen = true) {
+let REC = null; const rec = o => { if (REC) REC.push(o); };
+function dach(c, x, y, w, h, col, dunkel) { rec({ typ:"dach", x, y, w, h, col, d:dunkel }); for (let i = 0; i < h; i++) R(c, x + h - i - 1, y + i, w - 2 * (h - i - 1), 1, i % 3 ? col : dunkel); }
+function fenster(c, x, y, w, h, rahmen, glas, sprossen = true) { rec({ typ:"fenster", x:x - 1, y:y - 1, w:w + 2, h:h + 2, col:glas || "#4a6a90", d:rahmen || "#f2efe0" });
   R(c, x - 1, y - 1, w + 2, h + 2, rahmen || "#f2efe0"); R(c, x, y, w, h, glas || "#4a6a90");
   R(c, x, y, w, 1, "#2a3a52"); R(c, x + 1, y + 1, Math.max(1, w / 3 | 0), 1, "#9fc4e8");
   if (sprossen && w > 3) R(c, x + (w >> 1), y, 1, h, rahmen || "#f2efe0");
   if (sprossen && h > 4) R(c, x, y + (h >> 1), w, 1, rahmen || "#f2efe0");
   R(c, x - 1, y + h + 1, w + 2, 1, "rgba(0,0,0,.25)");
 }
-function tuer(c, x, y, w, h, col, stufe) {
+function tuer(c, x, y, w, h, col, stufe) { rec({ typ:"tuer", x, y, w, h, col:col || "#6b4520" });
   R(c, x - 1, y - 1, w + 2, h + 1, "#3a2a1a"); R(c, x, y, w, h, col || "#6b4520");
   R(c, x + 1, y + 2, (w >> 1) - 1, (h >> 1) - 2, "rgba(0,0,0,.18)"); R(c, x + (w >> 1) + 1, y + 2, (w >> 1) - 2, (h >> 1) - 2, "rgba(0,0,0,.18)");
   R(c, x + w - 3, y + (h >> 1), 1, 2, "#e0b400");
   if (stufe !== false) { R(c, x - 2, y + h, w + 4, 2, "#a8a29c"); R(c, x - 2, y + h, w + 4, 1, "#c8c2b2"); }
 }
-function mauer(c, x, y, w, h, col, fuge) {
+function mauer(c, x, y, w, h, col, fuge) { rec({ typ:"mauer", x, y, w, h, col, d:fuge });
   R(c, x, y, w, h, col);
   for (let r = 0; r < h; r += 4) { R(c, x, y + r + 3, w, 1, fuge); for (let i = (r / 4 % 2) * 4; i < w; i += 8) R(c, x + i, y + r, 1, 3, fuge); }
 }
-function bretter(c, x, y, w, h, col, dunkel) { R(c, x, y, w, h, col); for (let i = 0; i < w; i += 4) R(c, x + i, y, 1, h, dunkel); }
-function giebel(c, x, y, w, h, col, dunkel, ueber = 2) {
+function bretter(c, x, y, w, h, col, dunkel) { rec({ typ:"bretter", x, y, w, h, col, d:dunkel }); R(c, x, y, w, h, col); for (let i = 0; i < w; i += 4) R(c, x + i, y, 1, h, dunkel); }
+function giebel(c, x, y, w, h, col, dunkel, ueber = 2) { rec({ typ:"dach", x:x - ueber, y, w:w + ueber * 2, h, col, d:dunkel });
   for (let i = 0; i < h; i++) { const b = Math.round((w + ueber * 2) * (i + 1) / h); R(c, x + w / 2 - b / 2, y + i, b, 1, i % 3 === 2 ? dunkel : col); }
   for (let i = 3; i < h; i += 3) { const b = Math.round((w + ueber * 2) * i / h); for (let k = (i / 3 % 2) * 3; k < b; k += 6) R(c, x + w / 2 - b / 2 + k, y + i - 2, 1, 2, dunkel); }
   R(c, x + w / 2 - 1, y, 2, 2, dunkel);
 }
-function walmdach(c, x, y, w, h, col, dunkel) {
+function walmdach(c, x, y, w, h, col, dunkel) { rec({ typ:"dach", x, y, w, h, col, d:dunkel });
   for (let i = 0; i < h; i++) { const e = Math.max(0, h - i - 1) * 1.2; R(c, x + e, y + i, w - 2 * e, 1, i % 3 === 2 ? dunkel : col); }
   for (let i = 2; i < h; i += 3) { const e = Math.max(0, h - i - 1) * 1.2; for (let k = (i % 2) * 3; k < w - 2 * e; k += 6) R(c, x + e + k, y + i - 1, 1, 2, dunkel); }
 }
-function strohdach(c, x, y, w, h, col, dunkel) {
+function strohdach(c, x, y, w, h, col, dunkel) { rec({ typ:"stroh", x, y, w, h, col, d:dunkel });
   for (let i = 0; i < h; i++) { const e = (h - i - 1) * 0.9; R(c, x + e, y + i, w - 2 * e, 1, col); }
   for (let i = 0; i < w; i += 2) { const len = 3 + (i * 7) % 5; R(c, x + i, y + h - len, 1, len, dunkel); }
   R(c, x, y + h - 1, w, 1, dunkel);
@@ -469,7 +470,7 @@ function bodenDetail(cv, seed) {
   c.putImageData(d, 0, 0); return cv;
 }
 // Licht von oben links in feiner Auflösung: 1 Pixel helle Kante, dunkle Unterkante, leichte Struktur
-function schattiere2(cv) {
+function schattiere2(cv, material = true) {
   const c = cv.getContext("2d"), W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H), a = d.data, o = new Uint8ClampedArray(a);
   const voll = i => o[i * 4 + 3] >= 200;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
@@ -481,15 +482,102 @@ function schattiere2(cv) {
     const j = i * 4, ju = (i - W) * 4; if (!f && Math.abs(o[j] - o[ju]) + Math.abs(o[j + 1] - o[ju + 1]) + Math.abs(o[j + 2] - o[ju + 2]) > 60) f = 14;
     const hs = ((x * 73856093 ^ y * 19349663) >>> 0), r0 = o[j], g0 = o[j + 1], b0 = o[j + 2];
     f += hs % 7 - 3;
-    // Materialstruktur: Laub in Büscheln, Holzmaserung, Steinsprenkel
-    if (g0 > r0 + 14 && g0 > b0 + 6) { const q = (((x >> 1) * 2654435761 ^ (y >> 1) * 40503) >>> 0) % 100; f += q < 14 ? -24 : q < 24 ? 16 : 0; }
+    // Materialstruktur: Laub in Büscheln, Holzmaserung, Steinsprenkel (nicht bei Figuren)
+    if (!material) {}
+    else if (g0 > r0 + 14 && g0 > b0 + 6) { // Laub: unregelmäßige Blätterbüschel (Zellmuster) mit Licht oben links
+      const gx = (x / 5) | 0, gy = (y / 5) | 0; let d1 = 99, d2 = 99, cx = 0, cy = 0;
+      for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const hh = (((gx + u) * 2654435761 ^ (gy + v) * 40503) >>> 0), px = (gx + u) * 5 + (hh % 5), py = (gy + v) * 5 + ((hh >> 8) % 5), dd = (x - px) ** 2 + (y - py) ** 2;
+        if (dd < d1) { d2 = d1; d1 = dd; cx = px; cy = py; } else if (dd < d2) d2 = dd; }
+      const rand = Math.sqrt(d2) - Math.sqrt(d1);
+      f += rand < .9 ? -26 : (x - cx) + (y - cy) < -1 ? 18 : (x - cx) + (y - cy) > 2 ? -8 : 0; }
     else if (r0 > g0 + 18 && g0 > b0 + 8 && r0 < 200) { if ((y + (hs % 3 === 0 ? 1 : 0)) % 3 === 0) f -= 12; }
-    else if (Math.abs(r0 - g0) < 14 && Math.abs(g0 - b0) < 18 && r0 > 90) { const q = hs % 100; f += q < 8 ? -18 : q < 14 ? 12 : 0; }
+    else if (r0 > 150 && g0 > 115 && r0 - b0 > 38 && r0 >= g0) { const zr = y >> 2, bx = (x + (zr & 1) * 6) % 12; if ((y & 3) === 3 || bx === 0) f -= 14; else if ((y & 3) === 0) f += 6; } // Sandstein-Quader
+    else if (b0 > r0 + 50 && b0 > g0 + 10) { const w = (y + Math.sin(x * .22) * 1.8 + 80) % 8; f += w < 1 ? 26 : w < 2 ? 10 : (hs % 9 === 0 ? -8 : 0); } // Wasser: Wellen
+    else if (r0 > 175 && g0 > 175 && b0 > 160) { const q = hs % 100; f += q < 7 ? -12 : q < 11 ? 8 : 0; } // Putz und Marmor
+    else if (Math.max(r0, g0, b0) - Math.min(r0, g0, b0) < 38 && r0 > 70 && r0 < 205 && !(b0 > r0 + 20)) { // Fels und Stein: unregelmäßige Facetten
+      const gx = (x / 9) | 0, gy = (y / 7) | 0; let d1 = 999, d2 = 999, cx = 0, cy = 0;
+      for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const hh = (((gx + u) * 2246822519 ^ (gy + v) * 3266489917) >>> 0), qx = (gx + u) * 9 + (hh % 9), qy = (gy + v) * 7 + ((hh >> 9) % 7), dd = (x - qx) ** 2 + (y - qy) ** 2;
+        if (dd < d1) { d2 = d1; d1 = dd; cx = qx; cy = qy; } else if (dd < d2) d2 = dd; }
+      f += Math.sqrt(d2) - Math.sqrt(d1) < .8 ? -16 : (x - cx) + (y - cy) < -2 ? 9 : (hs % 100 < 5 ? -10 : 0); }
     if (f) for (let k = 0; k < 3; k++) a[j + k] = Math.max(0, Math.min(255, o[j + k] + f));
   }
   c.putImageData(d, 0, 0); return cv;
 }
-function hochaufloesen(src, opt = {}) { const up = scale2x(src); if (opt.licht !== false) schattiere2(up); if (opt.kontur !== false) kontur(up, opt.kontur || "#1a1424"); return up; }
+/* ---------- Materialien in feiner Auflösung (Ziegel, Dachschindeln, Stroh, Glas, Holz) ---------- */
+const FARB = new Map(), fcv = document.createElement("canvas").getContext("2d");
+function rgb(s) { if (!s) return null; let v = FARB.get(s); if (v) return v; fcv.fillStyle = "#000"; fcv.fillStyle = s; const f = fcv.fillStyle;
+  v = f[0] === "#" ? hx(f) : (f.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number); FARB.set(s, v); return v; }
+function materialFein(cv, recs) {
+  if (!recs || !recs.length) return cv;
+  const c = cv.getContext("2d"), W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H), a = d.data;
+  const gleich = (i, f) => f && Math.abs(a[i] - f[0]) + Math.abs(a[i + 1] - f[1]) + Math.abs(a[i + 2] - f[2]) < 14 && a[i + 3] > 200;
+  const setz = (i, f, k) => { a[i] = Math.max(0, Math.min(255, f[0] * k)); a[i + 1] = Math.max(0, Math.min(255, f[1] * k)); a[i + 2] = Math.max(0, Math.min(255, f[2] * k)); };
+  const h2 = (x, y) => ((x * 374761393 + y * 668265263) >>> 0) % 1000 / 1000;
+  recs.forEach(r => {
+    const col = rgb(r.col), dk = rgb(r.d); if (!col) return;
+    const X0 = Math.max(0, Math.round(r.x * 2)), Y0 = Math.max(0, Math.round(r.y * 2)), X1 = Math.min(W, Math.round((r.x + r.w) * 2)), Y1 = Math.min(H, Math.round((r.y + r.h) * 2));
+    for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) {
+      const i = (Y * W + X) * 4, istC = gleich(i, col), istD = !istC && gleich(i, dk); if (!istC && !istD) continue;
+      const lx = X - X0, ly = Y - Y0;
+      if (r.typ === "mauer") { const zr = ly >> 2, ry = ly & 3, bx = (lx + (zr & 1) * 5) % 10, st = ((lx + (zr & 1) * 5) / 10) | 0;
+        if (ry === 3 || bx === 0) setz(i, dk || col, .95); else setz(i, col, (.92 + h2(st, zr) * .16) * (ry === 0 ? 1.1 : 1)); }
+      else if (r.typ === "dach") { const zr = (ly / 3) | 0, ry = ly % 3, cx = (lx + (zr & 1) * 3) % 6;
+        if (ry === 2) setz(i, dk || col, .9); else if (cx === 0) setz(i, col, .8); else setz(i, col, ry === 0 ? 1.12 : 1 - h2(lx >> 1, zr) * .06); }
+      else if (r.typ === "stroh") { const v = h2(lx, 7); setz(i, istD ? dk : col, (v < .3 ? .82 : v > .8 ? 1.15 : 1) * (ly % 6 === 5 ? .85 : 1)); }
+      else if (r.typ === "fenster") { if (istC) { const sp = (lx - ly + 40) % 11; setz(i, col, sp < 2 ? 1.55 : sp === 2 ? 1.25 : ly < 2 ? .75 : 1); } else setz(i, dk, (lx === 0 || ly === 0) ? 1.12 : (lx === X1 - X0 - 1 || ly === Y1 - Y0 - 1) ? .82 : 1); }
+      else if (r.typ === "tuer" && istC) { const pl = lx % 4; setz(i, col, pl === 3 ? .78 : (h2(lx, ly >> 2) < .15 ? .9 : pl === 0 ? 1.1 : 1)); }
+      else if (r.typ === "bretter") { const pl = lx % 4; setz(i, istD ? dk : col, pl === 3 ? .8 : pl === 0 ? 1.1 : (h2(lx >> 2, ly >> 1) < .12 ? .88 : 1)); if (ly % 10 === 4 && pl === 1) setz(i, [70, 60, 50], 1); }
+    }
+  });
+  c.putImageData(d, 0, 0); return cv;
+}
+function aufnahme(an) { if (an) { REC = []; return; } const r = REC; REC = null; return r; }
+
+/* ---------- Boden in feiner Auflösung: Farbverläufe, Grashalme, Blumen, Kiesel, Pflaster, Wellen ----------
+   info(lx, ly) -> { typ:"boden"|"weg"|"wasser"|"bruecke", art, b:[Farben], deko, nb:[o,r,u,l] } */
+let NT = null;
+function rauschTex() { if (NT) return NT; NT = new Float32Array(256 * 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) NT[y * 256 + x] = rauschen(x, y, 24) * .6 + rauschen(x + 500, y + 300, 7) * .4; return NT; }
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - .47);
+function bodenFein(cv, ZWt, ZHt, info, seed, ox, oy) {
+  const c = cv.getContext("2d"), W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H), a = d.data, nt = rauschTex();
+  const IN = []; for (let ly = 0; ly < ZHt; ly++) for (let lx = 0; lx < ZWt; lx++) IN.push(info(lx, ly));
+  for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) {
+    const t = IN[(Y >> 5) * ZWt + (X >> 5)], i = (Y * W + X) * 4; if (!t) continue;
+    const n = nt[((Y + oy) & 255) * 256 + ((X + ox) & 255)], b = BAYER[(Y & 3) * 4 + (X & 3)];
+    let k = 1;
+    if (t.typ === "boden") k = 1 + Math.round((n - .5) * 3 + b * .9) * .045;
+    else if (t.typ === "weg") k = 1 + Math.round((n - .5) * 2 + b * .8) * .035;
+    else if (t.typ === "wasser") { const w = (Y + Math.sin((X + ox) * .21) * 2.2 + Math.sin((X + ox) * .07) * 3) % 9; k = w < 1 ? 1.28 : w < 2 ? 1.1 : (n < .4 ? .93 : 1); }
+    if (k !== 1) { a[i] = Math.min(255, a[i] * k); a[i + 1] = Math.min(255, a[i + 1] * k); a[i + 2] = Math.min(255, a[i + 2] * k); }
+  }
+  c.putImageData(d, 0, 0);
+  // feine Zeichnungen
+  let s = seed * 9301 + 49297; const zf = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const P = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+  for (let ly = 0; ly < ZHt; ly++) for (let lx = 0; lx < ZWt; lx++) {
+    const t = IN[ly * ZWt + lx]; if (!t) continue; const X = lx * 32, Y = ly * 32, b = t.b || ["#7aa35a", "#6a924c", "#8ab86a"];
+    if (t.typ === "boden") {
+      const gruen = (() => { const f = rgb(b[0]); return f[1] > f[0] + 10; })(), dun = mix(b[1], "#000000", .22), hel = mix(b[2], "#ffffff", .18);
+      if (gruen && t.deko !== "kiesel") { const n = t.deko === "blumen" || t.deko === "gras" ? 16 : 8; for (let k = 0; k < n; k++) { const gx = X + (zf() * 31 | 0), gy = Y + 3 + (zf() * 28 | 0), hh = 2 + (zf() * 3 | 0); P(gx, gy - hh, 1, hh, dun); P(gx, gy - hh, 1, 1, hel); if (zf() < .4) P(gx + 1, gy - hh + 1, 1, hh - 1, dun); } }
+      if (t.deko === "blumen" && zf() < .35) { const gx = X + 4 + (zf() * 24 | 0), gy = Y + 4 + (zf() * 24 | 0), f = ["#f2e14a", "#e86a8a", "#ffffff", "#8ab0ff", "#c070e0", "#f2a33a"][zf() * 6 | 0]; P(gx, gy + 2, 1, 3, dun); P(gx - 1, gy, 3, 1, f); P(gx, gy - 1, 1, 3, f); P(gx, gy, 1, 1, "#ffe27a"); }
+      if ((t.deko === "kiesel" || !gruen) && zf() < .5) for (let k = 0; k < 3; k++) { const gx = X + (zf() * 29 | 0), gy = Y + (zf() * 29 | 0), st = mix(b[1], "#000000", .3); P(gx, gy, 3, 2, st); P(gx, gy, 2, 1, mix(b[2], "#ffffff", .35)); }
+      if (t.deko === "schnee") for (let k = 0; k < 4; k++) P(X + (zf() * 32 | 0), Y + (zf() * 32 | 0), 1, 1, zf() < .5 ? "#ffffff" : "#a8bcd8");
+      if (t.deko === "sterne" && zf() < .5) { const gx = X + (zf() * 30 | 0), gy = Y + (zf() * 30 | 0), f = zf() < .3 ? "#ffe27a" : "#ffffff"; P(gx, gy, 1, 1, f); if (zf() < .3) { P(gx - 1, gy, 3, 1, "rgba(255,255,255,.5)"); P(gx, gy - 1, 1, 3, "rgba(255,255,255,.5)"); } }
+      // Gras wächst über den Wegrand
+      if (gruen && t.nb) { const dun2 = mix(b[1], "#000000", .1); [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([dx, dy], q) => { if (!t.nb[q]) return; for (let k = 0; k < 32; k += 2) { if (zf() < .45) continue; const hh = 1 + (zf() * 3 | 0); if (dy) P(X + k, dy < 0 ? Y - hh : Y + 32, 1, hh, k % 4 ? b[0] : dun2); else P(dx < 0 ? X - hh : X + 32, Y + k, hh, 1, k % 4 ? b[0] : dun2); } }); }
+    } else if (t.typ === "weg") {
+      const w = WEG[t.art] || WEG.erde;
+      if (t.art === "pflaster" || t.art === "roemerstrasse") { const sw = t.art === "pflaster" ? 7 : 13, sh = t.art === "pflaster" ? 6 : 10;
+        for (let yy = 0; yy < 32; yy += sh) for (let xx = -((yy / sh) % 2) * (sw >> 1); xx < 32; xx += sw) { const x0 = Math.max(0, xx), x1 = Math.min(32, xx + sw - 1), v = zf(), f = v < .3 ? w[0] : v < .7 ? w[2] : mix(w[0], w[2], .5);
+          P(X + x0, Y + yy, x1 - x0, sh - 1, f); P(X + x0, Y + yy, x1 - x0, 1, mix(f, "#ffffff", .22)); P(X + x0, Y + yy + sh - 2, x1 - x0, 1, mix(f, "#000000", .2)); P(X + x0, Y + yy + sh - 1, x1 - x0 + 1, 1, mix(w[1], "#000000", .35)); P(X + x1, Y + yy, 1, sh, mix(w[1], "#000000", .35)); } }
+      else if (t.art === "erde" || t.art === "sand" || t.art === "kies" || t.art === "schnee") { const n = t.art === "kies" ? 14 : 5; for (let k = 0; k < n; k++) { const gx = X + (zf() * 30 | 0), gy = Y + (zf() * 30 | 0), st = t.art === "kies" ? (zf() < .5 ? w[1] : w[2]) : mix(w[1], "#000000", .25); P(gx, gy, 2, 1, st); if (t.art !== "kies") P(gx, gy - 1, 1, 1, mix(w[2], "#ffffff", .3)); } if (t.art === "erde" && zf() < .2) P(X + 6 + (zf() * 18 | 0), Y + 8 + (zf() * 16 | 0), 5, 1, mix(w[1], "#000000", .2)); }
+      else if (t.art === "asphalt") for (let k = 0; k < 10; k++) P(X + (zf() * 32 | 0), Y + (zf() * 32 | 0), 1, 1, zf() < .5 ? w[2] : w[1]);
+    } else if (t.typ === "wasser" && zf() < .25) { const gx = X + (zf() * 24 | 0), gy = Y + (zf() * 28 | 0); P(gx, gy, 6, 1, "rgba(255,255,255,.35)"); P(gx + 2, gy + 1, 3, 1, "rgba(255,255,255,.2)"); }
+    else if (t.typ === "bruecke") for (let k = 0; k < 32; k += 4) { P(X, Y + k + 3, 32, 1, "rgba(0,0,0,.25)"); P(X + 3 + (k * 7) % 24, Y + k + 1, 1, 1, "#3a2414"); }
+  }
+  return cv;
+}
+function hochaufloesen(src, opt = {}) { const up = scale2x(src); if (opt.material) materialFein(up, opt.material); if (opt.licht !== false) schattiere2(up); if (opt.kontur !== false) kontur(up, opt.kontur || "#1a1424"); return up; }
 
 const SPR = new Map();
 // Figuren in doppelter Auflösung (40 x 52): Augen mit Glanzpunkt, Mund, Wangen, Haarsträhnen, Stofffalten
@@ -521,7 +609,7 @@ function sprite(k, dir, frame) {
     p(14, 46, 2, 1, "#5a5a5a"); p(22, 46, 2, 1, "#5a5a5a");
     // Laufen: im zweiten Schritt sinkt der Körper um einen feinen Pixel
     if (frame) { const t = document.createElement("canvas"); t.width = 40; t.height = 52; const tc = t.getContext("2d"); tc.drawImage(s, 0, 0, 40, 30, 0, 1, 40, 30); tc.drawImage(s, 0, 30, 40, 22, 0, 30, 40, 22); s = t; }
-    schattiere2(s); kontur(s, "#1a1424"); SPR.set(key, s);
+    schattiere2(s, false); kontur(s, "#1a1424"); SPR.set(key, s);
   }
   return s;
 }
@@ -545,5 +633,5 @@ const FONT = { A:"010101111101101",B:"110101110101110",C:"011100100100011",D:"11
 const textBreite = s => String(s).length * 4 - 1;
 function text(c, x, y, s, col) { String(s).toUpperCase().split("").forEach((ch, k) => { const g = FONT[ch] || FONT["?"]; for (let i = 0; i < 15; i++) if (g[i] === "1") R(c, x + k * 4 + i % 3, y + (i / 3 | 0), 1, 1, col); }); }
 
-return { RAND, scale2x, hochaufloesen, bodenDetail, schattiere2, T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
+return { RAND, scale2x, hochaufloesen, bodenDetail, bodenFein, aufnahme, materialFein, schattiere2, T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
 })();

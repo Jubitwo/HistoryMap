@@ -256,6 +256,7 @@ function maleZone(z) {
   }
   const ob = document.createElement("canvas"); ob.width = cv.width; ob.height = cv.height; const o = ob.getContext("2d");
   for (let ly = 0; ly < ZH; ly++) { const k = id(X + 27, Y + ly); if (grenze[k] === 1) { const px = 27 * T, py = ly * T; R(o, px + 3, py, 10, T, "#c8c8c0"); R(o, px + 3, py, 10, 2, "#e8e8e0"); R(o, px + 11, py, 2, T, "#a8a8a0"); R(o, px + 5, py + 5, 2, 5, ["#c4322b", "#2b4c9b", "#e0b400", "#16804c"][(ly + z.i) % 4]); } }
+  G.aufnahme(true);
   const ra = G.RAND[RANDART[z.welt]]; if (ra) for (const ly of [0, ZH - 1]) for (let lx = 0; lx < ZW; lx++) { const k = id(X + lx, Y + ly); if (!walk[k] && !occ[k] && !nass[k] && !grenze[k]) ra(o, lx * T, ly * T, lx % 8 === 0 ? "t" : "w", rnd()); }
   z.slots.forEach(({ sl, k }) => { let stil = z.w.haus; if (z.welt === "teilung" && sl[2] > 27) stil = "plattenbau"; stil = schauplatz(z.ep, z.ep.stationen[k], stil); (G.HAUS[stil] || G.HAUS.fachwerk)(o, sl[2] * T, sl[3] * T, z.ep.farbe); });
   z.props.sort((a, b) => a.ly - b.ly).forEach(p => { if (TIERART[p.name]) return tierAnlegen(z, p, rnd); G.P[p.name][2](o, p.lx * T, p.ly * T, rnd, z.welt); });
@@ -265,8 +266,13 @@ function maleZone(z) {
     R(o, sx + 2, sy + 4, 1, 6, "#4a2f14"); R(o, sx - 1, sy - 2, w2 - 2, 7, "#fffdf3"); G.zahl(o, sx, sy - 1, k + 1, "#17212e");
   });
   // 16-Bit-Stufe: Boden und Objekte in doppelter Auflösung verfeinern
-  const fein = G.bodenDetail(G.scale2x(cv), z.i), fc = fein.getContext("2d");
-  fc.drawImage(G.hochaufloesen(ob), 0, 0);
+  const recs = G.aufnahme(false);
+  const info = (lx, ly) => { const k = id(X + lx, Y + ly), b = (z.w.unten && ly >= 15) ? z.w.unten.boden : (z.w.ost && lx > 27) ? z.w.ost.boden : z.w.boden;
+    if (nass[k] && !walk[k]) return { typ:"wasser" }; if (walk[k] && nass[k]) return { typ:"bruecke" };
+    if (walk[k]) return { typ:"weg", art:z.w.weg, b };
+    return { typ:"boden", b, deko:(z.w.unten && ly >= 15) ? "kiesel" : z.w.deko, nb:[wk(X + lx, Y + ly - 1), wk(X + lx + 1, Y + ly), wk(X + lx, Y + ly + 1), wk(X + lx - 1, Y + ly)] }; };
+  const fein = G.bodenFein(G.scale2x(cv), ZW, ZH, info, z.i * 31 + 5, X * 32, Y * 32), fc = fein.getContext("2d");
+  fc.drawImage(G.hochaufloesen(ob, { material:recs }), 0, 0);
   z.cv = fein; z.K = 2;
 }
 
@@ -739,7 +745,7 @@ function zeichne(t) {
   camX = Math.floor(camFX); camY = Math.floor(camFY); offX = Math.round((camFX - camX) * SC); offY = Math.round((camFY - camY) * SC);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#17212e"; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(SC, 0, 0, SC, -offX, -offY); ctx.imageSmoothingEnabled = false;
-  Z.forEach(z => { const x = z.tx * T - camX, y = z.ty * T - camY; if (x < VW && y < VH && x + ZW * T > 0 && y + ZH * T > 0) ctx.drawImage(z.cv, x, y, ZW * T, ZH * T); });
+  Z.forEach(z => { const x = z.tx * T - camX, y = z.ty * T - camY; if (x < VW && y < VH && x + ZW * T > 0 && y + ZH * T > 0) { if (!z.cv) maleZone(z); ctx.drawImage(z.cv, x, y, ZW * T, ZH * T); } });
   const fx = Math.floor(camX / T), fy = Math.floor(camY / T);
   for (let ty = fy; ty < fy + VH / T + 2 && ty < HT; ty++) for (let tx = fx; tx < fx + VW / T + 2 && tx < WT; tx++) {
     if (!nass[id(tx, ty)] || walk[id(tx, ty)]) continue;
@@ -862,7 +868,7 @@ function karte(an) {
   const fs = Math.max(10, Math.min(15, Math.round(ZW * T * s / 11)));
   Z.forEach(z => {
     const zx = Math.round(z.tx * T * s), zy = Math.round(z.ty * T * s), zw = Math.round(ZW * T * s), zh = Math.round(ZH * T * s);
-    k.drawImage(z.cv, zx, zy, zw, zh);
+    if (!z.cv) maleZone(z); k.drawImage(z.cv, zx, zy, zw, zh);
     if (!levelOffen(z.i)) { k.fillStyle = "rgba(23,33,46,.72)"; k.fillRect(zx, zy, zw, zh); k.fillStyle = "#e0b400"; k.fillRect(zx + zw / 2 - 6, zy + zh / 2 - 2, 12, 10); k.strokeStyle = "#e0b400"; k.lineWidth = 2; k.strokeRect(zx + zw / 2 - 4, zy + zh / 2 - 8, 8, 7); }
     k.font = `700 ${fs}px Lexend, system-ui`; k.textBaseline = "alphabetic"; const txt = z.i + " " + z.ep.kurz + (S.stamps[z.ep.id] ? " ✓" : "");
     k.fillStyle = "rgba(23,33,46,.85)"; k.fillRect(zx + 3, zy + 3, k.measureText(txt).width + 8, fs + 6); k.fillStyle = S.stamps[z.ep.id] ? "#ffe27a" : "#fff"; k.fillText(txt, zx + 7, zy + fs + 4);
@@ -1953,13 +1959,17 @@ function einfuehrung() {
 /* ---------- Los ---------- */
 if (!E.length) { document.body.insertAdjacentHTML("beforeend", `<p style="position:fixed;top:40%;left:0;right:0;text-align:center;color:#fff">Die Datei epochen.js wurde nicht gefunden.</p>`); }
 else {
-  Z.forEach(baueZone); baueTore(); sperren(); Z.forEach(maleZone); legeFunde();
+  Z.forEach(baueZone); baueTore(); sperren(); legeFunde();
   px = (Z[0].tx + 20) * T + 8; py = (Z[0].ty + 15) * T + 12;
   if (S.pos2 && kannStehen(S.pos2[0], S.pos2[1]) && levelOffen(Math.max(0, zoneAn(S.pos2[0], S.pos2[1])))) [px, py] = S.pos2;
   else if (!levelOffen(0)) { const z0 = Z[ersterLevel()]; px = (z0.tx + 20) * T + 8; py = (z0.ty + 15) * T + 12; }
   // alte Spielstände (Station = Nummer) auf neue Schlüssel (Station = Titel) umstellen
   Object.keys(S.done).forEach(k => { const m = k.match(/^([a-z]+):(\d+)$/); if (m && ALT[m[1]] && ALT[m[1]][+m[2]]) { S.done[m[1] + ":" + ALT[m[1]][+m[2]]] = 1; delete S.done[k]; } });
   S.offen = S.offen || {}; S.stundeOk = S.stundeOk || {};
+  // Zonen in feiner Auflösung: erst die aktuelle, die übrigen nach und nach im Hintergrund
+  { const z0 = Math.max(0, zoneAn(px, py)); maleZone(Z[z0]);
+    const rest = Z.filter(z => !z.cv).sort((a, b) => Math.abs(a.i - z0) - Math.abs(b.i - z0));
+    const weiter = () => { const z = rest.shift(); if (!z) { miniBild = null; return; } if (!z.cv) maleZone(z); setTimeout(weiter, 15); }; setTimeout(weiter, 200); }
   RQ = lStufe >= 1 ? .5 : 1; window.__aus = lStufe >= 2 ? { soft:1, grau:1 } : {};
   groesse(); tonKnopf(); aktualisiere(); grafikKnopf();
   const hashStunde = () => {
