@@ -269,7 +269,7 @@ function maleZone(z) {
   const ra = G.RAND[RANDART[z.welt]]; if (ra) for (const ly of [0, ZH - 1]) for (let lx = 0; lx < ZW; lx++) { const k = id(X + lx, Y + ly); if (!walk[k] && !occ[k] && !nass[k] && !grenze[k]) ra(o, lx * T, ly * T, lx % 8 === 0 ? "t" : "w", rnd()); }
   z.slots.forEach(({ sl, k }) => { let stil = z.w.haus; if (z.welt === "teilung" && sl[2] > 27) stil = "plattenbau"; if (stil !== "plattenbau") stil = schauplatz(z.ep, z.ep.stationen[k], stil, z.w.hausmix, k); (G.HAUS[stil] || G.HAUS.fachwerk)(o, sl[2] * T, sl[3] * T, z.ep.farbe); });
   z.props.sort((a, b) => a.ly - b.ly).forEach(p => { if (TIERART[p.name]) return tierAnlegen(z, p, rnd); G.P[p.name][2](o, p.lx * T, p.ly * T, rnd, z.welt); });
-  (G.LM[z.ep.bild] || G.LM.start)(o, 15 * T, 6 * T, z.ep.farbe);
+  if (!(G.LM2 && G.LM2[z.ep.bild])) (G.LM[z.ep.bild] || G.LM.start)(o, 15 * T, 6 * T, z.ep.farbe);
   z.slots.forEach(({ sl, k }) => {
     const sx = sl[0] * T + (sl[0] < sl[2] ? -3 : sl[0] > sl[2] + 2 ? 9 : 10), sy = sl[1] * T + (sl[1] > sl[3] + 2 ? -2 : sl[1] < sl[3] ? 0 : -4), w2 = k + 1 > 9 ? 13 : 9;
     R(o, sx + 2, sy + 4, 1, 6, "#4a2f14"); R(o, sx - 1, sy - 2, w2 - 2, 7, "#fffdf3"); G.zahl(o, sx, sy - 1, k + 1, "#17212e");
@@ -281,7 +281,8 @@ function maleZone(z) {
     if (walk[k]) return { typ:"weg", art:z.w.weg, b };
     return { typ:"boden", b, deko:(z.w.unten && ly >= 15) ? "kiesel" : z.w.deko, nb:[wk(X + lx, Y + ly - 1), wk(X + lx + 1, Y + ly), wk(X + lx, Y + ly + 1), wk(X + lx - 1, Y + ly)] }; };
   const fein = G.bodenFein(G.scale2x(cv), ZW, ZH, info, z.i * 31 + 5, X * 32, Y * 32), fc = fein.getContext("2d");
-  const obFein = G.hochaufloesen(ob, { material:recs }); G.kontaktSchatten(fein, obFein); fc.drawImage(obFein, 0, 0);
+  const obFein = G.hochaufloesen(ob, { material:recs });
+  if (G.LM2 && G.LM2[z.ep.bild]) obFein.getContext("2d").drawImage(G.LM2[z.ep.bild](z.ep.farbe), 15 * T * 2 - 10, 6 * T * 2 - 30); G.kontaktSchatten(fein, obFein); fc.drawImage(obFein, 0, 0);
   z.cv = fein; z.K = 2;
 }
 
