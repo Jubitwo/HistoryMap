@@ -137,7 +137,7 @@ function baueZone(z) {
   for (let ly = 5; ly <= 25; ly++) z.ring.push([34, ly]);
   for (let lx = 33; lx >= 5; lx--) z.ring.push([lx, 25]);
   for (let ly = 24; ly >= 5; ly--) z.ring.push([5, ly]);
-  (z.w.passanten || []).forEach((f, k) => PASS.push({ z, fig:f, pos:k * z.ring.length / 2 + 7, v:1.4 + k * .3, x:0, y:0, dir:"r" }));
+  (z.w.passanten || []).forEach((f, k, a) => PASS.push({ z, fig:f, pos:k * z.ring.length / a.length + 7, v:1.2 + (k % 3) * .35, x:0, y:0, dir:"r" }));
   z.props = [];
   const rnd = zufall(z.i * 131 + 7);
   for (let ly = 0; ly < ZH; ly++) for (let lx = 0; lx < ZW; lx++) {
@@ -205,6 +205,9 @@ const levelOffen = i => {
 function sperren() { TORE.forEach(t => { zu[t.k] = levelOffen(t.i + 1) ? 0 : 1; }); }
 
 const SCHAUPLATZ = [
+  [/Höhlenmalerei|Eiszeitkunst|Neandertaler/, "felshoehle"], [/Jäger und Sammler|Werkzeuge und Feuer|Leben in der Eiszeit/, "windschirm"],
+  [/Pfahlbau|Federsee/, "pfahlbau"], [/Sesshaftigkeit|Neue Erfindungen/, "speicher"], [/Kelten/, "keltenhaus"],
+  [/Bauern und Grundherrschaft|Ständegesellschaft|Bauernkrieg/, "bauernhaus"], [/Pest|Stadt$/, "fachwerk"], [/Alltag in Rom/, "insula"], [/Pharao|Totengericht|Totenkult/, "pylon"],
   [/Pyramide/, "pyramide"], [/Götter|Olymp|Erbe der Griechen|Demokratie in Athen|Romulus/, "tempel"],
   [/Islam|Osman/, "moschee"], [/Seidenstra|Mongol/, "zelt_rot"],
   [/Kloster|Kirche|Christentum|Papst|Reformation|Romanik|Gotik/, "kirche"],
@@ -217,12 +220,18 @@ const SCHAUPLATZ = [
   [/Grabenkrieg|Verdun|Erste Weltkrieg|Ursachen und Anlass/, "graben"],
   [/DDR|Friedliche Revolution|17\. Juni/, "mauer_ost"]
 ];
-function schauplatz(ep, s, stil) { if (ep.gedenken || !s) return stil; for (const [re, st] of SCHAUPLATZ) if (re.test(s.t) && G.HAUS[st]) return st; return stil; }
+function schauplatz(ep, s, stil, mix, nr) {
+  if (ep.gedenken || !s) return stil; for (const [re, st] of SCHAUPLATZ) if (re.test(s.t) && G.HAUS[st]) return st;
+  if (mix && mix.length) { // gemischte, zur Epoche passende Häuser (fest je Station)
+    const sum = mix.reduce((a, m) => a + m[1], 0); let w = ((nr * 2654435761 + ep.id.length * 97) >>> 0) % 1000 / 1000 * sum;
+    for (const [st, gew] of mix) { w -= gew; if (w < 0 && G.HAUS[st]) return st; } }
+  return stil; }
 const RANDART = { dorf:"palisade", wald:"palisade", rom:"palisade", mittelalter:"mauer", eiszeit:"gletscher", industrie:"gleis", barock:"hecke", stadt19:"hecke", weimar:"schienen_tram" };
 /* ---------- Tiere: laufen umher statt fest im Bild zu stehen ---------- */
 const TIERART = { dino:{ v:7, weit:26, laut:["ROOOAR!", "Mampf.", "Ich bin ein Pflanzenfresser. Meistens."] }, mammut:{ v:5, weit:20, laut:["Töröö!", "Mir ist nicht kalt. Ich hab Fell."] },
   rentier:{ v:9, weit:28, laut:["Schnauf.", "Wo ist hier Moos?"] }, antilope:{ v:14, weit:34, laut:["Hüpf!", "Bloß weg hier!"] }, schaf:{ v:5, weit:18, laut:["Mäh!", "Määäh.", "Wolle kostet extra."] },
-  rind:{ v:4, weit:16, laut:["Muuh.", "Ich bin hier nur zum Grasen."] }, ziege:{ v:7, weit:22, laut:["Meck!", "Ich esse alles. Auch Hausaufgaben."] }, esel:{ v:4, weit:16, laut:["I-aah!", "Nein. Heute nicht."] } };
+  rind:{ v:4, weit:16, laut:["Muuh.", "Ich bin hier nur zum Grasen."] }, ziege:{ v:7, weit:22, laut:["Meck!", "Ich esse alles. Auch Hausaufgaben."] }, esel:{ v:4, weit:16, laut:["I-aah!", "Nein. Heute nicht."] },
+  huhn:{ v:12, weit:22, laut:["Gack!", "Gackgack!", "Ich lege heute keine Eier. Streik!"] }, schwein:{ v:6, weit:16, laut:["Oink!", "Schlamm ist super."] } };
 const TIERE = [];
 function tierAnlegen(z, p, rnd) {
   const def = G.P[p.name], w = def[0] * T + 10, h = def[1] * T + 10, b = document.createElement("canvas"); b.width = w; b.height = h;
@@ -258,7 +267,7 @@ function maleZone(z) {
   for (let ly = 0; ly < ZH; ly++) { const k = id(X + 27, Y + ly); if (grenze[k] === 1) { const px = 27 * T, py = ly * T; R(o, px + 3, py, 10, T, "#c8c8c0"); R(o, px + 3, py, 10, 2, "#e8e8e0"); R(o, px + 11, py, 2, T, "#a8a8a0"); R(o, px + 5, py + 5, 2, 5, ["#c4322b", "#2b4c9b", "#e0b400", "#16804c"][(ly + z.i) % 4]); } }
   G.aufnahme(true);
   const ra = G.RAND[RANDART[z.welt]]; if (ra) for (const ly of [0, ZH - 1]) for (let lx = 0; lx < ZW; lx++) { const k = id(X + lx, Y + ly); if (!walk[k] && !occ[k] && !nass[k] && !grenze[k]) ra(o, lx * T, ly * T, lx % 8 === 0 ? "t" : "w", rnd()); }
-  z.slots.forEach(({ sl, k }) => { let stil = z.w.haus; if (z.welt === "teilung" && sl[2] > 27) stil = "plattenbau"; stil = schauplatz(z.ep, z.ep.stationen[k], stil); (G.HAUS[stil] || G.HAUS.fachwerk)(o, sl[2] * T, sl[3] * T, z.ep.farbe); });
+  z.slots.forEach(({ sl, k }) => { let stil = z.w.haus; if (z.welt === "teilung" && sl[2] > 27) stil = "plattenbau"; if (stil !== "plattenbau") stil = schauplatz(z.ep, z.ep.stationen[k], stil, z.w.hausmix, k); (G.HAUS[stil] || G.HAUS.fachwerk)(o, sl[2] * T, sl[3] * T, z.ep.farbe); });
   z.props.sort((a, b) => a.ly - b.ly).forEach(p => { if (TIERART[p.name]) return tierAnlegen(z, p, rnd); G.P[p.name][2](o, p.lx * T, p.ly * T, rnd, z.welt); });
   (G.LM[z.ep.bild] || G.LM.start)(o, 15 * T, 6 * T, z.ep.farbe);
   z.slots.forEach(({ sl, k }) => {
@@ -1584,7 +1593,7 @@ function wissensbuch(nur) {
         ${st.leitfrage ? `<p class="notiz-zeige" style="border-color:var(--lo-orange)"><b>Leitfrage:</b> ${esc(st.leitfrage)}${S.notizen["antwort-" + e.id + "-" + st.nr] ? `<br><b>Meine Antwort:</b> ${esc(S.notizen["antwort-" + e.id + "-" + st.nr])}` : ""}</p>` : ""}${S.notizen[e.id + "-" + st.nr] ? `<p class="notiz-zeige"><b>Meine Notiz:</b> ${esc(S.notizen[e.id + "-" + st.nr])}</p>` : ""}<div class="wkarten">${st.stationen.map(s => { const k = e.stationen.indexOf(s); return S.done[stKey(i, k)] ? `<div class="wkarte sammel" style="--epo:${e.farbe}"><div class="sk-kopf"><span>Nr. ${nrVon(i, k)}</span><span>${esc(s.z || e.zeit || "")}</span></div><canvas class="sk-bild" data-sp="${i}:${k}" width="48" height="48"></canvas><b>${esc(s.t)}</b>${esc(wissen(s))}<div class="sk-fuss">${S.aufg[stKey(i, k)] ? "★" : "☆"} Aufgabe${s.bild ? " · 🖼️ Bildquelle" : ""}</div><button class="knopf" data-l="${i}:${k}" style="min-height:34px;padding:0 10px;margin-top:8px;font-size:13px">ganz lesen</button></div>` : `<div class="wkarte leer sammel"><div class="sk-kopf"><span>Nr. ${nrVon(i, k)}</span><span>?</span></div><div class="sk-bild sk-leer">?</div><b>Station ${k + 1}: ???</b>Sprich mit ${esc(s.rolle || "der Person")}, um diese Karte zu bekommen.</div>`; }).join("")}</div>`).join("")}`;
     }).join("")}`);
   inhalt.querySelectorAll("canvas[data-sp]").forEach(cv => { const [i, k] = cv.dataset.sp.split(":").map(Number), ep = E[i], z = Z[i], c = cv.getContext("2d");
-    c.fillStyle = "#1a2236"; c.fillRect(0, 0, 48, 48); let stil = schauplatz(ep, ep.stationen[k], z ? z.w.haus : "fachwerk"); try { (G.HAUS[stil] || G.HAUS.fachwerk)(c, 0, 2, ep.farbe); } catch (er) {} });
+    c.fillStyle = "#1a2236"; c.fillRect(0, 0, 48, 48); let stil = schauplatz(ep, ep.stationen[k], z ? z.w.haus : "fachwerk", z && z.w.hausmix, k); try { (G.HAUS[stil] || G.HAUS.fachwerk)(c, 0, 2, ep.farbe); } catch (er) {} });
   inhalt.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const [i, k] = b.dataset.l.split(":").map(Number); station(i, k); });
   const a = $("#alle"); if (a) a.onclick = () => wissensbuch();
 }

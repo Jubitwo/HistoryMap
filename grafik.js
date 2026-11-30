@@ -18,39 +18,39 @@ function zahl(c, x, y, n, col) { String(n).split("").forEach((d, k) => ziffer(c,
 
 /* ---------- Landschaften ---------- */
 const WELT = {
-  labor:      { boden:["#7ab05a","#6aa04c","#8ac06a"], weg:"kies", haus:"campus", dichte:.16, deko:"blumen",
+  labor:      { boden:["#7ab05a","#6aa04c","#8ac06a"], weg:"kies", hausmix:[["campus",3],["werkstatt",1]], haus:"campus", dichte:.16, deko:"blumen",
                 props:[["laubbaum",4],["busch",2],["bank",1],["laterne",1],["blumenbeet",2],["sonnenuhr",1],["teleskop",1],["globus",1],["buecherstand",1],["wiesenblumen",2]], chronist:"lehrerin", passanten:["forscher","archivar"] },
   all:        { boden:["#12143a","#0d0f2e","#1b1e4d"], weg:"stern", haus:"sternwarte", dichte:.25, deko:"sterne",
                 props:[["planet",2],["stern",4],["asteroid",2],["komet",1]], unten:{ boden:["#3d3a2c","#34311f","#4a4634"], props:[["vulkan",1],["farn",4],["dino",1],["fels",2]] }, chronist:"astronomin", passanten:[] },
-  savanne:    { boden:["#c9b25a","#b49a45","#dccb7a"], weg:"erde", haus:"grabung", dichte:.18, deko:"gras",
-                props:[["steine",2],["akazie",3],["fels",2],["termiten",1],["grasbusch",4],["antilope",1]], chronist:"forscherin", passanten:["urmensch"] },
-  eiszeit:    { boden:["#e8eef5","#d6dfea","#ffffff"], weg:"schnee", haus:"zelt", dichte:.2, deko:"schnee",
-                props:[["steine",1],["holzstapel",1],["tanne",3],["fels_s",2],["mammut",1],["feuer",1],["rentier",1],["schneehaufen",2]], chronist:"fell_frau", passanten:["fell","fell_frau"] },
-  dorf:       { boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", haus:"langhaus", dichte:.24, deko:"blumen",
-                props:[["wiesenblumen",2],["holzstapel",1],["steine",1],["laubbaum",3],["acker",5],["schaf",2],["rind",1],["zaun",1],["busch",2]], chronist:"bauer_neo", passanten:["bauer_neo","bauer_neo"] },
-  wald:       { boden:["#4e7a3a","#426b31","#5c8a46"], weg:"erde", haus:"rundhaus", dichte:.32, deko:"gras",
-                props:[["pilze",2],["baumstumpf",2],["holzstapel",1],["eiche",4],["tanne",2],["grabhuegel",1],["palisade",1],["feuer",1],["busch",2]], chronist:"kelte", passanten:["kelte","schmied"] },
-  wueste:     { boden:["#e6c98a","#d9b874","#f0d9a0"], weg:"sand", haus:"lehmhaus", dichte:.14, deko:"kiesel",
-                props:[["palme",2],["obelisk",1],["minipyramide",1],["esel",1],["fels",1],["duene",2]], ufer:[["papyrus",3],["palme",2]], chronist:"schreiber", passanten:["bauer_eg","arbeiter_eg"] },
-  aegaeis:    { boden:["#c8c07a","#b5ad68","#d6cf90"], weg:"kies", haus:"griechhaus", dichte:.2, deko:"kiesel",
-                props:[["steine",2],["wiesenblumen",1],["olive",4],["zypresse",2],["saeule",1],["amphore",1],["fels",2],["ziege",1]], chronist:"philosoph", passanten:["grieche","hoplit"] },
-  rom:        { boden:["#8ab05a","#7a9e4c","#9cc06a"], weg:"roemerstrasse", haus:"villa", dichte:.2, deko:"blumen",
-                props:[["wiesenblumen",1],["steine",1],["pinie",3],["zypresse",2],["meilenstein",1],["statue",1],["saeule",1],["weinrebe",2]], chronist:"senator", passanten:["roemer","legionaer"] },
-  mittelalter:{ boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", haus:"fachwerk", dichte:.24, deko:"blumen",
-                props:[["wiesenblumen",2],["holzstapel",1],["baumstumpf",1],["laubbaum",3],["acker",3],["brunnen",1],["marktstand",1],["schaf",1],["busch",2],["zaun",1]], chronist:"moench", passanten:["bauer_ma","buerger_ma"] },
-  barock:     { boden:["#6aa04a","#5c8e40","#7ab45a"], weg:"kies", haus:"stadthaus", dichte:.22, deko:"blumen",
-                props:[["wiesenblumen",2],["hecke",4],["springbrunnen",1],["statue",1],["laubbaum",2],["blumenbeet",2]], chronist:"gelehrter", passanten:["adlige","student16"] },
-  stadt19:    { boden:["#8aa86a","#7a9a5c","#9ab87a"], weg:"pflaster", haus:"pariser", dichte:.2, deko:"gras",
-                props:[["wiesenblumen",1],["laubbaum",3],["laterne",2],["barrikade",1],["fahne_fr",1],["bank",1],["blumenbeet",1]], chronist:"student19", passanten:["revolutionaer","bauer_fr"] },
-  industrie:  { boden:["#7a7a6a","#6a6a5c","#8a8a78"], weg:"pflaster", haus:"backstein", dichte:.2, deko:"kiesel",
-                props:[["schlot",2],["kohle",2],["fass",2],["busch",1],["laterne",1],["lore",1]], chronist:"arbeiterin", passanten:["arbeiter","ingenieur"] },
-  weimar:     { boden:["#7a9a5a","#6a8a4c","#8aaa6a"], weg:"asphalt", haus:"wohnhaus20", dichte:.2, deko:"gras",
-                props:[["wiesenblumen",1],["laterne",3],["litfass",2],["auto20",2],["laubbaum",2],["bank",1]], chronist:"frau20", passanten:["mann20","zeitungsjunge"] },
+  savanne:    { boden:["#c9b25a","#b49a45","#dccb7a"], weg:"erde", hausmix:[["grabung",2],["windschirm",2]], haus:"grabung", dichte:.18, deko:"gras",
+                props:[["steine",2],["akazie",3],["fels",2],["termiten",1],["grasbusch",4],["antilope",1]], chronist:"forscherin", passanten:["urmensch","urmensch","sammlerin"] },
+  eiszeit:    { boden:["#e8eef5","#d6dfea","#ffffff"], weg:"schnee", hausmix:[["zelt",3],["felshoehle",2],["windschirm",2]], haus:"zelt", dichte:.2, deko:"schnee",
+                props:[["steine",1],["holzstapel",1],["tanne",3],["fels_s",2],["mammut",1],["feuer",2],["rentier",2],["schneehaufen",2],["knochen",1],["fellgestell",1]], chronist:"fell_frau", passanten:["fell","fell_frau","jaeger","sammlerin"] },
+  dorf:       { boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", hausmix:[["langhaus",4],["pfahlbau",2],["speicher",2]], haus:"langhaus", dichte:.24, deko:"blumen",
+                props:[["wiesenblumen",2],["holzstapel",1],["steine",1],["laubbaum",3],["acker",5],["schaf",2],["rind",1],["ziege",1],["zaun",1],["busch",2],["toepfe",1],["mahlstein",1]], chronist:"bauer_neo", passanten:["bauer_neo","toepferin","bauer_neo"] },
+  wald:       { boden:["#4e7a3a","#426b31","#5c8a46"], weg:"erde", hausmix:[["rundhaus",3],["keltenhaus",3],["werkstatt",1]], haus:"rundhaus", dichte:.32, deko:"gras",
+                props:[["pilze",2],["baumstumpf",2],["holzstapel",1],["eiche",4],["tanne",2],["grabhuegel",1],["palisade",1],["feuer",1],["busch",2]], chronist:"kelte", passanten:["kelte","schmied","keltin"] },
+  wueste:     { boden:["#e6c98a","#d9b874","#f0d9a0"], weg:"sand", hausmix:[["lehmhaus",4],["pylon",1]], haus:"lehmhaus", dichte:.14, deko:"kiesel",
+                props:[["palme",2],["obelisk",1],["minipyramide",1],["esel",1],["fels",1],["duene",2]], ufer:[["papyrus",3],["palme",2]], chronist:"schreiber", passanten:["bauer_eg","arbeiter_eg","aegypterin"] },
+  aegaeis:    { boden:["#c8c07a","#b5ad68","#d6cf90"], weg:"kies", hausmix:[["griechhaus",4],["tempel",1]], haus:"griechhaus", dichte:.2, deko:"kiesel",
+                props:[["steine",2],["wiesenblumen",1],["olive",4],["zypresse",2],["saeule",1],["amphore",1],["fels",2],["ziege",1]], chronist:"philosoph", passanten:["grieche","hoplit","philosoph"] },
+  rom:        { boden:["#8ab05a","#7a9e4c","#9cc06a"], weg:"roemerstrasse", hausmix:[["villa",3],["insula",3]], haus:"villa", dichte:.2, deko:"blumen",
+                props:[["wiesenblumen",1],["steine",1],["pinie",3],["zypresse",2],["meilenstein",1],["statue",1],["saeule",1],["weinrebe",2]], chronist:"senator", passanten:["roemer","legionaer","roemerin2","sklave_rom"] },
+  mittelalter:{ boden:["#7aa35a","#6a924c","#8ab86a"], weg:"erde", hausmix:[["fachwerk",3],["bauernhaus",3],["muehle",1],["kirche",1]], haus:"fachwerk", dichte:.24, deko:"blumen",
+                props:[["wiesenblumen",2],["holzstapel",1],["baumstumpf",1],["laubbaum",3],["acker",4],["brunnen",1],["marktstand",1],["schaf",1],["schwein",1],["huhn",2],["heuhaufen",2],["busch",2],["zaun",2]], chronist:"moench", passanten:["bauer_ma","buerger_ma","baeuerin_ma","ritter","magd","haendler_ma"] },
+  barock:     { boden:["#6aa04a","#5c8e40","#7ab45a"], weg:"kies", hausmix:[["stadthaus",3],["fachwerk",1],["kirche",1]], haus:"stadthaus", dichte:.22, deko:"blumen",
+                props:[["wiesenblumen",2],["hecke",4],["springbrunnen",1],["statue",1],["laubbaum",2],["blumenbeet",2]], chronist:"gelehrter", passanten:["adlige","student16","soldat30"] },
+  stadt19:    { boden:["#8aa86a","#7a9a5c","#9ab87a"], weg:"pflaster", hausmix:[["pariser",3],["altbau",1]], haus:"pariser", dichte:.2, deko:"gras",
+                props:[["wiesenblumen",1],["laubbaum",3],["laterne",2],["barrikade",1],["fahne_fr",1],["bank",1],["blumenbeet",1]], chronist:"student19", passanten:["revolutionaer","bauer_fr","soldat_nap"] },
+  industrie:  { boden:["#7a7a6a","#6a6a5c","#8a8a78"], weg:"pflaster", hausmix:[["backstein",3],["arbeiterhaus",2],["fabrik",1]], haus:"backstein", dichte:.2, deko:"kiesel",
+                props:[["schlot",2],["kohle",2],["fass",2],["busch",1],["laterne",1],["lore",1]], chronist:"arbeiterin", passanten:["arbeiter","ingenieur","arbeiterin"] },
+  weimar:     { boden:["#7a9a5a","#6a8a4c","#8aaa6a"], weg:"asphalt", hausmix:[["wohnhaus20",3],["altbau",2]], haus:"wohnhaus20", dichte:.2, deko:"gras",
+                props:[["wiesenblumen",1],["laterne",3],["litfass",2],["auto20",2],["laubbaum",2],["bank",1]], chronist:"frau20", passanten:["mann20","zeitungsjunge","frau20"] },
   gedenken:   { boden:["#6a6a60","#5c5c52","#76766a"], weg:"pflaster", haus:"ruine", dichte:.18, deko:"kiesel",
                 props:[["steine",2],["baumstumpf",1],["truemmer",3],["kahlbaum",2],["gedenkstein",2],["kerze",2]], chronist:"guide", passanten:["zeitzeugin"] },
   teilung:    { boden:["#7a9a5a","#6a8a4c","#8aaa6a"], weg:"asphalt", haus:"altbau", dichte:.18, deko:"gras",
                 props:[["laterne",2],["kaefer",1],["laubbaum",2],["bank",1]], ost:{ boden:["#8a8a72","#7a7a64","#96967e"], props:[["laterne",2],["trabi",2],["kahlbaum",1],["wachturm",1]] }, chronist:"reporter", passanten:["truemmerfrau","ddr_jugend"] },
-  modern:     { boden:["#6ab04a","#5aa040","#7ac05a"], weg:"asphalt", haus:"glas", dichte:.2, deko:"blumen",
+  modern:     { boden:["#6ab04a","#5aa040","#7ac05a"], weg:"asphalt", hausmix:[["glas",3],["wohnhaus20",1]], haus:"glas", dichte:.2, deko:"blumen",
                 props:[["wiesenblumen",2],["windrad",1],["solar",2],["laubbaum",3],["fahrrad",2],["eu_fahne",1],["bank",1]], chronist:"eu", passanten:["schuelerin","informatikerin"] }
 };
 
@@ -157,6 +157,13 @@ const P = {
   asteroid:[1,1,(c,x,y)=>{ell(c,x+8,y+8,5,4,"#7a7068");R(c,x+6,y+6,2,2,"#5a524a");R(c,x+10,y+9,1,1,"#5a524a");}],
   komet:[2,1,(c,x,y)=>{for(let i=0;i<14;i++)R(c,x+2+i,y+8+(i>>2),2,1,i<7?"rgba(180,220,255,.4)":"#cfe8ff");ell(c,x+20,y+11,3,3,"#ffffff");}],
   vulkan:[2,2,(c,x,y)=>{tri(c,x+16,y+6,26,"#5a4a3a");R(c,x+13,y+6,7,3,"#e06d06");R(c,x+14,y+9,2,6,"#e06d06");R(c,x+17,y+9,1,9,"#c4322b");},"lava"],
+  knochen:[1,1,(c,x,y)=>{R(c,x+3,y+11,9,2,"#e8e0d0");R(c,x+2,y+10,2,2,"#e8e0d0");R(c,x+11,y+10,2,2,"#e8e0d0");R(c,x+5,y+7,2,5,"#d8d0c0");ell(c,x+6,y+6,2,2,"#e8e0d0");}],
+  fellgestell:[1,1,(c,x,y)=>{schatten(c,x+8,y+15,6);R(c,x+2,y+2,2,13,"#6b4520");R(c,x+12,y+2,2,13,"#6b4520");R(c,x+2,y+2,12,2,"#6b4520");R(c,x+4,y+4,8,8,"#9a7a52");R(c,x+5,y+5,6,6,"#b89a70");}],
+  toepfe:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,6);ell(c,x+5,y+10,3,4,"#a0603a");R(c,x+3,y+5,4,1,"#7a4a2a");ell(c,x+11,y+11,3,3,"#b87040");for(let i=0;i<3;i++)R(c,x+3,y+8+i*2,5,1,"#7a4a2a");}],
+  mahlstein:[1,1,(c,x,y)=>{schatten(c,x+8,y+14,7);ell(c,x+8,y+11,6,3,"#8a8a80");ell(c,x+8,y+9,3,2,"#a8a89a");R(c,x+5,y+12,6,1,"#e8dcb0");}],
+  heuhaufen:[1,1,(c,x,y)=>{schatten(c,x+8,y+15,7);for(let i=0;i<10;i++){const b=4+i*1.2;R(c,x+8-b/2,y+5+i,b,1,i%3?"#e0c060":"#c0a040");}R(c,x+7,y+2,1,4,"#6b4520");}],
+  huhn:[1,1,(c,x,y)=>{ell(c,x+7,y+11,3,2,"#f2efe0");R(c,x+9,y+8,2,3,"#f2efe0");R(c,x+10,y+7,1,1,"#c4322b");R(c,x+11,y+9,1,1,"#e0b400");R(c,x+6,y+13,1,2,"#e0b400");R(c,x+8,y+13,1,2,"#e0b400");}],
+  schwein:[1,1,(c,x,y)=>{ell(c,x+7,y+10,5,3,"#e8a0a0");R(c,x+11,y+8,3,4,"#e8a0a0");R(c,x+13,y+9,1,2,"#c87878");R(c,x+11,y+8,1,1,"#000");R(c,x+4,y+12,1,3,"#c87878");R(c,x+9,y+12,1,3,"#c87878");}],
   dino:[2,1,(c,x,y)=>{schatten(c,x+16,y+15,12);R(c,x+6,y+6,16,6,"#4f8a3a");R(c,x+20,y+2,4,6,"#4f8a3a");R(c,x+22,y,6,4,"#4f8a3a");R(c,x+26,y+1,1,1,"#000");R(c,x,y+7,6,2,"#4f8a3a");R(c,x+8,y+12,3,4,"#3f7a2f");R(c,x+16,y+12,3,4,"#3f7a2f");for(let i=0;i<4;i++)R(c,x+8+i*3,y+5,2,1,"#c0a040");}],
   mammut:[2,2,(c,x,y)=>{schatten(c,x+16,y+30,13);R(c,x+5,y+10,22,14,"#6b4a2b");ell(c,x+24,y+10,7,7,"#6b4a2b");R(c,x+28,y+14,3,12,"#6b4a2b");R(c,x+24,y+20,6,2,"#f2efe0");R(c,x+29,y+21,2,3,"#f2efe0");R(c,x+7,y+24,4,6,"#5a3a1a");R(c,x+19,y+24,4,6,"#5a3a1a");R(c,x+25,y+8,1,1,"#000");for(let i=0;i<20;i+=3)R(c,x+6+i,y+22,2,3,"#5a3a1a");}],
   rentier:[1,1,(c,x,y)=>{R(c,x+3,y+7,9,4,"#8a6a4a");R(c,x+11,y+4,3,4,"#8a6a4a");R(c,x+10,y+1,1,3,"#5a3a1a");R(c,x+14,y+1,1,3,"#5a3a1a");R(c,x+4,y+11,1,4,"#5a3a1a");R(c,x+10,y+11,1,4,"#5a3a1a");R(c,x+4,y+7,8,1,"#e8e0d0");}],
@@ -285,6 +292,26 @@ Object.assign(HAUS, {
   zelt_rot:(c,x,y)=>{bodenschatten(c,x+4,y+44,42);for(let i=0;i<30;i++){const b=i*1.4+4;R(c,x+24-b/2,y+14+i,b,1,i%5===4?"#8a2a20":"#b8402a");}R(c,x+20,y+32,8,12,"#3a1a10");R(c,x+23,y+4,2,11,"#4a2f14");R(c,x+25,y+4,8,5,"#e0b400");R(c,x+26,y+5,2,2,"#c4322b");}
 });
 HAUS.dorfhaus = HAUS.langhaus;
+/* ---------- weitere Gebäude, damit jede Epoche zum Unterricht passt ---------- */
+Object.assign(HAUS, {
+  // Altsteinzeit: Höhle im Fels mit Fellvorhang und Knochen
+  felshoehle:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);ell(c,x+24,y+28,23,17,"#8a7a6a");ell(c,x+20,y+22,15,10,"#9a8a7a");ell(c,x+30,y+18,8,5,"#a89888");ell(c,x+24,y+38,10,8,"#2a221a");R(c,x+14,y+38,20,7,"#2a221a");R(c,x+15,y+31,4,12,"#8a6a4a");R(c,x+16,y+31,1,12,"#a8885a");R(c,x+30,y+42,6,2,"#e8e0d0");R(c,x+33,y+40,2,5,"#e8e0d0");R(c,x+8,y+20,5,3,"#a0402a");R(c,x+11,y+18,2,2,"#a0402a");},
+  // Altsteinzeit: Windschirm aus Fellen und Stangen
+  windschirm:(c,x,y)=>{bodenschatten(c,x+6,y+44,36);for(let i=0;i<5;i++)R(c,x+8+i*8,y+10+Math.abs(2-i)*3,2,32-Math.abs(2-i)*3,"#6b4520");for(let i=0;i<24;i++)R(c,x+8,y+14+i,34,1,i%5===4?"#6b4f30":"#9a7a52");R(c,x+12,y+20,6,4,"#c0a070");R(c,x+28,y+26,8,4,"#7a5a3a");for(let i=0;i<5;i++)R(c,x+20+i*2,y+42-(i%2),3,2,"#6b4520");R(c,x+22,y+38,4,3,"#e06d06");R(c,x+23,y+36,2,2,"#f2c94a");},
+  // Jungsteinzeit: Pfahlbau (Federsee, Bodensee) und Speicher
+  pfahlbau:(c,x,y)=>{R(c,x,y+34,48,14,"#5a8a9a");for(let i=0;i<6;i++)R(c,x+3+i*8,y+38+(i%2)*4,5,1,"#8ab8c8");for(let i=0;i<6;i++)R(c,x+5+i*7,y+28,2,18,"#5a3a1a");bretter(c,x+2,y+26,44,4,"#8a5a2b","#6b4520");bretter(c,x+8,y+14,32,12,"#a07040","#7a5028");strohdach(c,x+4,y,40,16,"#d9b84a","#a8882a");tuer(c,x+20,y+18,7,8,"#3e2a16",false);},
+  speicher:(c,x,y)=>{bodenschatten(c,x+8,y+44,32);for(let i=0;i<4;i++)R(c,x+12+i*8,y+30,2,14,"#5a3a1a");for(let i=0;i<4;i++)ell(c,x+13+i*8,y+30,2,1,"#9a8a7a");bretter(c,x+10,y+18,28,12,"#9a7040","#7a5028");strohdach(c,x+6,y+4,36,16,"#d9b84a","#a8882a");R(c,x+38,y+30,2,14,"#7a5028");for(let i=0;i<5;i++)R(c,x+37,y+32+i*3,4,1,"#7a5028");},
+  // Metallzeit: Keltenhaus mit Flechtwerk
+  keltenhaus:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);R(c,x+4,y+24,40,20,"#b89a72");for(let r=24;r<44;r+=3)for(let i=4+(r%2)*3;i<44;i+=6)R(c,x+i,y+r,3,1,"#9a7a52");R(c,x+4,y+24,2,20,"#6b4520");R(c,x+42,y+24,2,20,"#6b4520");strohdach(c,x,y+4,48,22,"#c9a440","#a8882a");tuer(c,x+20,y+32,8,12,"#4a2f14",false);R(c,x+8,y+40,6,4,"#8a8a8a");},
+  // Ägypten: Tempeltor (Pylon) mit Fahnen
+  pylon:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);for(let i=0;i<34;i++){const e=i*.18;R(c,x+2+(8-e),y+10+i,18-(8-e)*0,1,"#e0c890");R(c,x+28,y+10+i,18,1,"#d8bc80");}R(c,x+20,y+24,8,20,"#c8ac70");R(c,x+21,y+28,6,16,"#4a3a2a");for(let i=0;i<4;i++){R(c,x+6+i*3,y+16+(i%2)*6,2,4,"#2a4c9b");R(c,x+32+i*3,y+18+(i%2)*6,2,4,"#c4322b");}R(c,x+4,y+10,16,2,"#b89a60");R(c,x+28,y+10,16,2,"#b89a60");R(c,x+5,y,1,10,"#5a3a1a");R(c,x+6,y,4,3,"#c4322b");R(c,x+42,y,1,10,"#5a3a1a");R(c,x+38,y,4,3,"#2a4c9b");},
+  // Rom: Mietshaus (Insula) mit Läden unten
+  insula:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);R(c,x+4,y+8,40,36,"#d8a870");walmdach(c,x+2,y,44,9,"#b0402a","#7a2a1a");for(let r=0;r<2;r++)for(let i=0;i<4;i++)fenster(c,x+8+i*9,y+12+r*9,5,5,"#b08850","#3a2a1a",false);for(let i=0;i<3;i++){R(c,x+6+i*13,y+32,10,12,"#5a3a1a");ell(c,x+11+i*13,y+32,5,3,"#5a3a1a");}R(c,x+8,y+38,6,3,"#c8402a");R(c,x+34,y+38,6,3,"#e0b400");},
+  // Mittelalter: Bauernhaus mit Strohdach und Scheunentor, Windmühle
+  bauernhaus:(c,x,y)=>{bodenschatten(c,x+2,y+44,44);R(c,x+4,y+24,40,20,"#e8dcc0");for(const v of [4,18,30,42])R(c,x+v,y+24,2,20,"#5a3a1a");R(c,x+4,y+33,40,2,"#5a3a1a");strohdach(c,x,y+4,48,22,"#c9a440","#a8882a");R(c,x+30,y+30,12,14,"#7a5028");R(c,x+35,y+30,1,14,"#5a3a1a");R(c,x+30,y+36,12,1,"#5a3a1a");tuer(c,x+9,y+32,7,12,"#5a3a1a",false);fenster(c,x+21,y+27,6,5,"#5a3a1a","#7aa8d0");R(c,x+2,y+40,6,4,"#d9b84a");},
+  muehle:(c,x,y)=>{bodenschatten(c,x+8,y+44,32);for(let i=0;i<30;i++){const b=14+i*.4;R(c,x+24-b/2,y+14+i,b,1,i%6===5?"#c8b8a0":"#e0d4bc");}tri(c,x+24,y+6,9,"#8a3a2a");tuer(c,x+21,y+34,6,10,"#5a3a1a",false);fenster(c,x+22,y+22,4,4,"#5a3a1a","#7aa8d0",false);for(let i=-16;i<=16;i++){R(c,x+24+i,y+14+i,2,2,"#6b4520");R(c,x+24+i,y+14-i,2,2,"#6b4520");}for(const [dx,dy] of [[10,10],[-14,10],[10,-14],[-14,-14]])R(c,x+24+dx,y+14+dy,5,5,"#f2efe0");R(c,x+23,y+13,3,3,"#4a2f14");}
+});
+HAUS.arbeiterhaus = HAUS.altbau;
 /* ---------- Rand-Landschaften: jede Epoche bekommt eine eigene Kulisse ---------- */
 const RAND = {
   mauer:(c,x,y,art)=>{ // Stadtmauer-Kachel; art: "w" waagrecht, "s" senkrecht, "t" Turm
@@ -352,7 +379,7 @@ const FIG = {
   frau20:"h1|#1a1a1a|#c06a8a|#2a2a2a|glocke|#5a2a4a|k", zeitungsjunge:"h1|#c0a060|#8a7a5a|#4a4a4a|kappe|#5a5a5a|",
   mann20:"h1|#3b2a1a|#4a4a5a|#2a2a3a|fedora|#3a3a3a|", zeitzeugin:"h1|#dddddd|#7a5a8a|#4a4a5a|||kdg",
   abgeordneter:"h1|#9a9a9a|#2a2a2a|#2a2a2a|||gb", zeitzeuge:"h1|#dddddd|#5a6a7a|#3a3a3a|||g", guide:"h1|#7a5a3a|#2a5a5a|#2a2a3a|||l",
-  truemmerfrau:"h1|#5a3a1a|#8a7a6a|#4a4a4a|kopftuch|#5a7a9a|k", pilot:"h1|#7a5a3a|#6a5030|#3a4a5a|pilot|#5a3a2a|",
+  truemmerfrau:"h1|#5a3a1a|#8a7a6a|#4a4a4a|kopftuch|#5a7a9a|k", jaeger:"h2|#3b2a1a|#7a5a3a|#5a4028|kapuze|#8a6a4a|b", sammlerin:"h2|#5a3a1a|#9a7a52|#6b5230|||l", toepferin:"h2|#3b2a1a|#c8b890|#8a7a5a|||l", baeuerin_ma:"h1|#7a5a3a|#9a6a4a|#5a4a3a|haube|#f2efe0|k", magd:"h1|#c0a060|#7a8a5a|#5a4a3a|kopftuch|#e8e0d0|k", haendler_ma:"h1|#3b2a1a|#8a3a2a|#4a3a2a|barett|#2a5a9a|b", nonne:"h1|#3b2a1a|#2a2a2a|#2a2a2a|haube|#ffffff|k", sklave_rom:"h2|#2a1a0a|#a08a6a|#7a6a4a|||", roemerin2:"h1|#1a1a1a|#7a9ad0|#e8e0d0|||k", aegypterin:"h3|#1a1a1a|#f2efe0|#f2efe0|||lk", keltin:"h1|#c06a2a|#a03a2a|#3a7a3a|||l", pilot:"h1|#7a5a3a|#6a5030|#3a4a5a|pilot|#5a3a2a|",
   reporter:"h1|#3b2a1a|#8a8a8a|#2a2a3a|fedora|#5a5a5a|g", gastarbeiter:"h1|#1a1a1a|#2a6a9a|#3a3a3a|||b",
   ddr_jugend:"h1|#c0a060|#4a7aaa|#3a4a7a|||l", studentin:"h4|#1a1a1a|#e0a020|#2a5a3a|||l", eu:"h2|#5a3a1a|#2a3a8a|#2a2a3a|||l",
   informatikerin:"h3|#1a1a1a|#5a2a7a|#2a2a3a|||lg", klimaforscherin:"h1|#c06a2a|#3a8a5a|#3a3a4a|muetze|#c4322b|l",
