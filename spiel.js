@@ -272,7 +272,7 @@ function maleZone(z) {
     if (walk[k]) return { typ:"weg", art:z.w.weg, b };
     return { typ:"boden", b, deko:(z.w.unten && ly >= 15) ? "kiesel" : z.w.deko, nb:[wk(X + lx, Y + ly - 1), wk(X + lx + 1, Y + ly), wk(X + lx, Y + ly + 1), wk(X + lx - 1, Y + ly)] }; };
   const fein = G.bodenFein(G.scale2x(cv), ZW, ZH, info, z.i * 31 + 5, X * 32, Y * 32), fc = fein.getContext("2d");
-  fc.drawImage(G.hochaufloesen(ob, { material:recs }), 0, 0);
+  const obFein = G.hochaufloesen(ob, { material:recs }); G.kontaktSchatten(fein, obFein); fc.drawImage(obFein, 0, 0);
   z.cv = fein; z.K = 2;
 }
 
@@ -765,8 +765,8 @@ function zeichne(t) {
   const liste = [], sicht = (x, y) => x - camX > -24 && x - camX < VW + 24 && y - camY > -10 && y - camY < VH + 30;
   NPC.forEach(n => { if (sicht(n.x, n.y)) liste.push({ y:n.y, s:G.sprite(n.fig, n.typ === "chronist" ? "d" : richtung(n), 0), x:n.x, h:((t * 1.5 + n.x) | 0) % 2 }); });
   TIERE.forEach(a => { if (sicht(a.x, a.y)) liste.push({ y:a.y, s:a.bilder[a.rechts ? 0 : 1], x:a.x, w:a.w, hh:a.h, h:a.pause > 0 ? 0 : ((a.schritt / 3) | 0) % 2 * .5 }); });
-  PASS.forEach(p => { if (sicht(p.x, p.y)) liste.push({ y:p.y, s:G.sprite(p.fig, p.dir, (p.pos * 2 | 0) % 2), x:p.x, h:0 }); });
-  liste.push({ y:py, s:G.sprite(spielerLook(), dir, bewegt ? (lauf | 0) % 2 : 0), x:px, h:0 });
+  PASS.forEach(p => { if (sicht(p.x, p.y)) liste.push({ y:p.y, s:G.sprite(p.fig, p.dir, (p.pos * 4 | 0) % 4), x:p.x, h:0 }); });
+  liste.push({ y:py, s:G.sprite(spielerLook(), dir, bewegt ? (lauf * 1.3 | 0) % 4 : 0), x:px, h:0 });
   const snap = v => Math.round(v * SC) / SC;
   liste.forEach(o => { const sx = o.x - camX, sy = o.y - camY + 1, gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, 8); gr.addColorStop(0, "rgba(10,12,30,.42)"); gr.addColorStop(.6, "rgba(10,12,30,.22)"); gr.addColorStop(1, "rgba(10,12,30,0)");
     ctx.save(); ctx.translate(sx, sy); ctx.scale(1, .38); ctx.translate(-sx, -sy); ctx.fillStyle = gr; ctx.fillRect(sx - 8, sy - 8, 16, 16); ctx.restore(); });
@@ -1901,7 +1901,7 @@ function titelbild(danach) {
     for (let k = 0; k < 4; k++) { const cx = ((k * 190 - t * (4 + k)) % (vw + 200) + vw + 200) % (vw + 200) - 100; G.ell(c, Math.round(cx), Math.round(oben - 20 + k * 14), 34, 8, "rgba(255,255,255,.18)"); }
     for (let k = -1; k < Math.ceil(vw / pan.width) + 1; k++) c.drawImage(pan, Math.round(k * pan.width - off), oben);
     R(c, 0, boden + 38, vw, vh, "#0b1018");
-    const sp = G.sprite(spielerLook(), "r", Math.floor(t * 6) % 2); G.ell(c, Math.round(vw / 2), boden + 27, 7, 2, "rgba(0,0,0,.3)"); c.drawImage(sp, Math.round(vw / 2 - 10), boden + 2 - (Math.floor(t * 6) % 2), 20, 26);
+    const sp = G.sprite(spielerLook(), "r", Math.floor(t * 8) % 4); G.ell(c, Math.round(vw / 2), boden + 27, 7, 2, "rgba(0,0,0,.3)"); c.drawImage(sp, Math.round(vw / 2 - 10), boden + 2 - (Math.floor(t * 6) % 2), 20, 26);
     const v = c.createRadialGradient(vw / 2, vh / 2, vh * .3, vw / 2, vh / 2, vw * .8); v.addColorStop(0, "rgba(11,16,24,0)"); v.addColorStop(1, "rgba(11,16,24,.6)"); c.fillStyle = v; c.fillRect(0, 0, vw, vh);
     requestAnimationFrame(male);
   };

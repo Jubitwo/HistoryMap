@@ -476,8 +476,11 @@ function schattiere2(cv, material = true) {
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     const i = y * W + x; if (!voll(i)) continue;
     let f = 0;
-    if (!voll(i - W) || !voll(i - 1)) f = 30; else if (!voll(i - 2 * W > 0 ? i - 2 * W : i)) f = 10;
-    else if (!voll(i + W) || !voll(i + 1)) f = -34; else if (y < H - 2 && !voll(i + 2 * W)) f = -14;
+    // weiche Lichtkante oben/links und Schattenkante unten/rechts über drei Stufen
+    const ob = k => y - k < 0 || !voll(i - k * W), li = k => x - k < 0 || !voll(i - k), un = k => y + k >= H || !voll(i + k * W), re = k => x + k >= W || !voll(i + k);
+    if (ob(1) || li(1)) f = 28; else if (un(1)) f = -32; else if (re(1)) f = -18;
+    else if (ob(2) || li(2)) f = 15; else if (un(2)) f = -19; else if (re(2)) f = -9;
+    else if (ob(3) || li(3)) f = 6; else if (un(3)) f = -9;
     // Farbkanten innerhalb eines Objekts weich betonen (Ziegel, Fenster, Holz)
     const j = i * 4, ju = (i - W) * 4; if (!f && Math.abs(o[j] - o[ju]) + Math.abs(o[j + 1] - o[ju + 1]) + Math.abs(o[j + 2] - o[ju + 2]) > 60) f = 14;
     const hs = ((x * 73856093 ^ y * 19349663) >>> 0), r0 = o[j], g0 = o[j + 1], b0 = o[j + 2];
@@ -577,40 +580,87 @@ function bodenFein(cv, ZWt, ZHt, info, seed, ox, oy) {
   }
   return cv;
 }
+// Kontaktschatten: alles wirft einen weichen Schatten nach rechts unten (Licht von oben links)
+function kontaktSchatten(ziel, obj) {
+  const s = document.createElement("canvas"); s.width = obj.width; s.height = obj.height; const sc = s.getContext("2d");
+  sc.drawImage(obj, 0, 0); sc.globalCompositeOperation = "source-in"; sc.fillStyle = "#140f2a"; sc.fillRect(0, 0, s.width, s.height);
+  const c = ziel.getContext("2d"); [[1, 2, .2], [3, 4, .11], [5, 7, .06], [8, 11, .035]].forEach(([dx, dy, a]) => { c.globalAlpha = a; c.drawImage(s, dx, dy); }); c.globalAlpha = 1;
+}
 function hochaufloesen(src, opt = {}) { const up = scale2x(src); if (opt.material) materialFein(up, opt.material); if (opt.licht !== false) schattiere2(up); if (opt.kontur !== false) kontur(up, opt.kontur || "#1a1424"); return up; }
 
 const SPR = new Map();
-// Figuren in doppelter Auflösung (40 x 52): Augen mit Glanzpunkt, Mund, Wangen, Haarsträhnen, Stofffalten
-function sprite(k, dir, frame) {
-  const L = look(k), key = L.haut + L.haar + L.oben + L.unten + L.hut + L.hf + L.m + dir + frame;
-  let s = SPR.get(key);
-  if (!s) {
-    const b = document.createElement("canvas"); b.width = 20; b.height = 26; figur(b.getContext("2d"), 2, 8, L, dir, frame);
-    s = scale2x(b); const c = s.getContext("2d"), m = L.m, seite = dir === "l" || dir === "r", hinten = dir === "u", sp = dir === "l";
-    const p = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(sp ? 40 - x - w : x, y, w, h); }; // Koordinaten in feinen Pixeln, Figur-Ursprung (4,16)
-    const haut = L.haut, wange = mix(haut, "#e86a6a", .35), hautD = mix(haut, "#000000", .18), hautH = mix(haut, "#ffffff", .25);
-    // Gesicht: Lichtkante links, Schatten unter dem Kinn
-    if (!hinten) { p(seite ? 15 : 14, 19, 2, 6, hautH); p(14, 28, 12, 1, hautD); }
-    const mitHelm = L.hut === "helm_ritter";
-    if (!hinten && !mitHelm) {
-      if (seite) { p(22, 22, 2, 3, "#17212e"); p(22, 22, 1, 1, "#ffffff"); p(21, 26, 3, 1, mix(haut, "#7a2a2a", .5)); p(19, 25, 2, 1, wange); }
-      else { p(16, 22, 2, 3, "#17212e"); p(22, 22, 2, 3, "#17212e"); p(16, 22, 1, 1, "#ffffff"); p(22, 22, 1, 1, "#ffffff");
-        p(19, 27, 2, 1, mix(haut, "#7a2a2a", .5)); p(15, 25, 2, 1, wange); p(23, 25, 2, 1, wange);
-        if (m.includes("g")) { c.fillStyle = "rgba(159,208,255,.55)"; c.fillRect(15, 22, 4, 3); c.fillRect(21, 22, 4, 3); } }
-    }
-    // Haare: Glanzsträhne
-    if (L.haar !== L.haut && !L.hut) { const hh = mix(L.haar.startsWith("#") ? L.haar : "#5a3a1a", "#ffffff", .3); p(seite ? 13 : 15, 17, 4, 1, hh); p(seite ? 12 : 14, 18, 2, 1, hh); }
-    // Kleidung: Falten, Knopfleiste oder Gürtel, Licht am Ärmel
-    const ob = L.oben.startsWith("#") ? L.oben : "#888888", obD = mix(ob, "#000000", .3), obH = mix(ob, "#ffffff", .28);
-    if (!m.includes("k")) { if (!hinten && !seite) { p(19, 31, 2, 7, obD); p(20, 32, 1, 1, obH); p(20, 35, 1, 1, obH); } p(seite ? 11 : 9, 31, 2, 1, obH); p(seite ? 12 : 10, 32, 1, 5, obH); }
-    else { for (let i = 0; i < 3; i++) p(13 + i * 5, 35, 1, 10, obD); p(10, 31, 1, 10, obH); }
-    if (L.hut) { const hf = L.hf && L.hf.startsWith("#") ? L.hf : "#888888"; p(seite ? 12 : 11, 15, 6, 1, mix(hf, "#ffffff", .35)); }
-    // Hände mit Kontur-Andeutung, Schuhe mit Glanz
-    p(14, 46, 2, 1, "#5a5a5a"); p(22, 46, 2, 1, "#5a5a5a");
-    // Laufen: im zweiten Schritt sinkt der Körper um einen feinen Pixel
-    if (frame) { const t = document.createElement("canvas"); t.width = 40; t.height = 52; const tc = t.getContext("2d"); tc.drawImage(s, 0, 0, 40, 30, 0, 1, 40, 30); tc.drawImage(s, 0, 30, 40, 22, 0, 30, 40, 22); s = t; }
-    schattiere2(s, false); kontur(s, "#1a1424"); SPR.set(key, s);
+/* ---------- Figuren, neu gezeichnet in feiner Auflösung (Leinwand 40 x 52, Füße auf Zeile 47) ----------
+   5 Tonstufen je Farbe, eigener Hals, Schultern, Hände, Schuhe; 4 Laufphasen (0 Stand, 1 links, 2 Stand, 3 rechts). */
+const TON = c => { const b = c && c[0] === "#" ? c : "#888888"; return [mix(b, "#000000", .42), mix(b, "#000000", .22), b, mix(b, "#ffffff", .2), mix(b, "#ffffff", .42)]; };
+function hutFein(L, dir, dy) { // Hut wie bisher gezeichnet, verfeinert und mit Glanz
+  if (!L.hut) return null;
+  const b = document.createElement("canvas"); b.width = 20; b.height = 26;
+  const c = b.getContext("2d"), sp = dir === "l", r = (x, y, w, h, col) => R(c, 2 + (sp ? 16 - x - w : x), 8 + y, w, h, col);
+  hut(r, L.hut, L.hf, dir === "l" || dir === "r", dir === "u");
+  const up = scale2x(b); schattiere2(up, false); return up;
+}
+function figur2(L, dir, ph) {
+  const s = document.createElement("canvas"); s.width = 40; s.height = 52; const c = s.getContext("2d");
+  const sp = dir === "l", seite = dir === "l" || dir === "r", hinten = dir === "u", m = L.m || "", robe = m.includes("k");
+  const bob = ph === 1 || ph === 3 ? 1 : 0, P = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(sp ? 40 - x - w : x, y + (y < 40 ? bob : 0), w, h); };
+  const H = TON(L.haut), O = TON(L.oben), U = TON(L.unten), HA = TON(L.haar !== L.haut ? L.haar : "#5a3a1a"), schuh = TON("#3a2e2a");
+  // Bodenschatten
+  c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(20, 47.5, 9, 2.2, 0, 0, 7); c.fill();
+  // Beine und Schuhe
+  if (!robe) {
+    if (seite) { const a = ph === 1 ? 3 : ph === 3 ? -3 : 0;
+      P(18 - a, 39, 4, 7, U[1]); P(18 - a, 46, 5, 2, schuh[1]); // hinteres Bein
+      P(19 + a, 39, 4, 7, U[2]); P(19 + a, 39, 1, 7, U[3]); P(19 + a, 46, 6, 2, schuh[2]); P(20 + a, 46, 2, 1, schuh[4]); }
+    else { const l = ph === 1 ? 2 : 0, rr = ph === 3 ? 2 : 0;
+      P(15, 39, 4, 7 - l, U[2]); P(15, 39, 1, 7 - l, U[3]); P(18, 39, 1, 7 - l, U[1]); P(14, 46 - l, 6, 2, schuh[2]); P(15, 46 - l, 2, 1, schuh[4]);
+      P(21, 39, 4, 7 - rr, U[2]); P(24, 39, 1, 7 - rr, U[1]); P(20, 46 - rr, 6, 2, schuh[2]); P(21, 46 - rr, 2, 1, schuh[4]); }
   }
+  // Rumpf
+  const tx = seite ? 15 : 13, tw = seite ? 10 : 14;
+  if (robe) { for (let y = 29; y < 47; y++) { const w = tw + Math.round((y - 29) / 4) * 2, x = 20 - w / 2; P(x, y, w, 1, O[2]); P(x, y, 1, 1, O[3]); P(x + w - 2, y, 2, 1, O[1]); }
+    P(14, 46, 12, 1, O[0]); const sw = ph === 1 ? 1 : ph === 3 ? -1 : 0; P(16 + sw, 47, 3, 1, schuh[2]); P(21 - sw, 47, 3, 1, schuh[2]);
+    if (!hinten) for (let y = 33; y < 45; y += 4) P(20, y, 1, 2, O[1]); }
+  else { P(tx, 29, tw, 11, O[2]); P(tx, 29, 2, 11, O[3]); P(tx + tw - 2, 29, 2, 11, O[1]); P(tx, 29, tw, 1, O[3]);
+    P(tx, 37, tw, 2, U[1]); P(tx + 1, 37, 2, 1, U[3]); // Gürtel
+    if (!hinten && !seite) { P(19, 30, 2, 7, O[1]); P(20, 31, 1, 1, O[4]); P(20, 34, 1, 1, O[4]); P(17, 29, 6, 1, H[2]); P(18, 30, 4, 1, H[1]); } }
+  // Arme mit Händen (schwingen beim Laufen)
+  const sw = ph === 1 ? 1 : ph === 3 ? -1 : 0;
+  if (seite) { P(19 + sw * 2, 30, 4, 7, O[1]); P(19 + sw * 2, 30, 1, 7, O[2]); P(19 + sw * 3, 37, 3, 3, H[2]); P(19 + sw * 3, 37, 1, 1, H[3]); }
+  else { P(10, 30 + sw, 3, 7, O[2]); P(10, 30 + sw, 1, 7, O[3]); P(27, 30 - sw, 3, 7, O[1]); P(10, 37 + sw, 3, 3, H[2]); P(10, 37 + sw, 1, 1, H[3]); P(27, 37 - sw, 3, 3, H[1]); }
+  // Hals und Kopf
+  P(18, 28, 4, 2, H[1]);
+  const kx = seite ? 14 : 13, kw = seite ? 13 : 14;
+  P(kx + 1, 15, kw - 2, 1, H[2]); P(kx, 16, kw, 11, H[2]); P(kx + 1, 27, kw - 2, 1, H[1]);
+  P(kx, 16, 1, 11, H[3]); P(kx + kw - 1, 17, 1, 10, H[1]); P(kx + 1, 26, kw - 2, 1, H[1]);
+  if (!seite && !hinten) { P(12, 20, 1, 3, H[1]); P(27, 20, 1, 3, H[1]); }
+  if (seite && !hinten) { P(26, 21, 2, 2, H[2]); P(27, 22, 1, 1, H[1]); } // Nase im Profil
+  // Haare
+  const haare = L.haar !== L.haut;
+  if (haare) {
+    P(kx, 13, kw, 4, HA[2]); P(kx + 1, 12, kw - 2, 1, HA[2]); P(kx + 2, 13, 4, 1, HA[4]); P(kx + 1, 14, 3, 1, HA[3]); P(kx, 16, kw, 1, HA[1]);
+    if (hinten) { P(kx, 16, kw, 10, HA[2]); P(kx, 16, 2, 10, HA[3]); P(kx + kw - 2, 16, 2, 10, HA[1]); P(kx + 4, 18, 1, 5, HA[1]); P(kx + 9, 19, 1, 5, HA[1]); P(kx + 6, 17, 2, 1, HA[3]); }
+    else if (seite) { P(kx, 16, 6, 6, HA[2]); P(kx, 16, 2, 6, HA[3]); P(kx + 5, 17, 1, 3, HA[1]); }
+    else { P(kx, 16, 2, 5, HA[2]); P(kx + kw - 2, 16, 2, 5, HA[1]); P(kx + 4, 16, 3, 1, HA[2]); }
+    if (m.includes("l")) { P(kx - 1, 16, 2, 14, HA[2]); P(kx + kw - 1, 16, 2, 14, HA[1]); if (hinten) P(kx, 25, kw, 5, HA[2]); }
+    if (m.includes("d")) { P(18, 9, 5, 4, HA[2]); P(19, 9, 2, 1, HA[4]); }
+  }
+  // Gesicht
+  if (!hinten && L.hut !== "helm_ritter") {
+    const auge = (x) => { P(x, 21, 2, 3, "#17212e"); P(x, 21, 1, 1, "#ffffff"); };
+    if (seite) { auge(23); P(22, 19, 3, 1, HA[1]); P(23, 25, 3, 1, mix(L.haut, "#7a2a2a", .5)); P(20, 24, 2, 1, mix(L.haut, "#e86a6a", .4)); }
+    else { auge(16); auge(22); P(15, 19, 3, 1, HA[1]); P(22, 19, 3, 1, HA[1]); P(19, 25, 2, 1, mix(L.haut, "#7a2a2a", .5)); P(15, 24, 2, 1, mix(L.haut, "#e86a6a", .4)); P(23, 24, 2, 1, mix(L.haut, "#e86a6a", .4)); }
+    if (m.includes("g")) { const gl = (x) => { P(x - 1, 20, 4, 1, "#2a2a2a"); P(x - 1, 24, 4, 1, "#2a2a2a"); P(x - 1, 20, 1, 5, "#2a2a2a"); P(x + 2, 20, 1, 5, "#2a2a2a"); P(x, 21, 1, 1, "#cfe6ff"); };
+      if (seite) gl(23); else { gl(16); gl(22); P(19, 21, 2, 1, "#2a2a2a"); } }
+    if (m.includes("b")) { const bt = TON(haare ? L.haar : "#7a5a3a"); if (seite) { P(19, 24, 8, 4, bt[2]); P(20, 27, 6, 1, bt[1]); P(23, 25, 3, 1, bt[0]); } else { P(14, 24, 12, 4, bt[2]); P(15, 28, 10, 1, bt[1]); P(16, 24, 2, 1, bt[3]); P(19, 25, 2, 1, bt[0]); } }
+  }
+  // Hut
+  const hf = hutFein(L, dir); if (hf) c.drawImage(hf, 0, bob - 3);
+  kontur(s, "#1a1424"); return s;
+}
+function sprite(k, dir, frame) {
+  const L = look(k), ph = frame | 0, key = L.haut + L.haar + L.oben + L.unten + L.hut + L.hf + L.m + dir + ph;
+  let s = SPR.get(key);
+  if (!s) { s = figur2(L, dir, ph); SPR.set(key, s); }
   return s;
 }
 
@@ -633,5 +683,5 @@ const FONT = { A:"010101111101101",B:"110101110101110",C:"011100100100011",D:"11
 const textBreite = s => String(s).length * 4 - 1;
 function text(c, x, y, s, col) { String(s).toUpperCase().split("").forEach((ch, k) => { const g = FONT[ch] || FONT["?"]; for (let i = 0; i < 15; i++) if (g[i] === "1") R(c, x + k * 4 + i % 3, y + (i / 3 | 0), 1, 1, col); }); }
 
-return { RAND, scale2x, hochaufloesen, bodenDetail, bodenFein, aufnahme, materialFein, schattiere2, T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
+return { RAND, kontaktSchatten, scale2x, hochaufloesen, bodenDetail, bodenFein, aufnahme, materialFein, schattiere2, T, R, ell, kontur, schattiere, text, textBreite, fenster, sprite, mix, rauschen, tri, zahl, WELT, boden, weg, wasser, bruecke, P, HAUS, LM, FIG, figur, look, dach };
 })();
