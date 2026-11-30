@@ -8,7 +8,7 @@
 window.HM = { epochen: [], extra: [], dateien: [],
   epoche(d) { this.epochen.push(d); },
   stunde(epochenId, d) { this.extra.push({ id: epochenId, d }); } };
-function ladeSkript(src) { return new Promise((ok, nein) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => nein(src); document.head.appendChild(s); }); }
+function ladeSkript(src) { return new Promise((ok, nein) => { const s = document.createElement("script"); s.src = src + (window.HM_V ? "?v=" + window.HM_V : ""); s.onload = ok; s.onerror = () => nein(src); document.head.appendChild(s); }); }
 (async () => {
   const fehler = [];
   try { await ladeSkript("inhalte/einstellungen.js"); } catch (e) {}
@@ -1982,6 +1982,7 @@ else {
     const weiter = () => { const z = rest.shift(); if (!z) { miniBild = null; return; } if (!z.cv) maleZone(z); setTimeout(weiter, 15); }; setTimeout(weiter, 200); }
   RQ = lStufe >= 1 ? .5 : 1; window.__aus = lStufe >= 2 ? { soft:1, grau:1 } : {};
   groesse(); tonKnopf(); aktualisiere(); grafikKnopf();
+  { const v = String(window.HM_V || ""), mv = $("#m-version"); if (mv && v.length >= 12) mv.textContent = `Version vom ${v.slice(6, 8)}.${v.slice(4, 6)}.${v.slice(0, 4)}, ${v.slice(8, 10)}:${v.slice(10, 12)} Uhr`; }
   const hashStunde = () => {
     const m = decodeURIComponent(location.hash.slice(1)).match(/^([a-z0-9]+)-(\d+)$/); if (!m) return;
     const i = E.findIndex(e => e.id === m[1]); if (i < 0) return; const st = E[i].stunden.find(x => x.nr === +m[2]); if (!st) return;

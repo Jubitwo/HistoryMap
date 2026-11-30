@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#17212e">
@@ -385,6 +386,7 @@ textarea{resize:vertical}
   <button class="knopf" data-m="b-grafik" id="m-grafik">Grafik: fein</button>
   <button class="knopf" data-m="b-lk">Für Lehrkräfte &amp; Stunden-Baukasten</button>
   <button class="knopf voll" id="m-zu">Weiterspielen</button>
+  <small id="m-version" style="display:block;text-align:center;opacity:.6;margin-top:6px"></small>
 </div></div>
 
 <canvas id="mini" aria-label="Minikarte – antippen für die Weltkarte"></canvas>
@@ -436,8 +438,9 @@ textarea{resize:vertical}
   </div>
 </div>
 
-<script src="grafik.js"></script>
-<script src="wahrzeichen.js"></script>
-<script src="spiel.js"></script>
+<script>window.HM_V = "202611301051"; // bei jeder Änderung erhöhen, damit Browser die neuen Dateien laden</script>
+<script src="grafik.js?v=202611301051"></script>
+<script src="wahrzeichen.js?v=202611301051"></script>
+<script src="spiel.js?v=202611301051"></script>
 </body>
 </html>
