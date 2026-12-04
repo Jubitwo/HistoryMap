@@ -39,6 +39,15 @@ const KEY = "zeitreise-v1";
 let S = { name:"", hut:0, haar:0, haut:0, farbe:0, xp:0, done:{}, stamps:{}, tore:{}, gesehen:{}, chronik:{}, pos2:null, ton:!!(HM.einstellungen && HM.einstellungen.ton), frei:false, ergebnis:{}, notizen:{}, urteile:{}, aufg:{}, funde:{}, spiele:{}, niveau:"M", gedenkInfo:{}, lfStart:{}, zs:[], abschluss:{}, finale:false, intro:false, offen:{}, fokus:null, stundeOk:{} };
 try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g) S = Object.assign(S, g); } catch (e) {}
 const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+// Ist das Spiel in mehreren Tabs offen, übernimmt jeder Tab den neuesten Spielstand –
+// so überschreibt ein alter Tab nicht den neuen Namen oder neue Fortschritte.
+addEventListener("storage", ev => {
+  if (ev.key !== KEY || !ev.newValue) return;
+  let neu; try { neu = JSON.parse(ev.newValue); } catch (e) { return; }
+  const alterName = S.name; Object.assign(S, neu);
+  try { aktualisiere(); questAnzeigen(); } catch (e) {}
+  if (neu.name && neu.name !== alterName) try { toast(`Spielstand aus einem anderen Tab übernommen: Du spielst jetzt als ${neu.name}.`, 3500); } catch (e) {}
+});
 
 /* ---------- Ton ---------- */
 let AC = null;
@@ -1945,7 +1954,7 @@ function startDialog() {
   const los = () => {
     const n = $("#name").value.trim().replace(/\s+/g, " ").slice(0, 14);
     if (n.length < 2) { $("#name-fehler").textContent = "Bitte gib deiner Figur einen Namen (mindestens 2 Buchstaben)."; $("#name").focus(); ton(160, .15, "sawtooth"); return; }
-    S.name = n; speichern(); $("#name").blur(); st.style.display = "none"; ton(523); questAnzeigen();
+    S.name = n; speichern(); $("#name").blur(); st.style.display = "none"; ton(523); aktualisiere(); questAnzeigen();
     if (!S.intro) einfuehrung();
   };
   $("#los").onclick = los; $("#name").onkeydown = ev => { if (ev.key === "Enter") los(); };
